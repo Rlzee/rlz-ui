@@ -3,20 +3,22 @@
 import { useEffect } from "react";
 import { useStore } from "jotai";
 import { creatorDraftContentAtom } from "../state/creator-draft";
+import type { CreatorDraft, CreatorDraftContent } from "../lib/creator-draft";
 import {
   canRedoCreatorAtom,
   canUndoCreatorAtom,
   recordCreatorHistoryAtom,
   redoCreatorAtom,
   startCreatorHistoryAtom,
+  resumeCreatorHistoryAtom,
   undoCreatorAtom,
 } from "../state/creator-history";
 
-export function useCreatorHistory() {
+export function useCreatorHistory(initial?: CreatorDraft, empty?: CreatorDraftContent) {
   const store = useStore();
   useEffect(() => {
-    // Resuming a saved draft is the baseline, not an undoable edit.
-    store.set(startCreatorHistoryAtom);
+    if (initial && empty) store.set(resumeCreatorHistoryAtom, initial, empty);
+    else store.set(startCreatorHistoryAtom);
     const unsubscribe = store.sub(creatorDraftContentAtom, () => {
       store.set(recordCreatorHistoryAtom);
     });
@@ -60,5 +62,5 @@ export function useCreatorHistory() {
       frame?.removeEventListener("load", listenToPreview);
       frameWindow?.removeEventListener("keydown", onKeyDown);
     };
-  }, [store]);
+  }, [store, initial, empty]);
 }

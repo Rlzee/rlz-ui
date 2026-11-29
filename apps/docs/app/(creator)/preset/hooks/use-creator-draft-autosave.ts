@@ -12,9 +12,9 @@ import {
   type DraftStorage,
 } from "../lib/creator-draft";
 import {
-  creatorDraftContentAtom,
   draftSaveStatusAtom,
 } from "../state/creator-draft";
+import { creatorDraftSnapshotAtom } from "../state/creator-draft-snapshot";
 
 export function useCreatorDraftAutosave(
   storage: DraftStorage | undefined,
@@ -26,7 +26,7 @@ export function useCreatorDraftAutosave(
     if (!storage) return;
     let raw = initial.raw;
     let createdAt = initial.draft?.createdAt || undefined;
-    let lastContent = JSON.stringify(store.get(creatorDraftContentAtom));
+    let lastContent = JSON.stringify(store.get(creatorDraftSnapshotAtom));
     let dirty = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const emptyFingerprint = draftFingerprint(empty);
@@ -34,8 +34,12 @@ export function useCreatorDraftAutosave(
       clearTimeout(timer);
       if (!dirty) return;
       try {
-        const content = store.get(creatorDraftContentAtom);
-        if (draftFingerprint(content) === emptyFingerprint) {
+        const content = store.get(creatorDraftSnapshotAtom);
+        const history = content.review?.history;
+        const hasHistory = history && (history.past.length > 0 || history.future.length > 0);
+        if (draftFingerprint(content) === emptyFingerprint &&
+            !hasHistory &&
+            (!content.review || draftFingerprint(content.review.baseline) === emptyFingerprint)) {
           clearLocalDraft(storage, raw);
           raw = null;
           createdAt = undefined;
@@ -67,8 +71,8 @@ export function useCreatorDraftAutosave(
         });
       }
     };
-    const unsubscribe = store.sub(creatorDraftContentAtom, () => {
-      if (JSON.stringify(store.get(creatorDraftContentAtom)) === lastContent)
+    const unsubscribe = store.sub(creatorDraftSnapshotAtom, () => {
+      if (JSON.stringify(store.get(creatorDraftSnapshotAtom)) === lastContent)
         return;
       dirty = true;
       store.set(draftSaveStatusAtom, { state: "saving" });

@@ -8,6 +8,7 @@ import { Menu } from "@rlz/ui/components/ui/menu";
 import { Tooltip } from "@rlz/ui/components/ui/tooltip";
 import {
   FileDiff,
+  History,
   Maximize,
   Minimize,
   Plus,
@@ -21,6 +22,7 @@ import { ClassEditorPanel } from "./editors/class-editor/class-editor-panel";
 import { PlaygroundFrame } from "./preview/playground-frame";
 import { OpenDocsButton } from "./preview/open-docs-button";
 import { DiffPreview } from "./preview/diff-preview";
+import { HistoryPreview } from "./preview/history-preview";
 
 export function PresetWorkspace() {
   const { isFullscreen, toggleFullscreen } = usePlaygroundFullscreen();
@@ -32,6 +34,9 @@ export function PresetWorkspace() {
     diffOpen,
     openDiff,
     closeDiff,
+    historyOpen,
+    openHistory,
+    closeHistory,
     closeStudio,
     closeClasses,
     phase,
@@ -58,6 +63,9 @@ export function PresetWorkspace() {
               <Menu.Item onClick={openDiff}>
                 <FileDiff /> Diff
               </Menu.Item>
+              <Menu.Item onClick={openHistory}>
+                <History /> History
+              </Menu.Item>
             </Menu.Popup>
           </Menu>
           <Tabs.List className="min-w-0 overflow-x-auto items-center">
@@ -80,6 +88,11 @@ export function PresetWorkspace() {
             {diffOpen && (
               <Tabs.Tab value="diff" className="gap-1.5 mr-0.5">
                 <FileDiff className="size-3.5" /> Diff
+              </Tabs.Tab>
+            )}
+            {historyOpen && (
+              <Tabs.Tab value="history" className="gap-1.5 mr-0.5">
+                <History className="size-3.5" /> History
               </Tabs.Tab>
             )}
             <Tabs.Indicator className="h-8" />
@@ -149,6 +162,16 @@ export function PresetWorkspace() {
               variant="ghost"
               aria-label="Close Diff"
               onClick={closeDiff}
+            >
+              <X />
+            </Button>
+          ) : activeTab === "history" ? (
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="ghost"
+              aria-label="Close History"
+              onClick={closeHistory}
             >
               <X />
             </Button>
@@ -227,6 +250,15 @@ export function PresetWorkspace() {
           className="flex min-h-0 flex-1 flex-col overflow-hidden"
         >
           <DiffPreview />
+        </Tabs.Panel>
+      )}
+      {historyOpen && (
+        <Tabs.Panel
+          value="history"
+          keepMounted
+          className="flex min-h-0 flex-1 flex-col overflow-hidden"
+        >
+          <HistoryPreview />
         </Tabs.Panel>
       )}
     </Tabs>

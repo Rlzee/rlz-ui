@@ -14,6 +14,7 @@ import {
 } from "./animation-panel-state";
 import { styleGroupsAtom, selectedStyleGroupAtom } from "./style-group-state";
 import { defaultStyleGroups } from "../lib/style-groups";
+import { creatorHistoryActionAtom } from "./creator-history-action";
 
 function createPresetId() {
   return `preset-${crypto.randomUUID().split("-")[0]}`;
@@ -40,7 +41,12 @@ export const componentEditsAtom = atom<
 /** Import ordinary classes, exactly as for individually edited components. */
 export const importCreatorPresetAtom = atom(
   null,
-  (_get, set, preset: RegistryPreset) => {
+  (_get, set, preset: RegistryPreset, source: "import" | "json" = "import") => {
+    set(creatorHistoryActionAtom, {
+      kind: "import",
+      title: source === "json" ? "Preset JSON applied" : "Preset imported",
+      detail: preset.name || "Untitled preset",
+    });
     const { components, ...draft } = preset;
     set(presetBuilderAtom, draft);
     set(componentEditsAtom, components ?? {});
@@ -53,6 +59,11 @@ export const importCreatorPresetAtom = atom(
 );
 
 export const resetPresetAtom = atom(null, (_get, set) => {
+  set(creatorHistoryActionAtom, {
+    kind: "reset",
+    title: "Preset reset",
+    detail: "Restored the default preset",
+  });
   set(presetBuilderAtom, createDraftPreset());
   set(componentEditsAtom, {});
   set(styleGroupsAtom, defaultStyleGroups());
@@ -67,6 +78,11 @@ export const resetPresetAtom = atom(null, (_get, set) => {
 export const resetSectionAtom = atom(
   null,
   (get, set, section: PresetSection) => {
+    set(creatorHistoryActionAtom, {
+      kind: "reset",
+      title: "Section reset",
+      detail: section === "groups" ? "Style groups" : section,
+    });
     const preset = get(presetBuilderAtom);
     const shipped = structuredClone(defaultPreset);
     set(classEditorRequestAtom, null);
@@ -99,6 +115,11 @@ export const resetSectionAtom = atom(
 );
 
 export const resetComponentEditsAtom = atom(null, (get, set, slug: string) => {
+  set(creatorHistoryActionAtom, {
+    kind: "reset",
+    title: "Component reset",
+    detail: slug,
+  });
   set(classEditorRequestAtom, null);
   const edits = get(componentEditsAtom);
   const remainingEdits = { ...edits };

@@ -9,6 +9,8 @@ import {
   materializeLegacyGroupDraft,
   refreshLegacyGroupSuggestions,
 } from "./style-group-migration";
+import { HISTORY_LIMIT } from "./creator-history-limits";
+import { diffJson } from "./creator-diff";
 
 export const CREATOR_DRAFT_KEY = "rlz-creator-draft-v1";
 const legacyKeys = [
@@ -81,13 +83,44 @@ const contentSchema = z.object({
   groups: z.array(groupSchema),
   animationSettings: z.record(z.string(), savedAnimationSchema),
 });
+const historyEntrySchema = z.object({
+  id: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+  content: contentSchema,
+  timestamp: z.number().min(0).max(8_640_000_000_000_000),
+  kind: z.enum(["session", "info", "colors", "base", "component", "groups", "animation", "reset", "import", "preset"]),
+  title: z.string(),
+  detail: z.string(),
+});
+const historySchema = z.object({
+  past: z.array(historyEntrySchema).max(HISTORY_LIMIT),
+  present: historyEntrySchema,
+  future: z.array(historyEntrySchema).max(HISTORY_LIMIT),
+  nextId: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+}).refine((history) => {
+  const entries = [...history.past, history.present, ...history.future];
+  return entries.length <= HISTORY_LIMIT + 1 &&
+    entries.every((entry, index) =>
+      entry.id < history.nextId && (index === 0 || entries[index - 1]!.id < entry.id)
+    );
+}, "Invalid history order or size");
+const reviewSchema = z.object({
+  baseline: contentSchema,
+  baselineOrigin: z.enum(["initial", "default"]).default("initial"),
+  historyIncomplete: z.boolean().default(false),
+  // A broken history must never make the current preset impossible to resume.
+  history: historySchema.optional().catch(undefined),
+});
 const draftSchema = contentSchema.extend({
   version: z.literal(1),
   createdAt: z.number().finite(),
   updatedAt: z.number().finite(),
+  // Additive v1 extension: older drafts still load without inventing old actions.
+  review: reviewSchema.optional().catch(undefined),
 });
 export type CreatorDraftContent = z.infer<typeof contentSchema>;
 export type CreatorDraft = z.infer<typeof draftSchema>;
+export type CreatorDraftReview = z.infer<typeof reviewSchema>;
+export type SavedCreatorHistory = z.infer<typeof historySchema>;
 export type DraftStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 export class DraftFormatError extends Error {}
@@ -107,7 +140,12 @@ export function draftFingerprint(content: CreatorDraftContent) {
     return value;
   };
   return JSON.stringify(
-    canonical({ ...content, preset: { ...content.preset, id: "" } })
+    canonical({
+      preset: { ...content.preset, id: "" },
+      edits: content.edits,
+      groups: content.groups,
+      animationSettings: content.animationSettings,
+    })
   );
 }
 
@@ -120,7 +158,23 @@ export function readLocalDraft(
 } {
   const raw = storage.getItem(CREATOR_DRAFT_KEY);
   try {
-    if (raw !== null) return { raw, draft: draftSchema.parse(JSON.parse(raw)) };
+    if (raw !== null) {
+      const draft = draftSchema.parse(JSON.parse(raw));
+      if (draft.review) {
+        const current = {
+          preset: draft.preset,
+          edits: draft.edits,
+          groups: draft.groups,
+          animationSettings: draft.animationSettings,
+        };
+        if (!draft.review.history ||
+            diffJson(draft.review.history.present.content) !== diffJson(current)) {
+          draft.review.history = undefined;
+          draft.review.historyIncomplete = true;
+        }
+      }
+      return { raw, draft };
+    }
     const preset = storage.getItem("rlz-preset-builder");
     if (!preset) return { raw };
     const parsedPreset = RegistryPresetSchema.safeParse(JSON.parse(preset));

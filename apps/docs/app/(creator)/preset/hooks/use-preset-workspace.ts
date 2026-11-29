@@ -22,7 +22,8 @@ export function usePresetWorkspace() {
   const updateAnimation = useSetAtom(updatePartAnimationAtom);
   const [applyError, setApplyError] = useState("");
   const [diffOpen, setDiffOpen] = useState(false);
-  const [diffSelected, setDiffSelected] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [reviewTab, setReviewTab] = useState<"diff" | "history" | null>(null);
 
   const closeStudio = () => {
     setApplyError("");
@@ -35,31 +36,37 @@ export function usePresetWorkspace() {
     ? "classes"
     : studioOpen
     ? "animation"
-    : diffOpen && diffSelected
-    ? "diff"
+    : reviewTab
+    ? reviewTab
     : "selected";
 
   function changeTab(next: unknown) {
     switch (next) {
       case "selected":
-        setDiffSelected(false);
+        setReviewTab(null);
         closeClasses();
         closeStudio();
         break;
       case "animation":
-        setDiffSelected(false);
+        setReviewTab(null);
         closeClasses();
         setStudioOpen(true);
         break;
       case "classes":
-        setDiffSelected(false);
+        setReviewTab(null);
         closeStudio();
         break;
       case "diff":
         closeClasses();
         closeStudio();
         setDiffOpen(true);
-        setDiffSelected(true);
+        setReviewTab("diff");
+        break;
+      case "history":
+        closeClasses();
+        closeStudio();
+        setHistoryOpen(true);
+        setReviewTab("history");
         break;
     }
   }
@@ -95,7 +102,13 @@ export function usePresetWorkspace() {
     openDiff: () => changeTab("diff"),
     closeDiff: () => {
       setDiffOpen(false);
-      setDiffSelected(false);
+      if (reviewTab === "diff") setReviewTab(null);
+    },
+    historyOpen,
+    openHistory: () => changeTab("history"),
+    closeHistory: () => {
+      setHistoryOpen(false);
+      if (reviewTab === "history") setReviewTab(null);
     },
     closeStudio,
     closeClasses,

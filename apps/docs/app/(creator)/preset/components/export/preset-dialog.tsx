@@ -81,7 +81,7 @@ export function PresetDialog({
   function applyEdit() {
     try {
       const parsed = RegistryPresetSchema.parse(JSON.parse(draft));
-      setPreset(keepIdentity(parsed, preset));
+      setPreset(keepIdentity(parsed, preset), "json");
       setError(null);
       setEditing(false);
     } catch (err) {

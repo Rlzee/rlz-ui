@@ -1,20 +1,30 @@
 import { atom } from "jotai";
-import type { CreatorDraftContent } from "../lib/creator-draft";
+import type { CreatorDraft, CreatorDraftContent, SavedCreatorHistory } from "../lib/creator-draft";
 import { creatorDraftContentAtom } from "./creator-draft";
 import { presetBuilderAtom, componentEditsAtom } from "./preset-builder";
 import { selectedStyleGroupAtom, styleGroupsAtom } from "./style-group-state";
 import { animationSettingsAtom } from "./animation-state";
 import { animationStudioOpenAtom } from "./animation-panel-state";
 import { classEditorRequestAtom } from "./class-editor-state";
-import { creatorDiffBaselineAtom } from "./creator-diff";
+import { creatorDiffBaselineAtom, creatorDiffBaselineOriginAtom } from "./creator-diff";
+import { creatorHistoryActionAtom } from "./creator-history-action";
+import { describeCreatorChange, type CreatorHistoryDescription } from "../lib/creator-history";
 
-export const HISTORY_LIMIT = 100;
+import { HISTORY_LIMIT } from "../lib/creator-history-limits";
+export { HISTORY_LIMIT } from "../lib/creator-history-limits";
 const MERGE_WINDOW = 500;
 
+type HistoryEntry = CreatorHistoryDescription & {
+  id: number;
+  content: CreatorDraftContent;
+  timestamp: number;
+};
+
 type History = {
-  past: CreatorDraftContent[];
-  present: CreatorDraftContent | null;
-  future: CreatorDraftContent[];
+  past: HistoryEntry[];
+  present: HistoryEntry | null;
+  future: HistoryEntry[];
+  nextId: number;
   mergeKey: string | null;
   updatedAt: number;
 };
@@ -23,12 +33,32 @@ const historyAtom = atom<History>({
   past: [],
   present: null,
   future: [],
+  nextId: 1,
   mergeKey: null,
   updatedAt: 0,
+});
+export const creatorHistoryIncompleteAtom = atom(false);
+
+export const creatorHistorySnapshotAtom = atom((get): SavedCreatorHistory | undefined => {
+  const { past, present, future, nextId } = get(historyAtom);
+  return present ? { past, present, future, nextId } : undefined;
 });
 
 export const canUndoCreatorAtom = atom((get) => get(historyAtom).past.length > 0);
 export const canRedoCreatorAtom = atom((get) => get(historyAtom).future.length > 0);
+
+export const creatorHistoryEntriesAtom = atom((get) => {
+  const history = get(historyAtom);
+  if (!history.present) return [];
+  // Expose metadata only. Snapshot selection/restoration is a separate feature.
+  const entry = ({ content: _content, ...metadata }: HistoryEntry, status: "applied" | "current" | "undone") =>
+    ({ ...metadata, status });
+  return [
+    ...history.past.map((item) => entry(item, "applied")),
+    entry(history.present, "current"),
+    ...history.future.map((item) => entry(item, "undone")),
+  ].reverse();
+});
 
 // Only repeated changes to a single leaf (typing, sliders) form one undo step.
 // Separate properties and compound actions such as imports remain separate.
@@ -47,27 +77,66 @@ function changedPaths(before: unknown, after: unknown, path = ""): string[] {
   return [path];
 }
 
-export const startCreatorHistoryAtom = atom(null, (get, set) => {
+export const startCreatorHistoryAtom = atom(null, (get, set, now: number = Date.now()) => {
+  set(creatorHistoryActionAtom, null);
+  set(creatorHistoryIncompleteAtom, false);
+  set(creatorDiffBaselineOriginAtom, "initial");
   set(creatorDiffBaselineAtom, get(creatorDraftContentAtom));
   set(historyAtom, {
     past: [],
-    present: get(creatorDraftContentAtom),
+    present: {
+      id: 0,
+      content: get(creatorDraftContentAtom),
+      kind: "session",
+      title: "Session started",
+      detail: get(presetBuilderAtom).name || "Untitled preset",
+      timestamp: now,
+    },
     future: [],
+    nextId: 1,
     mergeKey: null,
     updatedAt: 0,
   });
 });
+
+/** Resume the same draft, rather than silently starting a new comparison. */
+export const resumeCreatorHistoryAtom = atom(
+  null,
+  (get, set, draft: CreatorDraft, defaultBaseline: CreatorDraftContent) => {
+    const review = draft.review;
+    set(startCreatorHistoryAtom);
+    set(creatorDiffBaselineAtom, review?.baseline ?? defaultBaseline);
+    set(creatorDiffBaselineOriginAtom, review?.baselineOrigin ?? "default");
+    set(creatorHistoryIncompleteAtom, review?.historyIncomplete ?? true);
+    if (review?.history) {
+      set(historyAtom, { ...review.history, mergeKey: null, updatedAt: 0 });
+    } else {
+      // Keep the current preset intact. No fabricated actions for older drafts.
+      const history = get(historyAtom);
+      set(historyAtom, {
+        ...history,
+        present: {
+          ...history.present!,
+          title: "Saved draft resumed",
+          timestamp: draft.updatedAt > 0 ? draft.updatedAt : Date.now(),
+        },
+      });
+    }
+  }
+);
 
 export const recordCreatorHistoryAtom = atom(
   null,
   (get, set, now: number = Date.now()) => {
     const history = get(historyAtom);
     const content = get(creatorDraftContentAtom);
+    const action = get(creatorHistoryActionAtom);
+    set(creatorHistoryActionAtom, null);
     if (!history.present) return;
-    const paths = changedPaths(history.present, content);
+    const paths = changedPaths(history.present.content, content);
     if (!paths.length) return;
     const mergeKey = paths.length === 1 ? paths[0]! : null;
-    const merge = mergeKey !== null &&
+    const merge = !action && mergeKey !== null &&
       mergeKey === history.mergeKey &&
       now - history.updatedAt < MERGE_WINDOW &&
       history.future.length === 0;
@@ -75,9 +144,18 @@ export const recordCreatorHistoryAtom = atom(
       past: merge
         ? history.past
         : [...history.past, history.present].slice(-HISTORY_LIMIT),
-      present: content,
+      present: {
+        ...(action ?? describeCreatorChange(
+          merge ? history.past.at(-1)!.content : history.present.content,
+          content
+        )),
+        id: merge ? history.present.id : history.nextId,
+        content,
+        timestamp: now,
+      },
       future: [],
-      mergeKey,
+      nextId: merge ? history.nextId : history.nextId + 1,
+      mergeKey: action ? null : mergeKey,
       updatedAt: now,
     });
   }
@@ -103,13 +181,14 @@ export const undoCreatorAtom = atom(null, (get, set) => {
   const previous = history.past.at(-1);
   if (!previous || !history.present) return;
   set(historyAtom, {
+    ...history,
     past: history.past.slice(0, -1),
     present: previous,
     future: [history.present, ...history.future],
     mergeKey: null,
     updatedAt: 0,
   });
-  set(applyHistoryContentAtom, previous);
+  set(applyHistoryContentAtom, previous.content);
 });
 
 export const redoCreatorAtom = atom(null, (get, set) => {
@@ -117,11 +196,12 @@ export const redoCreatorAtom = atom(null, (get, set) => {
   const next = history.future[0];
   if (!next || !history.present) return;
   set(historyAtom, {
+    ...history,
     past: [...history.past, history.present].slice(-HISTORY_LIMIT),
     present: next,
     future: history.future.slice(1),
     mergeKey: null,
     updatedAt: 0,
   });
-  set(applyHistoryContentAtom, next);
+  set(applyHistoryContentAtom, next.content);
 });

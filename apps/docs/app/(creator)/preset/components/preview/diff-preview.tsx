@@ -5,7 +5,7 @@ import { useAtomValue } from "jotai";
 import { Check, ChevronDown, ChevronsUpDown, FileDiff } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
 import { creatorDraftContentAtom } from "../../state/creator-draft";
-import { creatorDiffBaselineAtom } from "../../state/creator-diff";
+import { creatorDiffBaselineAtom, creatorDiffBaselineOriginAtom } from "../../state/creator-diff";
 import {
   creatorDiffSections,
   diffBlocks,
@@ -148,7 +148,7 @@ function Section({
       <div className="overflow-x-auto border-t border-border/60">
         <table className="w-full min-w-180 table-fixed border-collapse font-mono text-xs leading-5">
           <caption className="sr-only">
-            {section.title}: session start compared with current preset
+            {section.title}: reference preset compared with current preset
           </caption>
           <thead className="bg-muted/30 text-left text-muted-foreground">
             <tr>
@@ -156,7 +156,7 @@ function Section({
                 scope="col"
                 className="border-r border-border/60 px-4 py-2 font-normal"
               >
-                Session start
+                Reference
               </th>
               <th scope="col" className="px-4 py-2 font-normal">
                 Current
@@ -205,6 +205,7 @@ function Section({
 
 export function DiffPreview() {
   const baseline = useAtomValue(creatorDiffBaselineAtom);
+  const baselineOrigin = useAtomValue(creatorDiffBaselineOriginAtom);
   const current = useAtomValue(creatorDraftContentAtom);
   const sections = useMemo(
     () => (baseline ? creatorDiffSections(baseline, current) : []),
@@ -233,9 +234,15 @@ export function DiffPreview() {
           </h2>
           <p className="text-xs text-muted-foreground">
             {sections.length} changed{" "}
-            {sections.length === 1 ? "section" : "sections"} since this session
-            started. Preset data, not project files.
+            {sections.length === 1 ? "section" : "sections"} compared with{" "}
+            {baselineOrigin === "default" ? "the default preset" : "the draft's initial preset"}.
+            {" "}Preset data, not project files.
           </p>
+          {baselineOrigin === "default" && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              This older draft has no saved comparison baseline. Your edits are preserved.
+            </p>
+          )}
         </div>
         {sections.length > 0 && (
           <Button
@@ -259,8 +266,8 @@ export function DiffPreview() {
             </div>
             <h3 className="text-sm font-medium">No changes yet</h3>
             <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-              Edit your preset to see what changed. The comparison starts from
-              the preset you opened or resumed this session.
+              Edit your preset to see what changed. The comparison baseline is
+              kept with your draft, including when you resume it.
             </p>
           </div>
         ) : (

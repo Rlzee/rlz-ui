@@ -171,7 +171,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
 }
 
 function ActiveSession({ session }: { session: Session }) {
-  useCreatorHistory();
+  useCreatorHistory(session.initial.draft, session.empty);
   useCreatorDraftAutosave(session.storage, session.initial, session.empty);
   return null;
 }
