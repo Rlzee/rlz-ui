@@ -1,0 +1,276 @@
+"use client";
+
+import { Fragment, useMemo, useState } from "react";
+import { useAtomValue } from "jotai";
+import { Check, ChevronDown, ChevronsUpDown, FileDiff } from "lucide-react";
+import { Button } from "@rlz/ui/components/ui/button";
+import { creatorDraftContentAtom } from "../../state/creator-draft";
+import { creatorDiffBaselineAtom } from "../../state/creator-diff";
+import {
+  creatorDiffSections,
+  diffBlocks,
+  type DiffLine,
+  type DiffRow,
+  type DiffSection,
+} from "../../lib/creator-diff";
+
+function JsonLine({ text }: { text: string }) {
+  const tokens = text.split(
+    /("(?:\\.|[^"\\])*"\s*:|"(?:\\.|[^"\\])*"|\b(?:true|false|null|-?\d+(?:\.\d+)?)\b)/g
+  );
+  return tokens.map((token, index) => (
+    <span
+      key={index}
+      className={
+        /^"/.test(token)
+          ? /:\s*$/.test(token)
+            ? "text-sky-700 dark:text-sky-300"
+            : "text-amber-800 dark:text-amber-200"
+          : /^(true|false|null|-?\d)/.test(token)
+          ? "text-violet-700 dark:text-violet-300"
+          : undefined
+      }
+    >
+      {token}
+    </span>
+  ));
+}
+
+function DiffCell({
+  line,
+  side,
+  changed,
+  rowSpan,
+}: {
+  line?: DiffLine;
+  side: "before" | "after";
+  changed: boolean;
+  rowSpan?: number;
+}) {
+  return (
+    <td
+      rowSpan={rowSpan}
+      className={`align-top p-0 ${
+        side === "before" ? "border-r border-border/60" : ""
+      } ${
+        !line
+          ? "bg-[repeating-linear-gradient(135deg,transparent,transparent_4px,var(--border)_4px,var(--border)_5px)]"
+          : changed
+          ? side === "before"
+            ? "bg-red-500/10"
+            : "bg-emerald-500/10"
+          : ""
+      }`}
+    >
+      {line && (
+        <div className="flex min-h-6">
+          <span
+            aria-hidden="true"
+            className={`w-12 shrink-0 select-none py-0.5 pr-3 text-right ${
+              changed
+                ? side === "before"
+                  ? "text-red-700 dark:text-red-400"
+                  : "text-success"
+                : "text-muted-foreground"
+            }`}
+          >
+            {line.number}
+          </span>
+          <span
+            aria-hidden="true"
+            className="w-4 shrink-0 select-none py-0.5 text-muted-foreground"
+          >
+            {changed ? (side === "before" ? "−" : "+") : ""}
+          </span>
+          <code className="min-w-0 whitespace-pre-wrap break-all py-0.5 pr-4">
+            <JsonLine text={line.text} />
+          </code>
+        </div>
+      )}
+    </td>
+  );
+}
+
+function Rows({ rows }: { rows: DiffRow[] }) {
+  const cell = (index: number, side: "before" | "after") => {
+    const row = rows[index]!;
+    let rowSpan = 1;
+    if (!row[side]) {
+      if (index > 0 && !rows[index - 1]![side]) return null;
+      // One cell per contiguous gap: the hatch pattern must not restart at
+      // every code line, including when the opposite side wraps.
+      while (index + rowSpan < rows.length && !rows[index + rowSpan]![side])
+        rowSpan++;
+    }
+    return (
+      <DiffCell
+        line={row[side]}
+        side={side}
+        changed={row.kind === "change"}
+        rowSpan={rowSpan}
+      />
+    );
+  };
+  return rows.map((_, index) => (
+    <tr key={index}>
+      {cell(index, "before")}
+      {cell(index, "after")}
+    </tr>
+  ));
+}
+
+function Section({
+  section,
+  showAll,
+}: {
+  section: DiffSection;
+  showAll: boolean;
+}) {
+  const [expanded, setExpanded] = useState<Set<number>>(new Set());
+  const blocks = useMemo(() => diffBlocks(section.rows), [section.rows]);
+  return (
+    <details
+      open
+      className="group overflow-hidden rounded-lg border border-border/70 bg-background"
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm hover:bg-accent [&::-webkit-details-marker]:hidden">
+        <ChevronDown className="size-4 shrink-0 -rotate-90 transition-transform group-open:rotate-0" />
+        <FileDiff className="size-4 shrink-0 text-muted-foreground" />
+        <span className="min-w-0 flex-1 truncate font-medium">
+          {section.title}
+        </span>
+        <span className="text-xs text-muted-foreground">JSON</span>
+        <span className="font-mono text-xs text-success">+{section.added}</span>
+        <span className="font-mono text-xs text-red-700 dark:text-red-400">
+          −{section.removed}
+        </span>
+      </summary>
+      <div className="overflow-x-auto border-t border-border/60">
+        <table className="w-full min-w-180 table-fixed border-collapse font-mono text-xs leading-5">
+          <caption className="sr-only">
+            {section.title}: session start compared with current preset
+          </caption>
+          <thead className="bg-muted/30 text-left text-muted-foreground">
+            <tr>
+              <th
+                scope="col"
+                className="border-r border-border/60 px-4 py-2 font-normal"
+              >
+                Session start
+              </th>
+              <th scope="col" className="px-4 py-2 font-normal">
+                Current
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {blocks.map((block) => (
+              <Fragment key={block.id}>
+                {block.kind === "context" && !showAll ? (
+                  <>
+                    <tr>
+                      <td colSpan={2} className="bg-muted/40 p-0">
+                        <button
+                          type="button"
+                          className="flex w-full items-center gap-2 px-4 py-1.5 text-left text-muted-foreground hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2"
+                          aria-expanded={expanded.has(block.id)}
+                          onClick={() =>
+                            setExpanded((previous) => {
+                              const next = new Set(previous);
+                              if (next.has(block.id)) next.delete(block.id);
+                              else next.add(block.id);
+                              return next;
+                            })
+                          }
+                        >
+                          <ChevronsUpDown className="size-3.5" />
+                          {expanded.has(block.id) ? "Hide" : "Show"}{" "}
+                          {block.rows.length} unchanged lines
+                        </button>
+                      </td>
+                    </tr>
+                    {expanded.has(block.id) && <Rows rows={block.rows} />}
+                  </>
+                ) : (
+                  <Rows rows={block.rows} />
+                )}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
+export function DiffPreview() {
+  const baseline = useAtomValue(creatorDiffBaselineAtom);
+  const current = useAtomValue(creatorDraftContentAtom);
+  const sections = useMemo(
+    () => (baseline ? creatorDiffSections(baseline, current) : []),
+    [baseline, current]
+  );
+  const [showAll, setShowAll] = useState(false);
+  const totals = sections.reduce(
+    (sum, section) => ({
+      added: sum.added + section.added,
+      removed: sum.removed + section.removed,
+    }),
+    { added: 0, removed: 0 }
+  );
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+        <div className="space-y-1">
+          <h2 className="flex items-center gap-2 text-sm font-medium">
+            Changes
+            <span className="font-mono text-xs text-success">
+              +{totals.added}
+            </span>
+            <span className="font-mono text-xs text-red-700 dark:text-red-400">
+              −{totals.removed}
+            </span>
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            {sections.length} changed{" "}
+            {sections.length === 1 ? "section" : "sections"} since this session
+            started. Preset data, not project files.
+          </p>
+        </div>
+        {sections.length > 0 && (
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-pressed={showAll}
+            onClick={() => setShowAll((value) => !value)}
+          >
+            {showAll ? "Hide unchanged lines" : "Show unchanged lines"}
+          </Button>
+        )}
+      </header>
+      <div
+        className="min-h-0 flex-1 overflow-auto p-3"
+        aria-label="Preset diff"
+      >
+        {sections.length === 0 ? (
+          <div className="flex h-full min-h-48 flex-col items-center justify-center gap-3 text-center">
+            <div className="rounded-full border bg-muted/30 p-3">
+              <Check className="size-5 text-muted-foreground" />
+            </div>
+            <h3 className="text-sm font-medium">No changes yet</h3>
+            <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
+              Edit your preset to see what changed. The comparison starts from
+              the preset you opened or resumed this session.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {sections.map((section) => (
+              <Section key={section.id} section={section} showAll={showAll} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

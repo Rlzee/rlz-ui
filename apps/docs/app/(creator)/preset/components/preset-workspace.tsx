@@ -4,14 +4,23 @@ import { ModeSwitcher } from "@/components/mode-switcher";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Select } from "@rlz/ui/components/ui/select";
 import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Menu } from "@rlz/ui/components/ui/menu";
 import { Tooltip } from "@rlz/ui/components/ui/tooltip";
-import { Maximize, Minimize, Plus, SquareMousePointer, X } from "lucide-react";
+import {
+  FileDiff,
+  Maximize,
+  Minimize,
+  Plus,
+  SquareMousePointer,
+  X,
+} from "lucide-react";
 import { usePlaygroundFullscreen } from "../hooks/use-playground-fullscreen";
 import { usePresetWorkspace } from "../hooks/use-preset-workspace";
 import { AnimationStudio } from "./editors/animation-studio/animation-studio";
 import { ClassEditorPanel } from "./editors/class-editor/class-editor-panel";
 import { PlaygroundFrame } from "./preview/playground-frame";
 import { OpenDocsButton } from "./preview/open-docs-button";
+import { DiffPreview } from "./preview/diff-preview";
 
 export function PresetWorkspace() {
   const { isFullscreen, toggleFullscreen } = usePlaygroundFullscreen();
@@ -20,6 +29,9 @@ export function PresetWorkspace() {
     changeTab,
     studioOpen,
     classRequest,
+    diffOpen,
+    openDiff,
+    closeDiff,
     closeStudio,
     closeClasses,
     phase,
@@ -37,28 +49,42 @@ export function PresetWorkspace() {
       onValueChange={changeTab}
     >
       <header className="shrink-0 border-b flex items-center justify-between py-2 px-3">
-        <Tabs.List className="bg-secondary rounded-md items-center">
-          <Button size="sm" className="ml-0.5" variant="outline">
-            <Plus /> Add
-          </Button>
-          <Tabs.Tab
-            value="selected"
-            className={activeTab === "selected" ? "mr-0.5" : ""}
-          >
-            Selected
-          </Tabs.Tab>
-          {studioOpen && (
-            <Tabs.Tab value="animation" className="gap-1.5 mr-0.5">
-              Animation Studio
+        <div className="flex min-w-0 items-center gap-1 rounded-md bg-secondary p-0.5">
+          <Menu>
+            <Menu.Trigger render={<Button size="sm" variant="outline" />}>
+              <Plus /> Add
+            </Menu.Trigger>
+            <Menu.Popup positionnerProps={{ align: "start" }}>
+              <Menu.Item onClick={openDiff}>
+                <FileDiff /> Diff
+              </Menu.Item>
+            </Menu.Popup>
+          </Menu>
+          <Tabs.List className="min-w-0 overflow-x-auto items-center">
+            <Tabs.Tab
+              value="selected"
+              className={activeTab === "selected" ? "mr-0.5" : ""}
+            >
+              Selected
             </Tabs.Tab>
-          )}
-          {classRequest && (
-            <Tabs.Tab value="classes" className="gap-1.5 mr-0.5">
-              Class Editor
-            </Tabs.Tab>
-          )}
-          <Tabs.Indicator className="h-8" />
-        </Tabs.List>
+            {studioOpen && (
+              <Tabs.Tab value="animation" className="gap-1.5 mr-0.5">
+                Animation Studio
+              </Tabs.Tab>
+            )}
+            {classRequest && (
+              <Tabs.Tab value="classes" className="gap-1.5 mr-0.5">
+                Class Editor
+              </Tabs.Tab>
+            )}
+            {diffOpen && (
+              <Tabs.Tab value="diff" className="gap-1.5 mr-0.5">
+                <FileDiff className="size-3.5" /> Diff
+              </Tabs.Tab>
+            )}
+            <Tabs.Indicator className="h-8" />
+          </Tabs.List>
+        </div>
         <div className="flex gap-1.5 items-center">
           {activeTab === "animation" ? (
             <>
@@ -113,6 +139,16 @@ export function PresetWorkspace() {
               variant="ghost"
               aria-label="Close Class Editor"
               onClick={closeClasses}
+            >
+              <X />
+            </Button>
+          ) : activeTab === "diff" ? (
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="ghost"
+              aria-label="Close Diff"
+              onClick={closeDiff}
             >
               <X />
             </Button>
@@ -182,6 +218,15 @@ export function PresetWorkspace() {
           className="flex min-h-0 flex-1 flex-col overflow-hidden"
         >
           <ClassEditorPanel onClose={closeClasses} />
+        </Tabs.Panel>
+      )}
+      {diffOpen && (
+        <Tabs.Panel
+          value="diff"
+          keepMounted
+          className="flex min-h-0 flex-1 flex-col overflow-hidden"
+        >
+          <DiffPreview />
         </Tabs.Panel>
       )}
     </Tabs>

@@ -21,6 +21,8 @@ export function usePresetWorkspace() {
   const settings = useAtomValue(animationSettingsAtom);
   const updateAnimation = useSetAtom(updatePartAnimationAtom);
   const [applyError, setApplyError] = useState("");
+  const [diffOpen, setDiffOpen] = useState(false);
+  const [diffSelected, setDiffSelected] = useState(false);
 
   const closeStudio = () => {
     setApplyError("");
@@ -33,20 +35,31 @@ export function usePresetWorkspace() {
     ? "classes"
     : studioOpen
     ? "animation"
+    : diffOpen && diffSelected
+    ? "diff"
     : "selected";
 
   function changeTab(next: unknown) {
     switch (next) {
       case "selected":
+        setDiffSelected(false);
         closeClasses();
         closeStudio();
         break;
       case "animation":
+        setDiffSelected(false);
         closeClasses();
         setStudioOpen(true);
         break;
       case "classes":
+        setDiffSelected(false);
         closeStudio();
+        break;
+      case "diff":
+        closeClasses();
+        closeStudio();
+        setDiffOpen(true);
+        setDiffSelected(true);
         break;
     }
   }
@@ -78,6 +91,12 @@ export function usePresetWorkspace() {
     changeTab,
     studioOpen,
     classRequest,
+    diffOpen,
+    openDiff: () => changeTab("diff"),
+    closeDiff: () => {
+      setDiffOpen(false);
+      setDiffSelected(false);
+    },
     closeStudio,
     closeClasses,
     phase,

@@ -6,6 +6,7 @@ import { selectedStyleGroupAtom, styleGroupsAtom } from "./style-group-state";
 import { animationSettingsAtom } from "./animation-state";
 import { animationStudioOpenAtom } from "./animation-panel-state";
 import { classEditorRequestAtom } from "./class-editor-state";
+import { creatorDiffBaselineAtom } from "./creator-diff";
 
 export const HISTORY_LIMIT = 100;
 const MERGE_WINDOW = 500;
@@ -47,6 +48,7 @@ function changedPaths(before: unknown, after: unknown, path = ""): string[] {
 }
 
 export const startCreatorHistoryAtom = atom(null, (get, set) => {
+  set(creatorDiffBaselineAtom, get(creatorDraftContentAtom));
   set(historyAtom, {
     past: [],
     present: get(creatorDraftContentAtom),
