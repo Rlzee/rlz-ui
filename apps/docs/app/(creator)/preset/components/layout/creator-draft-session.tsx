@@ -22,6 +22,7 @@ import {
 } from "../../state/creator-draft";
 import { resetPresetAtom } from "../../state/preset-builder";
 import { useCreatorDraftAutosave } from "../../hooks/use-creator-draft-autosave";
+import { useCreatorHistory } from "../../hooks/use-creator-history";
 
 type Session = {
   storage?: DraftStorage;
@@ -170,6 +171,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
 }
 
 function ActiveSession({ session }: { session: Session }) {
+  useCreatorHistory();
   useCreatorDraftAutosave(session.storage, session.initial, session.empty);
   return null;
 }

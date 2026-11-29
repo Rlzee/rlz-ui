@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   ensurePresetIdAtom,
   presetBuilderAtom,
@@ -14,13 +14,23 @@ import { PresetDialog } from "../export/preset-dialog";
 import { CssPreviewDialog } from "../export/css-preview-dialog";
 import { InstallDialog } from "../export/install-dialog";
 import { Button } from "@rlz/ui/components/ui/button";
-import { RefreshCw, ArrowLeft } from "lucide-react";
+import { RefreshCw, ArrowLeft, Undo2, Redo2 } from "lucide-react";
+import {
+  canUndoCreatorAtom,
+  canRedoCreatorAtom,
+  undoCreatorAtom,
+  redoCreatorAtom,
+} from "../../state/creator-history";
 
 export function Navbar() {
   const router = useRouter();
   const resetPreset = useSetAtom(resetPresetAtom);
   const ensurePresetId = useSetAtom(ensurePresetIdAtom);
   const [preset, setPreset] = useAtom(presetBuilderAtom);
+  const canUndo = useAtomValue(canUndoCreatorAtom);
+  const canRedo = useAtomValue(canRedoCreatorAtom);
+  const undo = useSetAtom(undoCreatorAtom);
+  const redo = useSetAtom(redoCreatorAtom);
 
   // Landing on the creator always gives the draft its own registry key.
   React.useEffect(() => {
@@ -50,6 +60,26 @@ export function Navbar() {
           />
         </div>
         <nav className="flex items-center gap-1.5">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Undo"
+            title="Undo (Ctrl/Cmd+Z)"
+            disabled={!canUndo}
+            onClick={() => undo()}
+          >
+            <Undo2 />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Redo"
+            title="Redo (Ctrl/Cmd+Shift+Z)"
+            disabled={!canRedo}
+            onClick={() => redo()}
+          >
+            <Redo2 />
+          </Button>
           <div className="hidden items-center gap-1.5 lg:flex">
             <Button variant="ghost" size="sm" onClick={() => resetPreset()}>
               <RefreshCw />
