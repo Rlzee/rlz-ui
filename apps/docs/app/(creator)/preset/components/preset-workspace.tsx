@@ -23,6 +23,7 @@ import { AnimationStudio } from "./editors/animation-studio/animation-studio";
 import { ClassEditorPanel } from "./editors/class-editor/class-editor-panel";
 import { PlaygroundFrame } from "./preview/playground-frame";
 import { OpenDocsButton } from "./preview/open-docs-button";
+import { OpenPreviewButton } from "./preview/open-preview-button";
 import { DiffPreview } from "./preview/diff-preview";
 import { HistoryPreview } from "./preview/history-preview";
 import { RestoreHistoryVersionDialog } from "./preview/restore-history-version-dialog";
@@ -199,6 +200,7 @@ export function PresetWorkspace() {
               </Tooltip.Provider>
             </>
           )}
+          <OpenPreviewButton visible={activeTab === "preview"} />
           <Tooltip.Provider delay={0} closeDelay={0}>
             <Tooltip
               triggerRender={
