@@ -2,7 +2,7 @@ import type { CreatorDraftContent } from "./creator-draft";
 import { diffJson } from "./creator-diff";
 
 export type CreatorHistoryDescription = {
-  kind: "session" | "info" | "colors" | "base" | "component" | "groups" | "animation" | "reset" | "import" | "preset";
+  kind: "session" | "info" | "colors" | "base" | "component" | "groups" | "animation" | "reset" | "import" | "preset" | "restore";
   title: string;
   detail: string;
 };

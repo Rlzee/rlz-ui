@@ -58,7 +58,9 @@ test("History lists timed actions, follows undo/redo and coexists with Diff", {
     await page.getByRole("menuitem", { name: "History", exact: true }).click();
     assert.ok((await history.innerText()).includes("New branch"));
     assert.equal(await page.getByRole("tab", { name: "History", exact: true }).count(), 1);
-    assert.equal(await history.getByRole("button", { name: /restore/i }).count(), 0, "History inspection is read-only");
+    assert.equal(await history.locator("li[aria-current=step]").getByRole("button", {
+      name: "Restore this version", exact: true,
+    }).isDisabled(), true, "The current version cannot be restored onto itself");
   } finally {
     await browser.close();
   }

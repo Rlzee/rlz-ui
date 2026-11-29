@@ -12,6 +12,7 @@ import {
 import {
   creatorHistoryDiffAtom,
   creatorHistoryDiffEntryIdAtom,
+  creatorHistoryRestoreEntryIdAtom,
 } from "../../state/creator-history";
 import { WorkspacePanelHeader } from "../layout/workspace-panel";
 import {
@@ -226,6 +227,7 @@ export function DiffPreview({
   const current = useAtomValue(creatorDraftContentAtom);
   const comparison = useAtomValue(creatorHistoryDiffAtom);
   const setHistoryDiffEntry = useSetAtom(creatorHistoryDiffEntryIdAtom);
+  const requestRestore = useSetAtom(creatorHistoryRestoreEntryIdAtom);
   const before = comparison?.before ?? baseline;
   const after = comparison?.after ?? current;
   const sections = useMemo(
@@ -301,6 +303,14 @@ export function DiffPreview({
                 onClick={() => setHistoryDiffEntry(null)}
               >
                 All changes
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={!comparison.canRestore}
+                onClick={() => requestRestore(comparison.id)}
+              >
+                Restore this version
               </Button>
             </>
           )}

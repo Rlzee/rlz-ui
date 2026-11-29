@@ -25,6 +25,7 @@ import { PlaygroundFrame } from "./preview/playground-frame";
 import { OpenDocsButton } from "./preview/open-docs-button";
 import { DiffPreview } from "./preview/diff-preview";
 import { HistoryPreview } from "./preview/history-preview";
+import { RestoreHistoryVersionDialog } from "./preview/restore-history-version-dialog";
 import { WorkspacePanel } from "./layout/workspace-panel";
 import { creatorHistoryDiffAtom } from "../state/creator-history";
 
@@ -74,7 +75,7 @@ export function PresetWorkspace() {
               </Menu.Item>
             </Menu.Popup>
           </Menu>
-          <Tabs.List className="min-w-0 overflow-x-auto items-center">
+          <Tabs.List className="min-w-0 overflow-x-auto items-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <Tabs.Tab
               value="preview"
               className={`gap-1.5 ${activeTab === "preview" ? "mr-0.5" : ""}`}
@@ -253,6 +254,7 @@ export function PresetWorkspace() {
           <HistoryPreview onViewDiff={openHistoryDiff} />
         </WorkspacePanel>
       )}
+      <RestoreHistoryVersionDialog />
     </Tabs>
   );
 }

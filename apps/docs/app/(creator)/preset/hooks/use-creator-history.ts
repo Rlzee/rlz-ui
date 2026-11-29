@@ -25,6 +25,10 @@ export function useCreatorHistory(initial?: CreatorDraft, empty?: CreatorDraftCo
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing || event.altKey) return;
       if (!event.ctrlKey && !event.metaKey) return;
+      const key = event.key.toLowerCase();
+      const redo = (key === "z" && event.shiftKey) ||
+        (key === "y" && !event.shiftKey);
+      if (key !== "z" && !redo) return;
       const target = event.target;
       // Preserve native text undo and CodeMirror's independent draft history.
       // An open modal also owns its keyboard interactions.
@@ -32,13 +36,19 @@ export function useCreatorHistory(initial?: CreatorDraft, empty?: CreatorDraftCo
         target && "closest" in target &&
         typeof target.closest === "function" &&
         target.closest(
-          'input, textarea, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="dialog"], [role="alertdialog"]'
+          'input, textarea, [contenteditable]:not([contenteditable="false"]), [role="textbox"]'
         )
       ) return;
-      const key = event.key.toLowerCase();
-      const redo = (key === "z" && event.shiftKey) ||
-        (key === "y" && !event.shiftKey);
-      if (key !== "z" && !redo) return;
+      if (
+        target && "closest" in target &&
+        typeof target.closest === "function" &&
+        target.closest('[role="dialog"], [role="alertdialog"]')
+      ) {
+        // Even with focus on Cancel, browser-native undo can reach the last
+        // edited input behind a modal. Block that, not just Creator's history.
+        event.preventDefault();
+        return;
+      }
       if (!store.get(redo ? canRedoCreatorAtom : canUndoCreatorAtom)) return;
       event.preventDefault();
       store.set(redo ? redoCreatorAtom : undoCreatorAtom);

@@ -53,9 +53,16 @@ function TooltipPortal(props: TooltipPrimitive.Portal.Props) {
   return <TooltipPrimitive.Portal data-slot="tooltip-portal" {...props} />;
 }
 
-function TooltipPositioner(props: TooltipPrimitive.Positioner.Props) {
+function TooltipPositioner({
+  className,
+  ...props
+}: TooltipPrimitive.Positioner.Props) {
   return (
-    <TooltipPrimitive.Positioner data-slot="tooltip-positioner" {...props} />
+    <TooltipPrimitive.Positioner
+      data-slot="tooltip-positioner"
+      className={cn("z-60", className)}
+      {...props}
+    />
   );
 }
 

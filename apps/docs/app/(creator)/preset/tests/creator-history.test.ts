@@ -24,7 +24,9 @@ import {
   recordCreatorHistoryAtom,
   undoCreatorAtom,
   redoCreatorAtom,
+  restoreCreatorHistoryEntryAtom,
 } from "../state/creator-history";
+import { creatorDiffBaselineAtom } from "../state/creator-diff";
 
 function fixture() {
   const store = createStore();
@@ -288,4 +290,104 @@ test("the earliest retained action cannot fabricate a before state after history
   assert.equal(store.get(creatorHistoryDiffAtom)?.before.preset.name, `Theme ${HISTORY_LIMIT + 8}`);
   store.set(startCreatorHistoryAtom);
   assert.equal(store.get(creatorHistoryDiffEntryIdAtom), null);
+});
+
+test("restoring a version creates one explicit undoable step and keeps the original comparison", () => {
+  const { store, rename } = fixture();
+  const baseline = store.get(creatorDiffBaselineAtom);
+  rename("First");
+  const target = store.get(creatorHistoryEntriesAtom)[0]!;
+  const first = store.get(creatorDraftContentAtom);
+  rename("Second");
+  const second = store.get(creatorDraftContentAtom);
+  const previous = store.get(creatorHistoryEntriesAtom);
+  store.set(creatorHistoryDiffEntryIdAtom, target.id);
+  assert.equal(store.set(restoreCreatorHistoryEntryAtom, target.id, 10_000), true);
+  const entries = store.get(creatorHistoryEntriesAtom);
+  assert.equal(entries.length, previous.length + 1);
+  assert.equal(entries[0]?.kind, "restore");
+  assert.equal(entries[0]?.title, "Version restored");
+  assert.equal(entries[0]?.timestamp, 10_000);
+  assert.ok(entries[0]!.id > previous[0]!.id);
+  assert.equal(entries[0]?.canRestore, false);
+  assert.equal(entries.find((entry) => entry.id === target.id)?.canRestore, false);
+  assert.deepEqual(store.get(creatorDraftContentAtom), first);
+  assert.equal(store.get(creatorDiffBaselineAtom), baseline);
+  assert.equal(store.get(creatorHistoryDiffEntryIdAtom), null);
+  assert.ok(previous.every((old) => entries.some((entry) => entry.id === old.id)));
+  store.set(undoCreatorAtom);
+  assert.deepEqual(store.get(creatorDraftContentAtom), second);
+  store.set(redoCreatorAtom);
+  assert.deepEqual(store.get(creatorDraftContentAtom), first);
+  rename("After restoring", 10);
+  store.set(undoCreatorAtom);
+  assert.deepEqual(store.get(creatorDraftContentAtom), first, "Subsequent typing must not merge with restoration");
+  store.set(undoCreatorAtom);
+  assert.deepEqual(store.get(creatorDraftContentAtom), second);
+});
+
+test("restoration applies the complete snapshot including components, groups and animations", () => {
+  const { store, rename } = fixture();
+  rename("Complete version");
+  store.set(componentEditsAtom, { button: { partClasses: { Root: "p-8" } } });
+  store.set(styleGroupsAtom, (groups) => [
+    ...groups,
+    { id: "custom", name: "Saved group", members: [], values: { radius: "full" } },
+  ]);
+  store.set(animationSettingsAtom, {
+    '["dialog","Popup","enter"]': { mode: "custom", animation: structuredClone(DEFAULT_ANIMATION) },
+  });
+  const target = store.get(creatorHistoryEntriesAtom)[0]!;
+  const complete = store.get(creatorDraftContentAtom);
+  store.set(resetPresetAtom);
+  const reset = store.get(creatorDraftContentAtom);
+  assert.equal(store.set(restoreCreatorHistoryEntryAtom, target.id), true);
+  assert.deepEqual(store.get(creatorDraftContentAtom), complete);
+  store.set(undoCreatorAtom);
+  assert.deepEqual(store.get(creatorDraftContentAtom), reset);
+});
+
+test("restoring an undone version starts a new branch while preserving applied history", () => {
+  const { store, rename } = fixture();
+  rename("First");
+  const firstId = store.get(creatorHistoryEntriesAtom)[0]!.id;
+  rename("Second");
+  const secondId = store.get(creatorHistoryEntriesAtom)[0]!.id;
+  rename("Third");
+  store.set(undoCreatorAtom);
+  store.set(undoCreatorAtom);
+  assert.equal(store.set(restoreCreatorHistoryEntryAtom, secondId), true);
+  assert.equal(store.get(presetBuilderAtom).name, "Second");
+  assert.equal(store.get(canRedoCreatorAtom), false);
+  assert.ok(store.get(creatorHistoryEntriesAtom).some((entry) => entry.id === firstId));
+  assert.equal(store.get(creatorHistoryEntriesAtom).some((entry) => entry.status === "undone"), false);
+  store.set(undoCreatorAtom);
+  assert.equal(store.get(presetBuilderAtom).name, "First");
+});
+
+test("current, identical and unavailable versions cannot create duplicate or stale restores", () => {
+  const { store, rename } = fixture();
+  const original = store.get(presetBuilderAtom).name;
+  rename("Changed");
+  rename(original);
+  const entries = store.get(creatorHistoryEntriesAtom);
+  const current = store.get(creatorDraftContentAtom);
+  assert.equal(store.set(restoreCreatorHistoryEntryAtom, entries[0]!.id), false);
+  assert.equal(store.set(restoreCreatorHistoryEntryAtom, entries.at(-1)!.id), false);
+  assert.equal(store.set(restoreCreatorHistoryEntryAtom, -100), false);
+  assert.equal(store.get(creatorDraftContentAtom), current);
+  assert.deepEqual(store.get(creatorHistoryEntriesAtom), entries);
+});
+
+test("the oldest retained snapshot can still be restored without a predecessor and within the history limit", () => {
+  const { store, rename } = fixture();
+  const baseline = store.get(creatorDiffBaselineAtom);
+  for (let index = 0; index < HISTORY_LIMIT + 10; index++) rename(`Theme ${index}`);
+  const oldest = store.get(creatorHistoryEntriesAtom).at(-1)!;
+  assert.equal(oldest.canViewDiff, false);
+  assert.equal(oldest.canRestore, true);
+  assert.equal(store.set(restoreCreatorHistoryEntryAtom, oldest.id), true);
+  assert.equal(store.get(presetBuilderAtom).name, "Theme 9");
+  assert.equal(store.get(creatorHistoryEntriesAtom).length, HISTORY_LIMIT + 1);
+  assert.equal(store.get(creatorDiffBaselineAtom), baseline);
 });

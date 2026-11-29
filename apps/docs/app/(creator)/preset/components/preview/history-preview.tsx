@@ -1,6 +1,6 @@
 "use client";
 
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import {
   Box,
   Clapperboard,
@@ -20,6 +20,7 @@ import { WorkspacePanelHeader } from "../layout/workspace-panel";
 import {
   creatorHistoryEntriesAtom,
   creatorHistoryIncompleteAtom,
+  creatorHistoryRestoreEntryIdAtom,
   HISTORY_LIMIT,
 } from "../../state/creator-history";
 
@@ -34,6 +35,7 @@ const icons: Record<CreatorHistoryDescription["kind"], typeof History> = {
   reset: RotateCcw,
   import: Upload,
   preset: SlidersHorizontal,
+  restore: RotateCcw,
 };
 
 export function HistoryPreview({
@@ -43,6 +45,7 @@ export function HistoryPreview({
 }) {
   const entries = useAtomValue(creatorHistoryEntriesAtom);
   const incomplete = useAtomValue(creatorHistoryIncompleteAtom);
+  const requestRestore = useSetAtom(creatorHistoryRestoreEntryIdAtom);
   const actions = entries.filter((entry) => entry.kind !== "session").length;
   return (
     <div className="flex min-h-full min-w-0 flex-col">
@@ -144,23 +147,34 @@ export function HistoryPreview({
                   <p className="mt-1 break-words text-xs leading-relaxed text-muted-foreground">
                     {entry.detail}
                   </p>
-                  {entry.kind !== "session" && (
+                  <div className="mt-2 flex flex-wrap items-center gap-1">
+                    {entry.kind !== "session" && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled={!entry.canViewDiff}
+                        title={
+                          entry.canViewDiff
+                            ? `View changes: ${entry.title}`
+                            : "The preceding step is no longer available"
+                        }
+                        onClick={() => onViewDiff(entry.id)}
+                      >
+                        <FileDiff /> View Diff
+                      </Button>
+                    )}
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="mt-2"
-                      disabled={!entry.canViewDiff}
-                      title={
-                        entry.canViewDiff
-                          ? `View changes: ${entry.title}`
-                          : "The preceding step is no longer available"
-                      }
-                      onClick={() => onViewDiff(entry.id)}
+                      disabled={!entry.canRestore}
+                      title={entry.canRestore ? "Restore this version as a new history step" : "This version is already current"}
+                      onClick={() => requestRestore(entry.id)}
                     >
-                      <FileDiff /> View Diff
+                      <RotateCcw /> Restore this version
                     </Button>
-                  )}
+                  </div>
                 </div>
               </li>
             );

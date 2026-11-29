@@ -23,6 +23,7 @@ import {
   startCreatorHistoryAtom,
   undoCreatorAtom,
   redoCreatorAtom,
+  restoreCreatorHistoryEntryAtom,
 } from "../state/creator-history";
 import { presetBuilderAtom, resetPresetAtom } from "../state/preset-builder";
 
@@ -62,6 +63,26 @@ function resume(draft: CreatorDraft) {
   store.set(resumeCreatorHistoryAtom, draft, empty);
   return { store, empty };
 }
+
+test("a restoration survives reload as a named step that can still be undone", () => {
+  const { store, baseline, rename, draft } = fixture();
+  rename("First");
+  const targetId = store.get(creatorHistoryEntriesAtom)[0]!.id;
+  rename("Second");
+  assert.equal(store.set(restoreCreatorHistoryEntryAtom, targetId, 4000), true);
+  const storage = memoryStorage();
+  writeLocalDraft(storage, draft(), null);
+  const parsed = readLocalDraft(storage, baseline).draft!;
+  const { store: restored } = resume(parsed);
+  assert.equal(restored.get(creatorHistoryIncompleteAtom), false);
+  assert.equal(restored.get(creatorHistoryEntriesAtom)[0]?.kind, "restore");
+  assert.equal(restored.get(presetBuilderAtom).name, "First");
+  assert.deepEqual(restored.get(creatorDiffBaselineAtom), baseline);
+  restored.set(undoCreatorAtom);
+  assert.equal(restored.get(presetBuilderAtom).name, "Second");
+  restored.set(redoCreatorAtom);
+  assert.equal(restored.get(presetBuilderAtom).name, "First");
+});
 
 test("saving and resuming restores the original Diff, action metadata and undo/redo cursor", () => {
   const { store, baseline, rename, draft } = fixture();

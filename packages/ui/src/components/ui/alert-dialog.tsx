@@ -62,15 +62,17 @@ function AlertDialogBackdrop({
 function AlertDialogPopup({
   backdrop = true,
   backdropBlur,
+  portalProps,
   children,
   className,
   ...props
 }: AlertDialogPrimitive.Popup.Props & {
   backdrop?: boolean;
   backdropBlur?: boolean;
+  portalProps?: React.ComponentProps<typeof AlertDialogPortal>;
 }) {
   return (
-    <AlertDialogPortal>
+    <AlertDialogPortal {...portalProps}>
       {backdrop && <AlertDialogBackdrop blur={backdropBlur} />}
       <AlertDialogViewport>
         <AlertDialogPrimitive.Popup

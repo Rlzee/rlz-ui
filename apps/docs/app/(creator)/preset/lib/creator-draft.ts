@@ -87,7 +87,7 @@ const historyEntrySchema = z.object({
   id: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   content: contentSchema,
   timestamp: z.number().min(0).max(8_640_000_000_000_000),
-  kind: z.enum(["session", "info", "colors", "base", "component", "groups", "animation", "reset", "import", "preset"]),
+  kind: z.enum(["session", "info", "colors", "base", "component", "groups", "animation", "reset", "import", "preset", "restore"]),
   title: z.string(),
   detail: z.string(),
 });

@@ -49,6 +49,7 @@ export const canRedoCreatorAtom = atom((get) => get(historyAtom).future.length >
 
 /** Inspection only: never changes the undo cursor or the saved preset. */
 export const creatorHistoryDiffEntryIdAtom = atom<number | null>(null);
+export const creatorHistoryRestoreEntryIdAtom = atom<number | null>(null);
 export const creatorHistoryDiffAtom = atom((get) => {
   const id = get(creatorHistoryDiffEntryIdAtom);
   const history = get(historyAtom);
@@ -61,6 +62,8 @@ export const creatorHistoryDiffAtom = atom((get) => {
     ...metadata,
     before: entries[index - 1]!.content,
     after: content,
+    canRestore: id !== history.present.id &&
+      changedPaths(content, history.present.content).length > 0,
   };
 });
 
@@ -69,7 +72,13 @@ export const creatorHistoryEntriesAtom = atom((get) => {
   if (!history.present) return [];
   // The first retained snapshot has no reliable predecessor after truncation.
   const entry = ({ content: _content, ...metadata }: HistoryEntry, status: "applied" | "current" | "undone") =>
-    ({ ...metadata, status, canViewDiff: metadata.kind !== "session" });
+    ({
+      ...metadata,
+      status,
+      canViewDiff: metadata.kind !== "session",
+      canRestore: status !== "current" &&
+        changedPaths(_content, history.present!.content).length > 0,
+    });
   return [
     ...history.past.map((item) => entry(item, "applied")),
     entry(history.present, "current"),
@@ -97,6 +106,7 @@ function changedPaths(before: unknown, after: unknown, path = ""): string[] {
 export const startCreatorHistoryAtom = atom(null, (get, set, now: number = Date.now()) => {
   set(creatorHistoryActionAtom, null);
   set(creatorHistoryDiffEntryIdAtom, null);
+  set(creatorHistoryRestoreEntryIdAtom, null);
   set(creatorHistoryIncompleteAtom, false);
   set(creatorDiffBaselineOriginAtom, "initial");
   set(creatorDiffBaselineAtom, get(creatorDraftContentAtom));
@@ -191,6 +201,40 @@ const applyHistoryContentAtom = atom(
     // Do not leave a stale editing session pointing at the previous snapshot.
     set(classEditorRequestAtom, null);
     set(animationStudioOpenAtom, false);
+  }
+);
+
+/** Restore as a new, explicit edit rather than jumping the undo cursor. */
+export const restoreCreatorHistoryEntryAtom = atom(
+  null,
+  (get, set, id: number, now: number = Date.now()) => {
+    const history = get(historyAtom);
+    if (!history.present) return false;
+    const target = [...history.past, history.present, ...history.future]
+      .find((entry) => entry.id === id);
+    if (!target || target.id === history.present.id ||
+        !changedPaths(target.content, history.present.content).length) return false;
+    set(creatorHistoryActionAtom, null);
+    set(historyAtom, {
+      past: [...history.past, history.present].slice(-HISTORY_LIMIT),
+      present: {
+        id: history.nextId,
+        content: target.content,
+        kind: "restore",
+        title: "Version restored",
+        detail: `${target.title} · ${target.content.preset.name || "Untitled preset"}`,
+        timestamp: now,
+      },
+      // Like any new edit, restoring replaces the redo branch, not applied history.
+      future: [],
+      nextId: history.nextId + 1,
+      mergeKey: null,
+      updatedAt: 0,
+    });
+    set(creatorHistoryDiffEntryIdAtom, null);
+    set(creatorHistoryRestoreEntryIdAtom, null);
+    set(applyHistoryContentAtom, target.content);
+    return true;
   }
 );
 
