@@ -11,6 +11,7 @@ import {
 } from "../state/animation-state";
 import { animationStudioOpenAtom } from "../state/animation-panel-state";
 import { classEditorRequestAtom } from "../state/class-editor-state";
+import { creatorHistoryDiffEntryIdAtom } from "../state/creator-history";
 import { useAnimationPart } from "./use-animation-part";
 
 export function usePresetWorkspace() {
@@ -20,6 +21,7 @@ export function usePresetWorkspace() {
   const [phase, setPhase] = useAtom(animationPhaseAtom);
   const settings = useAtomValue(animationSettingsAtom);
   const updateAnimation = useSetAtom(updatePartAnimationAtom);
+  const setHistoryDiffEntry = useSetAtom(creatorHistoryDiffEntryIdAtom);
   const [applyError, setApplyError] = useState("");
   const [diffOpen, setDiffOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -38,11 +40,11 @@ export function usePresetWorkspace() {
     ? "animation"
     : reviewTab
     ? reviewTab
-    : "selected";
+    : "preview";
 
   function changeTab(next: unknown) {
     switch (next) {
-      case "selected":
+      case "preview":
         setReviewTab(null);
         closeClasses();
         closeStudio();
@@ -99,8 +101,16 @@ export function usePresetWorkspace() {
     studioOpen,
     classRequest,
     diffOpen,
-    openDiff: () => changeTab("diff"),
+    openDiff: () => {
+      setHistoryDiffEntry(null);
+      changeTab("diff");
+    },
+    openHistoryDiff: (id: number) => {
+      setHistoryDiffEntry(id);
+      changeTab("diff");
+    },
     closeDiff: () => {
+      setHistoryDiffEntry(null);
       setDiffOpen(false);
       if (reviewTab === "diff") setReviewTab(null);
     },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { WorkspaceScrollArea } from "../layout/workspace-scroll-area";
 import { usePlaygroundCss } from "../../hooks/use-playground-css";
 import { foundationCss, themeUtilitiesCss } from "../../lib/preset-css";
 import { playgroundCandidates } from "../../lib/playground-tailwind";
@@ -10,7 +10,7 @@ import {
   PLAYGROUND_STATE,
   type PlaygroundState,
 } from "../../lib/playground-state";
-import { SelectedPreview } from "./selected-preview";
+import { LivePreview } from "./live-preview";
 import { SourcePreviewAppliedContext } from "../../lib/source-preview/applied-context";
 
 export function PlaygroundCanvas() {
@@ -77,7 +77,7 @@ function CanvasContent({ state }: { state: PlaygroundState }) {
         body { background-color: var(--background); color: var(--foreground); }
       `}</style>
       <style>{css}</style>
-      <ScrollArea className="h-dvh overflow-hidden">
+      <WorkspaceScrollArea className="h-dvh">
         {error && (
           <p role="status" className="border-b p-3 text-xs">
             Preview CSS could not be rebuilt. Keeping the last valid styles:{" "}
@@ -85,9 +85,9 @@ function CanvasContent({ state }: { state: PlaygroundState }) {
           </p>
         )}
         <SourcePreviewAppliedContext.Provider value={setAppliedSourceEdits}>
-          <SelectedPreview state={state} />
+          <LivePreview state={state} />
         </SourcePreviewAppliedContext.Provider>
-      </ScrollArea>
+      </WorkspaceScrollArea>
     </>
   );
 }

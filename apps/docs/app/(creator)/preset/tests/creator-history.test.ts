@@ -16,6 +16,8 @@ import { DEFAULT_ANIMATION } from "../lib/animation-model";
 import {
   HISTORY_LIMIT,
   creatorHistoryEntriesAtom,
+  creatorHistoryDiffAtom,
+  creatorHistoryDiffEntryIdAtom,
   canUndoCreatorAtom,
   canRedoCreatorAtom,
   startCreatorHistoryAtom,
@@ -248,4 +250,42 @@ test("metadata stays bounded with undo snapshots and is cleared for a new sessio
   store.set(startCreatorHistoryAtom, 500_000);
   assert.equal(store.get(creatorHistoryEntriesAtom).length, 1);
   assert.equal(store.get(creatorHistoryEntriesAtom)[0]?.timestamp, 500_000);
+});
+
+test("viewing an action compares only that step, without moving the undo cursor or altering the draft", () => {
+  const { store, rename } = fixture();
+  const original = store.get(presetBuilderAtom).name;
+  rename("First");
+  const firstId = store.get(creatorHistoryEntriesAtom)[0]!.id;
+  rename("Second");
+  const secondId = store.get(creatorHistoryEntriesAtom)[0]!.id;
+  const before = store.get(creatorDraftContentAtom);
+  const metadata = store.get(creatorHistoryEntriesAtom);
+  store.set(creatorHistoryDiffEntryIdAtom, firstId);
+  assert.equal(store.get(creatorHistoryDiffAtom)?.before.preset.name, original);
+  assert.equal(store.get(creatorHistoryDiffAtom)?.after.preset.name, "First");
+  assert.equal(store.get(creatorDraftContentAtom), before);
+  assert.deepEqual(store.get(creatorHistoryEntriesAtom), metadata);
+  store.set(undoCreatorAtom);
+  store.set(creatorHistoryDiffEntryIdAtom, secondId);
+  assert.equal(store.get(creatorHistoryDiffAtom)?.before.preset.name, "First");
+  assert.equal(store.get(creatorHistoryDiffAtom)?.after.preset.name, "Second");
+  assert.equal(store.get(presetBuilderAtom).name, "First");
+  assert.equal(store.get(canRedoCreatorAtom), true);
+  rename("New branch");
+  assert.equal(store.get(creatorHistoryDiffAtom), null);
+});
+
+test("the earliest retained action cannot fabricate a before state after history truncation", () => {
+  const { store, rename } = fixture();
+  for (let index = 0; index < HISTORY_LIMIT + 10; index++) rename(`Theme ${index}`);
+  const entries = store.get(creatorHistoryEntriesAtom);
+  assert.equal(entries.at(-1)?.canViewDiff, false);
+  assert.equal(entries[0]?.canViewDiff, true);
+  store.set(creatorHistoryDiffEntryIdAtom, entries.at(-1)!.id);
+  assert.equal(store.get(creatorHistoryDiffAtom), null);
+  store.set(creatorHistoryDiffEntryIdAtom, entries[0]!.id);
+  assert.equal(store.get(creatorHistoryDiffAtom)?.before.preset.name, `Theme ${HISTORY_LIMIT + 8}`);
+  store.set(startCreatorHistoryAtom);
+  assert.equal(store.get(creatorHistoryDiffEntryIdAtom), null);
 });

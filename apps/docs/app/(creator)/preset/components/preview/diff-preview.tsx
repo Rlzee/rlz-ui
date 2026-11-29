@@ -1,11 +1,19 @@
 "use client";
 
 import { Fragment, useMemo, useState } from "react";
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import { Check, ChevronDown, ChevronsUpDown, FileDiff } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
 import { creatorDraftContentAtom } from "../../state/creator-draft";
-import { creatorDiffBaselineAtom, creatorDiffBaselineOriginAtom } from "../../state/creator-diff";
+import {
+  creatorDiffBaselineAtom,
+  creatorDiffBaselineOriginAtom,
+} from "../../state/creator-diff";
+import {
+  creatorHistoryDiffAtom,
+  creatorHistoryDiffEntryIdAtom,
+} from "../../state/creator-history";
+import { WorkspacePanelHeader } from "../layout/workspace-panel";
 import {
   creatorDiffSections,
   diffBlocks,
@@ -122,9 +130,11 @@ function Rows({ rows }: { rows: DiffRow[] }) {
 function Section({
   section,
   showAll,
+  historical,
 }: {
   section: DiffSection;
   showAll: boolean;
+  historical: boolean;
 }) {
   const [expanded, setExpanded] = useState<Set<number>>(new Set());
   const blocks = useMemo(() => diffBlocks(section.rows), [section.rows]);
@@ -133,7 +143,7 @@ function Section({
       open
       className="group overflow-hidden rounded-lg border border-border/70 bg-background"
     >
-      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm hover:bg-accent [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm hover:bg-accent/70 [&::-webkit-details-marker]:hidden">
         <ChevronDown className="size-4 shrink-0 -rotate-90 transition-transform group-open:rotate-0" />
         <FileDiff className="size-4 shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate font-medium">
@@ -145,10 +155,13 @@ function Section({
           −{section.removed}
         </span>
       </summary>
-      <div className="overflow-x-auto border-t border-border/60">
+      <div className="border-t border-border/60">
         <table className="w-full min-w-180 table-fixed border-collapse font-mono text-xs leading-5">
           <caption className="sr-only">
-            {section.title}: reference preset compared with current preset
+            {section.title}:{" "}
+            {historical
+              ? "before and after this action"
+              : "reference preset compared with current preset"}
           </caption>
           <thead className="bg-muted/30 text-left text-muted-foreground">
             <tr>
@@ -156,10 +169,10 @@ function Section({
                 scope="col"
                 className="border-r border-border/60 px-4 py-2 font-normal"
               >
-                Reference
+                {historical ? "Before action" : "Reference"}
               </th>
               <th scope="col" className="px-4 py-2 font-normal">
-                Current
+                {historical ? "After action" : "Current"}
               </th>
             </tr>
           </thead>
@@ -203,13 +216,21 @@ function Section({
   );
 }
 
-export function DiffPreview() {
+export function DiffPreview({
+  onBackToHistory,
+}: {
+  onBackToHistory: () => void;
+}) {
   const baseline = useAtomValue(creatorDiffBaselineAtom);
   const baselineOrigin = useAtomValue(creatorDiffBaselineOriginAtom);
   const current = useAtomValue(creatorDraftContentAtom);
+  const comparison = useAtomValue(creatorHistoryDiffAtom);
+  const setHistoryDiffEntry = useSetAtom(creatorHistoryDiffEntryIdAtom);
+  const before = comparison?.before ?? baseline;
+  const after = comparison?.after ?? current;
   const sections = useMemo(
-    () => (baseline ? creatorDiffSections(baseline, current) : []),
-    [baseline, current]
+    () => (before ? creatorDiffSections(before, after) : []),
+    [before, after]
   );
   const [showAll, setShowAll] = useState(false);
   const totals = sections.reduce(
@@ -220,11 +241,14 @@ export function DiffPreview() {
     { added: 0, removed: 0 }
   );
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+    <div
+      key={comparison ? `action:${comparison.id}` : "all"}
+      className="flex min-h-full min-w-0 flex-col"
+    >
+      <WorkspacePanelHeader className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="space-y-1">
           <h2 className="flex items-center gap-2 text-sm font-medium">
-            Changes
+            {comparison ? "Action diff" : "Changes"}
             <span className="font-mono text-xs text-success">
               +{totals.added}
             </span>
@@ -232,31 +256,68 @@ export function DiffPreview() {
               −{totals.removed}
             </span>
           </h2>
+          {comparison && (
+            <p className="text-sm">
+              {comparison.title}
+              <time
+                className="ml-2 font-mono text-xs text-muted-foreground"
+                dateTime={new Date(comparison.timestamp).toISOString()}
+              >
+                {new Date(comparison.timestamp).toLocaleTimeString(undefined, {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                })}
+              </time>
+            </p>
+          )}
           <p className="text-xs text-muted-foreground">
             {sections.length} changed{" "}
-            {sections.length === 1 ? "section" : "sections"} compared with{" "}
-            {baselineOrigin === "default" ? "the default preset" : "the draft's initial preset"}.
-            {" "}Preset data, not project files.
+            {sections.length === 1 ? "section" : "sections"}{" "}
+            {comparison
+              ? "in this action. Read-only; your current preset is unchanged."
+              : `compared with ${
+                  baselineOrigin === "default"
+                    ? "the default preset"
+                    : "the draft's initial preset"
+                }. Preset data, not project files.`}
           </p>
-          {baselineOrigin === "default" && (
+          {!comparison && baselineOrigin === "default" && (
             <p className="mt-1 text-xs text-muted-foreground">
-              This older draft has no saved comparison baseline. Your edits are preserved.
+              This older draft has no saved comparison baseline. Your edits are
+              preserved.
             </p>
           )}
         </div>
-        {sections.length > 0 && (
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-pressed={showAll}
-            onClick={() => setShowAll((value) => !value)}
-          >
-            {showAll ? "Hide unchanged lines" : "Show unchanged lines"}
-          </Button>
-        )}
-      </header>
+        <div className="flex flex-wrap items-center gap-1">
+          {comparison && (
+            <>
+              <Button variant="ghost" size="sm" onClick={onBackToHistory}>
+                Back to History
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setHistoryDiffEntry(null)}
+              >
+                All changes
+              </Button>
+            </>
+          )}
+          {sections.length > 0 && (
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-pressed={showAll}
+              onClick={() => setShowAll((value) => !value)}
+            >
+              {showAll ? "Hide unchanged lines" : "Show unchanged lines"}
+            </Button>
+          )}
+        </div>
+      </WorkspacePanelHeader>
       <div
-        className="min-h-0 flex-1 overflow-auto p-3"
+        className={`flex-1 p-3 ${sections.length > 0 ? "min-w-186" : ""}`}
         aria-label="Preset diff"
       >
         {sections.length === 0 ? (
@@ -264,16 +325,26 @@ export function DiffPreview() {
             <div className="rounded-full border bg-muted/30 p-3">
               <Check className="size-5 text-muted-foreground" />
             </div>
-            <h3 className="text-sm font-medium">No changes yet</h3>
+            <h3 className="text-sm font-medium">
+              {comparison
+                ? "No design changes in this action"
+                : "No changes yet"}
+            </h3>
             <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-              Edit your preset to see what changed. The comparison baseline is
-              kept with your draft, including when you resume it.
+              {comparison
+                ? "The before and after snapshots have the same design."
+                : "Edit your preset to see what changed. The comparison baseline is kept with your draft, including when you resume it."}
             </p>
           </div>
         ) : (
           <div className="space-y-3">
             {sections.map((section) => (
-              <Section key={section.id} section={section} showAll={showAll} />
+              <Section
+                key={section.id}
+                section={section}
+                showAll={showAll}
+                historical={comparison !== null}
+              />
             ))}
           </div>
         )}

@@ -50,7 +50,7 @@ test("History lists timed actions, follows undo/redo and coexists with Diff", {
     await page.getByRole("tabpanel", { name: "Diff", exact: true }).waitFor();
     await page.getByRole("tab", { name: "History", exact: true }).click();
     assert.ok((await history.innerText()).includes("New branch"));
-    await page.getByRole("tab", { name: "Selected", exact: true }).click();
+    await page.getByRole("tab", { name: "Preview", exact: true }).click();
     await page.getByRole("tab", { name: "History", exact: true }).click();
     await page.getByRole("button", { name: "Close History", exact: true }).click();
     assert.equal(await page.getByRole("tab", { name: "History", exact: true }).count(), 0);
@@ -58,7 +58,7 @@ test("History lists timed actions, follows undo/redo and coexists with Diff", {
     await page.getByRole("menuitem", { name: "History", exact: true }).click();
     assert.ok((await history.innerText()).includes("New branch"));
     assert.equal(await page.getByRole("tab", { name: "History", exact: true }).count(), 1);
-    assert.equal(await history.getByRole("button").count(), 0, "This first version is read-only");
+    assert.equal(await history.getByRole("button", { name: /restore/i }).count(), 0, "History inspection is read-only");
   } finally {
     await browser.close();
   }

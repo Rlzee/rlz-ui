@@ -1,12 +1,14 @@
 "use client";
 
 import { ModeSwitcher } from "@/components/mode-switcher";
+import { useAtomValue } from "jotai";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Select } from "@rlz/ui/components/ui/select";
 import { Tabs } from "@rlz/ui/components/ui/tabs";
 import { Menu } from "@rlz/ui/components/ui/menu";
 import { Tooltip } from "@rlz/ui/components/ui/tooltip";
 import {
+  Eye,
   FileDiff,
   History,
   Maximize,
@@ -23,8 +25,11 @@ import { PlaygroundFrame } from "./preview/playground-frame";
 import { OpenDocsButton } from "./preview/open-docs-button";
 import { DiffPreview } from "./preview/diff-preview";
 import { HistoryPreview } from "./preview/history-preview";
+import { WorkspacePanel } from "./layout/workspace-panel";
+import { creatorHistoryDiffAtom } from "../state/creator-history";
 
 export function PresetWorkspace() {
+  const historyDiff = useAtomValue(creatorHistoryDiffAtom);
   const { isFullscreen, toggleFullscreen } = usePlaygroundFullscreen();
   const {
     activeTab,
@@ -36,6 +41,7 @@ export function PresetWorkspace() {
     closeDiff,
     historyOpen,
     openHistory,
+    openHistoryDiff,
     closeHistory,
     closeStudio,
     closeClasses,
@@ -70,10 +76,10 @@ export function PresetWorkspace() {
           </Menu>
           <Tabs.List className="min-w-0 overflow-x-auto items-center">
             <Tabs.Tab
-              value="selected"
-              className={activeTab === "selected" ? "mr-0.5" : ""}
+              value="preview"
+              className={`gap-1.5 ${activeTab === "preview" ? "mr-0.5" : ""}`}
             >
-              Selected
+              <Eye aria-hidden="true" className="size-3.5" /> Preview
             </Tabs.Tab>
             {studioOpen && (
               <Tabs.Tab value="animation" className="gap-1.5 mr-0.5">
@@ -210,18 +216,11 @@ export function PresetWorkspace() {
           </Tooltip.Provider>
         </div>
       </header>
-      <Tabs.Panel
-        value="selected"
-        keepMounted
-        className="flex min-h-0 flex-1 flex-col overflow-hidden"
-      >
+      <WorkspacePanel value="preview" keepMounted scroll="managed">
         <PlaygroundFrame />
-      </Tabs.Panel>
+      </WorkspacePanel>
       {studioOpen && (
-        <Tabs.Panel
-          value="animation"
-          className="flex min-h-0 flex-1 flex-col overflow-hidden"
-        >
+        <WorkspacePanel value="animation" scroll="managed">
           {applyError && (
             <p role="alert" className="px-4 py-2 text-sm text-destructive">
               {applyError}
@@ -233,33 +232,26 @@ export function PresetWorkspace() {
             onCancel={closeStudio}
             onApply={applyAnimation}
           />
-        </Tabs.Panel>
+        </WorkspacePanel>
       )}
       {classRequest && (
-        <Tabs.Panel
-          value="classes"
-          className="flex min-h-0 flex-1 flex-col overflow-hidden"
-        >
+        <WorkspacePanel value="classes" scroll="managed">
           <ClassEditorPanel onClose={closeClasses} />
-        </Tabs.Panel>
+        </WorkspacePanel>
       )}
       {diffOpen && (
-        <Tabs.Panel
+        <WorkspacePanel
+          key={historyDiff ? `action:${historyDiff.id}` : "all"}
           value="diff"
           keepMounted
-          className="flex min-h-0 flex-1 flex-col overflow-hidden"
         >
-          <DiffPreview />
-        </Tabs.Panel>
+          <DiffPreview onBackToHistory={openHistory} />
+        </WorkspacePanel>
       )}
       {historyOpen && (
-        <Tabs.Panel
-          value="history"
-          keepMounted
-          className="flex min-h-0 flex-1 flex-col overflow-hidden"
-        >
-          <HistoryPreview />
-        </Tabs.Panel>
+        <WorkspacePanel value="history" keepMounted>
+          <HistoryPreview onViewDiff={openHistoryDiff} />
+        </WorkspacePanel>
       )}
     </Tabs>
   );

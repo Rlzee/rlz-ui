@@ -47,17 +47,34 @@ export const creatorHistorySnapshotAtom = atom((get): SavedCreatorHistory | unde
 export const canUndoCreatorAtom = atom((get) => get(historyAtom).past.length > 0);
 export const canRedoCreatorAtom = atom((get) => get(historyAtom).future.length > 0);
 
+/** Inspection only: never changes the undo cursor or the saved preset. */
+export const creatorHistoryDiffEntryIdAtom = atom<number | null>(null);
+export const creatorHistoryDiffAtom = atom((get) => {
+  const id = get(creatorHistoryDiffEntryIdAtom);
+  const history = get(historyAtom);
+  if (id === null || !history.present) return null;
+  const entries = [...history.past, history.present, ...history.future];
+  const index = entries.findIndex((entry) => entry.id === id);
+  if (index <= 0 || entries[index]!.kind === "session") return null;
+  const { content, ...metadata } = entries[index]!;
+  return {
+    ...metadata,
+    before: entries[index - 1]!.content,
+    after: content,
+  };
+});
+
 export const creatorHistoryEntriesAtom = atom((get) => {
   const history = get(historyAtom);
   if (!history.present) return [];
-  // Expose metadata only. Snapshot selection/restoration is a separate feature.
+  // The first retained snapshot has no reliable predecessor after truncation.
   const entry = ({ content: _content, ...metadata }: HistoryEntry, status: "applied" | "current" | "undone") =>
-    ({ ...metadata, status });
+    ({ ...metadata, status, canViewDiff: metadata.kind !== "session" });
   return [
     ...history.past.map((item) => entry(item, "applied")),
     entry(history.present, "current"),
     ...history.future.map((item) => entry(item, "undone")),
-  ].reverse();
+  ].map((item, index) => ({ ...item, canViewDiff: item.canViewDiff && index > 0 })).reverse();
 });
 
 // Only repeated changes to a single leaf (typing, sliders) form one undo step.
@@ -79,6 +96,7 @@ function changedPaths(before: unknown, after: unknown, path = ""): string[] {
 
 export const startCreatorHistoryAtom = atom(null, (get, set, now: number = Date.now()) => {
   set(creatorHistoryActionAtom, null);
+  set(creatorHistoryDiffEntryIdAtom, null);
   set(creatorHistoryIncompleteAtom, false);
   set(creatorDiffBaselineOriginAtom, "initial");
   set(creatorDiffBaselineAtom, get(creatorDraftContentAtom));

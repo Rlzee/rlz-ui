@@ -11,12 +11,12 @@ import { ComponentExamplesPreview } from "./component-examples-preview";
 import { GroupsPreview } from "./groups-preview";
 
 /**
- * First preview of the playground: reflects whatever is selected in the
+ * Live preview of the playground: reflects whatever is selected in the
  * explorer. Foundation entries (Colors, Base, Recommendations) get a bespoke
  * live preview driven by the draft preset, while a selected component renders
  * every one of its examples listed in `demoPaths`.
  */
-export function SelectedPreview({ state }: { state: PlaygroundState }) {
+export function LivePreview({ state }: { state: PlaygroundState }) {
   const { selected, preset, dark, edits, groups, selectedGroup } = state;
   if (!selected) {
     return (

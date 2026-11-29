@@ -66,7 +66,7 @@ test("Diff opens from Add, updates live, supports context and follows undo/redo"
     await colors.locator("summary").click();
     assert.equal(await colors.getByRole("table").isVisible(), true);
 
-    await page.getByRole("tab", { name: "Selected", exact: true }).click();
+    await page.getByRole("tab", { name: "Preview", exact: true }).click();
     await page.getByRole("tab", { name: "Diff", exact: true }).click();
     assert.ok((await diff.innerText()).includes("Diff theme"));
     await page.getByRole("button", { name: "Close Diff", exact: true }).click();

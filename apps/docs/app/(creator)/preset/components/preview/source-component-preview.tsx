@@ -10,6 +10,7 @@ import type { PlaygroundState } from "../../lib/playground-state";
 import { SourcePreviewRuntime } from "../../lib/source-preview/runtime";
 import { sourcePreviewExternals } from "../../lib/source-preview/externals";
 import type { SourcePreviewBundle } from "../../lib/source-preview/types";
+import { WorkspacePanelHeader } from "../layout/workspace-panel";
 
 type RenderedExample = {
   id: string;
@@ -95,7 +96,7 @@ export function SourceComponentPreview({
 
   return (
     <div data-source-preview={slug} className="flex min-h-full flex-col">
-      <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border/60 border-dashed bg-background/60 backdrop-blur-2xl px-5 py-4">
+      <WorkspacePanelHeader className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
         <div className="flex min-w-0 items-center gap-3">
           <h2 className="truncate text-sm font-medium capitalize">
             {slug.replaceAll("-", " ")}
@@ -168,7 +169,7 @@ export function SourceComponentPreview({
             <RotateCcw className="size-3.5" />
           </Button>
         </div>
-      </div>
+      </WorkspacePanelHeader>
       {(error ||
         scenarioOnly.length > 0 ||
         unsupported.length > 0 ||
