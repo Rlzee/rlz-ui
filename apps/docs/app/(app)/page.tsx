@@ -1,4 +1,5 @@
 import { Button } from "@rlz/ui/components/ui/button";
+import { PresetShowcase } from "@/components/home/preset-showcase";
 import {
   BorderFlash,
   BorderFlashBox,
@@ -43,7 +44,7 @@ export default function IndexPage() {
           </div>
         </div>
 
-        <section id="live-configurator"></section>
+        <PresetShowcase />
       </main>
     </div>
   );

@@ -1,0 +1,13 @@
+.canvas,
+.canvas :is(button, input, [data-preview-surface]) {
+  transition-property: background-color, color, border-color, border-radius, box-shadow;
+  transition-duration: 320ms;
+  transition-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas,
+  .canvas :is(button, input, [data-preview-surface]) {
+    transition: none;
+  }
+}

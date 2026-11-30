@@ -1,4 +1,5 @@
 @import "@rlz/ui/globals.css";
+@import "@fontsource-variable/inter";
 
 /*
   The preset Creator lets a variant value be defined with any Tailwind class, and

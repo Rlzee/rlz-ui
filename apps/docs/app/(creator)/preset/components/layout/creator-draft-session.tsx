@@ -8,6 +8,7 @@ import { selectedComponentAtom } from "@/hooks/use-selected-component";
 import { Dialog } from "@rlz/ui/components/ui/dialog";
 import { Button } from "@rlz/ui/components/ui/button";
 import { LoaderCircle } from "lucide-react";
+import { findShowcasePreset } from "@/lib/showcase-presets";
 import {
   CREATOR_DRAFT_KEY,
   clearLocalDraft,
@@ -22,7 +23,7 @@ import {
   draftSaveStatusAtom,
   restoreCreatorDraftAtom,
 } from "../../state/creator-draft";
-import { resetPresetAtom } from "../../state/preset-builder";
+import { importCreatorPresetAtom, presetBuilderAtom, resetPresetAtom } from "../../state/preset-builder";
 import { useCreatorDraftAutosave } from "../../hooks/use-creator-draft-autosave";
 import { useCreatorHistory } from "../../hooks/use-creator-history";
 
@@ -32,6 +33,23 @@ type Session = {
   empty: CreatorDraftContent;
 };
 
+function consumeShowcaseRequest() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("preset");
+  window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+}
+
+function applyShowcasePreset(store: ReturnType<typeof useStore>, showcase: NonNullable<ReturnType<typeof findShowcasePreset>>) {
+  const current = store.get(presetBuilderAtom);
+  store.set(importCreatorPresetAtom, {
+    ...structuredClone(showcase.preset),
+    id: current.id,
+    path: current.path,
+    version: current.version,
+  });
+  consumeShowcaseRequest();
+}
+
 /** The editor stays visible but inert; persistence waits for the user's choice. */
 export function CreatorDraftSession({ children }: { children: ReactNode }) {
   const store = useStore();
@@ -40,10 +58,13 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
   const initialized = useRef(false);
+  const [showcase, setShowcase] = useState<ReturnType<typeof findShowcasePreset>>();
 
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
+    const requested = findShowcasePreset(new URL(window.location.href).searchParams.get("preset"));
+    setShowcase(requested);
     store.set(resetPresetAtom);
     store.set(draftSaveStatusAtom, { state: "empty" });
     const empty = store.get(creatorDraftContentAtom);
@@ -55,7 +76,10 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
       const initial = readLocalDraft(storage, empty);
       setSession({ storage, initial, empty });
       if (initial.draft) setCandidate(initial.draft);
-      else setReady(true);
+      else {
+        if (requested) applyShowcasePreset(store, requested);
+        setReady(true);
+      }
     } catch (error) {
       setSession({
         storage: error instanceof DraftFormatError ? storage : undefined,
@@ -64,6 +88,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
       });
       if (error instanceof DraftFormatError) setCandidate("invalid");
       else {
+        if (requested) applyShowcasePreset(store, requested);
         store.set(draftSaveStatusAtom, {
           state: "error",
           message:
@@ -77,6 +102,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
   const resume = () => {
     if (!candidate || candidate === "invalid") return;
     store.set(restoreCreatorDraftAtom, candidate);
+    if (showcase) consumeShowcaseRequest();
     store.set(draftSaveStatusAtom, {
       state: "saved",
       updatedAt: candidate.updatedAt,
@@ -88,6 +114,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
     try {
       clearLocalDraft(session.storage, session.initial.raw);
       store.set(resetPresetAtom);
+      if (showcase) applyShowcasePreset(store, showcase);
       store.set(selectedComponentAtom, null);
       store.set(draftSaveStatusAtom, { state: "empty" });
       setSession({ ...session, initial: { raw: null } });
@@ -118,7 +145,9 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
                 <Dialog.Description>
                   {candidate === "invalid"
                     ? "The saved data is invalid or comes from an unsupported version. Starting fresh will remove it."
-                    : "You have an unfinished preset saved in this browser. Pick up where you left off, or start fresh."}
+                    : showcase
+                      ? `You have an unfinished preset saved in this browser. Resume it, or replace it with ${showcase.label}. Your saved draft will not be replaced without your confirmation.`
+                      : "You have an unfinished preset saved in this browser. Pick up where you left off, or start fresh."}
                 </Dialog.Description>
               </Dialog.Header>
               <Dialog.Body>
@@ -148,7 +177,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
               </Dialog.Body>
               <Dialog.Footer>
                 <Button variant="outline" onClick={startFresh}>
-                  Start fresh
+                  {showcase ? `Start with ${showcase.label}` : "Start fresh"}
                 </Button>
                 {candidate !== "invalid" && (
                   <Button onClick={resume} autoFocus>

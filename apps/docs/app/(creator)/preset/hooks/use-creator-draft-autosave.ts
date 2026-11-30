@@ -79,6 +79,13 @@ export function useCreatorDraftAutosave(
       clearTimeout(timer);
       timer = setTimeout(flush, 400);
     });
+    // A featured preset may already be loaded before this subscription starts.
+    // Save that starting point too, so reloading does not lose the imported design.
+    if (!initial.draft && draftFingerprint(store.get(creatorDraftSnapshotAtom)) !== emptyFingerprint) {
+      dirty = true;
+      store.set(draftSaveStatusAtom, { state: "saving" });
+      timer = setTimeout(flush, 400);
+    }
     const onVisibility = () => {
       if (document.visibilityState === "hidden") flush();
     };
