@@ -7,7 +7,7 @@ import { findNeighbour } from "fumadocs-core/page-tree";
 import { absoluteUrl } from "@/lib/utils";
 
 import { DocsTableOfContents } from "@/components/docs-toc";
-import { SeparatorBorder } from "@rlz/ui/components/ui/separator-border";
+import { SeparatorBorder } from "@/components/separator-border";
 import { Button } from "@rlz/ui/components/ui/button";
 import { DocsCopyPage } from "@/components/docs-copy-page";
 import { ArrowLeft, ArrowRight } from "lucide-react";
