@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium, type Browser, type Frame, type Page } from "playwright";
@@ -94,6 +95,7 @@ before(
         (process.platform === "win32" && existsSync(edge) ? edge : undefined),
     });
     page = await browser.newPage({ viewport: { width: 1600, height: 1100 } });
+    await skipCreatorTour(page);
     page.on("pageerror", (error) => pageErrors.push(error.message));
     page.on("request", (request) => {
       if (

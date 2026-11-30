@@ -1,5 +1,7 @@
 "use client";
 
+import { CreatorTour } from "./creator-tour";
+
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useStore } from "jotai";
 import { selectedComponentAtom } from "@/hooks/use-selected-component";
@@ -173,5 +175,5 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
 function ActiveSession({ session }: { session: Session }) {
   useCreatorHistory(session.initial.draft, session.empty);
   useCreatorDraftAutosave(session.storage, session.initial, session.empty);
-  return null;
+  return <CreatorTour />;
 }

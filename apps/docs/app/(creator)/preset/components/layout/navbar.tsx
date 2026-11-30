@@ -14,7 +14,8 @@ import { PresetDialog } from "../export/preset-dialog";
 import { CssPreviewDialog } from "../export/css-preview-dialog";
 import { InstallDialog } from "../export/install-dialog";
 import { Button } from "@rlz/ui/components/ui/button";
-import { RefreshCw, ArrowLeft, Undo2, Redo2 } from "lucide-react";
+import { RefreshCw, ArrowLeft, Undo2, Redo2, CircleHelp } from "lucide-react";
+import { creatorTourStepAtom } from "../../state/creator-tour";
 import {
   canUndoCreatorAtom,
   canRedoCreatorAtom,
@@ -31,6 +32,7 @@ export function Navbar() {
   const canRedo = useAtomValue(canRedoCreatorAtom);
   const undo = useSetAtom(undoCreatorAtom);
   const redo = useSetAtom(redoCreatorAtom);
+  const setTourStep = useSetAtom(creatorTourStepAtom);
 
   // Landing on the creator always gives the draft its own registry key.
   React.useEffect(() => {
@@ -60,6 +62,9 @@ export function Navbar() {
           />
         </div>
         <nav className="flex shrink-0 items-center gap-1.5">
+          <Button variant="ghost" size="icon-sm" aria-label="Help" title="Replay Creator tour" onClick={() => setTourStep(0)}>
+            <CircleHelp />
+          </Button>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -80,17 +85,17 @@ export function Navbar() {
           >
             <Redo2 />
           </Button>
-          <div className="flex items-center gap-1.5">
-            <Button variant="ghost" size="sm" onClick={() => resetPreset()}>
-              <RefreshCw />
-              Reset
-            </Button>
+          <Button variant="ghost" size="sm" onClick={() => resetPreset()}>
+            <RefreshCw />
+            Reset
+          </Button>
 
+          <div className="flex items-center gap-1.5" data-creator-tour="export">
             <PresetDialog name={preset.name.trim()} preset={preset} />
 
             <CssPreviewDialog name={preset.name.trim()} preset={preset} />
+            <InstallDialog preset={preset} />
           </div>
-          <InstallDialog preset={preset} />
         </nav>
       </div>
     </header>

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { createStore } from "jotai";
@@ -88,6 +89,7 @@ test("workspace panels provide shared custom scrolling, sticky headers and horiz
       (process.platform === "win32" && existsSync(edge) ? edge : undefined),
   });
   const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+  await skipCreatorTour(page);
   try {
     await page.addInitScript(({ key, raw }) => {
       if (window.top === window) localStorage.setItem(key, raw);

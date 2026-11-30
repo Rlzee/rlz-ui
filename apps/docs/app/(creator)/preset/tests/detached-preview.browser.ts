@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -15,6 +16,7 @@ test("Open preview uses the dedicated page, stays live after reload and never wr
       (process.platform === "win32" && existsSync(edge) ? edge : undefined),
   });
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
+  await skipCreatorTour(context);
   // Record draft writes in each document independently. Previews must stay readers.
   await context.addInitScript((key) => {
     const setItem = Storage.prototype.setItem;
@@ -107,6 +109,7 @@ test("detached previews are isolated between Creator tabs", { timeout: 120_000 }
       (process.platform === "win32" && existsSync(edge) ? edge : undefined),
   });
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
+  await skipCreatorTour(context);
   const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
   try {
     const first = await context.newPage();
@@ -148,6 +151,7 @@ test("without BroadcastChannel the iframe still works and detached preview fails
       (process.platform === "win32" && existsSync(edge) ? edge : undefined),
   });
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
+  await skipCreatorTour(context);
   await context.addInitScript(() => Object.defineProperty(window, "BroadcastChannel", { value: undefined }));
   const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
   try {

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium, type Page } from "playwright";
@@ -32,6 +33,7 @@ test("reload preserves Diff, history, timestamps and undone steps, even when the
 }, async () => {
   const instance = await browser();
   const page = await instance.newPage({ viewport: { width: 1600, height: 1000 } });
+  await skipCreatorTour(page);
   try {
     await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await nameInput(page).waitFor();
@@ -87,6 +89,7 @@ test("older drafts keep their design and explicitly compare to defaults without 
 }, async () => {
   const instance = await browser();
   const page = await instance.newPage({ viewport: { width: 1600, height: 1000 } });
+  await skipCreatorTour(page);
   try {
     await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await nameInput(page).waitFor();

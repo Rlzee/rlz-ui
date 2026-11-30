@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium, type Browser, type Page } from "playwright";
@@ -23,6 +24,7 @@ after(async () => {
 });
 
 async function open(page: Page) {
+  await skipCreatorTour(page);
   await page.goto(`${baseUrl}/preset/create`, {
     waitUntil: "domcontentloaded",
     timeout: 120_000,
@@ -154,6 +156,7 @@ test(
   async () => {
     const page = await browser.newPage();
     try {
+      await skipCreatorTour(page);
       await page.goto(`${baseUrl}/presets`, {
         waitUntil: "networkidle",
         timeout: 120_000,

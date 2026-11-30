@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium, type Page } from "playwright";
@@ -49,6 +50,7 @@ test("small initial viewports show guidance without mounting the Creator or touc
   try {
     for (const width of [390, 768, 1023]) {
       const page = await browser.newPage({ viewport: { width, height: 844 } });
+      await skipCreatorTour(page);
       const raw = await seedWithoutReads(page);
       let previewRequests = 0;
       page.on("request", (request) => {
@@ -80,6 +82,7 @@ test("widening starts the session, and later resizing preserves the draft, ifram
 }, async () => {
   const browser = await launch();
   const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
+  await skipCreatorTour(page);
   try {
     await seedWithoutReads(page);
     await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
@@ -137,6 +140,7 @@ test("desktop columns adapt without page overflow and export actions stay availa
 }, async () => {
   const browser = await launch();
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
+  await skipCreatorTour(page);
   try {
     await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     const name = page.getByRole("textbox", { name: "Preset name", exact: true });
@@ -197,6 +201,7 @@ test("a large touch screen is not rejected by user agent, and preview pages stay
       userAgent: "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1",
     });
     const tablet = await context.newPage();
+    await skipCreatorTour(tablet);
     await tablet.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await tablet.getByRole("textbox", { name: "Preset name", exact: true }).waitFor();
     const preview = await browser.newPage({ viewport: { width: 390, height: 844 } });

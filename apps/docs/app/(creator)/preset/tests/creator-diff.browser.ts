@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -13,6 +14,7 @@ test("Diff opens from Add, updates live, supports context and follows undo/redo"
       (process.platform === "win32" && existsSync(edge) ? edge : undefined),
   });
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+  await skipCreatorTour(page);
   try {
     await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create`, {
       waitUntil: "domcontentloaded",

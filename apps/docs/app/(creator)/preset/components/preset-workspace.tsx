@@ -62,7 +62,7 @@ export function PresetWorkspace() {
       onValueChange={changeTab}
     >
       <header className="flex min-w-0 shrink-0 items-center justify-between gap-2 border-b px-3 py-2">
-        <div className="flex min-w-0 items-center gap-1 rounded-md bg-secondary p-0.5">
+        <div data-creator-tour="history" className="flex min-w-0 items-center gap-1 rounded-md bg-secondary p-0.5">
           <Menu>
             <Menu.Trigger render={<Button size="sm" variant="outline" />}>
               <Plus /> Add

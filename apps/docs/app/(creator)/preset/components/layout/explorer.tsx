@@ -56,6 +56,7 @@ export function Explorer({ sections, ...props }: ExplorerProps) {
 
   return (
     <Sidebar
+      data-creator-tour="explorer"
       variant="sidebar"
       className="top-[calc(var(--header-height)+1px)]! bottom-[calc(0.5rem+1px)]! ml-[calc(0.5rem+1px)] h-auto! p-0! border-r-transparent! **:data-[slot=sidebar-inner]:relative **:data-[slot=sidebar-inner]:rounded-l-md **:data-[slot=sidebar-inner]:bg-background!"
       {...props}

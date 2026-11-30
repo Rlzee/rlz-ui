@@ -32,6 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <PropertiesPanel sections={sections} />
             <SidebarInset
               id="playground"
+              data-creator-tour="preview"
               className="min-h-0 min-w-0 flex-1 overflow-hidden rounded-r-md [&:fullscreen]:m-0 [&:fullscreen]:h-full [&:fullscreen]:w-full [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen]:bg-background"
             >
               {children}
