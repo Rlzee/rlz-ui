@@ -38,9 +38,9 @@ export function Navbar() {
   }, [ensurePresetId]);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-transparent px-4 sm:px-6">
+    <header className="sticky top-0 z-40 w-full shrink-0 bg-transparent px-4 sm:px-6">
       <div className="relative flex h-(--header-height) w-full items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <Button
             size="icon-sm"
             variant="secondary"
@@ -52,14 +52,14 @@ export function Navbar() {
           <Input
             unstyled
             aria-label="Preset name"
-            className="text-lg field-sizing-content min-w-24"
+            className="text-lg field-sizing-content min-w-24 max-w-full"
             value={preset.name}
             onChange={(event) =>
               setPreset((prev) => ({ ...prev, name: event.target.value }))
             }
           />
         </div>
-        <nav className="flex items-center gap-1.5">
+        <nav className="flex shrink-0 items-center gap-1.5">
           <Button
             variant="ghost"
             size="icon-sm"
@@ -80,7 +80,7 @@ export function Navbar() {
           >
             <Redo2 />
           </Button>
-          <div className="hidden items-center gap-1.5 lg:flex">
+          <div className="flex items-center gap-1.5">
             <Button variant="ghost" size="sm" onClick={() => resetPreset()}>
               <RefreshCw />
               Reset

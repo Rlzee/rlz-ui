@@ -87,7 +87,7 @@ test("workspace panels provide shared custom scrolling, sticky headers and horiz
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ??
       (process.platform === "win32" && existsSync(edge) ? edge : undefined),
   });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
   try {
     await page.addInitScript(({ key, raw }) => {
       if (window.top === window) localStorage.setItem(key, raw);

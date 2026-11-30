@@ -79,7 +79,7 @@ export function PropertiesPanel({ sections }: { sections: DocsNavSection[] }) {
   };
 
   return (
-    <aside className="relative h-[calc(100svh-var(--header-height)-0.5rem-2px)] bg-background w-100 rounded-l-md md:rounded-none border-r border-transparent flex flex-col">
+    <aside className="relative flex h-full min-h-0 min-w-0 w-(--creator-properties-width) shrink-0 flex-col rounded-l-md border-r border-transparent bg-background md:rounded-none">
       <BorderFlash
         border="right"
         animation="top"
