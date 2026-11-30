@@ -14,7 +14,7 @@ import {
   Maximize,
   Minimize,
   Plus,
-  SquareMousePointer,
+  // SquareMousePointer,
   X,
 } from "lucide-react";
 import { usePlaygroundFullscreen } from "../hooks/use-playground-fullscreen";
@@ -185,9 +185,16 @@ export function PresetWorkspace() {
             </Button>
           ) : (
             <>
-              <ModeSwitcher />
               <Tooltip.Provider delay={0} closeDelay={0}>
+                <Tooltip
+                  triggerRender={<span className="inline-flex" />}
+                  popupContent="Toggle theme · Press D"
+                  popupProps={{ positionerProps: { side: "bottom" } }}
+                >
+                  <ModeSwitcher />
+                </Tooltip>
                 <OpenDocsButton />
+                {/* Inspector reserved for a future multi-component preview.
                 <Tooltip
                   triggerRender={
                     <Button variant="ghost" size="sm">
@@ -196,7 +203,7 @@ export function PresetWorkspace() {
                   }
                   popupContent="Inspector"
                   popupProps={{ positionerProps: { side: "bottom" } }}
-                />
+                /> */}
               </Tooltip.Provider>
             </>
           )}

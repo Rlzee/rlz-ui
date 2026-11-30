@@ -8,6 +8,7 @@ import { useNavPages } from "@/hooks/use-nav-pages";
 
 import { Popover } from "@rlz/ui/components/ui/popover";
 import { Button } from "@rlz/ui/components/ui/button";
+import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 
 import { cn } from "@rlz/ui/lib/cn";
 
@@ -58,7 +59,7 @@ export function MobileNav({
         </span>*/}
       </Popover.Trigger>
       <Popover.Popup
-        className="lg:hidden no-scrollbar h-full w-full overflow-y-auto rounded-none border-none backdrop-blur bg-background/82 p-0 shadow-none duration-100 data-open:animate-none!"
+        className="lg:hidden h-full min-h-0 w-full overflow-hidden rounded-none border-0 border-t border-border backdrop-blur bg-background/82 p-0 shadow-none duration-100 data-open:animate-none!"
         positionerProps={{
           align: "start",
           side: "bottom",
@@ -68,7 +69,8 @@ export function MobileNav({
             "!fixed !inset-x-0 !top-14 !bottom-0 !transform-none !w-screen !h-auto",
         }}
       >
-        <div className="flex flex-col gap-12 overflow-auto px-6 py-6">
+        <ScrollArea orientation="vertical">
+        <div className="flex flex-col gap-12 px-6 py-6">
           {groups.map((group) => (
             <div key={group.value} className="flex flex-col gap-4">
               <div className="text-sm font-medium text-foreground">
@@ -88,6 +90,7 @@ export function MobileNav({
             </div>
           ))}
         </div>
+        </ScrollArea>
       </Popover.Popup>
     </Popover>
   );
