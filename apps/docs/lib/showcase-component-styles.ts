@@ -1,5 +1,5 @@
 import type { PresetComponentCustomization, RegistryPreset } from "@rlz/registry";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { capabilitiesOf, partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import { cn } from "@rlz/ui/lib/cn";
 
 /**
@@ -21,7 +21,17 @@ export function showcaseComponentStyles(
   }));
 }
 
-/** Same class ordering as an installed preset: part styles, then caller layout. */
+/** Same class ordering as an installed preset: base, variants, then caller layout. */
 export function showcasePartClass(preset: RegistryPreset, component: string, part = "Root") {
-  return preset.components?.[component]?.partClasses?.[part];
+  const edit = preset.components?.[component];
+  if (!edit) return undefined;
+  const axes = capabilitiesOf(component)?.variants;
+  return cn(
+    edit.partClasses?.[part] ?? edit.baseClasses?.[part],
+    ...Object.entries(edit.variants ?? {}).map(([axis, values]) => {
+      const selected = edit.defaultVariants?.[axis] ?? axes?.find(({ name }) => name === axis)?.default;
+      const option = values.find(({ value }) => value === selected);
+      return option?.partClasses?.[part] ?? option?.classes;
+    })
+  );
 }

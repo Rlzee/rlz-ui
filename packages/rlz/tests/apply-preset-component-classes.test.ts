@@ -25,11 +25,8 @@ async function fixture(name: string) {
   return project.createSourceFile(`${name}.tsx`, source);
 }
 
-test("Button Root is applied after its variants and before the caller className", async () => {
+test("Button Root replaces its CVA base before variants and caller className", async () => {
   const source = await fixture("button");
-  const untouchedBase = source
-    .getVariableDeclarationOrThrow("defaultClass")
-    .getText();
   assert.deepEqual(
     applyPresetPartClasses(source, "button", { Root: "rounded-full" }),
     []
@@ -37,25 +34,22 @@ test("Button Root is applied after its variants and before the caller className"
   const variant = source
     .getVariableDeclarationOrThrow("buttonVariants")
     .getText();
-  assert.match(variant, /cva\(""/);
-  assert.match(variant, /compoundVariants:\s*\[\{ class: "rounded-full" \}\]/);
+  assert.match(variant, /cva\(defaultClass/);
+  assert.doesNotMatch(variant, /compoundVariants/);
   assert.match(variant, /variant: "primary"/);
   assert.match(variant, /"icon-md": "size-9/);
   assert.match(
     source.getText(),
     /buttonVariants\(\{ className, size, variant \}\)/
   );
-  assert.equal(
-    source.getVariableDeclarationOrThrow("defaultClass").getText(),
-    untouchedBase
-  );
+  assert.match(source.getVariableDeclarationOrThrow("defaultClass").getText(), /cn\("rounded-full"\)/);
 
   const installedVariants = runInNewContext(
     source
       .getVariableDeclarationOrThrow("buttonVariants")
       .getInitializerOrThrow()
       .getText(),
-    { cva }
+    { cva, defaultClass: "rounded-full" }
   );
   const outline = cn(
     installedVariants({
@@ -68,6 +62,19 @@ test("Button Root is applied after its variants and before the caller className"
   assert.match(outline, /\bh-8\b/);
   assert.match(outline, /\brounded-none\b/);
   assert.doesNotMatch(outline, /\brounded-full\b/);
+});
+
+test("AlertDialog Viewport classes can be customized without changing Popup", async () => {
+  const source = await fixture("alert-dialog");
+  const popup = source.getFunctionOrThrow("AlertDialogPopup").getText();
+  assert.deepEqual(
+    applyPresetPartClasses(source, "alert-dialog", {
+      Viewport: "fixed inset-0 z-50 flex items-center justify-center p-8",
+    }),
+    []
+  );
+  assert.match(source.getFunctionOrThrow("AlertDialogViewport").getText(), /fixed inset-0 z-50 flex items-center justify-center p-8/);
+  assert.equal(source.getFunctionOrThrow("AlertDialogPopup").getText(), popup);
 });
 
 test("Dialog Popup and Header are independent and preserve variant values", async () => {
@@ -89,9 +96,9 @@ test("Dialog Popup and Header are independent and preserve variant values", asyn
   const header = source
     .getVariableDeclarationOrThrow("dialogHeaderVariants")
     .getText();
-  assert.match(popup, /class: "relative rounded-full bg-accent"/);
+  assert.match(popup, /cva\(\s*"relative rounded-full bg-accent"/);
   assert.match(popup, /bare: "bg-popover"/);
-  assert.match(header, /class: "flex px-8"/);
+  assert.match(header, /cva\(\s*"flex px-8"/);
   assert.equal(
     source.getVariableDeclarationOrThrow("dialogFooterVariants").getText(),
     footer
@@ -109,8 +116,8 @@ test("Dialog Popup and Header are independent and preserve variant values", asyn
     { cva }
   );
   const bare = cn(popupVariants({ variant: "bare" }));
-  assert.match(bare, /\bbg-accent\b/);
-  assert.doesNotMatch(bare, /\bbg-popover\b/);
+  assert.match(bare, /\bbg-popover\b/);
+  assert.doesNotMatch(bare, /\bbg-accent\b/);
 });
 
 test("no overrides and unknown source layouts leave the file unchanged", async () => {
@@ -319,7 +326,7 @@ test("styling one part of a shared CVA does not change the sibling still using i
     source
       .getVariableDeclarationOrThrow("menuCheckboxItemVariantsForCheckboxItem")
       .getText(),
-    /class: "px-8 bg-accent"/
+    /cva\(\s*"px-8 bg-accent"/
   );
 });
 

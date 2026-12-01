@@ -159,6 +159,7 @@ function AlertDialogClose(props: AlertDialogPrimitive.Close.Props) {
 
 const AlertDialogExports = Object.assign(AlertDialogRoot, {
   Portal: AlertDialogPortal,
+  Viewport: AlertDialogViewport,
   Trigger: AlertDialogTrigger,
   Popup: AlertDialogPopup,
   Title: AlertDialogTitle,
@@ -172,6 +173,7 @@ export {
   AlertDialogCreateHandle,
   AlertDialogExports as AlertDialog,
   AlertDialogPortal,
+  AlertDialogViewport,
   AlertDialogTrigger,
   AlertDialogPopup,
   AlertDialogMedia,

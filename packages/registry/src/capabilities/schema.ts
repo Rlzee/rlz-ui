@@ -80,6 +80,8 @@ export const PresetVariantValueSchema = z.object({
 export const PresetComponentCustomizationSchema = z.object({
   // Installed defaults, distinct from preview-only prop selections.
   defaultVariants: z.record(z.string(), z.string()).optional(),
+  // Legacy alias for partClasses, retained for older Creator drafts.
+  baseClasses: z.record(z.string(), z.string().optional()).optional(),
   // Chosen value per variant axis, e.g. { variant: "outline", size: "sm" }.
   props: z.record(z.string(), z.union([z.string(), z.null()])).optional(),
   // Full option list per variant axis, keyed by axis name, in display order.
@@ -90,7 +92,8 @@ export const PresetComponentCustomizationSchema = z.object({
   // Classes the Creator gave one box of the component, keyed by part name: `Root`
   // for the component itself, then the parts it exports (`Header`, `Popup`...).
   // They stand for the classes that part was authored with, whatever variant is
-  // picked - a variant restyles one value, a part restyles the box itself. An entry
+  // picked - these replace its CVA base when present, or its static element classes.
+  // A variant restyles one value, a part restyles the box itself. An entry
   // set to nothing is a part reset to what the design system ships, and drops out of
   // the preset rather than being stored as a copy of it.
   partClasses: z.record(z.string(), z.string().optional()).optional(),

@@ -36,7 +36,7 @@ export function ComponentProperties() {
   const edit = edits[slug];
   const update = (patch: PresetComponentCustomization) => setEdit(slug, patch);
   const appearanceBoxes = parts.map((part) => {
-    const override = edit?.partClasses?.[part.name];
+    const override = edit?.partClasses?.[part.name] ?? edit?.baseClasses?.[part.name];
     const effective = override ?? part.classes;
     return { part, override, effective, fields: appearanceFields(effective) };
   });
@@ -139,7 +139,7 @@ export function ComponentProperties() {
                 key={part.name}
                 part={part}
                 label={partLabel(part.name)}
-                override={edit?.partClasses?.[part.name]}
+                override={edit?.partClasses?.[part.name] ?? edit?.baseClasses?.[part.name]}
                 onClasses={(classes) =>
                   update({
                     partClasses: {

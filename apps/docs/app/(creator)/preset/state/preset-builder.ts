@@ -148,7 +148,7 @@ export const setComponentEditAtom = atom(
   (get, set, slug: string, patch: PresetComponentCustomization) => {
     const edits = get(componentEditsAtom);
     const current = edits[slug] ?? {};
-    const partClasses = { ...current.partClasses, ...patch.partClasses };
+    const partClasses = { ...current.baseClasses, ...current.partClasses, ...patch.baseClasses, ...patch.partClasses };
     for (const part of Object.keys(partClasses)) {
       if (partClasses[part] === undefined) delete partClasses[part];
     }

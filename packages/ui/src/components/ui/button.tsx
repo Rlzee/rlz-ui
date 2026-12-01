@@ -75,6 +75,7 @@ function Button({
         {children}
         {loading && (
           <LoaderCircle
+            data-slot="button-loading-indicator"
             aria-label="Loading"
             className="animate-spin"
             role="status"

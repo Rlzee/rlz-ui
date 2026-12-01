@@ -49,10 +49,12 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
   "alert-dialog": {
     "parts": [
       "Portal",
+      "Viewport",
       "Trigger",
       "Popup",
       "Title",
       "Description",
+      "Media",
       "Close",
       "Actions"
     ],
@@ -293,8 +295,7 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
   },
   "context-menu": {
     "parts": [
-      "Trigger",
-      "Popup"
+      "Trigger"
     ]
   },
   "dialog": {
@@ -1124,21 +1125,29 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
       "slot": "alert-dialog-portal",
       "classes": ""
     },
+    "Viewport": {
+      "slot": "alert-dialog-viewport",
+      "classes": "fixed inset-0 z-50 grid grid-rows-[1fr_auto_2fr] justify-items-center p-4"
+    },
     "Trigger": {
       "slot": "alert-dialog-trigger",
       "classes": ""
     },
     "Popup": {
       "slot": "alert-dialog-popup",
-      "classes": "bg-background relative row-start-2 flex w-full max-w-lg flex-col rounded-lg border border-border/70 text-popover-foreground gap-2 min-h-0 min-w-0 max-h-[calc(100vh-8rem)] data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95"
+      "classes": "bg-background relative row-start-2 grid w-full max-w-lg grid-cols-1 content-start rounded-lg border border-border/70 text-popover-foreground gap-x-0 gap-y-2 min-h-0 min-w-0 max-h-[calc(100vh-8rem)] has-[[data-slot=alert-dialog-media]]:grid-cols-[auto_1fr] has-[[data-slot=alert-dialog-media]]:*:data-[slot=alert-dialog-title]:pl-4 has-[[data-slot=alert-dialog-media]]:*:data-[slot=alert-dialog-description]:pl-4 data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95"
     },
     "Title": {
       "slot": "alert-dialog-title",
-      "classes": "ui-title px-6 pt-4"
+      "classes": "ui-title col-start-[-2] px-6 pt-4"
     },
     "Description": {
       "slot": "alert-dialog-description",
-      "classes": "ui-description px-6 pb-1"
+      "classes": "ui-description col-start-[-2] px-6 pb-1 -mt-1"
+    },
+    "Media": {
+      "slot": "alert-dialog-media",
+      "classes": "col-start-1 row-start-1 row-span-2 ml-6 mt-4 inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-accent *:[svg:not([class*='size-'])]:size-6"
     },
     "Close": {
       "slot": "alert-dialog-close",
@@ -1146,7 +1155,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Actions": {
       "slot": "alert-dialog-actions",
-      "classes": "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end px-6 pb-4 bg-popover border-border/32 border-t pt-4 rounded-b-lg"
+      "classes": "col-span-full flex flex-col-reverse gap-2 sm:flex-row sm:justify-end px-6 pb-4 bg-popover border-border/32 border-t pt-4 rounded-b-lg"
     }
   },
   "autocomplete": {
@@ -2016,7 +2025,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Positioner": {
       "slot": "select-positioner",
-      "classes": "outline-none select-none z-10"
+      "classes": "outline-none select-none z-60"
     },
     "ScrollUp": {
       "slot": "select-scroll-up-arrow",
@@ -2236,7 +2245,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Tab": {
       "slot": "tabs-tab",
-      "classes": "flex h-9 items-center justify-center border-0 px-3 text-sm font-medium break-keep whitespace-nowrap text-muted-foreground outline-none select-none before:inset-x-0 before:inset-y-1 before:rounded-sm before:-outline-offset-1 hover:text-foreground focus-visible:relative focus-visible:before:absolute focus-visible:before:outline-2 data-active:text-foreground"
+      "classes": "relative flex h-9 items-center justify-center border-0 px-3 text-sm font-medium break-keep whitespace-nowrap text-muted-foreground outline-none select-none before:pointer-events-none before:absolute before:inset-x-0 before:inset-y-1 before:rounded-sm before:-outline-offset-1 hover:text-foreground focus-visible:before:outline-2 data-active:text-foreground"
     },
     "Indicator": {
       "slot": "tabs-indicator",

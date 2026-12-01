@@ -131,7 +131,8 @@ test("confirmation replaces only the requested component and reapplies the prese
     }
   );
   assert.equal(result, "overwritten");
-  assert.match(await readFile(button, "utf8"), /class: "rounded-full"/);
+  assert.match(await readFile(button, "utf8"), /const defaultClass = "rounded-full"/);
+  assert.match(await readFile(button, "utf8"), /cva\(defaultClass/);
   assert.match(await readFile(button, "utf8"), /outline: "bg-accent"/);
   assert.equal(await readFile(helper, "utf8"), "// Local dependency");
   assert.deepEqual(await readdir(path.dirname(button)), ["button.tsx"]);

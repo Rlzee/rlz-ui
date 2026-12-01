@@ -12,6 +12,7 @@ import type {
 import { addVariantValues } from "./add-variants";
 import { removeVariantValues } from "./remove-variants";
 import { applyPresetVariantDefaults } from "./set-variant-defaults";
+import { replaceNamedCvaBase } from "./replace-cva-base";
 import {
   assignment,
   classJoin,
@@ -92,19 +93,11 @@ function replacePart(
 
     const isolated = isolateCva(source, call, part);
     if (!isolated) return false;
-    const { options, base: baseNode } = isolated;
-    const entries = assignment(options, "compoundVariants")?.getInitializer();
-    // Part classes run after native variants but before the caller's className.
-    if (classes) {
-      const entry = `{ class: ${literal} }`;
-      if (Node.isArrayLiteralExpression(entries)) entries.addElement(entry);
-      else
-        options.addPropertyAssignment({
-          name: "compoundVariants",
-          initializer: `[${entry}]`,
-        });
-    }
-    baseNode.replaceWithText(base);
+    const { base: baseNode } = isolated;
+    // Shared part classes are the CVA base. Variants and caller classes win.
+    // Native compound rules remain untouched.
+    if (base !== '""' || !replaceNamedCvaBase(source, baseNode, classes, part))
+      baseNode.replaceWithText(base === '""' ? literal : `[${base}, ${literal}]`);
     if (classJoin(expression)) removeStaticArguments(source, expression);
     return true;
   }

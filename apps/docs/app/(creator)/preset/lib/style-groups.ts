@@ -153,7 +153,7 @@ export function editGroupParts(
     const original = partsOf(component).find(
       ({ name }) => name === part
     )!.classes;
-    const current = next[component]?.partClasses?.[part] ?? original;
+    const current = next[component]?.partClasses?.[part] ?? next[component]?.baseClasses?.[part] ?? original;
     const classes = transform(current, original);
     if (classes === current) continue;
     const partClasses = { ...next[component]?.partClasses };

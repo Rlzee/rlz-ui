@@ -96,7 +96,7 @@ export function materializeLegacyGroupDraft(
         for (const [prefix, value] of Object.entries(group.values))
           classes = setAppearanceValue(classes, prefix, value);
       }
-      const personal = edits[component]?.partClasses?.[part.name];
+      const personal = edits[component]?.partClasses?.[part.name] ?? edits[component]?.baseClasses?.[part.name];
       if (personal !== undefined) {
         const originalTokens = splitClasses(part.classes);
         const personalTokens = splitClasses(personal);

@@ -38,6 +38,29 @@ test("variants remain distinct in the coss preview and editing rows never applie
     const iconSmall = frame.locator('[data-preview-scenario="variant-size-icon-sm"]');
     assert.equal(await iconSmall.getByRole("button").locator("svg").count(), 1);
     assert.equal(await iconSmall.getByRole("button").innerText(), "");
+    const loadingButton = frame.locator('[data-preview-scenario="button-loading"]').getByRole("button");
+    const idleWidth = await loadingButton.evaluate((button) => button.getBoundingClientRect().width);
+    await loadingButton.click();
+    const spinner = loadingButton.locator('[data-slot="button-loading-indicator"]');
+    await spinner.waitFor();
+    const loadingLayout = await spinner.evaluate((indicator) => {
+      const button = indicator.closest("button")!;
+      const parent = button.getBoundingClientRect();
+      const icon = indicator.getBoundingClientRect();
+      return {
+        dx: Math.abs(icon.x + icon.width / 2 - parent.x - parent.width / 2),
+        dy: Math.abs(icon.y + icon.height / 2 - parent.y - parent.height / 2),
+        width: parent.width,
+        position: getComputedStyle(indicator).position,
+        textColor: getComputedStyle(button).color,
+        iconColor: getComputedStyle(indicator).color,
+      };
+    });
+    assert.equal(loadingLayout.position, "absolute");
+    assert.ok(loadingLayout.dx < 1 && loadingLayout.dy < 1, JSON.stringify(loadingLayout));
+    assert.ok(Math.abs(loadingLayout.width - idleWidth) < 1, "Loading preserves button width");
+    assert.equal(loadingLayout.textColor, "rgba(0, 0, 0, 0)");
+    assert.notEqual(loadingLayout.iconColor, loadingLayout.textColor);
     for (const name of ["secondary", "outline", "ghost", "link", "destructive"]) {
       const classes = (await variantScenario(name).getByRole("button").getAttribute("class"))!.split(/\s+/);
       assert.ok(!classes.includes("bg-primary"), `${name} uses its own variant`);
@@ -46,7 +69,7 @@ test("variants remain distinct in the coss preview and editing rows never applie
     await page.getByRole("textbox", { name: "Rename outline", exact: true }).click();
     await page.getByRole("textbox", { name: "Rename outline", exact: true }).press("Enter");
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), CREATOR_DRAFT_KEY), before);
-    const primaryDefault = page.getByRole("checkbox", { name: "Default Variant: primary", exact: true });
+    const primaryDefault = page.getByRole("checkbox", { name: "Default Variant: default", exact: true });
     const outlineDefault = page.getByRole("checkbox", { name: "Default Variant: outline", exact: true });
     assert.equal(await primaryDefault.isChecked(), true);
     await outlineDefault.check();
@@ -54,9 +77,9 @@ test("variants remain distinct in the coss preview and editing rows never applie
     assert.equal(await outlineDefault.isChecked(), true);
     await page.waitForFunction(() => {
       const document = window.document.querySelector<HTMLIFrameElement>('iframe[title="Preset playground"]')?.contentDocument;
-      return document?.querySelector('[data-preview-scenario="button"] [data-slot="button"]')?.classList.contains("bg-secondary");
+      return document?.querySelector('[data-preview-scenario="button"] [data-slot="button"]')?.classList.contains("bg-popover");
     }, undefined, { timeout: 60_000 });
-    assert.ok((await variantScenario("primary").getByRole("button").getAttribute("class"))!.split(/\s+/).includes("bg-primary"));
+    assert.ok((await variantScenario("default").getByRole("button").getAttribute("class"))!.split(/\s+/).includes("bg-primary"));
     await page.getByRole("button", { name: "Preset", exact: true }).click();
     const jsonDialog = page.getByRole("dialog");
     await jsonDialog.getByRole("button", { name: "Edit JSON", exact: true }).click();
@@ -68,18 +91,18 @@ test("variants remain distinct in the coss preview and editing rows never applie
     await newVariant.fill("brand");
     await page.locator("form").filter({ has: newVariant }).getByRole("button", { name: "Add value", exact: true }).click();
     await variantScenario("brand").getByRole("heading", { name: "brand", exact: true }).waitFor({ timeout: 60_000 });
-    const renamePrimary = page.getByRole("textbox", { name: "Rename primary", exact: true });
-    await renamePrimary.fill("default");
+    const renamePrimary = page.getByRole("textbox", { name: "Rename default", exact: true }).first();
+    await renamePrimary.fill("renamed");
     await renamePrimary.press("Enter");
-    await variantScenario("default").getByRole("button").waitFor({ timeout: 60_000 });
-    assert.equal(await variantScenario("primary").count(), 0);
+    await variantScenario("renamed").getByRole("button").waitFor({ timeout: 60_000 });
+    assert.equal(await variantScenario("default").count(), 0);
     for (const value of ["secondary", "outline", "ghost", "link", "destructive", "brand"]) {
       assert.equal(await variantScenario(value).count(), 1, `${value} survives a rename`);
     }
     await page.getByRole("button", { name: "Remove link", exact: true }).click();
     await variantScenario("link").waitFor({ state: "detached", timeout: 60_000 });
     assert.equal(await variantScenario("outline").count(), 1);
-    assert.equal(await variantScenario("default").count(), 1);
+    assert.equal(await variantScenario("renamed").count(), 1);
     await page.waitForFunction((key) => {
       const raw = localStorage.getItem(key);
       return raw && JSON.parse(raw).edits.button.variants?.variant?.some((option: { value: string }) => option.value === "brand");
@@ -92,7 +115,7 @@ test("variants remain distinct in the coss preview and editing rows never applie
     await page.getByRole("button", { name: "Button", exact: true }).click();
     assert.equal(await outlineDefault.isChecked(), true);
     await variantScenario("brand").getByRole("heading", { name: "brand", exact: true }).waitFor({ timeout: 60_000 });
-    await variantScenario("default").getByRole("button").waitFor();
+    await variantScenario("renamed").getByRole("button").waitFor();
     await page.getByRole("button", { name: "Dialog", exact: true }).click();
     const updated = page.waitForResponse((response) =>
       response.url().endsWith("/preset/preview/source/compile") &&

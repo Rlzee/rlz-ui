@@ -24,7 +24,7 @@ export function transformPresetComponent(
     parts: applyPresetPartClasses(
       source,
       componentId,
-      customization?.partClasses
+      { ...customization?.baseClasses, ...customization?.partClasses }
     ),
   };
 }

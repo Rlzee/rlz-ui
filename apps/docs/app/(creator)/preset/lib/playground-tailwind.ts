@@ -16,6 +16,7 @@ export function playgroundCandidates(
     Object.values(value ?? {}).forEach(add);
 
   for (const edit of Object.values(edits)) {
+    parts(edit.baseClasses);
     parts(edit.partClasses);
     for (const options of Object.values(edit.variants ?? {})) {
       for (const option of options) {

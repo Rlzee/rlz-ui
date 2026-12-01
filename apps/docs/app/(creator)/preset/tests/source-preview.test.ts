@@ -316,6 +316,7 @@ test("class edits preserve component identities, public parts and context object
 });
 
 test("the registry, not a pilot list or environment switch, controls allowed components", () => {
+  assert.ok(capabilitiesOf("alert-dialog")?.parts?.includes("Viewport"));
   for (const slug of sourcePreviewComponentIds)
     assert.equal(isSourcePreviewComponent(slug), true);
   for (const slug of [

@@ -11,6 +11,8 @@ import { UpdateComponent } from "../src/utils/update-component";
 const requireFromUi = createRequire(new URL("../../ui/package.json", import.meta.url));
 const { cva } = requireFromUi("class-variance-authority");
 const { cn } = requireFromUi("cn");
+const { cossButton, cossButtonBase, cossButtonSizes, cossButtonVariants } =
+  createRequire(import.meta.url)("../../../apps/docs/lib/presets/coss-button.ts");
 
 async function fixture(id: string) {
   const project = new Project({ useInMemoryFileSystem: true });
@@ -18,6 +20,52 @@ async function fixture(id: string) {
     new URL(`../../ui/src/components/ui/${id}.tsx`, import.meta.url), "utf8"
   ));
 }
+
+test("the CLI installs the exact coss Button CVA rather than a part-class approximation", async () => {
+  const exported = RegistryPresetSchema.parse({
+    id: "coss", name: "coss", type: "preset", version: "1.0.0", path: "preset.json",
+    base: { typography: { letterSpacing: 0 }, layout: { spacing: 0.25, radius: 0.625 } },
+    colors: [],
+    components: { button: JSON.parse(JSON.stringify(cossButton)) },
+  });
+  const source = await fixture("button");
+  await UpdateComponent({
+    sourceFile: source,
+    componentId: "button",
+    customization: exported.components!.button,
+    config: {
+      framework: "next", dirs: { root: "src" }, css: "src/app/globals.css",
+      aliases: { components: "@/components", hooks: "@/hooks", lib: "@/lib" }, icons: "lucide",
+    },
+  });
+  const expression = source.getVariableDeclarationOrThrow("buttonVariants").getInitializerOrThrow().getText();
+  const defaultClass = runInNewContext(source.getVariableDeclarationOrThrow("defaultClass").getInitializerOrThrow().getText(), { cn });
+  let actualBase: unknown;
+  let actualOptions: any;
+  runInNewContext(expression, {
+    defaultClass,
+    cva: (base: unknown, options: unknown) => { actualBase = base; actualOptions = JSON.parse(JSON.stringify(options)); },
+  });
+  assert.equal(actualBase, cossButtonBase);
+  assert.deepEqual(actualOptions, {
+    defaultVariants: { variant: "default", size: "default" },
+    variants: { variant: cossButtonVariants, size: cossButtonSizes },
+  });
+  const installed = runInNewContext(expression, { cva, defaultClass });
+  const expected = cva(cossButtonBase, {
+    defaultVariants: { variant: "default", size: "default" },
+    variants: { variant: cossButtonVariants, size: cossButtonSizes },
+  });
+  for (const variant of Object.keys(cossButtonVariants)) {
+    for (const size of Object.keys(cossButtonSizes)) {
+      // Check the generated CVA itself, not just Tailwind-merged approximations.
+      assert.deepEqual(new Set(installed({ variant, size }).split(/\s+/)), new Set(expected({ variant, size }).split(/\s+/)));
+    }
+  }
+  assert.equal(cn(installed({})), cn(expected({})));
+  assert.match(source.getFullText(), /data-slot="button-loading-indicator"/);
+  assert.ok(source.getProject().getFileSystem().readFileSync("/button.tsx").includes(cossButtonBase));
+});
 
 test("the CLI installs exported defaults even without any variant class edits", async () => {
   const exported = RegistryPresetSchema.parse(JSON.parse(JSON.stringify({
@@ -45,6 +93,22 @@ test("the CLI installs exported defaults even without any variant class edits", 
   assert.ok(cn(variants({})).split(/\s+/).includes("h-8"));
   assert.ok(cn(variants({ variant: "primary", size: "lg" })).split(/\s+/).includes("bg-primary"));
   assert.ok(cn(variants({ variant: "primary", size: "lg" })).split(/\s+/).includes("h-10"));
+});
+
+test("legacy baseClasses use the same CVA placement as ordinary partClasses", async () => {
+  const legacy = await fixture("button");
+  const current = await fixture("button");
+  assert.deepEqual(transformPresetComponent(legacy, "button", {
+    baseClasses: { Root: "rounded-full bg-red-500" },
+  }), { variants: [], parts: [] });
+  assert.deepEqual(transformPresetComponent(current, "button", {
+    partClasses: { Root: "rounded-full bg-red-500" },
+  }), { variants: [], parts: [] });
+  assert.equal(legacy.getFullText(), current.getFullText());
+  const defaultClass = runInNewContext(current.getVariableDeclarationOrThrow("defaultClass").getInitializerOrThrow().getText(), { cn });
+  const installed = runInNewContext(current.getVariableDeclarationOrThrow("buttonVariants").getInitializerOrThrow().getText(), { cva, defaultClass });
+  assert.ok(cn(installed({ variant: "primary" })).split(/\s+/).includes("bg-primary"));
+  assert.ok(!cn(installed({ variant: "primary" })).split(/\s+/).includes("bg-red-500"));
 });
 
 test("compound component defaults update destructuring, context and CVA defaults together", async () => {

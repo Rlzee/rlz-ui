@@ -59,6 +59,12 @@ Theme changes affect components that use the updated CSS tokens. Component sourc
 
 Presets can restyle existing CVA variants and add values to supported string variant axes, such as `variant` or `size`. They can also apply shared classes to supported component parts.
 
+Edit a part directly in the Creator's **Appearance** and **Classes** sections. Its classes are exported as `partClasses`, keyed by existing part names such as `Root`. The shared Creator/CLI transformation replaces the part's CVA base when it uses one, or its static element classes otherwise. Variant classes and the caller's `className` keep priority; no placement mode is needed.
+
+Named static bases are followed automatically: `cva(defaultClass, ...)` keeps its reference while the `const defaultClass = cn(...)` declaration is updated. Inline bases are edited in place. Shared constants are isolated for the selected part so sibling parts retain their original styles.
+
+Older presets using `baseClasses` remain supported as a legacy alias. New Creator edits use `partClasses`.
+
 For example, if you add a supported `brand` variant to Badge in the Creator and install Badge with that preset, you can use:
 
 ```tsx

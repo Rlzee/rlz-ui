@@ -107,10 +107,12 @@
       ],
       "capabilities": {
         "parts": [
+          "Viewport",
           "Trigger",
           "Popup",
           "Title",
           "Description",
+          "Media",
           "Close",
           "Actions"
         ],

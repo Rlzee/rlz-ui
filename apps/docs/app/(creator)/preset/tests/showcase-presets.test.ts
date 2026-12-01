@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { Project } from "ts-morph";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import { themeCss } from "../lib/preset-css";
+import { sourcePreviewComponents } from "../lib/source-preview/catalog";
 
 test("homepage examples are complete, valid registry presets without mutating the default", () => {
   const original = JSON.stringify(defaultPreset);
@@ -39,7 +40,7 @@ test("the coss adaptation exports real component overrides and never invents new
   assert.deepEqual(roundTrip.components, preset.components);
   for (const [component, customization] of Object.entries(preset.components!)) {
     const existingParts = partsOf(component);
-    for (const name of Object.keys(customization.partClasses ?? {})) {
+    for (const name of [...Object.keys(customization.partClasses ?? {}), ...Object.keys(customization.baseClasses ?? {})]) {
       assert.ok(existingParts.some((part) => part.name === name), `${component}.${name} is already editable in the Creator`);
     }
   }
@@ -55,12 +56,12 @@ test("every coss component override is accepted by the actual installation trans
   const project = new Project({ useInMemoryFileSystem: true });
   for (const [id, customization] of Object.entries(preset.components!)) {
     const source = project.createSourceFile(`${id}.tsx`, readFileSync(
-      new URL(`../../../../../../packages/ui/src/components/ui/${id}.tsx`, import.meta.url), "utf8"
+      new URL(`../../../../../../packages/ui/src/${sourcePreviewComponents[id]!.path}`, import.meta.url), "utf8"
     ));
     const result = transformPresetComponent(source, id, customization);
     assert.deepEqual(result.parts, [], `${id}: no unsupported part overrides`);
     assert.deepEqual(result.variants, [], `${id}: no unsupported variant overrides`);
-    for (const classes of Object.values(customization.partClasses ?? {})) {
+    for (const classes of [...Object.values(customization.partClasses ?? {}), ...Object.values(customization.baseClasses ?? {})]) {
       if (classes) assert.ok(source.getFullText().includes(JSON.stringify(classes)), `${id}: exported classes reach the installed source`);
     }
   }

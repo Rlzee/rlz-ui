@@ -64,7 +64,6 @@ export const componentCapabilitiesOverrides: Record<
 
   "alert-dialog": {
     exclude: {
-      parts: ["Viewport"],
       editableProperties: ["blur", "backdropBlur"],
     },
   },

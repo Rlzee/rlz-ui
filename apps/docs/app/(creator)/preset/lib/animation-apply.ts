@@ -96,7 +96,7 @@ export function setPartAnimation(
   const part = partsOf(slug).find((item) => item.name === partName);
   if (!part) throw new Error(`Unknown animation part: ${slug}/${partName}`);
   const native = (part.classes ?? "").split(/\s+/).filter(Boolean);
-  const current = (currentEdit?.partClasses?.[partName] ?? part.classes ?? "")
+  const current = (currentEdit?.partClasses?.[partName] ?? currentEdit?.baseClasses?.[partName] ?? part.classes ?? "")
     .split(/\s+/)
     .filter(Boolean);
   const preserved = current.filter((token) => !isAnimationClass(token, phase));
