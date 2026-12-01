@@ -18,7 +18,8 @@ export function transformPresetComponent(
       source,
       componentId,
       customization?.variants,
-      customization?.props
+      customization?.props,
+      customization?.defaultVariants
     ),
     parts: applyPresetPartClasses(
       source,

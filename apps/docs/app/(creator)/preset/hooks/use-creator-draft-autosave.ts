@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useStore } from "jotai";
 import {
   clearLocalDraft,
@@ -22,10 +22,23 @@ export function useCreatorDraftAutosave(
   empty: CreatorDraftContent
 ) {
   const store = useStore();
+  // Keep our own successful writes across Strict Mode's effect replay. Reading
+  // arbitrary storage here would instead bypass the stale-tab conflict guard.
+  const cursor = useRef<{
+    initial: typeof initial;
+    raw: string | null;
+    createdAt: number | undefined;
+  } | null>(null);
   useEffect(() => {
     if (!storage) return;
-    let raw = initial.raw;
-    let createdAt = initial.draft?.createdAt || undefined;
+    if (!cursor.current || cursor.current.initial !== initial) {
+      cursor.current = {
+        initial,
+        raw: initial.raw,
+        createdAt: initial.draft?.createdAt || undefined,
+      };
+    }
+    const persistence = cursor.current;
     let lastContent = JSON.stringify(store.get(creatorDraftSnapshotAtom));
     let dirty = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -40,23 +53,23 @@ export function useCreatorDraftAutosave(
         if (draftFingerprint(content) === emptyFingerprint &&
             !hasHistory &&
             (!content.review || draftFingerprint(content.review.baseline) === emptyFingerprint)) {
-          clearLocalDraft(storage, raw);
-          raw = null;
-          createdAt = undefined;
+          clearLocalDraft(storage, persistence.raw);
+          persistence.raw = null;
+          persistence.createdAt = undefined;
           store.set(draftSaveStatusAtom, { state: "empty" });
         } else {
           const now = Date.now();
-          raw = writeLocalDraft(
+          persistence.raw = writeLocalDraft(
             storage,
             {
               ...content,
               version: 1,
-              createdAt: createdAt ?? now,
+              createdAt: persistence.createdAt ?? now,
               updatedAt: now,
             },
-            raw
+            persistence.raw
           );
-          createdAt ??= now;
+          persistence.createdAt ??= now;
           store.set(draftSaveStatusAtom, { state: "saved", updatedAt: now });
         }
         lastContent = JSON.stringify(content);
@@ -81,7 +94,8 @@ export function useCreatorDraftAutosave(
     });
     // A featured preset may already be loaded before this subscription starts.
     // Save that starting point too, so reloading does not lose the imported design.
-    if (!initial.draft && draftFingerprint(store.get(creatorDraftSnapshotAtom)) !== emptyFingerprint) {
+    if (!initial.draft && persistence.raw === null &&
+        draftFingerprint(store.get(creatorDraftSnapshotAtom)) !== emptyFingerprint) {
       dirty = true;
       store.set(draftSaveStatusAtom, { state: "saving" });
       timer = setTimeout(flush, 400);

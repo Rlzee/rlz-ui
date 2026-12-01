@@ -18,6 +18,8 @@ type RenderedExample = {
   Component?: React.ComponentType;
   warning?: string;
   primary?: boolean;
+  group?: string;
+  groupLabel?: string;
 };
 
 export function SourceComponentPreview({
@@ -40,6 +42,13 @@ export function SourceComponentPreview({
   const [pending, setPending] = React.useState(true);
   const [chosenScenario, setChosenScenario] = React.useState("");
   const serialized = JSON.stringify(edits);
+  const installedDefaults = JSON.stringify(edits[slug]?.defaultVariants ?? {});
+
+  // A new installed default may change a compound component's context default.
+  // Recreate that runtime deliberately; ordinary style edits keep their identity.
+  React.useEffect(() => {
+    setRuntime(new SourcePreviewRuntime());
+  }, [slug, installedDefaults]);
 
   React.useEffect(() => {
     const controller = new AbortController();
@@ -62,6 +71,9 @@ export function SourceComponentPreview({
           scenarios: next.scenarios,
           warnings: bundle.warnings,
         });
+        setChosenScenario((chosen) =>
+          next.scenarios.some(({ id, group }) => id === chosen || group === chosen) ? chosen : ""
+        );
         onApplied(snapshot);
         setError("");
       } catch (error) {
@@ -93,6 +105,23 @@ export function SourceComponentPreview({
   const unsupported = Object.keys(edits[slug]?.props ?? {}).filter(
     (key) => !axes.has(key) && !editable.has(key)
   );
+  const groups = new Map<string, {
+    id: string;
+    label: string;
+    grouped: boolean;
+    scenarios: RenderedExample[];
+  }>();
+  for (const scenario of view?.scenarios ?? []) {
+    const id = scenario.group ?? scenario.id;
+    if (!groups.has(id)) groups.set(id, {
+      id,
+      label: scenario.groupLabel ?? scenario.label,
+      grouped: !!scenario.group,
+      scenarios: [],
+    });
+    groups.get(id)!.scenarios.push(scenario);
+  }
+  const scenarioGroups = [...groups.values()];
 
   return (
     <div data-source-preview={slug} className="flex min-h-full flex-col">
@@ -140,14 +169,14 @@ export function SourceComponentPreview({
                 aria-label="Preview scenario"
               >
                 <Select.Value>
-                  {view.scenarios.find(({ id }) => id === chosenScenario)
+                  {scenarioGroups.find(({ id }) => id === chosenScenario)
                     ?.label ?? "All"}
                 </Select.Value>
                 <Select.Icon />
               </Select.Trigger>
               <Select.Popup>
                 <Select.List>
-                  {[{ id: "", label: "All" }, ...view.scenarios].map(
+                  {[{ id: "", label: "All" }, ...scenarioGroups].map(
                     ({ id, label }) => (
                       <Select.Item key={id} value={id}>
                         <Select.ItemIndicator />
@@ -213,30 +242,45 @@ export function SourceComponentPreview({
           <section aria-label="Preset preview" className="flex-1 px-5 sm:px-8">
             <div className="mx-auto flex w-full max-w-5xl flex-col divide-y divide-border/50">
               {(chosenScenario
-                ? view.scenarios.filter(({ id }) => id === chosenScenario)
-                : view.scenarios
-              ).map(({ id, label, Component, warning }) => (
+                ? scenarioGroups.filter(({ id }) => id === chosenScenario)
+                : scenarioGroups
+              ).map(({ id, label, grouped, scenarios }) => (
                 <div
                   key={id}
-                  data-preview-scenario={id}
+                  data-preview-group={id}
                   className="min-w-0 py-5"
                 >
                   <h3 className="text-xs font-medium text-muted-foreground">
                     {label}
                   </h3>
-                  <div className="flex min-h-44 items-center justify-center py-8">
-                    <div className="flex w-full max-w-xl flex-col items-center gap-4">
-                      {warning ? (
-                        <p
-                          role="status"
-                          className="rounded-md border border-dashed bg-muted/30 p-4 text-xs leading-relaxed text-muted-foreground"
-                        >
-                          {warning}
-                        </p>
-                      ) : (
-                        Component && <Component />
-                      )}
-                    </div>
+                  <div className={grouped ? "flex flex-wrap items-start justify-center gap-x-8 gap-y-6 py-8" : ""}>
+                    {scenarios.map(({ id, label, Component, warning }) => (
+                      <div
+                        key={id}
+                        data-preview-scenario={id}
+                        className={grouped
+                          ? "flex min-w-0 max-w-full flex-col items-center gap-3"
+                          : "flex min-h-44 items-center justify-center py-8"}
+                      >
+                        {grouped && (
+                          <h4 className="text-xs text-muted-foreground">
+                            {label.slice(label.indexOf(":") + 1).trim()}
+                          </h4>
+                        )}
+                        <div className={grouped ? "flex max-w-full flex-col items-center gap-4" : "flex w-full max-w-xl flex-col items-center gap-4"}>
+                          {warning ? (
+                            <p
+                              role="status"
+                              className="rounded-md border border-dashed bg-muted/30 p-4 text-xs leading-relaxed text-muted-foreground"
+                            >
+                              {warning}
+                            </p>
+                          ) : (
+                            Component && <Component />
+                          )}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               ))}

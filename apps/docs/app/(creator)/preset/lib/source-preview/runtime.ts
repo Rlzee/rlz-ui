@@ -3,6 +3,7 @@ import type { SourcePreviewBundle, SourcePreviewSelection } from "./types";
 type Implementation = (...args: any[]) => any;
 type Wrapper = Implementation & { displayName?: string };
 type ModuleExports = Record<string, any>;
+type PreviewScope = { selection: SourcePreviewSelection; forceAxes?: string[] };
 const unavailableExample: Implementation = () => null;
 
 /** Scoped to one canvas. No global React patching or DOM class mutation. */
@@ -61,7 +62,7 @@ export class SourcePreviewRuntime {
       | {
           createContext: (value: unknown) => { Provider: unknown };
           createElement: Implementation;
-          useContext: (context: unknown) => SourcePreviewSelection | null;
+          useContext: (context: unknown) => PreviewScope | null;
         }
       | undefined;
     const selectionContext = bundle.selection
@@ -111,7 +112,8 @@ export class SourcePreviewRuntime {
       ) => {
         if (!selectionContext || !react)
           throw new Error("The preview selection scope is unavailable");
-        const selection = react.useContext(selectionContext);
+        const scope = react.useContext(selectionContext);
+        const selection = scope?.selection;
         const original = input ?? {};
         if (!selection) return original;
         const next = { ...original };
@@ -121,10 +123,34 @@ export class SourcePreviewRuntime {
         for (const key of axes)
           if (
             Object.hasOwn(selection, key) &&
-            (original[key] === undefined ||
-              bundle.selection?.axes[key]?.includes(String(original[key])))
+            (original[key] === undefined || scope?.forceAxes?.includes(key))
           )
             next[key] = selection[key];
+        // Icon-sized scenarios need representative content, not a squeezed label.
+        // Only replace leaf text: compound component trees must stay intact.
+        if (
+          axes.some((key) => typeof next[key] === "string" &&
+            (next[key] === "icon" || (next[key] as string).includes("icon-"))) &&
+          (typeof original.children === "string" || typeof original.children === "number")
+        ) {
+          next["aria-label"] ??= String(original.children);
+          next.children = react.createElement(
+            "svg",
+            {
+              xmlns: "http://www.w3.org/2000/svg",
+              width: 16,
+              height: 16,
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: 2,
+              strokeLinecap: "round",
+              strokeLinejoin: "round",
+              "aria-hidden": true,
+            },
+            react.createElement("path", { d: "M7 17 17 7M7 7h10v10" })
+          );
+        }
         return next;
       },
       component,
@@ -188,14 +214,18 @@ export class SourcePreviewRuntime {
             Symbol.for("react.memo"),
             Symbol.for("react.lazy"),
           ].includes(value.$$typeof));
-      const scope = (id: string, type: unknown) => {
+      const scope = (id: string, type: unknown, override?: SourcePreviewSelection) => {
         if (!bundle.selection) return type as Implementation;
         if (!selectionContext || !react)
           throw new Error("React is unavailable to the source preview");
         return component(`${id}:$scope`, (props: unknown) =>
           react.createElement(
             selectionContext.Provider,
-            { value: this.selection },
+            { value: {
+              selection: { ...this.selection, ...override },
+               // Dedicated axis scenarios override only the axis they demonstrate.
+              forceAxes: override ? Object.keys(override) : undefined,
+            } },
             react.createElement(type, props)
           )
         );
@@ -222,7 +252,18 @@ export class SourcePreviewRuntime {
           if (entry && selected) Component = scope(entry, Component);
           return { ...metadata, Component };
         });
-      const scenarios = entries(bundle.scenarios, true);
+      const scenarios = [
+        ...entries(bundle.scenarios, true),
+         ...(!bundle.previewWarning ? bundle.selection?.variantScenarios ?? [] : []).map(({ axis, value, label }) => {
+           const id = `variant-${axis}-${String(value)}`;
+           return {
+             id, label, warning: undefined, primary: false,
+             group: `axis:${axis}`,
+             groupLabel: label.slice(0, label.indexOf(":")),
+             Component: scope(`${bundle.preview}:${id}`, rawPreview, { [axis]: value }),
+          };
+        }),
+      ];
       const examples = entries(bundle.examples);
       this.wrappers = wrappers;
       this.implementations = staged;

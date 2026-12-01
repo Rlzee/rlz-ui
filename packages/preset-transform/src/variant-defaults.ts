@@ -6,6 +6,7 @@ export type RemovedDomain = {
   cva: string;
   removed: Set<string>;
   fallback: string;
+  literal?: string;
 };
 
 export function stringValue(node: Node | undefined) {
@@ -20,7 +21,8 @@ export function variantDefaultEdits(
   source: SourceFile,
   axis: string,
   domains: RemovedDomain[],
-  manual: TypeNode | undefined
+  manual: TypeNode | undefined,
+  defaultsOnly = false
 ): (() => void)[] {
   const edits: (() => void)[] = [];
   const lookup = (type: TypeNode | undefined, value: string) =>
@@ -33,10 +35,12 @@ export function variantDefaultEdits(
     node: Node | undefined,
     type: TypeNode | undefined
   ) => {
-    const value = stringValue(node);
+    const value = stringValue(node) ??
+      (node && [SyntaxKind.TrueKeyword, SyntaxKind.FalseKeyword, SyntaxKind.NumericLiteral].includes(node.getKind())
+        ? node.getText() : undefined);
     const domain = value !== undefined && lookup(type, value);
     if (node && domain)
-      edits.push(() => node.replaceWithText(JSON.stringify(domain.fallback)));
+      edits.push(() => node.replaceWithText(domain.literal ?? JSON.stringify(domain.fallback)));
   };
 
   for (const parameter of source.getDescendantsOfKind(SyntaxKind.Parameter)) {
@@ -51,6 +55,7 @@ export function variantDefaultEdits(
       )
         continue;
       updateLiteral(entry.getInitializer(), type);
+      if (defaultsOnly) continue;
       const binding = entry.getNameNode();
       if (!Node.isIdentifier(binding)) continue;
       const symbol = binding.getSymbol()?.compilerSymbol;
@@ -93,7 +98,7 @@ export function variantDefaultEdits(
     );
   }
 
-  for (const declaration of source.getVariableDeclarations()) {
+  for (const declaration of defaultsOnly ? [] : source.getVariableDeclarations()) {
     const type = declaration.getTypeNode();
     const initial = declaration.getInitializer();
     if (!Node.isArrayTypeNode(type) || !Node.isArrayLiteralExpression(initial))

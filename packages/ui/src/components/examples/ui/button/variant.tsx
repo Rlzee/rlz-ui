@@ -3,7 +3,7 @@ import { Button } from "@rlz/ui/components/ui/button";
 export default function Example() {
   return (
     <div className="flex gap-3">
-      <Button>Primary</Button>
+      <Button variant="primary">Primary</Button>
       <Button variant="secondary">Secondary</Button>
       <Button variant="outline">Outline</Button>
       <Button variant="ghost">Ghost</Button>

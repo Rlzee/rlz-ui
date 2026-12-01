@@ -101,6 +101,13 @@ test("the entire component registry compiles and renders its documentation examp
           `${slug}: ${label}`
         );
       }
+      for (const { Component, label } of loaded.scenarios.filter(({ id }) => id.startsWith("variant-"))) {
+        assert.ok(Component, `${slug}: ${label}`);
+        assert.doesNotThrow(
+          () => renderToStaticMarkup(React.createElement(Component!)),
+          `${slug}: ${label}`
+        );
+      }
     } catch (error) {
       failures.push(`${slug}: ${String(error)}`);
     }
@@ -161,6 +168,126 @@ test("documentation variants are restyled independently of the currently selecte
   );
 });
 
+test("live variant scenarios demonstrate every axis value despite a legacy primary selection", async () => {
+  const bundle = await compileSourcePreview("button", {
+    button: { props: { variant: "primary", size: "md" } },
+  });
+  const runtime = new SourcePreviewRuntime();
+  const loaded = runtime.load(bundle, dependencies(bundle));
+  runtime.setSelection({ variant: "primary", size: "md" });
+  assert.ok(!loaded.scenarios.some(({ id }) => id === "button-variants"));
+  for (const { value } of options("button")) {
+    const scenario = loaded.scenarios.find(({ id }) => id === `variant-variant-${value}`)!;
+    assert.ok(scenario.Component, value);
+    const markup = renderToStaticMarkup(React.createElement(scenario.Component!));
+    assert.equal(markup.includes("bg-primary"), value === "primary", value);
+  }
+});
+
+test("new variants get their own live scenario without selecting them or changing native examples", async () => {
+  const bundle = await compileSourcePreview("button", {
+    button: {
+      variants: { variant: [...options("button"), { value: "brand", classes: "bg-[#123abc] text-white" }] },
+    },
+  });
+  const runtime = new SourcePreviewRuntime();
+  const loaded = runtime.load(bundle, dependencies(bundle));
+  runtime.setSelection({ variant: "primary" });
+  const custom = loaded.scenarios.find(({ id }) => id === "variant-variant-brand")!;
+  assert.equal(custom.label, "Variant: brand");
+  assert.ok(renderToStaticMarkup(React.createElement(custom.Component!)).includes("bg-[#123abc]"));
+  const native = loaded.scenarios.find(({ id }) => id === "variant-variant-primary")!;
+  assert.ok(!renderToStaticMarkup(React.createElement(native.Component!)).includes("bg-[#123abc]"));
+});
+
+test("an installed default is shared with the CLI without replacing explicit example variants", async () => {
+  const edits = { button: { defaultVariants: { variant: "outline", size: "sm" } } };
+  const bundle = await compileSourcePreview("button", edits);
+  const runtime = new SourcePreviewRuntime();
+  const loaded = runtime.load(bundle, dependencies(bundle));
+  runtime.setSelection(previewSelection("button", edits.button));
+  const defaultMarkup = renderToStaticMarkup(React.createElement(loaded.example));
+  assert.ok(defaultMarkup.includes("bg-secondary"));
+  assert.ok(defaultMarkup.includes("h-8"));
+  assert.ok(!defaultMarkup.includes("bg-primary"));
+  const markup = loaded.scenarios
+    .filter(({ id }) => id.startsWith("variant-variant-"))
+    .map(({ Component }) => renderToStaticMarkup(React.createElement(Component!)))
+    .join("");
+  assert.ok(markup.includes("bg-primary"));
+  assert.ok(markup.includes("bg-secondary"));
+  assert.ok(markup.includes("bg-destructive"));
+});
+
+test("Creator variant scenarios follow renames, additions and deletions across components", async () => {
+  for (const slug of ["button", "badge", "input", "dialog", "drawer", "toggle"]) {
+    const native = options(slug);
+    const values = [
+      { ...native[0]!, value: "renamed", classes: "bg-[#123abc]" },
+      ...native.slice(2),
+      { value: "brand", classes: "bg-[#456def]" },
+    ];
+    const edit = { variants: { variant: values }, defaultVariants: { variant: "renamed" } };
+    const bundle = await compileSourcePreview(slug, { [slug]: edit });
+    const runtime = new SourcePreviewRuntime();
+    const loaded = runtime.load(bundle, dependencies(bundle));
+    runtime.setSelection(previewSelection(slug, edit));
+    assert.equal(bundle.previewWarning, undefined, slug);
+    assert.deepEqual(
+      loaded.scenarios.filter(({ id }) => id.startsWith("variant-variant-")).map(({ label }) => label),
+      values.map(({ value }) => `Variant: ${value}`),
+      slug
+    );
+    for (const { Component, id } of loaded.scenarios.filter(({ id }) => id.startsWith("variant-"))) {
+      assert.ok(Component, `${slug}: ${id}`);
+      assert.doesNotThrow(() => renderToStaticMarkup(React.createElement(Component!)), `${slug}: ${id}`);
+    }
+    if (slug === "button" || slug === "badge") {
+      for (const [value, color] of [["renamed", "bg-[#123abc]"], ["brand", "bg-[#456def]"]]) {
+        const scenario = loaded.scenarios.find(({ id }) => id === `variant-variant-${value}`)!;
+        assert.ok(renderToStaticMarkup(React.createElement(scenario.Component!)).includes(color!), slug);
+      }
+    }
+  }
+});
+
+test("icon variant scenarios replace leaf text with an accessible icon, on any axis", async () => {
+  const bundle = await compileSourcePreview("button", {});
+  const runtime = new SourcePreviewRuntime();
+  const loaded = runtime.load(bundle, dependencies(bundle));
+  runtime.setSelection(previewSelection("button"));
+  const iconSizes = loaded.scenarios.filter(({ id }) => id.startsWith("variant-size-icon"));
+  assert.ok(iconSizes.length > 0);
+  for (const { Component, id } of iconSizes) {
+    const markup = renderToStaticMarkup(React.createElement(Component!));
+    assert.ok(markup.includes("<svg"), id);
+    assert.ok(markup.includes('aria-label="Button"'), id);
+    assert.ok(!markup.includes(">Button<"), id);
+  }
+  const regular = loaded.scenarios.find(({ id }) => id === "variant-size-sm")!;
+  assert.ok(renderToStaticMarkup(React.createElement(regular.Component!)).includes(">Button<"));
+
+  const generic = fixture(`
+    export default function Example({ appearance, children = "Action" }) {
+      return <button data-appearance={appearance}>{children}</button>;
+    }
+  `, { axes: { appearance: ["icon", "custom-icon-small", "normal"] }, props: [] });
+  const genericRuntime = new SourcePreviewRuntime();
+  const genericLoaded = genericRuntime.load(generic, dependencies(generic));
+  for (const appearance of ["icon", "custom-icon-small"]) {
+    genericRuntime.setSelection({ appearance });
+    const markup = renderToStaticMarkup(React.createElement(genericLoaded.preview, { children: "Action" }));
+    assert.ok(markup.includes("<svg"), appearance);
+    assert.ok(!markup.includes(">Action<"), appearance);
+  }
+  genericRuntime.setSelection({ appearance: "icon" });
+  const compound = renderToStaticMarkup(React.createElement(
+    genericLoaded.preview, { children: React.createElement("span", null, "Keep structure") }
+  ));
+  assert.ok(compound.includes("<span>Keep structure</span>"));
+  assert.ok(!compound.includes("<svg"));
+});
+
 test("class edits preserve component identities, public parts and context objects", async () => {
   const runtime = new SourcePreviewRuntime();
   const original = await compileSourcePreview("dialog", {});
@@ -219,7 +346,7 @@ test("Button state scenarios reuse the existing disabled and loading examples wi
     loaded.scenarios.filter(({ primary }) => primary).map(({ id }) => id),
     ["button", "button-disabled", "button-loading"]
   );
-  for (const { id, Component } of loaded.scenarios) {
+  for (const { id, Component } of loaded.scenarios.filter(({ primary }) => primary)) {
     const markup = renderToStaticMarkup(React.createElement(Component!));
     assert.ok(markup.includes("bg-[#132768]"), id);
     assert.ok(markup.includes("h-8"), id);

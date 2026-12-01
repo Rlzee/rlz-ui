@@ -78,6 +78,8 @@ export const PresetVariantValueSchema = z.object({
 
 // Per-component edits captured in the Creator and serialized into a preset.
 export const PresetComponentCustomizationSchema = z.object({
+  // Installed defaults, distinct from preview-only prop selections.
+  defaultVariants: z.record(z.string(), z.string()).optional(),
   // Chosen value per variant axis, e.g. { variant: "outline", size: "sm" }.
   props: z.record(z.string(), z.union([z.string(), z.null()])).optional(),
   // Full option list per variant axis, keyed by axis name, in display order.

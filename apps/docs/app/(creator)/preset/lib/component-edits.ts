@@ -43,7 +43,7 @@ export function currentVariantValue(
   edit?: PresetComponentCustomization
 ): string {
   const options = currentVariantOptions(axis, edit);
-  const chosen = edit?.props?.[axis.name];
+  const chosen = edit?.defaultVariants?.[axis.name] ?? edit?.props?.[axis.name];
 
   if (chosen && options.some((option) => option.value === chosen)) {
     return chosen;
@@ -54,6 +54,11 @@ export function currentVariantValue(
   }
 
   return options[0]?.value ?? "";
+}
+
+/** The installed default, not a legacy preview-only prop selection. */
+export function defaultVariantValue(axis: ComponentVariant, edit?: PresetComponentCustomization): string {
+  return currentVariantValue(axis, { variants: edit?.variants, defaultVariants: edit?.defaultVariants });
 }
 
 // The value an axis applies right now, together with the classes the Creator

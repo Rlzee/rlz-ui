@@ -8,7 +8,7 @@ import { Textarea } from "@rlz/ui/components/ui/textarea";
 export default function Example() {
   return (
     <div className="flex gap-2">
-      <Drawer>
+      <Drawer variant="default">
         <Drawer.Trigger render={<Button variant="outline" />}>
           Default
         </Drawer.Trigger>

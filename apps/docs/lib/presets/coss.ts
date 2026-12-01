@@ -1,12 +1,12 @@
 import { showcaseComponentStyles } from "../showcase-component-styles";
 
-/**
+/**o
  * Adapted from coss ui's MIT-licensed registry (see NOTICE.md).
  * Styling only: no coss components, primitives or new parts are installed.
  */
 export const cossComponentStyles = showcaseComponentStyles({
   button: {
-    Root: "relative cursor-pointer gap-2 rounded-lg border border-primary px-3 font-medium shadow-[0_1px_2px_0_rgb(0_0_0/0.12),inset_0_1px_0_0_rgb(255_255_255/0.16)] transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] hover:brightness-95 active:shadow-none disabled:shadow-none disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background [&_svg]:opacity-80",
+    Root: "relative cursor-pointer gap-2 rounded-lg border px-3 font-medium shadow-[0_1px_2px_0_rgb(0_0_0/0.12),inset_0_1px_0_0_rgb(255_255_255/0.16)] transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] hover:brightness-95 active:shadow-none disabled:shadow-none disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background [&_svg]:opacity-80",
   },
   card: {
     Root: "relative gap-0 rounded-2xl border border-border bg-card p-0 text-card-foreground shadow-[0_1px_2px_0_rgb(0_0_0/0.05)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:shadow-[inset_0_1px_0_rgb(0_0_0/0.04)] dark:before:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]",
@@ -26,7 +26,8 @@ export const cossComponentStyles = showcaseComponentStyles({
   },
   switch: {
     Root: "h-[22px] w-[38px] rounded-full border-0 p-[2px] data-unchecked:bg-input data-checked:bg-primary data-checked:shadow-none",
-    Thumb: "size-[18px] rounded-full bg-background shadow-[0_1px_2px_0_rgb(0_0_0/0.12)] dark:data-unchecked:bg-foreground data-checked:bg-background data-checked:translate-x-4 data-unchecked:translate-x-0",
+    Thumb:
+      "size-[18px] rounded-full bg-background shadow-[0_1px_2px_0_rgb(0_0_0/0.12)] dark:data-unchecked:bg-foreground data-checked:bg-background data-checked:translate-x-4 data-unchecked:translate-x-0",
   },
   progress: {
     Track: "h-1 rounded-full bg-muted",

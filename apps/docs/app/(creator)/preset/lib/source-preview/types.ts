@@ -4,12 +4,15 @@ export type SourcePreviewEntry = {
   entry?: string;
   warning?: string;
   primary?: boolean;
+  group?: string;
+  groupLabel?: string;
 };
 
 export type SourcePreviewSelection = Record<string, string | boolean | number>;
 export type SourcePreviewSelectionDefinition = {
   axes: Record<string, string[]>;
   props: string[];
+  variantScenarios?: { axis: string; value: string | boolean | number; label: string }[];
 };
 
 export type PreviewModule = {

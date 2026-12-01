@@ -7,6 +7,7 @@ import type { VariantClassSection } from "../../../lib/variant-classes";
 
 import { Button } from "@rlz/ui/components/ui/button";
 import { Input } from "@rlz/ui/components/ui/input";
+import { Checkbox } from "@rlz/ui/components/ui/checkbox";
 import { cn } from "@rlz/ui/lib/cn";
 
 import { Code, X } from "lucide-react";
@@ -15,28 +16,30 @@ import { ClassesField } from "../../shared/classes-field";
 
 /**
  * Row = inline-editable name + one class editor per styled part + delete.
- * Clicking anywhere on the row line applies the value, so the highlighted row is
- * the one in the preview. Both fields commit on blur and cancel on Escape, so a
+ * The row only edits a value; it never forces that value onto every example.
+ * Fields commit on blur and cancel on Escape, so a
  * half-typed value never lands in the preset.
  */
 export function VariantRow({
   option,
-  active,
+  isDefault,
+  defaultLabel,
+  onSetDefault,
   removable,
   open,
   sections,
-  onApply,
   onToggleOpen,
   onRename,
   onRemove,
   onClasses,
 }: {
   option: VariantOption;
-  active: boolean;
+  isDefault: boolean;
+  defaultLabel: string;
+  onSetDefault: () => void;
   removable: boolean;
   open: boolean;
   sections: VariantClassSection[];
-  onApply: () => void;
   onToggleOpen: () => void;
   onRename: (from: string, to: string) => boolean;
   onRemove: () => void;
@@ -65,14 +68,19 @@ export function VariantRow({
     <div
       className={cn(
         "rounded transition-colors",
-        active ? "bg-accent/70" : "hover:bg-accent/40"
+        open ? "bg-accent/70" : "hover:bg-accent/40"
       )}
     >
       <div
-        title={active ? "Applied value" : "Click to apply"}
-        onClick={onApply}
-        className="flex cursor-pointer items-center gap-0.5 pr-1.5 pl-3 py-1"
+        className="flex items-center gap-0.5 pr-1.5 pl-3 py-1"
       >
+        <Checkbox
+          checked={isDefault}
+          aria-label={defaultLabel}
+          title="Use this value when the component's prop is omitted"
+          onCheckedChange={(checked) => { if (checked) onSetDefault(); }}
+          className="mr-2"
+        />
         <Input
           value={text}
           unstyled
@@ -81,9 +89,6 @@ export function VariantRow({
           onBlur={commitName}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
-              // Nothing to rename on this press, so Enter confirms the row and
-              // applies it; a pending rename is left to the blur commit.
-              if (text.trim() === value) onApply();
               event.currentTarget.blur();
             }
             if (event.key === "Escape") {

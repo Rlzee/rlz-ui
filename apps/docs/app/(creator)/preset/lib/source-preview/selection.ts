@@ -1,6 +1,6 @@
 import type { PresetComponentCustomization } from "@rlz/registry";
 import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
-import { currentVariantValue } from "../component-edits";
+import { currentVariantOptions, currentVariantValue, titleCase } from "../component-edits";
 import type {
   SourcePreviewSelection,
   SourcePreviewSelectionDefinition,
@@ -24,6 +24,14 @@ export function previewSelectionDefinition(
       ])
     ),
     props: capabilities?.editableProperties ?? [],
+    variantScenarios: (capabilities?.variants ?? []).flatMap((axis) =>
+      currentVariantOptions(axis, edit)
+        .map(({ value }) => ({
+          axis: axis.name,
+          value: typedVariantValue(axis.values, value),
+          label: `${titleCase(axis.name)}: ${value}`,
+        }))
+    ),
   };
 }
 
@@ -41,16 +49,17 @@ export function previewSelection(
   }
   for (const axis of capabilities?.variants ?? []) {
     const value = currentVariantValue(axis, edit);
-    selected[axis.name] = axis.values.every(
-      (value) => value === "true" || value === "false"
-    )
-      ? value === "true"
-      : axis.values.length &&
-        axis.values.every(
-          (value) => value.trim() !== "" && Number.isFinite(Number(value))
-        )
-      ? Number(value)
-      : value;
+    selected[axis.name] = typedVariantValue(axis.values, value);
   }
   return selected;
+}
+
+function typedVariantValue(values: string[], value: string): string | boolean | number {
+  if (values.every((value) => value === "true" || value === "false")) {
+    return value === "true";
+  }
+  if (values.length && values.every((value) => value.trim() !== "" && Number.isFinite(Number(value)))) {
+    return Number(value);
+  }
+  return value;
 }

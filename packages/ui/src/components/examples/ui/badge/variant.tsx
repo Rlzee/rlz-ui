@@ -4,7 +4,7 @@ export default function Example() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex gap-3">
-        <Badge>Primary</Badge>
+        <Badge variant="primary">Primary</Badge>
         <Badge variant="secondary">Secondary</Badge>
         <Badge variant="outline">Outline</Badge>
       </div>

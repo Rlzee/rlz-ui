@@ -69,14 +69,35 @@ For example, if you add a supported `brand` variant to Badge in the Creator and 
 
 When a preset supplies a list of values for a supported string axis, unlisted public variants are removed. Variants required by fixed internal calls are preserved.
 
-An existing default is kept if it remains available. If it is removed, the transformation uses a remaining value from the preset's `props`, or the first remaining variant value.
+An existing default is kept if it remains available, unless the preset explicitly sets `defaultVariants`. If a default is removed, the transformation uses a valid explicit default, a legacy fallback from `props`, or the first remaining variant value.
 
 Update application code that explicitly uses a removed variant.
+
+### Installed Variant Defaults
+
+Use the checkbox beside a variant value in the Creator to make it the component's default. Each axis has one default. This is exported separately from preview-only prop selections:
+
+```json
+{
+  "components": {
+    "button": {
+      "defaultVariants": {
+        "variant": "outline",
+        "size": "sm"
+      }
+    }
+  }
+}
+```
+
+When the CLI installs or replaces Button, `<Button />` uses `outline` and `sm`. An explicit `<Button variant="primary" size="lg" />` keeps its own values.
+
+The shared transformation updates CVA defaults and supported typed parameter/context defaults, such as `variant = "outline"`. Defaults can also point to new variant values declared by the same preset. Existing boolean and numeric CVA axes retain their proper value types.
 
 ### Current Limits
 
 - Supported transformations depend on the component's available customization targets.
-- Boolean variant axes, new props, and standalone prop-default changes are not supported.
+- Adding/removing boolean variant values, new props, and arbitrary non-variant prop-default changes are not supported.
 - The CLI reports transformations it cannot apply safely; not every edit can be generated into component source.
 - Presets are currently installed from local JSON exports, not by registry name or URL.
 

@@ -9,7 +9,7 @@ import type {
 
 import {
   currentVariantOptions,
-  currentVariantValue,
+  defaultVariantValue,
   titleCase,
   withVariantClasses,
   type VariantOption,
@@ -29,12 +29,11 @@ import { VariantRow } from "./variant-row";
 
 /**
  * Editable list of the values an axis offers: one row per value, plus an "add"
- * field. A row is applied with one click, renamed in place, restyled (the
+ * field. A row is renamed in place, restyled (the
  * Tailwind classes of each part the value styles) and deleted. Everything is
  * stored on the preset (`customization.variants`) so the registry manifest keeps
- * the design system's built-in values untouched, and the applied value always
- * stays one of the listed ones: renaming the active row keeps it active,
- * deleting it falls back to the first remaining one.
+ * the design system's built-in values untouched. Existing imported selections
+ * are repaired on rename/delete, but editing never creates a preview selection.
  */
 export function VariantList({
   slug,
@@ -48,22 +47,24 @@ export function VariantList({
   onUpdate: (patch: PresetComponentCustomization) => void;
 }) {
   const options = currentVariantOptions(axis, edit);
-  const active = currentVariantValue(axis, edit);
+  const active = defaultVariantValue(axis, edit);
   const [draft, setDraft] = React.useState("");
   // Only one class editor is expanded at a time: the panel is narrow.
   const [openValue, setOpenValue] = React.useState<string | null>(null);
 
-  // A list edit replaces the whole axis, then keeps the selection valid.
-  function writeList(next: VariantOption[], nextActive: string) {
+  // Preserve legacy/imported selections without inventing one on every edit.
+  function writeList(next: VariantOption[], nextActive: string, renamed?: { from: string; to: string }) {
+    const legacy = edit?.props?.[axis.name];
+    const nextLegacy = renamed && legacy === renamed.from ? renamed.to : legacy;
     onUpdate({
       variants: { [axis.name]: next },
-      props: { [axis.name]: nextActive },
+      ...(edit?.defaultVariants?.[axis.name] !== undefined || nextActive !== active
+        ? { defaultVariants: { [axis.name]: nextActive } }
+        : {}),
+      ...(legacy != null && (nextLegacy !== legacy || !next.some(({ value }) => value === legacy))
+        ? { props: { [axis.name]: nextLegacy && next.some(({ value }) => value === nextLegacy) ? nextLegacy : nextActive } }
+        : {}),
     });
-  }
-
-  // Applying a value only moves the chosen one, so the JSON stays lean.
-  function apply(value: string) {
-    onUpdate({ props: { [axis.name]: value } });
   }
 
   // A renamed value has nothing to inherit from, so every class list it had -
@@ -85,7 +86,8 @@ export function VariantList({
       options.map((option) =>
         option.value === from ? inheritClasses(option, from, to) : option
       ),
-      active === from ? to : active
+      active === from ? to : active,
+      { from, to }
     );
 
     if (openValue === from) setOpenValue(to);
@@ -139,6 +141,7 @@ export function VariantList({
 
   return (
     <div className="flex flex-col gap-1 py-2 px-2">
+      <p className="mb-1 text-[11px] text-muted-foreground">Checkbox: component default</p>
       <div
         role="group"
         aria-label={titleCase(axis.name)}
@@ -148,11 +151,12 @@ export function VariantList({
           <VariantRow
             key={option.value}
             option={option}
-            active={option.value === active}
+            isDefault={option.value === active}
+            defaultLabel={`Default ${titleCase(axis.name)}: ${option.value}`}
+            onSetDefault={() => onUpdate({ defaultVariants: { [axis.name]: option.value } })}
             removable={options.length > 1}
             open={openValue === option.value}
             sections={variantClassSections(slug, axis, option)}
-            onApply={() => apply(option.value)}
             onToggleOpen={() =>
               setOpenValue(openValue === option.value ? null : option.value)
             }

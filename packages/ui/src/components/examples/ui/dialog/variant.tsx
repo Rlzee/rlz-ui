@@ -7,7 +7,7 @@ import { Form } from "@rlz/ui/components/ui/form";
 export default function Example() {
   return (
     <div className="flex gap-2">
-      <Dialog>
+      <Dialog variant="default">
         <Dialog.Trigger render={<Button variant="outline" />}>
           Default
         </Dialog.Trigger>

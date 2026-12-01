@@ -8,7 +8,6 @@ import { sourcePreviewComponents, isSourcePreviewComponent } from "./catalog";
 import { instrumentPreviewSource } from "./instrument.server";
 import { injectScenarioConsumers } from "./consumers.server";
 import { previewSelectionDefinition } from "./selection";
-import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
 import {
   playgroundExamples,
   playgroundScenarios,
@@ -203,7 +202,13 @@ export async function compileSourcePreview(
   }
   bundle.scenarios = [];
   const primary = new Set(playgroundScenarios(slug).map(({ key }) => key));
+  // The Creator derives axis demonstrations from the current variant list.
+  // Documentation examples remain unchanged in bundle.examples.
+  const axisExamples = new Set(
+    Object.keys(bundle.selection?.axes ?? {}).flatMap((axis) => [axis, `${axis}s`])
+  );
   for (const { key, path: examplePath, label } of playgroundExamples(slug)) {
+    if (axisExamples.has(examplePath.split("/").pop() ?? "")) continue;
     bundle.scenarios.push({
       id: key,
       label,
@@ -230,7 +235,7 @@ export async function compileSourcePreview(
   return bundle;
 }
 
-/** Report literal invalid usages; do not silently migrate documentation props. */
+/** Documentation stays literal; Creator templates fall back from deleted values. */
 function removedExampleUsages(
   source: SourceFile,
   edits: Record<string, PresetComponentCustomization>,
@@ -252,7 +257,9 @@ function removedExampleUsages(
         .getNamedImports()
         .map((entry) => entry.getAliasNode()?.getText() ?? entry.getName())
     );
-    for (const node of source.getDescendants()) {
+    for (const node of source.getDescendants().filter((node) =>
+      Node.isJsxOpeningElement(node) || Node.isJsxSelfClosingElement(node)
+    )) {
       if (
         !(
           Node.isJsxOpeningElement(node) || Node.isJsxSelfClosingElement(node)
@@ -272,14 +279,10 @@ function removedExampleUsages(
           Node.isStringLiteral(expression) &&
           !values.some(({ value }) => value === expression.getLiteralValue())
         ) {
-          const native = capabilitiesOf(componentId)?.variants?.find(
-            (entry) => entry.name === axis
-          );
-          if (
-            componentId === selectedComponent &&
-            native?.values.includes(expression.getLiteralValue())
-          )
-            continue; // The selected scope replaces public variant props, not internal fixed values.
+          if (componentId === selectedComponent) {
+            attribute.remove();
+            continue;
+          }
           removed.add(
             `${componentId}.${axis}="${expression.getLiteralValue()}"`
           );

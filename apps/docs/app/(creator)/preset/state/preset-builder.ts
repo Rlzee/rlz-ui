@@ -155,6 +155,9 @@ export const setComponentEditAtom = atom(
     set(componentEditsAtom, {
       ...edits,
       [slug]: {
+        defaultVariants: current.defaultVariants || patch.defaultVariants
+          ? { ...current.defaultVariants, ...patch.defaultVariants }
+          : undefined,
         props: { ...current.props, ...patch.props },
         variants: { ...current.variants, ...patch.variants },
         partClasses:

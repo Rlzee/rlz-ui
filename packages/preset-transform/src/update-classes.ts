@@ -11,6 +11,7 @@ import type {
 } from "@rlz/registry";
 import { addVariantValues } from "./add-variants";
 import { removeVariantValues } from "./remove-variants";
+import { applyPresetVariantDefaults } from "./set-variant-defaults";
 import {
   assignment,
   classJoin,
@@ -237,9 +238,11 @@ export function applyPresetVariantClasses(
   source: SourceFile,
   componentId: string,
   overrides: PresetComponentCustomization["variants"],
-  props?: PresetComponentCustomization["props"]
+  props?: PresetComponentCustomization["props"],
+  defaults?: PresetComponentCustomization["defaultVariants"]
 ): string[] {
-  if (!overrides || !Object.keys(overrides).length) return [];
+  if (!overrides || !Object.keys(overrides).length)
+    return applyPresetVariantDefaults(source, componentId, defaults);
   const skipped: string[] = [];
   const targets = discoverStyleTargets(source, componentId);
   const existing: {
@@ -295,7 +298,7 @@ export function applyPresetVariantClasses(
           axis,
           publicTargets,
           orderedValues,
-          props?.[axis]
+          defaults?.[axis] ?? props?.[axis]
         )
       );
     }
@@ -306,6 +309,7 @@ export function applyPresetVariantClasses(
       options: options.filter(({ value }) => native.has(value)),
     });
   }
+  skipped.push(...applyPresetVariantDefaults(source, componentId, defaults));
   // Existing overrides can split a shared CVA. Do that only after all public CVA
   // definitions contain their new keys, so each clone keeps the expanded type.
   for (const { axis, uses, defaultPart, options } of existing) {
