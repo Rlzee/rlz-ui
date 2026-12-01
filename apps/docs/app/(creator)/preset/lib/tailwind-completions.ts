@@ -1,4 +1,5 @@
 import type { Completion } from "@codemirror/autocomplete";
+import { defaultPreset } from "@rlz/ui/styles/presets";
 
 export type TailwindSuggestion = Completion & {
   category: string;
@@ -41,7 +42,8 @@ const STATES = [
 ];
 
 export function tailwindCompletions(
-  colorTokens: string[]
+  colorTokens: string[],
+  utilities: Record<string, string> = {}
 ): TailwindSuggestion[] {
   const entries = new Map<string, TailwindSuggestion>();
   const add = (
@@ -148,7 +150,13 @@ export function tailwindCompletions(
       )
     )
   );
-  return [...entries.values()];
+  Object.entries({ ...defaultPreset.base.utilities, ...utilities }).forEach(([name, classes]) => {
+    if (classes.trim()) add(name, "Preset utility", classes);
+  });
+  // Keep custom utilities visible in All, before the 100-result explorer limit.
+  return [...entries.values()].sort((a, b) =>
+    Number(b.category === "Preset utility") - Number(a.category === "Preset utility")
+  );
 }
 
 /** The last variant prefix is retained, so hover:bg-pr completes to hover:bg-primary. */

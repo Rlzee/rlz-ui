@@ -80,11 +80,13 @@ function ClassEditorSession({
               onChange={setDraft}
               onApply={apply}
               colorTokens={colorTokens}
+              utilities={preset.base.utilities}
               insertRequest={insertRequest}
             />
           </div>
           <TailwindClassExplorer
             colorTokens={colorTokens}
+            utilities={preset.base.utilities}
             onInsert={(text) =>
               setInsertRequest({ id: ++insertCounter.current, text })
             }

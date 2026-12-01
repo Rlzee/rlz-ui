@@ -28,6 +28,7 @@ export function TailwindCodeEditor({
   onApply,
   autoFocus = true,
   colorTokens = [],
+  utilities,
   insertRequest,
 }: {
   value: string;
@@ -35,6 +36,7 @@ export function TailwindCodeEditor({
   onApply: () => void;
   autoFocus?: boolean;
   colorTokens?: string[];
+  utilities?: Record<string, string>;
   insertRequest?: { id: number; text: string } | null;
 }) {
   const host = React.useRef<HTMLDivElement>(null);
@@ -44,6 +46,8 @@ export function TailwindCodeEditor({
   const externalUpdate = React.useRef(false);
   const tokensRef = React.useRef(colorTokens);
   tokensRef.current = colorTokens;
+  const utilitiesRef = React.useRef(utilities);
+  utilitiesRef.current = utilities;
 
   function complete(context: CompletionContext) {
     const before = context.state.sliceDoc(0, context.pos);
@@ -51,7 +55,7 @@ export function TailwindCodeEditor({
     if (!fragment || (!fragment.full && !context.explicit)) return null;
     const { full, prefix, fragment: query } = fragment;
     const from = context.pos - full.length;
-    const candidates = tailwindCompletions(tokensRef.current);
+    const candidates = tailwindCompletions(tokensRef.current, utilitiesRef.current);
     const options: Completion[] = candidates
       .filter(
         (item) =>

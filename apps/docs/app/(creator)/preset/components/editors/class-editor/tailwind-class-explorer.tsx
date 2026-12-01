@@ -10,6 +10,7 @@ import { tailwindCompletions } from "../../../lib/tailwind-completions";
 
 const CATEGORIES = [
   "All",
+  "Preset utility",
   "Preset color",
   "Spacing",
   "Radius",
@@ -22,16 +23,18 @@ const CATEGORIES = [
 
 export function TailwindClassExplorer({
   colorTokens,
+  utilities,
   onInsert,
 }: {
   colorTokens: string[];
+  utilities?: Record<string, string>;
   onInsert: (value: string) => void;
 }) {
   const [search, setSearch] = React.useState("");
   const [category, setCategory] = React.useState<string>("All");
   const items = React.useMemo(
-    () => tailwindCompletions(colorTokens),
-    [colorTokens]
+    () => tailwindCompletions(colorTokens, utilities),
+    [colorTokens, utilities]
   );
   const filtered = React.useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -97,6 +100,7 @@ export function TailwindClassExplorer({
                 type="button"
                 key={item.label}
                 onClick={() => onInsert(item.label)}
+                aria-label={`Insert ${item.label}`}
                 title={item.description}
                 className="flex w-full items-center justify-between gap-3 border-b border-border/40 px-3 py-2 text-left last:border-b-0 hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >

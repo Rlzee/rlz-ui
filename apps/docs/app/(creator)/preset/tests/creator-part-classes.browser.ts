@@ -23,6 +23,17 @@ test("Creator edits a part directly while CVA variants retain priority", { timeo
     await page.getByRole("button", { name: "Classes", exact: true }).click();
     await page.locator('#editor-component button[title="button"]').click();
     await page.getByRole("button", { name: "Edit classes of Button", exact: true }).click();
+    const explorer = page.getByRole("region", { name: "Tailwind class explorer" });
+    await explorer.getByRole("button", { name: "Insert ui-title", exact: true }).waitFor();
+    await explorer.getByRole("tab", { name: "Preset utility", exact: true }).click();
+    await explorer.getByRole("textbox", { name: "Search Tailwind classes" }).fill("state-focus-ring");
+    await explorer.getByRole("button", { name: "Insert state-focus-ring", exact: true }).click();
+    assert.ok((await page.locator(".cm-content").innerText()).includes("state-focus-ring"));
+    await page.locator(".cm-content").fill("hover:ui-t");
+    await page.locator(".cm-content").press("End");
+    await page.locator(".cm-content").press("Control+Space");
+    await page.locator(".cm-tooltip-autocomplete").getByRole("option").filter({ hasText: "hover:ui-title" }).waitFor();
+    await page.locator(".cm-content").press("Escape");
     await page.locator(".cm-content").fill("inline-flex items-center rounded-full bg-[#123abc]");
     await page.getByRole("button", { name: "Apply classes", exact: true }).click();
     await page.waitForFunction((key) => {
