@@ -10,6 +10,7 @@ import { Tooltip } from "@rlz/ui/components/ui/tooltip";
 import {
   Eye,
   FileDiff,
+  FileCode,
   History,
   Maximize,
   Minimize,
@@ -26,6 +27,7 @@ import { OpenDocsButton } from "./preview/open-docs-button";
 import { OpenPreviewButton } from "./preview/open-preview-button";
 import { DiffPreview } from "./preview/diff-preview";
 import { HistoryPreview } from "./preview/history-preview";
+import { GeneratedCodePreview } from "./preview/generated-code-preview";
 import { RestoreHistoryVersionDialog } from "./preview/restore-history-version-dialog";
 import { WorkspacePanel } from "./layout/workspace-panel";
 import { creatorHistoryDiffAtom } from "../state/creator-history";
@@ -42,6 +44,9 @@ export function PresetWorkspace() {
     openDiff,
     closeDiff,
     historyOpen,
+    codeOpen,
+    openCode,
+    closeCode,
     openHistory,
     openHistoryDiff,
     closeHistory,
@@ -68,6 +73,9 @@ export function PresetWorkspace() {
               <Plus /> Add
             </Menu.Trigger>
             <Menu.Popup positionnerProps={{ align: "start" }}>
+              <Menu.Item onClick={openCode}>
+                <FileCode /> Code
+              </Menu.Item>
               <Menu.Item onClick={openDiff}>
                 <FileDiff /> Diff
               </Menu.Item>
@@ -101,6 +109,11 @@ export function PresetWorkspace() {
             {historyOpen && (
               <Tabs.Tab value="history" className="gap-1.5 mr-0.5">
                 <History className="size-3.5" /> History
+              </Tabs.Tab>
+            )}
+            {codeOpen && (
+              <Tabs.Tab value="code" className="gap-1.5 mr-0.5">
+                <FileCode className="size-3.5" /> Code
               </Tabs.Tab>
             )}
             <Tabs.Indicator className="h-8" />
@@ -161,6 +174,10 @@ export function PresetWorkspace() {
               aria-label="Close Class Editor"
               onClick={closeClasses}
             >
+              <X />
+            </Button>
+          ) : activeTab === "code" ? (
+            <Button type="button" size="icon-sm" variant="ghost" aria-label="Close Code" onClick={closeCode}>
               <X />
             </Button>
           ) : activeTab === "diff" ? (
@@ -261,6 +278,11 @@ export function PresetWorkspace() {
       {historyOpen && (
         <WorkspacePanel value="history" keepMounted>
           <HistoryPreview onViewDiff={openHistoryDiff} />
+        </WorkspacePanel>
+      )}
+      {codeOpen && (
+        <WorkspacePanel value="code" keepMounted>
+          <GeneratedCodePreview active={activeTab === "code"} />
         </WorkspacePanel>
       )}
       <RestoreHistoryVersionDialog />

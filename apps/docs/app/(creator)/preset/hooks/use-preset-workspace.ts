@@ -25,7 +25,8 @@ export function usePresetWorkspace() {
   const [applyError, setApplyError] = useState("");
   const [diffOpen, setDiffOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [reviewTab, setReviewTab] = useState<"diff" | "history" | null>(null);
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [reviewTab, setReviewTab] = useState<"diff" | "history" | "code" | null>(null);
 
   const closeStudio = () => {
     setApplyError("");
@@ -69,6 +70,12 @@ export function usePresetWorkspace() {
         closeStudio();
         setHistoryOpen(true);
         setReviewTab("history");
+        break;
+      case "code":
+        closeClasses();
+        closeStudio();
+        setCodeOpen(true);
+        setReviewTab("code");
         break;
     }
   }
@@ -115,6 +122,12 @@ export function usePresetWorkspace() {
       if (reviewTab === "diff") setReviewTab(null);
     },
     historyOpen,
+    codeOpen,
+    openCode: () => changeTab("code"),
+    closeCode: () => {
+      setCodeOpen(false);
+      if (reviewTab === "code") setReviewTab(null);
+    },
     openHistory: () => changeTab("history"),
     closeHistory: () => {
       setHistoryOpen(false);

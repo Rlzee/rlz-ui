@@ -65,6 +65,12 @@ Named static bases are followed automatically: `cva(defaultClass, ...)` keeps it
 
 Older presets using `baseClasses` remain supported as a legacy alias. New Creator edits use `partClasses`.
 
+### Inspect Generated Component Code
+
+Select a component in the Creator's explorer, then choose **Add → Code**. This read-only tab shows its registry source after the same preset transformation used by the CLI, updates with your edits, and reports changes the engine could not apply. You can copy the source or download the `.tsx` file.
+
+The code is not an example or the instrumented live canvas. Registry import paths are retained for inspection; the CLI adapts imports, framework directives and icons to your project's configuration. Imported dependencies are not rewritten in this view.
+
 For example, if you add a supported `brand` variant to Badge in the Creator and install Badge with that preset, you can use:
 
 ```tsx
