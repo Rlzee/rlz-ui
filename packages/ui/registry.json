@@ -21,7 +21,8 @@
             "values": [
               "true",
               "false"
-            ]
+            ],
+            "default": "true"
           }
         ],
         "editableProperties": [
@@ -739,7 +740,8 @@
             "values": [
               "true",
               "false"
-            ]
+            ],
+            "default": "true"
           }
         ],
         "parts": [
@@ -815,7 +817,8 @@
             "values": [
               "true",
               "false"
-            ]
+            ],
+            "default": "false"
           }
         ],
         "editableProperties": [

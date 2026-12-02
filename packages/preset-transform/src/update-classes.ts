@@ -11,6 +11,7 @@ import type {
 } from "@rlz/registry";
 import { addVariantValues } from "./add-variants";
 import { removeVariantValues } from "./remove-variants";
+import { removeVariantAxis } from "./remove-axis";
 import { applyPresetVariantDefaults } from "./set-variant-defaults";
 import { replaceNamedCvaBase } from "./replace-cva-base";
 import {
@@ -189,6 +190,31 @@ function replaceVariant(
     isolated.options,
     "compoundVariants"
   )?.getInitializer();
+  const current = variant.getInitializerOrThrow();
+  if (Node.isStringLiteral(current) && !current.getLiteralText().trim() &&
+    Node.isArrayLiteralExpression(compoundEntries)) {
+    const defaults = mapProperty(isolated.options, "defaultVariants");
+    const literalValue = (node: Node | undefined) =>
+      Node.isStringLiteral(node) ? node.getLiteralText() :
+        node && /^(true|false|\d+)$/.test(node.getText()) ? node.getText() : undefined;
+    const matching = compoundEntries.getElements().filter((rule) =>
+      Node.isObjectLiteralExpression(rule) &&
+      literalValue(assignment(rule, axis)?.getInitializer()) === value &&
+      rule.getProperties().every((field) => {
+        if (!Node.isPropertyAssignment(field)) return false;
+        const key = staticName(field.getNameNode());
+        return key === axis || key === "class" || key === "className" ||
+          (key !== undefined && defaults !== undefined &&
+            literalValue(field.getInitializer()) === literalValue(assignment(defaults, key)?.getInitializer()));
+      }));
+    if (matching.length === 1 && Node.isObjectLiteralExpression(matching[0])) {
+      const style = assignment(matching[0], "class") ?? assignment(matching[0], "className");
+      if (style && isStaticClasses(source, style.getInitializer())) {
+        style.getInitializerOrThrow().replaceWithText(JSON.stringify(classes));
+        return true;
+      }
+    }
+  }
   if (classes && Node.isArrayLiteralExpression(compoundEntries)) {
     // Native compound rules remain intact (e.g. Input's unstyled=false rules).
     // Put the authored override after them so it wins only when its value is active.
@@ -286,13 +312,13 @@ export function applyPresetVariantClasses(
     );
     if (omitted.length || !options.length) {
       skipped.push(
-        ...removeVariantValues(
+        ...(!options.length ? removeVariantAxis(source, axis, publicTargets) : removeVariantValues(
           source,
           axis,
           publicTargets,
           orderedValues,
           defaults?.[axis] ?? props?.[axis]
-        )
+        ))
       );
     }
     existing.push({
@@ -302,7 +328,8 @@ export function applyPresetVariantClasses(
       options: options.filter(({ value }) => native.has(value)),
     });
   }
-  skipped.push(...applyPresetVariantDefaults(source, componentId, defaults));
+  skipped.push(...applyPresetVariantDefaults(source, componentId,
+    defaults && Object.fromEntries(Object.entries(defaults).filter(([axis]) => overrides[axis]?.length !== 0))));
   // Existing overrides can split a shared CVA. Do that only after all public CVA
   // definitions contain their new keys, so each clone keeps the expanded type.
   for (const { axis, uses, defaultPart, options } of existing) {

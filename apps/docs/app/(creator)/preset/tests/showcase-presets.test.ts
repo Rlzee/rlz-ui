@@ -46,8 +46,14 @@ test("the coss adaptation exports real component overrides and never invents new
   }
   assert.equal(preset.components?.card?.partClasses?.Frame, undefined);
   assert.match(showcasePartClass(preset, "button")!, /shadow-/);
-  assert.match(showcasePartClass(preset, "card", "Footer")!, /bg-muted/);
-  assert.match(showcasePartClass(preset, "switch", "Thumb")!, /size-\[18px\]/);
+  // Helper coverage must not require optional components to remain in coss.
+  const fixture = structuredClone(preset);
+  fixture.components = showcaseComponentStyles({
+    card: { Footer: "bg-muted" },
+    switch: { Thumb: "size-[18px]" },
+  });
+  assert.match(showcasePartClass(fixture, "card", "Footer")!, /bg-muted/);
+  assert.match(showcasePartClass(fixture, "switch", "Thumb")!, /size-\[18px\]/);
   assert.throws(() => showcaseComponentStyles({ card: { Frame: "rounded-xl" } }), /Unknown existing part/);
 });
 

@@ -13,7 +13,7 @@ export function previewSelectionDefinition(
   const capabilities = capabilitiesOf(slug);
   return {
     axes: Object.fromEntries(
-      (capabilities?.variants ?? []).map((axis) => [
+      (capabilities?.variants ?? []).filter((axis) => edit?.variants?.[axis.name]?.length !== 0).map((axis) => [
         axis.name,
         [
           ...new Set([
@@ -48,6 +48,7 @@ export function previewSelection(
         value === "true" ? true : value === "false" ? false : value;
   }
   for (const axis of capabilities?.variants ?? []) {
+    if (edit?.variants?.[axis.name]?.length === 0) continue;
     const value = currentVariantValue(axis, edit);
     selected[axis.name] = typedVariantValue(axis.values, value);
   }

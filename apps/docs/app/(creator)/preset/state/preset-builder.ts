@@ -149,14 +149,18 @@ export const setComponentEditAtom = atom(
     const edits = get(componentEditsAtom);
     const current = edits[slug] ?? {};
     const partClasses = { ...current.baseClasses, ...current.partClasses, ...patch.baseClasses, ...patch.partClasses };
+    const defaultVariants = { ...current.defaultVariants, ...patch.defaultVariants };
+    for (const axis of Object.keys(defaultVariants)) {
+      if (!defaultVariants[axis]) delete defaultVariants[axis];
+    }
     for (const part of Object.keys(partClasses)) {
       if (partClasses[part] === undefined) delete partClasses[part];
     }
     set(componentEditsAtom, {
       ...edits,
       [slug]: {
-        defaultVariants: current.defaultVariants || patch.defaultVariants
-          ? { ...current.defaultVariants, ...patch.defaultVariants }
+        defaultVariants: Object.keys(defaultVariants).length
+          ? defaultVariants
           : undefined,
         props: { ...current.props, ...patch.props },
         variants: { ...current.variants, ...patch.variants },

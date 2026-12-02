@@ -116,7 +116,7 @@ export function variantDefaultEdits(
     const values = filtered.length
       ? filtered.map((entry) => entry.getText())
       : fallback
-      ? [JSON.stringify(fallback.fallback)]
+      ? [fallback.literal ?? JSON.stringify(fallback.fallback)]
       : [];
     edits.push(() => initial.replaceWithText(`[${values.join(", ")}]`));
   }
@@ -153,7 +153,7 @@ export function variantDefaultEdits(
       lookup(fn.getParameters()[0]?.getTypeNode(), value);
     if (initial && domain)
       edits.push(() =>
-        initial.replaceWithText(`{${JSON.stringify(domain.fallback)}}`)
+        initial.replaceWithText(`{${domain.literal ?? JSON.stringify(domain.fallback)}}`)
       );
   }
   return edits;

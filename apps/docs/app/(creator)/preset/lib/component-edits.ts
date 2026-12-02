@@ -21,15 +21,14 @@ function toOptions(
 
 // The option list an axis actually offers: the Creator's edited list when it
 // has one (renamed / added / removed / restyled values), otherwise the values
-// declared in the registry manifest. An empty override is ignored so an axis can
-// never end up with no selectable value.
+// declared in the registry manifest. An explicit empty list disables the axis.
 export function currentVariantOptions(
   axis: ComponentVariant,
   edit?: PresetComponentCustomization
 ): VariantOption[] {
   const override = toOptions(edit?.variants?.[axis.name]);
 
-  return override.length > 0
+  return edit?.variants?.[axis.name] !== undefined
     ? override
     : axis.values.map((value) => ({ value }));
 }

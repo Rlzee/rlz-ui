@@ -1,5 +1,6 @@
 import type { PresetComponentCustomization } from "@rlz/registry";
 import type { SourceFile } from "ts-morph";
+import { flattenEmptyCvas } from "./remove-axis";
 import {
   applyPresetPartClasses,
   applyPresetVariantClasses,
@@ -13,7 +14,7 @@ export function transformPresetComponent(
   componentId: string,
   customization?: PresetComponentCustomization
 ) {
-  return {
+  const result = {
     variants: applyPresetVariantClasses(
       source,
       componentId,
@@ -27,4 +28,7 @@ export function transformPresetComponent(
       { ...customization?.baseClasses, ...customization?.partClasses }
     ),
   };
+  if (Object.values(customization?.variants ?? {}).some((values) => !values.length))
+    result.variants.push(...flattenEmptyCvas(source));
+  return result;
 }

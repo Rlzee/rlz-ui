@@ -43,12 +43,14 @@ export function SourceComponentPreview({
   const [chosenScenario, setChosenScenario] = React.useState("");
   const serialized = JSON.stringify(edits);
   const installedDefaults = JSON.stringify(edits[slug]?.defaultVariants ?? {});
+  const removedAxes = JSON.stringify(Object.entries(edits[slug]?.variants ?? {})
+    .filter(([, values]) => values.length === 0).map(([axis]) => axis));
 
   // A new installed default may change a compound component's context default.
   // Recreate that runtime deliberately; ordinary style edits keep their identity.
   React.useEffect(() => {
     setRuntime(new SourcePreviewRuntime());
-  }, [slug, installedDefaults]);
+  }, [slug, installedDefaults, removedAxes]);
 
   React.useEffect(() => {
     const controller = new AbortController();

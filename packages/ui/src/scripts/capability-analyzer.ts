@@ -236,6 +236,9 @@ function cvaConfig(initializer: ts.Expression, consts: ClassConsts) {
   if (!variants) return undefined;
 
   const defaults = readStringRecord(propertyObject(config, "defaultVariants"));
+  const compoundField = config.properties.find((entry) => propertyName(entry) === "compoundVariants");
+  const compounds = compoundField && ts.isPropertyAssignment(compoundField) &&
+    ts.isArrayLiteralExpression(compoundField.initializer) ? compoundField.initializer.elements : [];
 
   const axes = variants.properties.flatMap((axis) => {
     const name = propertyName(axis);
@@ -254,7 +257,27 @@ function cvaConfig(initializer: ts.Expression, consts: ClassConsts) {
 
           if (!value || !ts.isPropertyAssignment(entry)) return [];
 
-          return [{ value, classes: classTextOf(entry.initializer, consts) }];
+          let classes = classTextOf(entry.initializer, consts);
+          // A value may be styled only by one conditional rule, e.g.
+          // Input's { variant: "primary", unstyled: false, className: "bg-input" }.
+          // Surface that rule without flattening its conditions into the value.
+          if (!classes.trim()) {
+            const matching = compounds.filter((rule) => ts.isObjectLiteralExpression(rule) &&
+              rule.properties.some((field) => ts.isPropertyAssignment(field) &&
+                propertyName(field) === name && literalValue(field.initializer) === value) &&
+              rule.properties.every((field) => {
+                if (!ts.isPropertyAssignment(field)) return false;
+                const key = propertyName(field);
+                return key === name || key === "class" || key === "className" ||
+                  (key !== undefined && literalValue(field.initializer) === defaults[key]);
+              }));
+            if (matching.length === 1 && ts.isObjectLiteralExpression(matching[0])) {
+              const style = matching[0].properties.find((field) =>
+                propertyName(field) === "class" || propertyName(field) === "className");
+              if (style && ts.isPropertyAssignment(style)) classes = classTextOf(style.initializer, consts);
+            }
+          }
+          return [{ value, classes }];
         }),
       },
     ];
@@ -286,11 +309,17 @@ function readStringRecord(node: ts.ObjectLiteralExpression | undefined) {
       const name = propertyName(property);
 
       if (!name || !ts.isPropertyAssignment(property)) return [];
-      if (!ts.isStringLiteral(property.initializer)) return [];
-
-      return [[name, property.initializer.text]];
+      const value = literalValue(property.initializer);
+      return value === undefined ? [] : [[name, value]];
     })
   );
+}
+
+function literalValue(node: ts.Node): string | undefined {
+  if (ts.isStringLiteralLike(node) || ts.isNumericLiteral(node)) return node.text;
+  if (node.kind === ts.SyntaxKind.TrueKeyword) return "true";
+  if (node.kind === ts.SyntaxKind.FalseKeyword) return "false";
+  return undefined;
 }
 
 /** The classes one cva value carries, whatever form they were written in. */

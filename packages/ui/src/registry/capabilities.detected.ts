@@ -127,7 +127,8 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
         "values": [
           "true",
           "false"
-        ]
+        ],
+        "default": "true"
       }
     ],
     "editableProperties": [
@@ -443,7 +444,8 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
         "values": [
           "true",
           "false"
-        ]
+        ],
+        "default": "true"
       }
     ],
     "parts": [
@@ -469,7 +471,8 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
         "values": [
           "true",
           "false"
-        ]
+        ],
+        "default": "false"
       }
     ],
     "editableProperties": [
@@ -974,16 +977,21 @@ export const detectedVariantClasses: Record<string, ComponentVariantClasses> = {
   "group": {
     "byValue": {
       "orientation": {
+        "horizontal": "*:data-slot:has-[~[data-slot]]:rounded-e-none *:data-slot:has-[~[data-slot]]:border-e-0 *:[[data-slot]~[data-slot]]:rounded-s-none *:[[data-slot]~[data-slot]]:border-s-0",
         "vertical": "flex-col"
       },
       "attached": {
+        "true": "*:data-slot:has-[~[data-slot]]:rounded-e-none *:data-slot:has-[~[data-slot]]:border-e-0 *:[[data-slot]~[data-slot]]:rounded-s-none *:[[data-slot]~[data-slot]]:border-s-0",
         "false": "gap-0.5"
       }
     }
   },
   "input": {
     "byValue": {
-      "variant": {},
+      "variant": {
+        "primary": "bg-input",
+        "secondary": "bg-accent/60"
+      },
       "unstyled": {
         "false": "h-9 relative w-full rounded-md border not-dark:bg-clip-padding transition-shadow has-disabled:cursor-not-allowed has-disabled:pointer-events-none has-disabled:opacity-50 has-focus-visible:has-aria-invalid:ring-destructive/20 dark:has-focus-visible:has-aria-invalid:ring-destructive/40 has-focus-visible:has-aria-invalid:border-destructive has-focus-visible:ring-ring/50 has-focus-visible:ring-2 has-focus-visible:border-ring"
       }

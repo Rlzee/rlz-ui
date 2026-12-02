@@ -88,6 +88,7 @@ export const PresetComponentCustomizationSchema = z.object({
   // Written by the Creator as soon as a value is renamed, added, removed or
   // restyled: the registry manifest keeps the design system's built-in values
   // untouched, and this override becomes the authoritative list for the axis.
+  // An explicit empty list disables that axis.
   variants: z.record(z.string(), z.array(PresetVariantValueSchema)).optional(),
   // Classes the Creator gave one box of the component, keyed by part name: `Root`
   // for the component itself, then the parts it exports (`Header`, `Popup`...).

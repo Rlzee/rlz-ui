@@ -75,6 +75,12 @@ For example, if you add a supported `brand` variant to Badge in the Creator and 
 
 When a preset supplies a list of values for a supported string axis, unlisted public variants are removed. Variants required by fixed internal calls are preserved.
 
+An explicit empty list, such as `"variants": { "variant": [] }`, removes the entire axis. The Creator lets you remove its last value, keeps that empty list in the exported preset, and lets you add a value later to restore the axis. Once every axis of a CVA has been removed, installation inlines its base into the component's ordinary classes and removes the unused CVA declaration/imports. Other axes remain functional until they too are removed.
+
+An axis required by a fixed internal call is protected. Computed inputs or dynamic bases that cannot be transformed safely are reported instead of being silently rewritten.
+
+Conditional styles are preserved when editing a value styled by a single compound rule at the other axes' defaults. For example, Input's `primary` and `secondary` colors are editable without applying their backgrounds when `unstyled` is true.
+
 An existing default is kept if it remains available, unless the preset explicitly sets `defaultVariants`. If a default is removed, the transformation uses a valid explicit default, a legacy fallback from `props`, or the first remaining variant value.
 
 Update application code that explicitly uses a removed variant.
@@ -103,7 +109,7 @@ The shared transformation updates CVA defaults and supported typed parameter/con
 ### Current Limits
 
 - Supported transformations depend on the component's available customization targets.
-- Adding/removing boolean variant values, new props, and arbitrary non-variant prop-default changes are not supported.
+- Adding/removing individual boolean variant values, new props, and arbitrary non-variant prop-default changes are not supported. An entire boolean axis can be removed with an empty list.
 - The CLI reports transformations it cannot apply safely; not every edit can be generated into component source.
 - Presets are currently installed from local JSON exports, not by registry name or URL.
 

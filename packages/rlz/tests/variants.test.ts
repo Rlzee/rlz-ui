@@ -440,14 +440,10 @@ test("removal filters compound arrays and leaves unrelated rules intact", () => 
   assert.doesNotMatch(source.getText(), /remove-this/);
 });
 
-test("keeps empty lists and boolean removals from changing the source", async () => {
+test("partial boolean removals remain protected, while an empty list disables the axis", async () => {
   const project = new Project({ useInMemoryFileSystem: true });
   const source = await load(project, "backdrop");
   const original = source.getText();
-  assert.deepEqual(
-    applyPresetVariantClasses(source, "backdrop", { blur: [] }),
-    ["blur (at least one variant value must be kept)"]
-  );
   assert.deepEqual(
     applyPresetVariantClasses(source, "backdrop", {
       blur: [{ value: "true" }],
@@ -455,6 +451,8 @@ test("keeps empty lists and boolean removals from changing the source", async ()
     ["blur (only literal string axes support removal)"]
   );
   assert.equal(source.getText(), original);
+  assert.deepEqual(applyPresetVariantClasses(source, "backdrop", { blur: [] }), []);
+  assert.notEqual(source.getText(), original);
 });
 
 test("removes a native default on every current string axis without diagnostics", async () => {

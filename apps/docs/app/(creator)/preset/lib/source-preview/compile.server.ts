@@ -205,7 +205,10 @@ export async function compileSourcePreview(
   // The Creator derives axis demonstrations from the current variant list.
   // Documentation examples remain unchanged in bundle.examples.
   const axisExamples = new Set(
-    Object.keys(bundle.selection?.axes ?? {}).flatMap((axis) => [axis, `${axis}s`])
+    [...new Set([
+      ...Object.keys(bundle.selection?.axes ?? {}),
+      ...Object.keys(edits[slug]?.variants ?? {}),
+    ])].flatMap((axis) => [axis, `${axis}s`])
   );
   for (const { key, path: examplePath, label } of playgroundExamples(slug)) {
     if (axisExamples.has(examplePath.split("/").pop() ?? "")) continue;
@@ -268,23 +271,22 @@ function removedExampleUsages(
       )
         continue;
       for (const [axis, values] of Object.entries(axes)) {
-        if (!values.length) continue;
         const attribute = node.getAttribute(axis);
         if (!Node.isJsxAttribute(attribute)) continue;
         const initializer = attribute.getInitializer();
         const expression = Node.isJsxExpression(initializer)
           ? initializer.getExpression()
           : initializer;
-        if (
-          Node.isStringLiteral(expression) &&
-          !values.some(({ value }) => value === expression.getLiteralValue())
-        ) {
+        const literal = Node.isStringLiteral(expression) ? expression.getLiteralValue() :
+          expression && /^(true|false|\d+)$/.test(expression.getText()) ? expression.getText() :
+            !initializer ? "true" : undefined;
+        if (literal !== undefined && !values.some(({ value }) => value === literal)) {
           if (componentId === selectedComponent) {
             attribute.remove();
             continue;
           }
           removed.add(
-            `${componentId}.${axis}="${expression.getLiteralValue()}"`
+            `${componentId}.${axis}="${literal}"`
           );
         }
       }

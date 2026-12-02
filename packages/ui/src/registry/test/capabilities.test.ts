@@ -58,13 +58,19 @@ test("collapsible keeps only its styled panel editable", () => {
   assert.deepEqual(partsOf("collapsible").map((part) => part.name), ["Panel"]);
 });
 
-test("alert-dialog hides positioning and blur but keeps visual customization", () => {
+test("alert-dialog allows viewport customization while keeping blur internal", () => {
   const capabilities = capabilitiesOf("alert-dialog");
 
   assert.ok(capabilities?.parts?.includes("Popup"));
   assert.ok(capabilities?.editableProperties?.includes("backdrop"));
   assert.ok(!capabilities?.editableProperties?.includes("blur"));
   assert.ok(!capabilities?.editableProperties?.includes("backdropBlur"));
-  assert.ok(!partsOf("alert-dialog").some((part) => part.name === "Viewport"));
+  assert.ok(partsOf("alert-dialog").some((part) => part.name === "Viewport"));
   assert.ok(partsOf("alert-dialog").some((part) => part.name === "Popup"));
+});
+
+test("Input exposes its conditional variant colors to the Creator", () => {
+  const classes = variantClassesOf("input");
+  assert.equal(classes?.byValue?.variant?.primary, "bg-input");
+  assert.equal(classes?.byValue?.variant?.secondary, "bg-accent/60");
 });

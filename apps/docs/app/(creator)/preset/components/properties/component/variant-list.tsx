@@ -62,7 +62,7 @@ export function VariantList({
         ? { defaultVariants: { [axis.name]: nextActive } }
         : {}),
       ...(legacy != null && (nextLegacy !== legacy || !next.some(({ value }) => value === legacy))
-        ? { props: { [axis.name]: nextLegacy && next.some(({ value }) => value === nextLegacy) ? nextLegacy : nextActive } }
+        ? { props: { [axis.name]: nextLegacy && next.some(({ value }) => value === nextLegacy) ? nextLegacy : nextActive || null } }
         : {}),
     });
   }
@@ -97,10 +97,7 @@ export function VariantList({
 
   function remove(value: string) {
     const next = options.filter((option) => option.value !== value);
-    // An axis with no value left has nothing to select or export.
-    if (next.length === 0) return;
-
-    writeList(next, active === value ? next[0].value : active);
+    writeList(next, active === value ? next[0]?.value ?? "" : active);
 
     if (openValue === value) setOpenValue(null);
   }
@@ -109,7 +106,7 @@ export function VariantList({
     const value = draft.trim();
     if (!value || options.some((option) => option.value === value)) return;
 
-    writeList([...options, { value }], active);
+    writeList([...options, { value }], active || value);
     setDraft("");
     // A brand-new value has no styling at all, so its class editors open right
     // away.
@@ -154,7 +151,7 @@ export function VariantList({
             isDefault={option.value === active}
             defaultLabel={`Default ${titleCase(axis.name)}: ${option.value}`}
             onSetDefault={() => onUpdate({ defaultVariants: { [axis.name]: option.value } })}
-            removable={options.length > 1}
+            removable
             open={openValue === option.value}
             sections={variantClassSections(slug, axis, option)}
             onToggleOpen={() =>
@@ -166,6 +163,11 @@ export function VariantList({
           />
         ))}
       </div>
+      {options.length === 0 && (
+        <p role="status" className="text-[11px] text-muted-foreground">
+          Axis removed. Add a value to restore it. When no axes remain, the installed component uses ordinary classes instead of CVA.
+        </p>
+      )}
 
       <form
         className="flex items-center gap-1.5"
