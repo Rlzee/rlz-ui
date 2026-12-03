@@ -56,7 +56,12 @@
       "type": "component",
       "destPath": "base",
       "registryDependencies": [],
-      "allowManualInstall": false
+      "allowManualInstall": false,
+      "capabilities": {
+        "parts": [
+          "Root"
+        ]
+      }
     },
     "x-close": {
       "id": "x-close",
@@ -843,7 +848,12 @@
         "cn"
       ],
       "type": "component",
-      "registryDependencies": []
+      "registryDependencies": [],
+      "capabilities": {
+        "parts": [
+          "Root"
+        ]
+      }
     },
     "menu": {
       "id": "menu",
@@ -1167,7 +1177,12 @@
         "cn"
       ],
       "type": "component",
-      "registryDependencies": []
+      "registryDependencies": [],
+      "capabilities": {
+        "parts": [
+          "Root"
+        ]
+      }
     },
     "skeleton": {
       "id": "skeleton",
@@ -1179,7 +1194,12 @@
         "cn"
       ],
       "type": "component",
-      "registryDependencies": []
+      "registryDependencies": [],
+      "capabilities": {
+        "parts": [
+          "Root"
+        ]
+      }
     },
     "slider": {
       "id": "slider",
@@ -1287,7 +1307,12 @@
       "type": "component",
       "registryDependencies": [
         "input"
-      ]
+      ],
+      "capabilities": {
+        "parts": [
+          "Root"
+        ]
+      }
     },
     "toast": {
       "id": "toast",

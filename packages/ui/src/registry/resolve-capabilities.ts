@@ -20,8 +20,14 @@ import {
  * moment it exists. Returns undefined when there is nothing to customize.
  */
 export function capabilitiesOf(id: string) {
+  // Simple components can expose only a styled root (no variants or props).
+  // Keep their class editor available, using the same detected parts as partsOf.
+  const detected = detectedCapabilities[id] ?? (
+    detectedParts[id]?.Root ? { parts: ["Root"] } : undefined
+  );
+
   return resolveComponentCapabilities(
-    detectedCapabilities[id],
+    detected,
     GLOBAL_EXCLUSIONS,
     componentCapabilitiesOverrides[id]
   );

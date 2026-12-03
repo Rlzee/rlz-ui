@@ -79,4 +79,19 @@ export const cossComponentStyles = {
         "flex gap-1 max-sm:col-start-2 max-sm:mt-2 sm:row-start-1 sm:row-end-3 sm:self-center sm:[[data-slot=alert-description]~&]:col-start-2 sm:[[data-slot=alert-title]~&]:col-start-2 sm:[svg~&]:col-start-2 sm:[svg~[data-slot=alert-description]~&]:col-start-3 sm:[svg~[data-slot=alert-title]~&]:col-start-3",
     },
   },
+  menu: {
+    props: {},
+    variants: {},
+    partClasses: {
+      Item: "group/menu-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:relative data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:rounded-sm data-highlighted:before:-z-10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      CheckboxItem:
+        "grid items-center gap-2 in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] cursor-default text-sm text-foreground outline-none rounded-sm py-1 px-2 data-highlighted:bg-accent/70 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+      RadioItem:
+        "relative flex cursor-default items-center gap-2 rounded-sm py-1 pr-2 pl-8 text-sm outline-none data-highlighted:bg-accent/70 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+      SwitchItem:
+        "grid items-center gap-2 in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] cursor-default text-sm text-foreground outline-none rounded-sm py-1 px-2 data-highlighted:bg-accent/70 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+      SubmenuTrigger:
+        "relative flex cursor-default justify-between items-center rounded-sm px-2 py-1 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-highlighted:relative data-highlighted:z-0 data-highlighted:text-accent-foreground data-highlighted:[&_svg:not([class*='text-'])]:text-accent-foreground data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70 data-highlighted:before:-z-10 data-popup-open:relative data-popup-open:z-0 data-popup-open:before:absolute data-popup-open:before:inset-0 data-popup-open:before:rounded-sm data-popup-open:before:bg-accent data-popup-open:before:-z-10 data-highlighted:data-popup-open:before:bg-accent",
+    },
+  },
 };

@@ -46,6 +46,23 @@ test("menu remains customizable independently of context-menu", () => {
   assert.ok(partsOf("menu").length > 0);
 });
 
+test("shortcut exposes its root classes without variants or boolean props", () => {
+  assert.deepEqual(capabilitiesOf("shortcut")?.parts, ["Root"]);
+  assert.deepEqual(REGISTRY.items.shortcut.capabilities, capabilitiesOf("shortcut"));
+  assert.deepEqual(partsOf("shortcut"), [
+    {
+      name: "Root",
+      slot: "shortcut",
+      classes: "text-muted-foreground/30 ml-auto text-xs tracking-widest",
+    },
+  ]);
+});
+
+test("an unknown component exposes no customization", () => {
+  assert.equal(capabilitiesOf("unknown-component"), undefined);
+  assert.deepEqual(partsOf("unknown-component"), []);
+});
+
 test("form exposes no registry customization", () => {
   assert.equal(capabilitiesOf("form"), undefined);
   assert.deepEqual(partsOf("form"), []);
