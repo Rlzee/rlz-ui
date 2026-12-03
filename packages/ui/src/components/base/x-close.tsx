@@ -11,6 +11,7 @@ export function XClose({
 }) {
   return (
     <button
+      data-slot="x-close"
       type="button"
       aria-label={label}
       className={cn(

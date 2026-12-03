@@ -63,6 +63,16 @@ test("an unknown component exposes no customization", () => {
   assert.deepEqual(partsOf("unknown-component"), []);
 });
 
+test("x-close exposes its root classes for customization", () => {
+  assert.deepEqual(capabilitiesOf("x-close")?.parts, ["Root"]);
+  assert.deepEqual(REGISTRY.items["x-close"].capabilities, capabilitiesOf("x-close"));
+  const [root] = partsOf("x-close");
+  assert.equal(root?.name, "Root");
+  assert.equal(root?.slot, "x-close");
+  assert.ok(root?.classes.includes("absolute top-4 right-4"));
+  assert.ok(root?.classes.includes("focus:ring-ring"));
+});
+
 test("form exposes no registry customization", () => {
   assert.equal(capabilitiesOf("form"), undefined);
   assert.deepEqual(partsOf("form"), []);

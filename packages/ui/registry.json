@@ -75,7 +75,12 @@
       "type": "component",
       "destPath": "base",
       "registryDependencies": [],
-      "allowManualInstall": false
+      "allowManualInstall": false,
+      "capabilities": {
+        "parts": [
+          "Root"
+        ]
+      }
     },
     "accordion": {
       "id": "accordion",
