@@ -23,11 +23,19 @@ test("Creator edits a part directly while CVA variants retain priority", { timeo
     await page.getByRole("button", { name: "Classes", exact: true }).click();
     await page.locator('#editor-component button[title="button"]').click();
     await page.getByRole("button", { name: "Edit classes of Button", exact: true }).click();
+    const grouped = page.getByRole("region", { name: "Grouped Tailwind classes" });
+    await grouped.waitFor();
+    await grouped.getByRole("button", { name: "Edit inline-flex", exact: true }).click();
+    await grouped.getByRole("textbox", { name: "Edit inline-flex", exact: true }).fill("inline-grid");
+    await grouped.getByRole("textbox", { name: "Edit inline-flex", exact: true }).press("Enter");
+    await grouped.getByRole("button", { name: "Remove inline-grid", exact: true }).click();
     const explorer = page.getByRole("region", { name: "Tailwind class explorer" });
     await explorer.getByRole("button", { name: "Insert ui-title", exact: true }).waitFor();
     await explorer.getByRole("tab", { name: "Preset utility", exact: true }).click();
     await explorer.getByRole("textbox", { name: "Search Tailwind classes" }).fill("state-focus-ring");
     await explorer.getByRole("button", { name: "Insert state-focus-ring", exact: true }).click();
+    await grouped.getByRole("button", { name: "Edit state-focus-ring", exact: true }).waitFor();
+    await page.getByRole("tab", { name: "Raw", exact: true }).click();
     assert.ok((await page.locator(".cm-content").innerText()).includes("state-focus-ring"));
     await page.locator(".cm-content").fill("hover:ui-t");
     await page.locator(".cm-content").press("End");
@@ -62,6 +70,7 @@ test("Creator edits a part directly while CVA variants retain priority", { timeo
     await page.getByRole("button", { name: "Classes", exact: true }).click();
     await page.locator('#editor-component button[title="button"]').click();
     await page.getByRole("button", { name: "Edit classes of Button", exact: true }).click();
+    await page.getByRole("tab", { name: "Raw", exact: true }).click();
     assert.ok((await page.locator(".cm-content").innerText()).includes("rounded-full"));
     await page.getByRole("button", { name: "Cancel", exact: true }).click();
     const row = page.locator('#editor-component button[title="button"]').locator("..");

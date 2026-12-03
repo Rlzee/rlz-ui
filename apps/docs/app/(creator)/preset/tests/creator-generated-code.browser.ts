@@ -37,6 +37,7 @@ test("Add Code shows live transformed source, follows selection and downloads ex
     assert.equal(await region.locator('[data-generated-component="button"]').count(), 0);
     await page.getByRole("button", { name: "Classes of primary", exact: true }).click();
     await page.getByRole("button", { name: "Edit classes of primary", exact: true }).click();
+    await page.getByRole("tab", { name: "Raw", exact: true }).click();
     await page.locator(".cm-content").fill("bg-cyan-500");
     await page.getByRole("button", { name: "Apply classes", exact: true }).click();
     await page.getByRole("tab", { name: "Code", exact: true }).click();

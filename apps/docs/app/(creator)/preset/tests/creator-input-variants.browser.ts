@@ -21,6 +21,7 @@ test("Input conditional colors are editable and every variant axis can be remove
     await page.getByRole("button", { name: "Input", exact: true }).click();
     await page.getByRole("button", { name: "Classes of primary", exact: true }).click();
     await page.getByRole("button", { name: "Edit classes of primary", exact: true }).click();
+    await page.getByRole("tab", { name: "Raw", exact: true }).click();
     assert.ok((await page.locator(".cm-content").innerText()).includes("bg-input"));
     await page.locator(".cm-content").fill("bg-violet-600");
     await page.getByRole("button", { name: "Apply classes", exact: true }).click();

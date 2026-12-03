@@ -6,6 +6,7 @@ import { useIsMac } from "@/hooks/use-is-mac";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Kbd } from "@rlz/ui/components/ui/kbd";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { Tabs } from "@rlz/ui/components/ui/tabs";
 import { RotateCcw } from "lucide-react";
 import { presetBuilderAtom } from "../../../state/preset-builder";
 import {
@@ -14,6 +15,7 @@ import {
 } from "../../../state/class-editor-state";
 import { TailwindCodeEditor } from "./tailwind-code-editor";
 import { TailwindClassExplorer } from "./tailwind-class-explorer";
+import { GroupedClassEditor } from "./grouped-class-editor";
 
 export function ClassEditorPanel({ onClose }: { onClose: () => void }) {
   const request = useAtomValue(classEditorRequestAtom);
@@ -33,6 +35,7 @@ function ClassEditorSession({
   const preset = useAtomValue(presetBuilderAtom);
   const isMac = useIsMac();
   const [draft, setDraft] = React.useState(request.initial);
+  const [mode, setMode] = React.useState("grouped");
   const [insertRequest, setInsertRequest] = React.useState<{
     id: number;
     text: string;
@@ -53,7 +56,15 @@ function ClassEditorSession({
     onClose();
   };
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+    <div
+      className="flex min-h-0 flex-1 flex-col overflow-hidden"
+      onKeyDown={(event) => {
+        if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+          event.preventDefault();
+          apply();
+        }
+      }}
+    >
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div className="min-w-0">
           <h2 className="truncate text-sm font-medium">{request.label}</h2>
@@ -74,34 +85,68 @@ function ClassEditorSession({
       </div>
       <ScrollArea className="min-h-0 flex-1 **:data-[slot=scroll-area-scrollbar]:hidden">
         <div className="grid min-w-0 gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.8fr)]">
-          <div className="min-w-0">
-            <TailwindCodeEditor
-              value={draft}
-              onChange={setDraft}
-              onApply={apply}
-              colorTokens={colorTokens}
-              utilities={preset.base.utilities}
-              insertRequest={insertRequest}
-            />
+          <div className="flex min-w-0 flex-col gap-3">
+            <Tabs
+              value={mode}
+              onValueChange={(value) => {
+                setInsertRequest(null);
+                setMode(String(value));
+              }}
+            >
+              <Tabs.List aria-label="Class editor view" className="w-fit">
+                <Tabs.Indicator />
+                <Tabs.Tab value="grouped" className="text-xs">
+                  Grouped
+                </Tabs.Tab>
+                <Tabs.Tab value="raw" className="text-xs">
+                  Raw
+                </Tabs.Tab>
+              </Tabs.List>
+              <Tabs.Panel value="grouped">
+                <GroupedClassEditor value={draft} onChange={setDraft} />
+              </Tabs.Panel>
+              <Tabs.Panel value="raw">
+                <TailwindCodeEditor
+                  value={draft}
+                  onChange={setDraft}
+                  onApply={apply}
+                  colorTokens={colorTokens}
+                  utilities={preset.base.utilities}
+                  insertRequest={insertRequest}
+                />
+              </Tabs.Panel>
+            </Tabs>
           </div>
           <TailwindClassExplorer
             colorTokens={colorTokens}
             utilities={preset.base.utilities}
-            onInsert={(text) =>
-              setInsertRequest({ id: ++insertCounter.current, text })
-            }
+            insertionMode={mode === "grouped" ? "append" : "cursor"}
+            onInsert={(text) => {
+              if (mode === "grouped") {
+                setDraft(
+                  (current) =>
+                    `${current}${
+                      current && !/\s$/.test(current) ? " " : ""
+                    }${text}`
+                );
+              } else {
+                setInsertRequest({ id: ++insertCounter.current, text });
+              }
+            }}
           />
         </div>
       </ScrollArea>
       <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border px-4 py-3">
         <div className="hidden flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground sm:flex">
-          <span className="inline-flex items-center gap-1">
-            <Kbd>{isMac ? "Cmd" : "Ctrl"}</Kbd>
-            <span>+</span>
-            <Kbd>Space</Kbd>
-            <span>Suggestions</span>
-          </span>
-          <span aria-hidden="true">·</span>
+          {mode === "raw" && (
+            <span className="inline-flex items-center gap-1">
+              <Kbd>{isMac ? "Cmd" : "Ctrl"}</Kbd>
+              <span>+</span>
+              <Kbd>Space</Kbd>
+              <span>Suggestions</span>
+            </span>
+          )}
+          {mode === "raw" && <span aria-hidden="true">·</span>}
           <span className="inline-flex items-center gap-1">
             <Kbd>{isMac ? "Cmd" : "Ctrl"}</Kbd>
             <span>+</span>

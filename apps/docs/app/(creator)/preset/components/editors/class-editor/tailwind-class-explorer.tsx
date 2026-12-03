@@ -25,10 +25,12 @@ export function TailwindClassExplorer({
   colorTokens,
   utilities,
   onInsert,
+  insertionMode = "cursor",
 }: {
   colorTokens: string[];
   utilities?: Record<string, string>;
   onInsert: (value: string) => void;
+  insertionMode?: "cursor" | "append";
 }) {
   const [search, setSearch] = React.useState("");
   const [category, setCategory] = React.useState<string>("All");
@@ -123,8 +125,10 @@ export function TailwindClassExplorer({
       </ScrollArea>
 
       <p className="text-[11px] text-muted-foreground">
-        Click a utility to insert it at the editor cursor. Showing up to 100
-        matches.
+        {insertionMode === "append"
+          ? "Click a utility to add it to its group."
+          : "Click a utility to insert it at the editor cursor."}{" "}
+        Showing up to 100 matches.
       </p>
     </section>
   );
