@@ -84,7 +84,6 @@ export function SliderRow({
             if (event.key === "Enter") event.currentTarget.blur();
             if (event.key === "Escape") setText(String(value));
           }}
-          unstyled
           className="truncate font-mono text-xs"
         />
 

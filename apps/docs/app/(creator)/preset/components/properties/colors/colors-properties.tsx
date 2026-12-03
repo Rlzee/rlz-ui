@@ -67,7 +67,6 @@ export function ColorProperties() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search colors..."
-            unstyled
           />
         </InputGroup>
       </div>

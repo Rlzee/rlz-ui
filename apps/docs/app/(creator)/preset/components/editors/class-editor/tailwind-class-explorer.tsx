@@ -63,7 +63,6 @@ export function TailwindClassExplorer({
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search utilities..."
           aria-label="Search Tailwind classes"
-          unstyled
         />
       </InputGroup>
 

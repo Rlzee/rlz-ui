@@ -133,6 +133,8 @@ Only additions and modifications are listed here.
 
 Extends `<Combobox.Input>` props.
 
+Combobox.Field works inside InputGroup without extra styling props. For full control over the addons, use Combobox.Input, Combobox.Trigger, and Combobox.Clear inside InputGroup instead.
+
 | Prop        | Type                                                 | Default       |
 | ----------- | ---------------------------------------------------- | ------------- |
 | `clearable` | `boolean`                                            | `false`       |
@@ -142,8 +144,7 @@ Extends `<Combobox.Input>` props.
 
 | Prop       | Type                       | Default     |
 | ---------- | -------------------------- | ----------- |
-| `variant`  | `"primary" \| "secondary"` | `"primary"` |
-| `unstyled` | `boolean`                  | `false`     |
+| `variant`  | `"primary" \| "secondary" \| "ghost"` | `"primary"` |
 
 ### Combobox Icon
 

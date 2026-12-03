@@ -21,7 +21,7 @@ test("generated source exposes conditional edits and variant-free output", async
   const conditional = await generateComponentSource("input", {
     variants: { variant: [{ value: "primary", classes: "bg-cyan-500" }, { value: "secondary" }] },
   });
-  assert.match(conditional.code, /unstyled: false, className: "bg-cyan-500"/);
+  assert.match(conditional.code, /primary: "bg-cyan-500"/);
   const plain = await generateComponentSource("button", {
     variants: { variant: [], size: [] },
     partClasses: { Root: "inline-flex rounded-full" },

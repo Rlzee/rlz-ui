@@ -121,7 +121,6 @@ export function CommandMenu({
             </InputGroup.Addon>
 
             <Command.Input
-              unstyled
               className="text-base"
               placeholder="Search documentation..."
               value={inputValue}

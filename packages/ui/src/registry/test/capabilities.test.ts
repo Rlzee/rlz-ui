@@ -69,8 +69,12 @@ test("alert-dialog allows viewport customization while keeping blur internal", (
   assert.ok(partsOf("alert-dialog").some((part) => part.name === "Popup"));
 });
 
-test("Input exposes its conditional variant colors to the Creator", () => {
+test("Input exposes its variant colors without the removed styling flags", () => {
   const classes = variantClassesOf("input");
   assert.equal(classes?.byValue?.variant?.primary, "bg-input");
   assert.equal(classes?.byValue?.variant?.secondary, "bg-accent/60");
+  const capabilities = capabilitiesOf("input");
+  assert.deepEqual(capabilities?.variants?.map(({ name }) => name), ["variant"]);
+  assert.ok(!capabilities?.editableProperties?.includes("unstyled"));
+  assert.ok(!capabilities?.editableProperties?.includes("nativeInput"));
 });

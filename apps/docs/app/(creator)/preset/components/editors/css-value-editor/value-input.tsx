@@ -27,7 +27,7 @@ export function ValueInput({
 
   return (
     <Input
-      unstyled
+      variant="ghost"
       spellCheck={false}
       aria-label={`Value of ${label}`}
       value={draft}
@@ -51,7 +51,7 @@ export function ValueInput({
           event.currentTarget.blur();
         }
       }}
-      className="min-w-0 flex-1 text-xs **:data-[slot=input]:h-7"
+      className="h-7 min-w-0 flex-1 text-xs"
     />
   );
 }

@@ -20,7 +20,7 @@ const langs = [
 ];
 
 export default function Example() {
-  const inputRef = React.useRef<HTMLInputElement>(null);
+  const inputRef = React.useRef<HTMLDivElement>(null);
 
   return (
     <Combobox items={langs}>
@@ -29,7 +29,6 @@ export default function Example() {
           <Search />
         </InputGroup.Addon>
         <Combobox.Field
-          unstyled
           placeholder="Select a language"
           clearable
           className="[&>div]:-right-1"
@@ -40,7 +39,7 @@ export default function Example() {
           anchor: inputRef,
         }}
       >
-        <Combobox.Empty>No fruits found.</Combobox.Empty>
+        <Combobox.Empty>No languages found.</Combobox.Empty>
         <Combobox.List>
           {(item) => (
             <Combobox.Item key={item.id} value={item.value}>

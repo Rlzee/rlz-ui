@@ -28,7 +28,7 @@ function SelectTrigger({
         buttonVariants({ size } as SelectTriggerProps["size"]),
         "relative inline-flex w-full min-w-36 select-none items-center justify-between gap-2 rounded-md border bg-popover not-dark:bg-clip-padding text-left text-sm text-foreground outline-none",
         "hover:bg-accent/70 data-popup-open:bg-accent data-popup-open:text-muted-foreground",
-        "state-focus-ring",
+        "focus-visible:state-focus-ring",
         className
       )}
       {...props}

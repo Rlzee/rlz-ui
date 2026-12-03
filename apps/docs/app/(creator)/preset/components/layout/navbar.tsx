@@ -52,9 +52,9 @@ export function Navbar() {
             <ArrowLeft />
           </Button>
           <Input
-            unstyled
+            variant="ghost"
             aria-label="Preset name"
-            className="text-lg field-sizing-content min-w-24 max-w-full"
+            className="w-auto text-lg field-sizing-content min-w-24 max-w-full"
             value={preset.name}
             onChange={(event) =>
               setPreset((prev) => ({ ...prev, name: event.target.value }))

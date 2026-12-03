@@ -26,17 +26,16 @@ test("Input conditional colors are editable and every variant axis can be remove
     await page.getByRole("button", { name: "Apply classes", exact: true }).click();
     await page.waitForFunction(() => {
       const frame = document.querySelector<HTMLIFrameElement>('iframe[title="Preset playground"]')?.contentDocument;
-      return frame?.querySelector('[data-preview-scenario="input"] [data-slot="input-control"]')?.classList.contains("bg-violet-600");
+       return frame?.querySelector('[data-preview-scenario="input"] [data-slot="input"]')?.classList.contains("bg-violet-600");
     }, undefined, { timeout: 60_000 });
-    for (const name of ["primary", "secondary", "true", "false"]) {
+    for (const name of ["primary", "secondary", "ghost"]) {
       const remove = page.getByRole("button", { name: `Remove ${name}`, exact: true });
       assert.equal(await remove.isEnabled(), true);
       await remove.click();
     }
     await page.waitForFunction((key) => {
       const saved = JSON.parse(localStorage.getItem(key) ?? "null");
-      return saved?.edits.input?.variants?.variant?.length === 0 &&
-        saved?.edits.input?.variants?.unstyled?.length === 0;
+      return saved?.edits.input?.variants?.variant?.length === 0;
     }, CREATOR_DRAFT_KEY);
     const frame = page.frameLocator('iframe[title="Preset playground"]');
     await frame.locator('[data-source-preview="input"]').getByText("Live preview", { exact: true }).waitFor();

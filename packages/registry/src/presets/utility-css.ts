@@ -15,8 +15,8 @@ export function presetUtilitiesCss(
     }
 
     const classes = presetUtilityClasses(value);
-    return classes ? [`  .${name} {\n    @apply ${classes};\n  }`] : [];
+    return classes ? [`@utility ${name} {\n  @apply ${classes};\n}`] : [];
   });
 
-  return rules.length ? `@layer utilities {\n${rules.join("\n\n")}\n}` : "";
+  return rules.join("\n\n");
 }

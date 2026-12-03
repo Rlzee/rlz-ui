@@ -10,7 +10,7 @@ export default function Example() {
           Email
         </Label>
       </InputGroup.Addon>
-      <Input unstyled id="email-1" placeholder="rlz@example.com" type="email" />
+      <Input id="email-1" placeholder="rlz@example.com" type="email" />
     </InputGroup>
   );
 }

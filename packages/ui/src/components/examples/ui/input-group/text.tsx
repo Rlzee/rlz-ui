@@ -7,7 +7,7 @@ export default function Example() {
       <InputGroup.Addon>
         <InputGroup.Text>https://</InputGroup.Text>
       </InputGroup.Addon>
-      <Input unstyled placeholder="example" />
+      <Input placeholder="example" />
       <InputGroup.Addon align="inline-end">
         <InputGroup.Text>.com</InputGroup.Text>
       </InputGroup.Addon>

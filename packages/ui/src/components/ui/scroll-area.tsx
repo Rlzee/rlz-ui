@@ -31,7 +31,7 @@ function ScrollAreaViewport({
       data-slot="scroll-area-viewport"
       className={cn(
         "h-full rounded-[inherit] transition-shadows outline-none data-has-overflow-y:overscroll-y-contain data-has-overflow-x:overscroll-x-contain",
-        "state-focus-ring",
+        "focus-visible:state-focus-ring",
         scrollFade &&
           "mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))] mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))] [--fade-size:1.5rem]",
         scrollbarGutter &&

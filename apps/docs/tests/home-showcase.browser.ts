@@ -77,7 +77,7 @@ test("the homepage changes real preset styles without losing interactions or sav
       const button = element.querySelector('[data-slot="button"]')!;
       const card = element.querySelector('[data-slot="card"]')!;
       const footer = element.querySelector('[data-slot="card-footer"]')!;
-      const input = element.querySelector('[data-slot="input-control"]')!;
+      const input = element.querySelector('[data-slot="input"]')!;
       const thumb = element.querySelector('[data-slot="switch-thumb"]')!;
       return {
         button: getComputedStyle(button).boxShadow,

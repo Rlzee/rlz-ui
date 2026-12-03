@@ -28,7 +28,6 @@ export default function Example() {
           <Search />
         </InputGroup.Addon>
         <Autocomplete.Input
-          unstyled
           aria-label="Search fruit"
           placeholder="Search fruit"
         />

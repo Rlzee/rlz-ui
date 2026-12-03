@@ -82,8 +82,8 @@ export function VariantRow({
           className="mr-2"
         />
         <Input
+          variant="ghost"
           value={text}
-          unstyled
           aria-label={`Rename ${value}`}
           onChange={(event) => setText(event.target.value)}
           onBlur={commitName}
@@ -96,7 +96,7 @@ export function VariantRow({
               event.currentTarget.blur();
             }
           }}
-          className="truncate font-mono text-xs"
+          className="h-7 truncate font-mono text-xs"
         />
 
         <Button

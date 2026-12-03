@@ -5,31 +5,27 @@ import { Input as InputPrimitive } from "@base-ui/react/input";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-const inputVariants = cva("inline-flex items-center text-sm w-full", {
-  variants: {
-    variant: {
-      primary: "",
-      secondary: "",
-    },
-    unstyled: {
-      true: "",
-      false: [
-        "h-9 relative w-full rounded-md border not-dark:bg-clip-padding transition-shadow",
-        "has-disabled:cursor-not-allowed has-disabled:pointer-events-none has-disabled:opacity-50",
-        "has-focus-visible:has-aria-invalid:ring-destructive/20 dark:has-focus-visible:has-aria-invalid:ring-destructive/40 has-focus-visible:has-aria-invalid:border-destructive",
-        "has-focus-visible:ring-ring/50 has-focus-visible:ring-2 has-focus-visible:border-ring",
-      ],
-    },
-  },
-  compoundVariants: [
-    { variant: "primary", unstyled: false, className: "bg-input" },
-    { variant: "secondary", unstyled: false, className: "bg-accent/60" },
+const inputVariants = cva(
+  [
+    "w-full min-w-0 rounded-md border text-sm not-dark:bg-clip-padding transition-shadow",
+    "outline-none placeholder:text-muted-foreground disabled:state-disabled",
+    "[:where(&:not([data-variant=ghost]))]:px-3 [:where(&:not([data-variant=ghost]))]:shadow-xs",
+    "[:where(&:not([data-variant=ghost]))]:focus-visible:state-focus-ring",
+    "[:where(&:not([data-variant=ghost]))]:focus-visible:aria-invalid:state-invalid",
   ],
-  defaultVariants: {
-    variant: "primary",
-    unstyled: false,
-  },
-});
+  {
+    variants: {
+      variant: {
+        primary: "bg-input",
+        secondary: "bg-accent/60",
+        ghost: "border-0 bg-transparent",
+      },
+    },
+    defaultVariants: {
+      variant: "primary",
+    },
+  }
+);
 
 type InputVariant = NonNullable<VariantProps<typeof inputVariants>["variant"]>;
 
@@ -37,50 +33,30 @@ type InputProps = Omit<
   InputPrimitive.Props & React.RefAttributes<HTMLInputElement>,
   "size"
 > & {
-  unstyled?: boolean;
-  nativeInput?: boolean;
   variant?: InputVariant;
 };
 
-function Input({
-  variant = "primary",
-  unstyled = false,
-  nativeInput = false,
-  className,
-  style,
-  ...props
-}: InputProps) {
-  const inputClassName = cn(
-    "placeholder:text-muted-foreground w-full min-w-0 h-9 leading-9 rounded-[inherit] outline-none",
-    !unstyled && "px-3",
-    props.type === "search" &&
-      "[&::-ms-clear]:hidden [&::-ms-reveal]:hidden [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
-    props.type === "file" &&
-      "text-muted-foreground file:me-3 file:bg-transparent file:font-medium file:text-foreground",
-  );
-
+function Input({ variant = "primary", className, ...props }: InputProps) {
   return (
-    <span
-      data-slot="input-control"
+    <InputPrimitive
+      data-slot="input"
       data-variant={variant}
-      className={cn(inputVariants({ variant, unstyled }), className)}
-    >
-      {nativeInput ? (
-        <input
-          data-slot="input"
-          className={inputClassName}
-          style={typeof style === "function" ? undefined : style}
-          {...props}
-        />
-      ) : (
-        <InputPrimitive
-          data-slot="input"
-          className={inputClassName}
-          style={style}
-          {...props}
-        />
+      className={cn(
+        inputVariants({ variant }),
+        "inline-flex h-9 items-center",
+
+        // Search
+        "[&::-ms-clear]:hidden [&::-ms-reveal]:hidden",
+        "[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
+
+        // File
+        "[&[type=file]]:text-muted-foreground [&[type=file]]:leading-9",
+        "file:me-3 file:bg-transparent file:font-medium file:text-foreground",
+
+        className
       )}
-    </span>
+      {...props}
+    />
   );
 }
 

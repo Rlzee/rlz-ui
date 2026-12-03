@@ -29,32 +29,28 @@ function diagnostics(project: Project) {
   }));
 }
 
-test("Input edits its conditional color without overriding unstyled=true", async () => {
+test("Input edits its color without changing sibling variants", async () => {
   const { source } = await fixture("input");
   assert.deepEqual(transformPresetComponent(source, "input", {
     variants: { variant: [{ value: "primary", classes: "bg-violet-500" }, { value: "secondary" }] },
   }), { variants: [], parts: [] });
   const variants = runInNewContext(source.getVariableDeclarationOrThrow("inputVariants").getInitializerOrThrow().getText(), { cva });
-  assert.ok(cn(variants({ variant: "primary", unstyled: false })).includes("bg-violet-500"));
-  assert.ok(!cn(variants({ variant: "primary", unstyled: false })).includes("bg-input"));
-  assert.ok(!cn(variants({ variant: "primary", unstyled: true })).includes("bg-violet-500"));
-  assert.ok(cn(variants({ variant: "secondary", unstyled: false })).includes("bg-accent/60"));
+  assert.ok(cn(variants({ variant: "primary" })).includes("bg-violet-500"));
+  assert.ok(!cn(variants({ variant: "primary" })).includes("bg-input"));
+  assert.ok(cn(variants({ variant: "secondary" })).includes("bg-accent/60"));
 });
 
-test("removing one Input axis keeps its other conditional styling and generates valid types", async () => {
+test("removing the Input axis keeps base styling and generates valid types", async () => {
   const { source, project } = await fixture("input");
   assert.deepEqual(transformPresetComponent(source, "input", {
     variants: { variant: [] },
   }), { variants: [], parts: [] });
-  const cvaExpression = source.getVariableDeclarationOrThrow("inputVariants").getInitializerOrThrow().getText();
-  const variants = runInNewContext(cvaExpression, { cva });
-  assert.ok(cn(variants({ unstyled: false })).includes("h-9"));
-  assert.ok(!cn(variants({ unstyled: true })).includes("rounded-md"));
-  assert.ok(!cvaExpression.includes("bg-input"));
+  assert.ok(source.getFullText().includes("h-9"));
+  assert.ok(source.getFullText().includes("rounded-md"));
+  assert.ok(!source.getFullText().includes("bg-input"));
   project.createSourceFile(fileURLToPath(ui("src/components/ui/test-disabled-input-consumer.tsx")), `
     import { Input } from "./test-disabled-input";
     const normal = <Input />;
-    const plain = <Input unstyled />;
     // @ts-expect-error the variant axis was removed
     const invalid = <Input variant="primary" />;
   `);
@@ -86,7 +82,7 @@ test("removing every Button axis inlines classes and preserves caller className"
 test("removing every Input axis removes CVA without breaking its input behavior", async () => {
   const { source, project } = await fixture("input");
   assert.deepEqual(transformPresetComponent(source, "input", {
-    variants: { variant: [], unstyled: [] },
+    variants: { variant: [] },
   }), { variants: [], parts: [] });
   assert.ok(!source.getFullText().includes("cva("));
   assert.deepEqual(diagnostics(project), []);

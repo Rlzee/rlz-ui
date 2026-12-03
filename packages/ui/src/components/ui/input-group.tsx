@@ -5,8 +5,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { inputVariants, type InputVariant } from "@rlz/ui/components/ui/input";
 
+const INTERACTIVE_SELECTOR = [
+  "button",
+  "a",
+  "input",
+  "select",
+  "textarea",
+  "[role='button']",
+  "[role='combobox']",
+  "[role='listbox']",
+  "[data-slot='select-trigger']",
+].join(", ");
+
 const inputGroupAddonVariants = cva(
-  "text-muted-foreground [&_svg]:-mx-0.5 [&:not(:has(>button))_svg]:text-muted-foreground flex h-auto cursor-text select-none items-center justify-center gap-2 leading-none font-medium [&>svg:not([class*='size-'])]:size-4 group-data-[disabled=true]/input-group:opacity-50",
+  "flex h-auto cursor-text select-none items-center justify-center gap-2 text-muted-foreground leading-none font-medium [&>svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5",
   {
     variants: {
       align: {
@@ -26,36 +38,69 @@ const inputGroupAddonVariants = cva(
   }
 );
 
+type InputGroupProps = React.ComponentProps<"div"> & {
+  variant?: InputVariant;
+  focusVisible?: boolean;
+};
+
 function InputGroupRoot({
   variant = "primary",
   focusVisible = true,
   className,
   ...props
-}: React.ComponentProps<"div"> & {
-  variant?: InputVariant;
-  focusVisible?: boolean;
-}) {
+}: InputGroupProps) {
+  const isGhost = variant === "ghost";
+
   return (
     <div
       data-slot="input-group"
-      role="group"
       data-variant={variant}
       className={cn(
-        inputVariants({ variant, unstyled: false }),
+        inputVariants({ variant }),
 
-        !focusVisible &&
-          "has-focus-visible:ring-0 has-focus-visible:border-border has-focus-visible:has-aria-invalid:ring-0",
+        "group/input-group inline-flex h-9 min-w-0 items-center text-base transition-[color,box-shadow] md:text-sm",
 
-        "group/input-group px-3 min-w-0 text-base md:text-sm shadow-xs transition-[color,box-shadow]",
+        // States
+        "has-disabled:state-disabled",
+        focusVisible &&
+          !isGhost && [
+            "has-focus-visible:state-focus-ring",
+            "has-focus-visible:has-aria-invalid:state-invalid",
+          ],
 
-        // textarea
-        "has-[textarea]:h-auto **:[textarea]:min-h-20.5 **:[textarea]:resize-none **:[textarea]:max-sm:min-h-23.5",
-        // block
-        "has-data-[align=block-end]:h-auto has-data-[align=block-end]:flex-col",
-        "has-data-[align=block-start]:h-auto has-data-[align=block-start]:flex-col",
-        "has-[[data-align=block-start],[data-align=block-end]]:**:[input]:h-auto",
-        // inline
-        "has-data-[align=inline-start]:[&_input]:ps-2 has-data-[align=inline-end]:[&_input]:pe-2",
+        // Own the appearance of controls, including those rendered through wrappers.
+        "[&_input]:h-full",
+        "[&_:is(input,textarea)]:border-0",
+        "[&_:is(input,textarea)]:bg-transparent",
+        "[&_:is(input,textarea)]:data-popup-open:bg-transparent",
+        "[&_:is(input,textarea)]:rounded-none",
+        "[&_:is(input,textarea)]:shadow-none",
+        "[&_:is(input,textarea)]:px-0",
+        "[&_:is(input,textarea)]:focus-visible:ring-0",
+        "[&_:is(input,textarea)]:disabled:opacity-100",
+        "[&_:is(input,textarea)]:mb-0",
+
+        // Detect wrappers structurally, without component-specific attributes.
+        "[&>:has(input,textarea)]:min-w-0 [&>:has(input,textarea)]:flex-1",
+        "[&_:has(input)]:h-full",
+        "[&_:has(>input)]:flex [&_:has(>input)]:items-center",
+        "[&_:has(input,textarea)]:mb-0",
+        "[&_:has(:is(input,textarea):disabled)]:opacity-100",
+        "[&_:has(>input):has(button)>input]:pe-10",
+
+        // Textarea
+        "has-[textarea]:h-auto",
+        "[&_textarea]:resize-none",
+
+        // Block
+        "has-[>[data-align^=block]]:h-auto has-[>[data-align^=block]]:flex-col",
+        "has-[>[data-align^=block]]:[&_input]:h-9",
+        "has-[>[data-align^=block]]:[&_:has(input)]:h-auto",
+
+        // Inline
+        "has-[>[data-align=inline-start]]:[&_input]:ps-2",
+        "has-[>[data-align=inline-end]]:[&>input]:pe-2",
+
         className
       )}
       {...props}
@@ -66,29 +111,31 @@ function InputGroupRoot({
 function InputGroupAddon({
   className,
   align = "inline-start",
+  onMouseDown,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
     <div
+      {...props}
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
       onMouseDown={(e) => {
+        onMouseDown?.(e);
+        if (e.defaultPrevented) return;
+
         const target = e.target as HTMLElement;
-        const isInteractive = target.closest(
-          "button, a, input, select, textarea, [role='button'], [role='combobox'], [role='listbox'], [data-slot='select-trigger']"
-        );
-        if (isInteractive) return;
+        if (target.closest(INTERACTIVE_SELECTOR)) return;
+
         e.preventDefault();
         const parent = e.currentTarget.parentElement;
         const input = parent?.querySelector<
           HTMLInputElement | HTMLTextAreaElement
         >("input, textarea");
-        if (input && !parent?.querySelector("input:focus, textarea:focus")) {
+        if (input && document.activeElement !== input) {
           input.focus();
         }
       }}
-      {...props}
     />
   );
 }
@@ -97,10 +144,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="input-group-text"
-      className={cn(
-        "inline-flex items-center text-sm font-medium text-muted-foreground",
-        className
-      )}
+      className={cn("inline-flex items-center text-sm", className)}
       {...props}
     />
   );
@@ -111,4 +155,4 @@ const InputGroup = Object.assign(InputGroupRoot, {
   Text: InputGroupText,
 });
 
-export { InputGroup, type InputVariant };
+export { InputGroup, type InputGroupProps, type InputVariant };

@@ -48,5 +48,9 @@ export async function compilePlaygroundCss(
       },
     }
   );
-  return compiler.build(candidates);
+  return compiler.build([
+    ...candidates,
+    ...(sources.__rlzUtilityCandidates?.split("\n") ?? []),
+    ...[...theme.matchAll(/@utility\s+([\w-]+)/g)].map((match) => match[1]!),
+  ]);
 }

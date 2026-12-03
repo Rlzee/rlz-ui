@@ -158,7 +158,7 @@ function NumberFieldInput({
     <NumberFieldPrimitive.Input
       data-slot="number-field-input"
       className={cn(
-        "bg-secondary h-9 w-24 border-t border-b text-center text-sm text-secondary-foreground tabular-nums focus:z-1 outline-none state-invalid",
+        "bg-secondary h-9 w-24 border-t border-b text-center text-sm text-secondary-foreground tabular-nums focus:z-1 outline-none aria-invalid:state-invalid",
         className
       )}
       {...props}

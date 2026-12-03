@@ -9,7 +9,6 @@ export default function Example() {
         aria-label="Enter text"
         placeholder="Enter text"
         type="text"
-        unstyled
       />
       <InputGroup.Addon align="inline-end">
         <Button size="xs">Send</Button>

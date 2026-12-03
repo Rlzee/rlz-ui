@@ -27,9 +27,10 @@ export const defaultPreset: RegistryPreset = {
     },
     utilities: {
       "state-invalid":
-        "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+        "ring-destructive/20 dark:ring-destructive/40 border-destructive",
       "state-focus-ring":
-        "focus-visible:outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2",
+        "outline-none border-ring ring-ring/50 ring-2",
+      "state-disabled": "pointer-events-none cursor-not-allowed opacity-50",
       "ui-title": "text-lg text-foreground leading-none font-semibold",
       "ui-description": "text-sm text-muted-foreground",
     },

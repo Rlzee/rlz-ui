@@ -17,7 +17,7 @@ export default function SearchField() {
           <InputGroup.Addon align="inline-start">
             <Search className="size-5" />
           </InputGroup.Addon>
-          <Autocomplete.Input unstyled className="text-base ps-1 pe-1" />
+          <Autocomplete.Input className="text-base ps-1 pe-1" />
           <InputGroup.Addon align="inline-end" className="mr-[-0.50rem] ">
             <Button size="sm" render={<Link href={"/preset/create"} />}>
               Create

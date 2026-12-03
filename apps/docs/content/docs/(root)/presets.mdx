@@ -85,7 +85,7 @@ An explicit empty list, such as `"variants": { "variant": [] }`, removes the ent
 
 An axis required by a fixed internal call is protected. Computed inputs or dynamic bases that cannot be transformed safely are reported instead of being silently rewritten.
 
-Conditional styles are preserved when editing a value styled by a single compound rule at the other axes' defaults. For example, Input's `primary` and `secondary` colors are editable without applying their backgrounds when `unstyled` is true.
+Conditional styles are preserved when editing a value styled by a single compound rule at the other axes' defaults. Editing its classes retains the rule's original conditions.
 
 An existing default is kept if it remains available, unless the preset explicitly sets `defaultVariants`. If a default is removed, the transformation uses a valid explicit default, a legacy fallback from `props`, or the first remaining variant value.
 

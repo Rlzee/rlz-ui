@@ -7,7 +7,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "cn";
 
 const otpFieldInputVariants = cva(
-  "relative min-w-0 rounded-md border bg-input not-dark:bg-clip-padding text-center text-sm text-foreground outline-none state-focus-ring state-invalid",
+  "relative min-w-0 rounded-md border bg-input not-dark:bg-clip-padding text-center text-sm text-foreground outline-none focus-visible:state-focus-ring aria-invalid:state-invalid",
   {
     defaultVariants: { size: "md" },
     variants: {

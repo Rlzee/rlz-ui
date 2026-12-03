@@ -17,7 +17,7 @@ export default function Example() {
       </Group>
       <Group>
         <InputGroup>
-          <Input placeholder="Send a message" unstyled />
+          <Input placeholder="Send a message" />
           <InputGroup.Addon align="inline-end">
             <Button size="icon-xs" variant="ghost">
               <AudioLines />

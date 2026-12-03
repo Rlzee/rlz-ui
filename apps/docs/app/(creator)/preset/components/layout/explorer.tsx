@@ -72,7 +72,6 @@ export function Explorer({ sections, ...props }: ExplorerProps) {
             <Search />
           </InputGroup.Addon>
           <Input
-            unstyled
             type="search"
             placeholder="Find"
             value={query}

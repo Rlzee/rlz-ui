@@ -67,11 +67,11 @@ Only additions and modifications are listed here.
 
 | Prop          | Type                          | Default     |
 | ------------- | ----------------------------- | ----------- |
-| `variant`     | `"primary" \| "secondary"`    | `"primary"` |
-| `unstyled`    | `boolean`                     | `false`     |
-| `nativeInput` | `boolean`                     | `false`     |
+| `variant`     | `"primary" \| "secondary" \| "ghost"` | `"primary"` |
 
-When `nativeInput` is `true`, renders a plain `<input>` instead of the Base UI Input — useful when embedding inside other primitives that manage their own input rendering (e.g. `<Combobox.Input>`).
+Input renders a single Base UI input. Inside InputGroup, the group manages the border, background, and focus ring automatically.
+
+Use `variant="ghost"` for an input without a border, background, horizontal padding, shadow, or built-in focus ring. Disabled styling still applies.
 
 ## Examples
 

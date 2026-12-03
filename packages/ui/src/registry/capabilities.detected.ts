@@ -84,7 +84,6 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
       "Collection"
     ],
     "editableProperties": [
-      "unstyled",
       "clearable",
       "backdrop"
     ]
@@ -264,7 +263,6 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
     ],
     "editableProperties": [
       "multiple",
-      "unstyled",
       "clearable",
       "backdrop"
     ]
@@ -462,22 +460,11 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
         "name": "variant",
         "values": [
           "primary",
-          "secondary"
+          "secondary",
+          "ghost"
         ],
         "default": "primary"
-      },
-      {
-        "name": "unstyled",
-        "values": [
-          "true",
-          "false"
-        ],
-        "default": "false"
       }
-    ],
-    "editableProperties": [
-      "unstyled",
-      "nativeInput"
     ]
   },
   "input-group": {
@@ -546,7 +533,6 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
     ],
     "editableProperties": [
       "backdrop",
-      "unstyled",
       "clearable"
     ]
   },
@@ -771,11 +757,6 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
       "Panel"
     ]
   },
-  "textarea": {
-    "editableProperties": [
-      "unstyled"
-    ]
-  },
   "toast": {
     "editableProperties": [
       "tooltipStyle"
@@ -990,10 +971,8 @@ export const detectedVariantClasses: Record<string, ComponentVariantClasses> = {
     "byValue": {
       "variant": {
         "primary": "bg-input",
-        "secondary": "bg-accent/60"
-      },
-      "unstyled": {
-        "false": "h-9 relative w-full rounded-md border not-dark:bg-clip-padding transition-shadow has-disabled:cursor-not-allowed has-disabled:pointer-events-none has-disabled:opacity-50 has-focus-visible:has-aria-invalid:ring-destructive/20 dark:has-focus-visible:has-aria-invalid:ring-destructive/40 has-focus-visible:has-aria-invalid:border-destructive has-focus-visible:ring-ring/50 has-focus-visible:ring-2 has-focus-visible:border-ring"
+        "secondary": "bg-accent/60",
+        "ghost": "border-0 bg-transparent"
       }
     }
   },
@@ -1173,7 +1152,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Input": {
       "slot": "autocomplete-input",
-      "classes": "h-9 data-popup-open:bg-secondary"
+      "classes": "h-9 [:where(&:not([data-variant=ghost]))]:data-popup-open:bg-secondary"
     },
     "Value": {
       "slot": "autocomplete-value",
@@ -1287,7 +1266,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "button": {
     "Root": {
       "slot": "button",
-      "classes": "px-3 inline-flex items-center justify-center gap-1.5 whitespace-nowrap outline-none rounded-md font-medium transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 state-focus-ring state-invalid"
+      "classes": "px-3 inline-flex items-center justify-center gap-1.5 whitespace-nowrap outline-none rounded-md font-medium transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 focus-visible:state-focus-ring aria-invalid:state-invalid"
     }
   },
   "card": {
@@ -1333,7 +1312,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "checkbox": {
     "Root": {
       "slot": "checkbox",
-      "classes": "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-sm outline-none transition-shadow data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0 disabled:cursor-not-allowed disabled:opacity-50 state-focus-ring state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed"
+      "classes": "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-sm outline-none transition-shadow data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed"
     },
     "Indicator": {
       "slot": "checkbox-indicator",
@@ -1361,7 +1340,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "combobox": {
     "Input": {
       "slot": "combobox-input",
-      "classes": "h-9 data-popup-open:bg-secondary"
+      "classes": "h-9 [:where(&:not([data-variant=ghost]))]:data-popup-open:bg-secondary"
     },
     "Clear": {
       "slot": "combobox-clear",
@@ -1373,7 +1352,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Field": {
       "slot": "combobox-input-group",
-      "classes": "relative has-disabled:opacity-50"
+      "classes": "relative flex items-center [&>input]:pe-10 has-disabled:pointer-events-none has-disabled:opacity-50 [&>input]:disabled:opacity-100"
     },
     "Icon": {
       "slot": "combobox-icon",
@@ -1719,7 +1698,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Separator": {
       "slot": "group-separator",
-      "classes": "pointer-events-none relative z-2 shrink-0 bg-border in-data-[orientation=horizontal]:self-stretch in-data-[orientation=horizontal]:w-px in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full in-data-[orientation=horizontal]:[[data-slot=input-control]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&,[data-slot=number-field]:focus-within+input+&]:-translate-x-px in-data-[orientation=horizontal]:has-[+[data-slot=input-control]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*,+[data-slot=number-field]:focus-within]:translate-x-px in-data-[orientation=vertical]:[[data-slot=input-control]:focus-within+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&,[data-slot=number-field]:focus-within+input+&]:-translate-y-px in-data-[orientation=vertical]:has-[+[data-slot=input-control]:focus-within,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*,+[data-slot=number-field]:focus-within]:translate-y-px"
+      "classes": "pointer-events-none relative z-2 shrink-0 bg-border in-data-[orientation=horizontal]:self-stretch in-data-[orientation=horizontal]:w-px in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full in-data-[orientation=horizontal]:[[data-slot=input]:focus-visible+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&,[data-slot=number-field]:focus-within+input+&]:-translate-x-px in-data-[orientation=horizontal]:has-[+[data-slot=input]:focus-visible,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*,+[data-slot=number-field]:focus-within]:translate-x-px in-data-[orientation=vertical]:[[data-slot=input]:focus-visible+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&,[data-slot=number-field]:focus-within+input+&]:-translate-y-px in-data-[orientation=vertical]:has-[+[data-slot=input]:focus-visible,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*,+[data-slot=number-field]:focus-within]:translate-y-px"
     },
     "Text": {
       "slot": "group-text",
@@ -1728,22 +1707,22 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   },
   "input": {
     "Root": {
-      "slot": "input-control",
-      "classes": "inline-flex items-center text-sm w-full"
+      "slot": "input",
+      "classes": "w-full min-w-0 rounded-md border text-sm not-dark:bg-clip-padding transition-shadow outline-none placeholder:text-muted-foreground disabled:state-disabled [:where(&:not([data-variant=ghost]))]:px-3 [:where(&:not([data-variant=ghost]))]:shadow-xs [:where(&:not([data-variant=ghost]))]:focus-visible:state-focus-ring [:where(&:not([data-variant=ghost]))]:focus-visible:aria-invalid:state-invalid inline-flex h-9 items-center [&::-ms-clear]:hidden [&::-ms-reveal]:hidden [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&[type=file]]:text-muted-foreground [&[type=file]]:leading-9 file:me-3 file:bg-transparent file:font-medium file:text-foreground"
     }
   },
   "input-group": {
     "Root": {
       "slot": "input-group",
-      "classes": "has-focus-visible:ring-0 has-focus-visible:border-border has-focus-visible:has-aria-invalid:ring-0 group/input-group px-3 min-w-0 text-base md:text-sm shadow-xs transition-[color,box-shadow] has-[textarea]:h-auto **:[textarea]:min-h-20.5 **:[textarea]:resize-none **:[textarea]:max-sm:min-h-23.5 has-data-[align=block-end]:h-auto has-data-[align=block-end]:flex-col has-data-[align=block-start]:h-auto has-data-[align=block-start]:flex-col has-[[data-align=block-start],[data-align=block-end]]:**:[input]:h-auto has-data-[align=inline-start]:[&_input]:ps-2 has-data-[align=inline-end]:[&_input]:pe-2"
+      "classes": "group/input-group inline-flex h-9 min-w-0 items-center text-base transition-[color,box-shadow] md:text-sm has-disabled:state-disabled has-focus-visible:state-focus-ring has-focus-visible:has-aria-invalid:state-invalid [&_input]:h-full [&_:is(input,textarea)]:border-0 [&_:is(input,textarea)]:bg-transparent [&_:is(input,textarea)]:data-popup-open:bg-transparent [&_:is(input,textarea)]:rounded-none [&_:is(input,textarea)]:shadow-none [&_:is(input,textarea)]:px-0 [&_:is(input,textarea)]:focus-visible:ring-0 [&_:is(input,textarea)]:disabled:opacity-100 [&_:is(input,textarea)]:mb-0 [&>:has(input,textarea)]:min-w-0 [&>:has(input,textarea)]:flex-1 [&_:has(input)]:h-full [&_:has(>input)]:flex [&_:has(>input)]:items-center [&_:has(input,textarea)]:mb-0 [&_:has(:is(input,textarea):disabled)]:opacity-100 [&_:has(>input):has(button)>input]:pe-10 has-[textarea]:h-auto [&_textarea]:resize-none has-[>[data-align^=block]]:h-auto has-[>[data-align^=block]]:flex-col has-[>[data-align^=block]]:[&_input]:h-9 has-[>[data-align^=block]]:[&_:has(input)]:h-auto has-[>[data-align=inline-start]]:[&_input]:ps-2 has-[>[data-align=inline-end]]:[&>input]:pe-2"
     },
     "Addon": {
       "slot": "input-group-addon",
-      "classes": "text-muted-foreground [&_svg]:-mx-0.5 [&:not(:has(>button))_svg]:text-muted-foreground flex h-auto cursor-text select-none items-center justify-center gap-2 leading-none font-medium [&>svg:not([class*='size-'])]:size-4 group-data-[disabled=true]/input-group:opacity-50"
+      "classes": "flex h-auto cursor-text select-none items-center justify-center gap-2 text-muted-foreground leading-none font-medium [&>svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5"
     },
     "Text": {
       "slot": "input-group-text",
-      "classes": "inline-flex items-center text-sm font-medium text-muted-foreground"
+      "classes": "inline-flex items-center text-sm"
     }
   },
   "kbd": {
@@ -1843,7 +1822,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Trigger": {
       "slot": "menubar-trigger",
-      "classes": "flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none hover:bg-accent hover:text-accent-foreground data-popup-open:bg-accent data-popup-open:text-foreground data-disabled:opacity-50 state-focus-ring"
+      "classes": "flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none hover:bg-accent hover:text-accent-foreground data-popup-open:bg-accent data-popup-open:text-foreground data-disabled:opacity-50 focus-visible:state-focus-ring"
     }
   },
   "meter": {
@@ -1891,7 +1870,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Input": {
       "slot": "number-field-input",
-      "classes": "bg-secondary h-9 w-24 border-t border-b text-center text-sm text-secondary-foreground tabular-nums focus:z-1 outline-none state-invalid"
+      "classes": "bg-secondary h-9 w-24 border-t border-b text-center text-sm text-secondary-foreground tabular-nums focus:z-1 outline-none aria-invalid:state-invalid"
     }
   },
   "otp-field": {
@@ -1901,7 +1880,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Input": {
       "slot": "otp-field-input",
-      "classes": "relative min-w-0 rounded-md border bg-input not-dark:bg-clip-padding text-center text-sm text-foreground outline-none state-focus-ring state-invalid"
+      "classes": "relative min-w-0 rounded-md border bg-input not-dark:bg-clip-padding text-center text-sm text-foreground outline-none focus-visible:state-focus-ring aria-invalid:state-invalid"
     },
     "Separator": {
       "slot": "otp-field-separator",
@@ -1981,7 +1960,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "radio-group": {
     "Root": {
       "slot": "radio",
-      "classes": "flex size-4 bg-transparent items-center justify-center rounded-full data-checked:bg-foreground data-unchecked:border state-focus-ring state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed"
+      "classes": "flex size-4 bg-transparent items-center justify-center rounded-full data-checked:bg-foreground data-unchecked:border focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed"
     },
     "Indicator": {
       "slot": "radio-indicator",
@@ -1999,7 +1978,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Viewport": {
       "slot": "scroll-area-viewport",
-      "classes": "h-full rounded-[inherit] transition-shadows outline-none data-has-overflow-y:overscroll-y-contain data-has-overflow-x:overscroll-x-contain state-focus-ring mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))] mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))] [--fade-size:1.5rem] data-has-overflow-y:pe-2.5 data-has-overflow-x:pb-2.5"
+      "classes": "h-full rounded-[inherit] transition-shadows outline-none data-has-overflow-y:overscroll-y-contain data-has-overflow-x:overscroll-x-contain focus-visible:state-focus-ring mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))] mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))] [--fade-size:1.5rem] data-has-overflow-y:pe-2.5 data-has-overflow-x:pb-2.5"
     },
     "Scrollbar": {
       "slot": "scroll-area-scrollbar",
@@ -2013,7 +1992,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "select": {
     "Trigger": {
       "slot": "select-trigger",
-      "classes": "relative inline-flex w-full min-w-36 select-none items-center justify-between gap-2 rounded-md border bg-popover not-dark:bg-clip-padding text-left text-sm text-foreground outline-none hover:bg-accent/70 data-popup-open:bg-accent data-popup-open:text-muted-foreground state-focus-ring"
+      "classes": "relative inline-flex w-full min-w-36 select-none items-center justify-between gap-2 rounded-md border bg-popover not-dark:bg-clip-padding text-left text-sm text-foreground outline-none hover:bg-accent/70 data-popup-open:bg-accent data-popup-open:text-muted-foreground focus-visible:state-focus-ring"
     },
     "Value": {
       "slot": "select-value",
@@ -2201,7 +2180,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "switch": {
     "Root": {
       "slot": "switch",
-      "classes": "data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0 transition-[filter] duration-200 peer data-unchecked:bg-accent inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 state-focus-ring data-disabled:opacity-50 data-disabled:cursor-not-allowed"
+      "classes": "data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0 transition-[filter] duration-200 peer data-unchecked:bg-accent inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:state-focus-ring data-disabled:opacity-50 data-disabled:cursor-not-allowed"
     },
     "Thumb": {
       "slot": "switch-thumb",
@@ -2266,8 +2245,8 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   },
   "textarea": {
     "Root": {
-      "slot": "textarea-control",
-      "classes": "h-auto items-stretch text-base md:text-sm"
+      "slot": "textarea",
+      "classes": "min-h-20.5 max-sm:min-h-23.5 py-2 text-base md:text-sm"
     }
   },
   "toast": {
@@ -2279,7 +2258,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "toggle": {
     "Root": {
       "slot": "toggle",
-      "classes": "inline-flex items-center justify-center gap-2 rounded-md text-sm text-muted-foreground font-medium bg-transparent hover:bg-accent/70 hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 transition-[color,box-shadow] outline-none state-invalid state-focus-ring whitespace-nowrap"
+      "classes": "inline-flex items-center justify-center gap-2 rounded-md text-sm text-muted-foreground font-medium bg-transparent hover:bg-accent/70 hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 transition-[color,box-shadow] outline-none aria-invalid:state-invalid focus-visible:state-focus-ring whitespace-nowrap"
     }
   },
   "toolbar": {

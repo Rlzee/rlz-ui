@@ -3,7 +3,7 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { PopupArrow } from "@rlz/ui/components/base/popup-arrow";
 import { Shortcut } from "@rlz/ui/components/base/shortcut";
-import { Input, type InputProps } from "@rlz/ui/components/ui/input";
+import { inputVariants, type InputProps } from "@rlz/ui/components/ui/input";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { Check, X } from "lucide-react";
@@ -155,27 +155,23 @@ function MenuClear({ className, ...props }: MenuPrimitive.Clear.Props) {
 
 function MenuInput({
   variant = "primary",
-  unstyled = false,
   clearable = false,
   className,
   ...props
 }: MenuPrimitive.Input.Props & {
   variant?: InputProps["variant"];
-  unstyled?: InputProps["unstyled"];
   clearable?: boolean;
 }) {
   const input = (
     <MenuPrimitive.Input
       data-slot="menu-input"
-      render={
-        <Input
-          nativeInput
-          variant={variant}
-          unstyled={unstyled}
-          className="w-full has-disabled:opacity-50"
-        />
-      }
-      className={cn("h-9", !clearable && "mb-1", className)}
+      data-variant={variant}
+      className={cn(
+        inputVariants({ variant }),
+        "h-9",
+        !clearable && "mb-1",
+        className
+      )}
       {...props}
     />
   );
@@ -183,7 +179,10 @@ function MenuInput({
   if (!clearable) return input;
 
   return (
-    <div className="relative [&>input]:pr-10 w-auto mb-1">
+    <div
+      data-slot="input-wrapper"
+      className="relative [&>input]:pr-10 w-auto mb-1 has-disabled:state-disabled [&>input]:disabled:opacity-100"
+    >
       {input}
       <div className="absolute right-2.5 bottom-0 flex h-9 items-center gap-1">
         <MenuClear />

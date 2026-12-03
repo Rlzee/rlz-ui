@@ -50,7 +50,7 @@ export default function Example() {
         <InputGroup.Addon align="inline-start">
           <Search />
         </InputGroup.Addon>
-        <Command.Input unstyled placeholder="Type a command or search..." />
+        <Command.Input placeholder="Type a command or search..." />
       </InputGroup>
       <Command.Empty>No Results Found.</Command.Empty>
       <Command.List>

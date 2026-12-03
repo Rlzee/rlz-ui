@@ -22,13 +22,11 @@ function AutocompleteTrigger(props: AutocompletePrimitive.Trigger.Props) {
 
 function AutocompleteInput({
   variant,
-  unstyled = false,
   clearable = false,
   className,
   ...props
 }: AutocompletePrimitive.Input.Props & {
   variant?: InputProps["variant"];
-  unstyled?: InputProps["unstyled"];
   clearable?: boolean;
   ref?: React.Ref<HTMLInputElement>;
 }) {
@@ -36,14 +34,12 @@ function AutocompleteInput({
     <AutocompletePrimitive.Input
       data-slot="autocomplete-input"
       render={
-        <Input
-          nativeInput
-          variant={variant}
-          unstyled={unstyled}
-          className="w-full has-disabled:opacity-50"
-        />
+        <Input variant={variant} className="w-full has-disabled:opacity-50" />
       }
-      className={cn("h-9 data-popup-open:bg-secondary", className)}
+      className={cn(
+        "h-9 [:where(&:not([data-variant=ghost]))]:data-popup-open:bg-secondary",
+        className
+      )}
       {...props}
     />
   );

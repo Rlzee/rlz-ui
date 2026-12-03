@@ -57,11 +57,32 @@ function updateUtilities(
   presetUtilitiesCss(utilities);
   const sheet = postcss.parse(css);
   const remaining = new Map(Object.entries(utilities));
-  let targetLayer: postcss.AtRule | undefined;
+  const update = (node: postcss.AtRule, name: string) => {
+    const classes = presetUtilityClasses(utilities[name]!);
+    remaining.delete(name);
+    const applications = (node.nodes ?? []).filter(
+      (child) => child.type === "atrule" && child.name === "apply"
+    );
+    const application = applications.shift();
+    for (const duplicate of applications) duplicate.remove();
+    if (classes) {
+      if (application?.type === "atrule") application.params = classes;
+      else node.append(postcss.atRule({ name: "apply", params: classes }));
+    } else {
+      application?.remove();
+      if (!node.nodes?.length) node.remove();
+    }
+  };
+
+  sheet.walkAtRules("utility", (node) => {
+    if (node.parent !== sheet) return;
+    if (Object.prototype.hasOwnProperty.call(utilities, node.params)) {
+      update(node, node.params);
+    }
+  });
 
   sheet.walkAtRules("layer", (layer) => {
     if (layer.params !== "utilities") return;
-    targetLayer ??= layer;
 
     // Only direct, single-class rules belong to this contract. Nested states and
     // unrelated selectors must not be mistaken for a shared utility definition.
@@ -69,34 +90,15 @@ function updateUtilities(
       if (node.type !== "rule" || !node.selector.startsWith(".")) continue;
       const name = node.selector.slice(1);
       if (!Object.prototype.hasOwnProperty.call(utilities, name)) continue;
-      const classes = presetUtilityClasses(utilities[name]!);
-      remaining.delete(name);
-
-      const applications = node.nodes.filter(
-        (child) => child.type === "atrule" && child.name === "apply"
-      );
-      const application = applications.shift();
-      for (const duplicate of applications) duplicate.remove();
-      if (classes) {
-        if (application?.type === "atrule") application.params = classes;
-        else node.append(postcss.atRule({ name: "apply", params: classes }));
-      } else {
-        application?.remove();
-        if (!node.nodes.length) node.remove();
-      }
+      const utility = postcss.atRule({ name: "utility", params: name });
+      utility.append(node.nodes);
+      node.remove();
+      sheet.append(utility);
+      update(utility, name);
     }
   });
 
-  const additions = postcss.parse(
-    presetUtilitiesCss(Object.fromEntries(remaining))
-  ).first;
-  if (additions?.type === "atrule") {
-    if (targetLayer) {
-      targetLayer.append(additions.nodes ?? []);
-    } else {
-      sheet.append(additions);
-    }
-  }
+  sheet.append(postcss.parse(presetUtilitiesCss(Object.fromEntries(remaining))).nodes);
 
   return sheet.toString();
 }

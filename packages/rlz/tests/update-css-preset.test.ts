@@ -52,18 +52,17 @@ test("replaces shared utilities, adds custom ones and preserves unrelated CSS", 
   postcss.parse(installed).walkAtRules("apply", (rule) => {
     const parent = rule.parent;
     if (
-      parent?.type !== "rule" ||
-      parent.parent?.type !== "atrule" ||
-      parent.parent.params !== "utilities"
+      parent?.type !== "atrule" ||
+      parent.name !== "utility"
     )
       return;
-    (applied[parent.selector] ??= []).push(rule.params);
+    (applied[parent.params] ??= []).push(rule.params);
   });
-  assert.deepEqual(applied[".state-focus-ring"], [
+  assert.deepEqual(applied["state-focus-ring"], [
     "focus-visible:ring-4 focus-visible:ring-red-500",
     "focus-visible:ring-4 focus-visible:ring-red-500",
   ]);
-  assert.deepEqual(applied[".brand-surface"], ["bg-[#123456] text-white"]);
+  assert.deepEqual(applied["brand-surface"], ["bg-[#123456] text-white"]);
   await updateCssPreset(path, { base: { ...base, utilities } });
   assert.equal(await readFile(path, "utf8"), installed);
 });
@@ -105,6 +104,27 @@ test("uses the shared export serializer when the sheet has no utilities layer", 
     }),
     /Invalid preset utility name/
   );
+  assert.equal(await readFile(path, "utf8"), installed);
+});
+
+test("updates and clears native Tailwind utilities without adding duplicate definitions", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "rlz-native-utilities-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const path = join(directory, "globals.css");
+  await writeFile(path, `@utility state-focus-ring {
+  @apply ring-2;
+  --app-focus: 1;
+}
+@utility state-disabled { @apply opacity-50; }
+`);
+  const utilities = { "state-focus-ring": "ring-4 border-ring", "state-disabled": "" };
+  await updateCssPreset(path, { base: { ...base, utilities } });
+  const installed = await readFile(path, "utf8");
+  assert.equal(installed.match(/@utility state-focus-ring/g)?.length, 1);
+  assert.match(installed, /@apply ring-4 border-ring;/);
+  assert.match(installed, /--app-focus: 1/);
+  assert.doesNotMatch(installed, /state-disabled|ring-2/);
+  await updateCssPreset(path, { base: { ...base, utilities } });
   assert.equal(await readFile(path, "utf8"), installed);
 });
 

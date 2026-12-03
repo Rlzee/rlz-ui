@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 export const dynamic = "force-static";
@@ -20,5 +20,22 @@ export async function GET() {
       await readFile(path, "utf8"),
     ])
   );
-  return Response.json(Object.fromEntries(entries));
+  const componentDirectory = join(modules, "@rlz/ui/src/components/ui");
+  const components = await Promise.all(
+    (await readdir(componentDirectory))
+      .filter((name) => name.endsWith(".tsx"))
+      .map((name) => readFile(join(componentDirectory, name), "utf8"))
+  );
+  // @utility definitions emit only requested candidates, including state prefixes.
+  const sources = Object.fromEntries(entries);
+  const utilityNames = [
+    ...sources["@rlz/ui/globals.css"]!.matchAll(/@utility\s+([\w-]+)/g),
+  ].map((match) => match[1]!);
+  const candidates = components.join("\n").match(/[^\s"'`,]+/g) ?? [];
+  sources.__rlzUtilityCandidates = [
+    ...new Set(candidates.filter((token) =>
+      utilityNames.some((name) => token === name || token.endsWith(`:${name}`))
+    )),
+  ].join("\n");
+  return Response.json(sources);
 }

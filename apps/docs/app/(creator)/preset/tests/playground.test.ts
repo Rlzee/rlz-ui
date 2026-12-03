@@ -12,7 +12,7 @@ test("the canvas compiles draft Tailwind classes, Base utilities and animations 
   const preset = structuredClone(defaultPreset);
   preset.base.utilities = {
     ...preset.base.utilities,
-    "state-focus-ring": "focus-visible:ring-4",
+    "state-focus-ring": "ring-4",
   };
   preset.base.animations = {
     "creator-dialog-popup-enter": {
@@ -40,7 +40,7 @@ test("the canvas compiles draft Tailwind classes, Base utilities and animations 
   assert.match(css, /background-color: #132768/);
   assert.match(
     css,
-    /\.state-focus-ring\s*\{[\s\S]*?&:focus-visible\s*\{[\s\S]*?4px/
+    /\.focus-visible\\:state-focus-ring\s*\{[\s\S]*?&:focus-visible\s*\{[\s\S]*?4px/
   );
   assert.match(css, /@keyframes creator-dialog-popup-enter/);
   assert.match(css, /animation: var\(--animate-creator-dialog-popup-enter\)/);

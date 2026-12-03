@@ -8,7 +8,7 @@ export default function Example() {
       <InputGroup.Addon>
         <Search />
       </InputGroup.Addon>
-      <Input unstyled placeholder="Search" />
+      <Input placeholder="Search" />
     </InputGroup>
   );
 }

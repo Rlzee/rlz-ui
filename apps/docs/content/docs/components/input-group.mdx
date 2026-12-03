@@ -48,7 +48,7 @@ import { InputGroup } from "@/components/ui/input-group";
 
 ```tsx
 <InputGroup>
-  <Input type="email" placeholder="Email" unstyled />
+  <Input type="email" placeholder="Email" />
   <InputGroup.Addon>
     <MailIcon />
   </InputGroup.Addon>
@@ -63,8 +63,16 @@ This is a custom component, not a Base UI wrapper.
 
 | Prop           | Type                       | Default     |
 | -------------- | -------------------------- | ----------- |
-| `variant`      | `"primary" \| "secondary"` | `"primary"` |
+| `variant`      | `"primary" \| "secondary" \| "ghost"` | `"primary"` |
 | `focusVisible` | `boolean`                  | `true`      |
+
+InputGroup manages the border, background, padding, focus ring, and disabled appearance of its inputs and textareas, including controls nested inside wrappers. No `ghost`, `unstyled`, or special wrapper attribute is required.
+
+Use Combobox.Field for a ready-made field with its trigger and optional clear button, or compose Combobox.Input with your own addons. Both work inside InputGroup.
+
+Use `variant="ghost"` on InputGroup to remove the group's border, background, horizontal padding, shadow, and built-in focus ring. Disabled styling still applies. `focusVisible={false}` only disables the group's focus ring; it does not change its other styles.
+
+InputGroup does not add an ARIA role automatically. Add `role="group"` and an accessible name when the group needs a semantic label.
 
 ### Input Group Addon
 
