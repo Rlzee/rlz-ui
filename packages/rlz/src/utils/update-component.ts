@@ -13,6 +13,7 @@ type UpdateComponentParams = {
   config: rlzConfig;
   componentId: string;
   customization?: PresetComponentCustomization;
+  componentEdits?: Record<string, PresetComponentCustomization>;
 };
 
 export async function UpdateComponent({
@@ -20,6 +21,7 @@ export async function UpdateComponent({
   config,
   componentId,
   customization,
+  componentEdits,
 }: UpdateComponentParams): Promise<void> {
   if (config.framework === "vite") {
     removeUseClient(sourceFile);
@@ -29,13 +31,8 @@ export async function UpdateComponent({
     await updateIcons({ sourceFile, iconLib: config.icons });
   }
 
-  updateAliases({
-    sourceFile,
-    config,
-  });
-
   const { variants: skippedVariants, parts: skippedParts } =
-    transformPresetComponent(sourceFile, componentId, customization);
+    transformPresetComponent(sourceFile, componentId, customization, componentEdits);
   if (skippedVariants.length) {
     logger.warn(
       `Some preset variant changes were not applied to ${componentId}: ${skippedVariants.join(
@@ -62,6 +59,7 @@ export async function UpdateComponent({
     );
   }
 
+  updateAliases({ sourceFile, config });
   await sourceFile.save();
   // logger.info(`Updated component file: ${filePath}`);
 }

@@ -64,7 +64,7 @@ test("removing every Button axis inlines classes and preserves caller className"
     partClasses: { Root: "inline-flex rounded-full p-4" },
   }), { variants: [], parts: [] });
   assert.ok(!source.getFullText().includes("cva("));
-  assert.equal(source.getVariableDeclaration("buttonVariants"), undefined);
+  assert.ok(source.getVariableDeclarationOrThrow("buttonVariants").getInitializerOrThrow().getText().includes("=>"));
   assert.ok(source.getFullText().includes("rounded-full"));
   assert.ok(source.getFullText().includes("className"));
   assert.ok(!source.getFullText().includes('from "class-variance-authority"'));
@@ -85,6 +85,42 @@ test("removing every Input axis removes CVA without breaking its input behavior"
     variants: { variant: [] },
   }), { variants: [], parts: [] });
   assert.ok(!source.getFullText().includes("cva("));
+  assert.deepEqual(diagnostics(project), []);
+});
+
+test("removing Input's public axis keeps its dependency graph typed and its shared styles exported", async () => {
+  const project = new Project({
+    tsConfigFilePath: fileURLToPath(ui("tsconfig.json")),
+    skipAddingFilesFromTsConfig: true,
+    compilerOptions: { declaration: false, declarationMap: false },
+  });
+  const edits = { input: { variants: { variant: [] }, partClasses: { Root: "border bg-cyan-100 px-3" } } };
+  for (const id of ["input", "input-group", "textarea", "autocomplete", "combobox", "menu"]) {
+    const source = project.createSourceFile(fileURLToPath(ui(`src/components/ui/${id}.tsx`)),
+      await readFile(ui(`src/components/ui/${id}.tsx`), "utf8"), { overwrite: true });
+    const result = transformPresetComponent(source, id, edits[id as keyof typeof edits], edits);
+    assert.deepEqual(result, { variants: [], parts: [] }, id);
+    assert.ok(!source.getFullText().includes('InputProps["variant"]'), id);
+    assert.ok(!source.getFullText().includes("variant?: InputVariant"), id);
+    assert.ok(!source.getFullText().includes("data-variant={"), id);
+    if (id === "input") {
+      assert.ok(!source.getFullText().includes("cva("));
+      assert.ok(!source.getFullText().includes("variant?:"));
+      assert.ok(source.getVariableDeclaration("inputVariants"));
+    }
+  }
+  project.createSourceFile(fileURLToPath(ui("src/components/ui/no-input-axis-consumer.tsx")), `
+    import { Input } from "./input";
+    import { InputGroup } from "./input-group";
+    import { Textarea } from "./textarea";
+    import { Combobox } from "./combobox";
+    const normal = <Input />;
+    const group = <InputGroup><Input /></InputGroup>;
+    const textarea = <Textarea />;
+    const field = <Combobox.Field />;
+    // @ts-expect-error coss removes the public variant prop
+    const invalid = <Input variant="primary" />;
+  `);
   assert.deepEqual(diagnostics(project), []);
 });
 

@@ -1,5 +1,6 @@
 import { showcaseComponentStyles } from "../showcase-component-styles";
 import { cossButton } from "./coss-button";
+import { cossInput } from "./coss-input";
 
 /**
  * Adapted from coss ui's MIT-licensed registry (see NOTICE.md).
@@ -7,6 +8,7 @@ import { cossButton } from "./coss-button";
  */
 export const cossComponentStyles = {
   button: cossButton,
+  input: cossInput,
   backdrop: {
     props: {},
     variants: {

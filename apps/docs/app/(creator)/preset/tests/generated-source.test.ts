@@ -38,6 +38,19 @@ test("unapplied changes are reported alongside the actual output", async () => {
   assert.match(result.code, /variant: "primary"/);
 });
 
+test("generated code removes an Input axis from its public API and dependent fields", async () => {
+  const edits = { input: { variants: { variant: [] }, partClasses: { Root: "border px-3 bg-background" } } };
+  const input = await generateComponentSource("input", edits.input, edits);
+  assert.deepEqual(input.warnings, []);
+  assert.doesNotMatch(input.code, /cva\(|variant\?:|data-variant=/);
+  assert.match(input.code, /inputVariants/);
+  const response = await POST(request({ slug: "combobox", edits }));
+  assert.equal(response.status, 200);
+  const generated = await response.json();
+  assert.deepEqual(generated.warnings, []);
+  assert.doesNotMatch(generated.code, /InputProps\["variant"\]|<Input variant=/);
+});
+
 function request(body: unknown, origin = "http://localhost:3000") {
   return new Request("http://localhost:3000/preset/preview/source/code", {
     method: "POST",

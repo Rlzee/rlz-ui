@@ -11,6 +11,7 @@ import { Project } from "ts-morph";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import { themeCss } from "../lib/preset-css";
 import { sourcePreviewComponents } from "../lib/source-preview/catalog";
+import { cossInputBase, cossInputChrome } from "../../../../lib/presets/coss-input";
 
 test("homepage examples are complete, valid registry presets without mutating the default", () => {
   const original = JSON.stringify(defaultPreset);
@@ -71,6 +72,21 @@ test("every coss component override is accepted by the actual installation trans
       if (classes) assert.ok(source.getFullText().includes(JSON.stringify(classes)), `${id}: exported classes reach the installed source`);
     }
   }
+});
+
+test("coss Input targets the existing single field without wrapper-only styles or new API axes", () => {
+  const input = findShowcasePreset("coss")!.preset.components!.input!;
+  assert.equal(input.defaultVariants, undefined);
+  assert.deepEqual(Object.keys(input.partClasses!), ["Root"]);
+  assert.equal(input.partClasses!.Root, `${cossInputBase} ${cossInputChrome} bg-background dark:bg-input/32`);
+  assert.deepEqual(Object.keys(input.variants!), ["variant"]);
+  assert.deepEqual(input.variants!.variant, []);
+  assert.doesNotMatch(`${cossInputBase} ${cossInputChrome}`, /before:|has-focus|has-disabled|input-control/);
+  assert.match(cossInputBase, /h-9.*sm:h-8/);
+  assert.match(cossInputBase, /disabled:opacity-64/);
+  assert.match(cossInputChrome, /focus-visible:ring-\[3px\]/);
+  assert.match(cossInputChrome, /focus-visible:aria-invalid:border-destructive\/64/);
+  assert.match(cossInputChrome, /inset-shadow-/);
 });
 
 test("Creator handoff only resolves known examples", () => {

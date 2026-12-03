@@ -3,6 +3,7 @@ import type { VariantTarget } from "./add-variants";
 import { assignment, classJoin, cvaDefinition, isStaticClasses, staticName } from "./component-targets";
 import { manualVariantType } from "./variant-types";
 import { variantDefaultEdits } from "./variant-defaults";
+import { removeOwnerAxis } from "./dependency-axes";
 
 function properties(type: TypeNode | undefined, source: SourceFile, seen = new Set<string>()): Node[] {
   if (!type) return [];
@@ -32,6 +33,7 @@ export function removeVariantAxis(source: SourceFile, axis: string, targets: Var
     .filter((name): name is string => name !== undefined)));
   const calls = source.getDescendantsOfKind(SyntaxKind.CallExpression)
     .filter((call) => names.has(call.getExpression().getText()));
+  const owners = new Set<import("ts-morph").FunctionDeclaration>();
   // Never silently remove a fixed internal styling branch or a computed rule.
   for (const call of calls) {
     const input = call.getArguments()[0];
@@ -81,7 +83,10 @@ export function removeVariantAxis(source: SourceFile, axis: string, targets: Var
     const parameter = owner.getParameters()[0];
     const type = parameter?.getTypeNode();
     for (const field of properties(type, source)) {
-      if (Node.isPropertySignature(field) && staticName(field.getNameNode()) === axis) field.setType("undefined");
+      if (Node.isPropertySignature(field) && staticName(field.getNameNode()) === axis) {
+        if (Node.isFunctionDeclaration(owner)) owners.add(owner);
+        field.remove();
+      }
     }
     const binding = parameter?.getNameNode();
     if (Node.isObjectBindingPattern(binding)) {
@@ -135,6 +140,12 @@ export function removeVariantAxis(source: SourceFile, axis: string, targets: Var
     const input = call.getArguments()[0];
     if (Node.isObjectLiteralExpression(input)) input.getProperty(axis)?.remove();
   }
+  for (const owner of owners) {
+    const binding = owner.getParameters()[0]?.getNameNode();
+    if (Node.isObjectBindingPattern(binding) && binding.getElements().some((entry) => entry.getName() === axis)) {
+      removeOwnerAxis(source, owner, axis);
+    }
+  }
   return [];
 }
 
@@ -181,9 +192,10 @@ export function flattenEmptyCvas(source: SourceFile): string[] {
       warnings.push(`${name} (cannot inline dynamic compound classes)`);
       continue;
     }
+    const exported = references.some((ref) => Node.isExportSpecifier(ref.getParent()));
     for (const ref of references) {
       const parent = ref.getParent();
-      if (Node.isExportSpecifier(parent)) { parent.remove(); continue; }
+      if (Node.isExportSpecifier(parent)) continue;
       if (!Node.isCallExpression(parent)) continue;
       const input = parent.getArguments()[0];
       const caller = Node.isObjectLiteralExpression(input)
@@ -204,7 +216,17 @@ export function flattenEmptyCvas(source: SourceFile): string[] {
         wrapper.replaceWithText(replacement);
       else parent.replaceWithText(replacement);
     }
-    declaration.remove();
+    if (exported) {
+      if (!source.getImportDeclarations().some((entry) =>
+        entry.getNamedImports().some((item) => item.getName() === "cn"))) {
+        source.addImportDeclaration({ namedImports: ["cn"], moduleSpecifier: "cn" });
+      }
+      declaration.setInitializer(
+        `(_props?: { class?: string; className?: string }) => cn(${[
+          base.getText(), ...extra, "_props?.class", "_props?.className",
+        ].join(", ")})`
+      );
+    } else declaration.remove();
   }
   for (const entry of source.getImportDeclarations()) {
     if (entry.getModuleSpecifierValue() !== "class-variance-authority") continue;

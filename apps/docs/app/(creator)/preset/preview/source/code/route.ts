@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   const body = await readSourcePreviewRequest(request);
   if (body instanceof Response) return body;
   try {
-    return Response.json(await generateComponentSource(body.slug, body.edits[body.slug]));
+    return Response.json(await generateComponentSource(body.slug, body.edits[body.slug], body.edits));
   } catch (error) {
     console.error("Component source generation failed:", error);
     return new Response("Unable to generate component source.", { status: 400 });

@@ -125,7 +125,8 @@ export async function compileSourcePreview(
       const warnings = transformPresetComponent(
         source,
         componentId,
-        edits[componentId]
+        edits[componentId],
+        edits
       );
       bundle.warnings.push(
         ...warnings.variants.map((value) => `${componentId}: ${value}`)

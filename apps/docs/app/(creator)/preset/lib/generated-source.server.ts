@@ -17,7 +17,8 @@ export type GeneratedComponentSource = {
 /** The installer's preset transform, with no preview instrumentation or execution. */
 export async function generateComponentSource(
   slug: string,
-  edit?: PresetComponentCustomization
+  edit?: PresetComponentCustomization,
+  componentEdits?: Record<string, PresetComponentCustomization>
 ): Promise<GeneratedComponentSource> {
   if (!isSourcePreviewComponent(slug)) throw new Error("Unsupported component");
   const require = createRequire(path.join(process.cwd(), "package.json"));
@@ -30,7 +31,7 @@ export async function generateComponentSource(
   const source = new Project({ useInMemoryFileSystem: true }).createSourceFile(
     `/${slug}.tsx`, await readFile(filename, "utf8")
   );
-  const result = transformPresetComponent(source, slug, edit);
+  const result = transformPresetComponent(source, slug, edit, componentEdits);
   return {
     slug,
     path: relative.replaceAll("\\", "/"),

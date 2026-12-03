@@ -1,6 +1,7 @@
 import type { PresetComponentCustomization } from "@rlz/registry";
 import type { SourceFile } from "ts-morph";
 import { flattenEmptyCvas } from "./remove-axis";
+import { removeDependencyAxes } from "./dependency-axes";
 import {
   applyPresetPartClasses,
   applyPresetVariantClasses,
@@ -12,8 +13,10 @@ export { applyPresetPartClasses, applyPresetVariantClasses };
 export function transformPresetComponent(
   source: SourceFile,
   componentId: string,
-  customization?: PresetComponentCustomization
+  customization?: PresetComponentCustomization,
+  componentEdits: Record<string, PresetComponentCustomization | undefined> = {}
 ) {
+  removeDependencyAxes(source, componentEdits);
   const result = {
     variants: applyPresetVariantClasses(
       source,
