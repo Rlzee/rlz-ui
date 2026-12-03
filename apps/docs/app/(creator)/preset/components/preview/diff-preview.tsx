@@ -2,8 +2,9 @@
 
 import { Fragment, useMemo, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
-import { Check, ChevronDown, ChevronsUpDown, FileDiff } from "lucide-react";
+import { Check, ChevronsUpDown, FileDiff } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
+import { CollapsibleSection } from "../shared/collapsible-section";
 import { creatorDraftContentAtom } from "../../state/creator-draft";
 import {
   creatorDiffBaselineAtom,
@@ -140,22 +141,23 @@ function Section({
   const [expanded, setExpanded] = useState<Set<number>>(new Set());
   const blocks = useMemo(() => diffBlocks(section.rows), [section.rows]);
   return (
-    <details
-      open
-      className="group overflow-hidden rounded-lg border border-border/70 bg-background"
+    <CollapsibleSection
+      header={
+        <>
+          <FileDiff className="size-4 shrink-0 text-muted-foreground" />
+          <span className="min-w-0 flex-1 truncate font-medium">
+            {section.title}
+          </span>
+          <span className="text-xs text-muted-foreground">JSON</span>
+          <span className="font-mono text-xs text-success">
+            +{section.added}
+          </span>
+          <span className="font-mono text-xs text-red-700 dark:text-red-400">
+            −{section.removed}
+          </span>
+        </>
+      }
     >
-      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm hover:bg-accent/70 [&::-webkit-details-marker]:hidden">
-        <ChevronDown className="size-4 shrink-0 -rotate-90 transition-transform group-open:rotate-0" />
-        <FileDiff className="size-4 shrink-0 text-muted-foreground" />
-        <span className="min-w-0 flex-1 truncate font-medium">
-          {section.title}
-        </span>
-        <span className="text-xs text-muted-foreground">JSON</span>
-        <span className="font-mono text-xs text-success">+{section.added}</span>
-        <span className="font-mono text-xs text-red-700 dark:text-red-400">
-          −{section.removed}
-        </span>
-      </summary>
       <div className="border-t border-border/60">
         <table className="w-full min-w-180 table-fixed border-collapse font-mono text-xs leading-5">
           <caption className="sr-only">
@@ -213,7 +215,7 @@ function Section({
           </tbody>
         </table>
       </div>
-    </details>
+    </CollapsibleSection>
   );
 }
 
