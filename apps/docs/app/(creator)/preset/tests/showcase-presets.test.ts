@@ -12,6 +12,16 @@ import { transformPresetComponent } from "@rlz/preset-transform";
 import { themeCss } from "../lib/preset-css";
 import { sourcePreviewComponents } from "../lib/source-preview/catalog";
 import { cossInputBase, cossInputChrome } from "../../../../lib/presets/coss-input";
+import { cossBadgeBase, cossBadgeSizes, cossBadgeVariants } from "../../../../lib/presets/coss-badge";
+
+test("coss Badge uses the requested classes, sizes, variants and defaults", () => {
+  const badge = findShowcasePreset("coss")!.preset.components!.badge!;
+  assert.deepEqual(badge.partClasses, { Root: cossBadgeBase });
+  assert.deepEqual(badge.defaultVariants, { size: "default", variant: "default" });
+  for (const [axis, values] of Object.entries({ size: cossBadgeSizes, variant: cossBadgeVariants })) {
+    assert.deepEqual(badge.variants![axis], Object.entries(values).map(([value, classes]) => ({ value, classes })));
+  }
+});
 
 test("homepage examples are complete, valid registry presets without mutating the default", () => {
   const original = JSON.stringify(defaultPreset);

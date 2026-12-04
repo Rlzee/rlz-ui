@@ -1,6 +1,7 @@
 import { showcaseComponentStyles } from "../showcase-component-styles";
 import { cossButton } from "./coss-button";
 import { cossInput } from "./coss-input";
+import { cossBadge } from "./coss-badge";
 
 /**
  * Adapted from coss ui's MIT-licensed registry (see NOTICE.md).
@@ -9,6 +10,7 @@ import { cossInput } from "./coss-input";
 export const cossComponentStyles = {
   button: cossButton,
   input: cossInput,
+  badge: cossBadge,
   backdrop: {
     props: {},
     variants: {
@@ -92,6 +94,28 @@ export const cossComponentStyles = {
         "grid items-center gap-2 in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] cursor-default text-sm text-foreground outline-none rounded-sm py-1 px-2 data-highlighted:bg-accent/70 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
       SubmenuTrigger:
         "relative flex cursor-default justify-between items-center rounded-sm px-2 py-1 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-highlighted:relative data-highlighted:z-0 data-highlighted:text-accent-foreground data-highlighted:[&_svg:not([class*='text-'])]:text-accent-foreground data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70 data-highlighted:before:-z-10 data-popup-open:relative data-popup-open:z-0 data-popup-open:before:absolute data-popup-open:before:inset-0 data-popup-open:before:rounded-sm data-popup-open:before:bg-accent data-popup-open:before:-z-10 data-highlighted:data-popup-open:before:bg-accent",
+    },
+  },
+  card: {
+    props: {},
+    variants: {},
+    partClasses: {
+      Root: "bg-card flex flex-col gap-6 rounded-2xl border py-4 overflow-hidden",
+      Header: "px-6 flex flex-col gap-1.5",
+      Title:
+        "text-lg text-card-foreground leading-none font-semibold font-heading",
+      Body: "p-6 flex-1",
+      Footer: "flex items-center p-6",
+    },
+  },
+  checkbox: {
+    props: {},
+    variants: {},
+    partClasses: {
+      Root: "relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-[.25rem] border border-input bg-background not-dark:bg-clip-padding shadow-xs/5 outline-none ring-ring transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[3px] not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)] focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-background aria-invalid:border-destructive/36 focus-visible:aria-invalid:border-destructive/64 focus-visible:aria-invalid:ring-destructive/48 data-disabled:cursor-not-allowed data-disabled:opacity-64 sm:size-4 dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24 dark:not-data-disabled:not-data-checked:not-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)] [[data-disabled],[data-checked],[aria-invalid]]:shadow-none",
+      Indicator:
+        "absolute -inset-px flex items-center justify-center rounded-[.25rem] text-primary-foreground data-unchecked:hidden data-checked:bg-primary data-indeterminate:text-foreground",
+      Icon: "size-3.5 sm:size-3",
     },
   },
 };
