@@ -45,6 +45,14 @@ test("coss Input preserves its responsive appearance and group composition witho
       await page.setViewportSize({ width, height: 800 });
       for (const dark of [false, true]) {
         await page.evaluate((value) => document.documentElement.classList.toggle("dark", value), dark);
+        for (const field of await page.locator('[data-slot="input-group"] :is(input,textarea)').all()) {
+          assert.equal(await field.evaluate((element) => getComputedStyle(element).backgroundColor),
+            "rgba(0, 0, 0, 0)", `transparent grouped control (dark=${dark})`);
+          const insetShadow = await field.evaluate((element) =>
+            getComputedStyle(element).getPropertyValue("--tw-inset-shadow").trim()
+          );
+          assert.equal(insetShadow, "0 0 #0000", `no inner control bevel (dark=${dark})`);
+        }
         for (const slug of ["input", "input-group"]) {
           const field = page.locator(`[data-fixture="${slug}"] input[data-slot="input"]`).first();
           await field.focus();
@@ -56,6 +64,7 @@ test("coss Input preserves its responsive appearance and group composition witho
               height: target.getBoundingClientRect().height,
               border: getComputedStyle(element).borderTopWidth,
               shadow: getComputedStyle(element).boxShadow,
+              background: getComputedStyle(element).backgroundColor,
               padding: getComputedStyle(element).paddingLeft,
             };
           });
@@ -64,7 +73,8 @@ test("coss Input preserves its responsive appearance and group composition witho
             assert.equal(focused.border, "1px");
             assert.equal(focused.padding, "11px");
             assert.match(focused.shadow, /0px 0px 0px 3px/);
-          } else {
+           } else {
+            assert.equal(focused.background, "rgba(0, 0, 0, 0)", `InputGroup transparent inner background (dark=${dark})`);
             assert.equal(focused.border, "0px");
             assert.doesNotMatch(focused.shadow, /0px 0px 0px [1-9]\d*px/, "InputGroup suppresses the inner ring");
           }

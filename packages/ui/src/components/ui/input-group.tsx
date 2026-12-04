@@ -71,10 +71,12 @@ function InputGroupRoot({
         // Own the appearance of controls, including those rendered through wrappers.
         "[&_input]:h-full",
         "[&_:is(input,textarea)]:border-0",
-        "[&_:is(input,textarea)]:bg-transparent",
+        // The group owns the surface, even when a preset adds dark/state backgrounds.
+        "[&_:is(input,textarea)]:bg-transparent!",
         "[&_:is(input,textarea)]:data-popup-open:bg-transparent",
         "[&_:is(input,textarea)]:rounded-none",
         "[&_:is(input,textarea)]:shadow-none",
+        "[&_:is(input,textarea)]:inset-shadow-none!",
         "[&_:is(input,textarea)]:px-0",
         "[&_:is(input,textarea)]:focus-visible:ring-0",
         "[&_:is(input,textarea)]:disabled:opacity-100",
