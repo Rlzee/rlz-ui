@@ -129,12 +129,16 @@ export const cossComponentStyles = {
       variant: [
         {
           value: "bare",
+          partClasses: {
+            Footer:
+              "in-[[data-slot=dialog-popup]:has([data-slot=dialog-body])]:pt-3 pt-4 pb-6",
+          },
         },
         {
           value: "default",
           partClasses: {
             Popup: "bg-background",
-            Footer: "pt-4 border-t border-border/50 bg-popover rounded-b-lg",
+            Footer: "border-t bg-muted/72 py-4",
             Header: "",
           },
         },
