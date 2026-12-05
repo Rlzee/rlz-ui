@@ -1,4 +1,5 @@
 "use client";
+import { DependencyNavigationContext } from "../shared/component-dependencies";
 
 import { useSetAtom } from "jotai";
 import type { ComponentType } from "react";
@@ -72,7 +73,10 @@ export function PropertiesPanel({ sections }: { sections: DocsNavSection[] }) {
   };
 
   return (
-    <aside data-creator-tour="properties" className="relative flex h-full min-h-0 min-w-0 w-(--creator-properties-width) shrink-0 flex-col rounded-l-md border-r border-transparent bg-background md:rounded-none">
+    <aside
+      data-creator-tour="properties"
+      className="relative flex h-full min-h-0 min-w-0 w-(--creator-properties-width) shrink-0 flex-col rounded-l-md border-r border-transparent bg-background md:rounded-none"
+    >
       <BorderFlash
         border="right"
         animation="top"
@@ -127,7 +131,11 @@ export function PropertiesPanel({ sections }: { sections: DocsNavSection[] }) {
         className="min-h-0 flex-1 **:data-[slot=scroll-area-scrollbar]:hidden"
       >
         {Editor ? (
-          <Editor />
+          <DependencyNavigationContext.Provider
+            value={sections.flatMap((section) => section.items)}
+          >
+            <Editor />
+          </DependencyNavigationContext.Provider>
         ) : menu ? (
           <div className="flex flex-col items-start gap-3 px-4 py-6">
             <p className="text-sm text-muted-foreground">

@@ -16,6 +16,7 @@ export type ClassesFieldTarget = {
   builtIn: string;
   override?: string;
   member?: GroupMember;
+  component?: string;
 };
 
 let nextRequestId = 0;
@@ -76,6 +77,7 @@ export function ClassesField({
               initial: effective,
               status,
               member: target.member,
+              component: target.component ?? target.member?.component,
               onApply: onClasses,
             });
           }}

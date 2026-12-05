@@ -8,6 +8,7 @@ import { Code } from "lucide-react";
 
 import { ClassesField } from "../../shared/classes-field";
 import { StyleGroupBadge } from "../../shared/style-group-notice";
+import { PartDependencyBadge } from "../../shared/component-dependencies";
 import type { GroupMember } from "../../../lib/style-groups";
 
 /**
@@ -54,6 +55,7 @@ export function PartRow({
           {label}
         </span>
         <StyleGroupBadge member={member} classes={override ?? part.classes} />
+        <PartDependencyBadge member={member} />
         <span className="shrink-0 text-[11px] text-muted-foreground">
           {edited ? "Custom" : part.classes ? "Built-in" : "Empty"}
         </span>

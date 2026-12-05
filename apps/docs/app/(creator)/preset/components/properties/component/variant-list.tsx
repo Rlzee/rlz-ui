@@ -53,16 +53,29 @@ export function VariantList({
   const [openValue, setOpenValue] = React.useState<string | null>(null);
 
   // Preserve legacy/imported selections without inventing one on every edit.
-  function writeList(next: VariantOption[], nextActive: string, renamed?: { from: string; to: string }) {
+  function writeList(
+    next: VariantOption[],
+    nextActive: string,
+    renamed?: { from: string; to: string }
+  ) {
     const legacy = edit?.props?.[axis.name];
     const nextLegacy = renamed && legacy === renamed.from ? renamed.to : legacy;
     onUpdate({
       variants: { [axis.name]: next },
-      ...(edit?.defaultVariants?.[axis.name] !== undefined || nextActive !== active
+      ...(edit?.defaultVariants?.[axis.name] !== undefined ||
+      nextActive !== active
         ? { defaultVariants: { [axis.name]: nextActive } }
         : {}),
-      ...(legacy != null && (nextLegacy !== legacy || !next.some(({ value }) => value === legacy))
-        ? { props: { [axis.name]: nextLegacy && next.some(({ value }) => value === nextLegacy) ? nextLegacy : nextActive || null } }
+      ...(legacy != null &&
+      (nextLegacy !== legacy || !next.some(({ value }) => value === legacy))
+        ? {
+            props: {
+              [axis.name]:
+                nextLegacy && next.some(({ value }) => value === nextLegacy)
+                  ? nextLegacy
+                  : nextActive || null,
+            },
+          }
         : {}),
     });
   }
@@ -139,7 +152,9 @@ export function VariantList({
   return (
     <div className="flex flex-col gap-1 py-2 px-2">
       {options.length > 0 && (
-        <p className="mb-1 text-[11px] text-muted-foreground">Checkbox: component default</p>
+        <p className="mb-1 text-[11px] text-muted-foreground">
+          Checkbox: component default
+        </p>
       )}
       <div
         role="group"
@@ -148,11 +163,14 @@ export function VariantList({
       >
         {options.map((option) => (
           <VariantRow
+            component={slug}
             key={option.value}
             option={option}
             isDefault={option.value === active}
             defaultLabel={`Default ${titleCase(axis.name)}: ${option.value}`}
-            onSetDefault={() => onUpdate({ defaultVariants: { [axis.name]: option.value } })}
+            onSetDefault={() =>
+              onUpdate({ defaultVariants: { [axis.name]: option.value } })
+            }
             removable
             open={openValue === option.value}
             sections={variantClassSections(slug, axis, option)}

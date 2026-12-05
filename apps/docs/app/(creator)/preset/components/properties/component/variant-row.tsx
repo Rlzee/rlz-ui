@@ -21,6 +21,7 @@ import { ClassesField } from "../../shared/classes-field";
  * half-typed value never lands in the preset.
  */
 export function VariantRow({
+  component,
   option,
   isDefault,
   defaultLabel,
@@ -33,6 +34,7 @@ export function VariantRow({
   onRemove,
   onClasses,
 }: {
+  component?: string;
   option: VariantOption;
   isDefault: boolean;
   defaultLabel: string;
@@ -71,14 +73,14 @@ export function VariantRow({
         open ? "bg-accent/70" : "hover:bg-accent/40"
       )}
     >
-      <div
-        className="flex items-center gap-0.5 pr-1.5 pl-3 py-1"
-      >
+      <div className="flex items-center gap-0.5 pr-1.5 pl-3 py-1">
         <Checkbox
           checked={isDefault}
           aria-label={defaultLabel}
           title="Use this value when the component's prop is omitted"
-          onCheckedChange={(checked) => { if (checked) onSetDefault(); }}
+          onCheckedChange={(checked) => {
+            if (checked) onSetDefault();
+          }}
           className="mr-2"
         />
         <Input
@@ -138,6 +140,7 @@ export function VariantRow({
         <div className="flex flex-col gap-2.5 px-1.5 pb-2">
           {sections.map((section) => (
             <VariantClassField
+              component={component}
               key={section.part ?? "self"}
               value={value}
               section={section}
@@ -156,10 +159,12 @@ export function VariantRow({
  * that value; writing the built-in classes back removes it.
  */
 function VariantClassField({
+  component,
   value,
   section,
   onClasses,
 }: {
+  component?: string;
   value: string;
   section: VariantClassSection;
   onClasses: (
@@ -171,6 +176,7 @@ function VariantClassField({
   return (
     <ClassesField
       target={{
+        component,
         subject: value,
         part: section.part,
         builtIn: section.builtIn,

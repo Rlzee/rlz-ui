@@ -8,6 +8,7 @@ export type ClassEditorRequest = {
   initial: string;
   status: string;
   member?: GroupMember;
+  component?: string;
   onApply: (classes: string) => void;
 };
 

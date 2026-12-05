@@ -17,6 +17,10 @@ import { TailwindCodeEditor } from "./tailwind-code-editor";
 import { TailwindClassExplorer } from "./tailwind-class-explorer";
 import { GroupedClassEditor } from "./grouped-class-editor";
 import {
+  DependencyImpactNotice,
+  PartDependencyNotice,
+} from "../../shared/component-dependencies";
+import {
   StyleGroupNotice,
   usePartGroupStatuses,
 } from "../../shared/style-group-notice";
@@ -105,6 +109,10 @@ function ClassEditorSession({
               </p>
             </div>
             <StyleGroupNotice member={request.member} classes={draft} editing />
+            <DependencyImpactNotice
+              component={request.component ?? request.member?.component}
+            />
+            <PartDependencyNotice member={request.member} />
             <Tabs
               value={mode}
               onValueChange={(value) => {

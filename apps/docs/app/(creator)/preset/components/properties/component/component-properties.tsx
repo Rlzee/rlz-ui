@@ -25,6 +25,10 @@ import { AppearancePart } from "./appearance-part";
 import { PartRow } from "./part-row";
 import { BoolRow } from "./bool-row";
 import { StyleGroupNotice } from "../../shared/style-group-notice";
+import {
+  ComponentDependencies,
+  PartDependencyBadge,
+} from "../../shared/component-dependencies";
 
 export function ComponentProperties() {
   const [selected] = useSelectedComponent();
@@ -54,6 +58,9 @@ export function ComponentProperties() {
 
   return (
     <section id="editor-component" className="flex flex-col gap-2 px-2 py-3">
+      <CollapsibleProperties name="Dependencies" defaultOpen>
+        <ComponentDependencies component={slug} />
+      </CollapsibleProperties>
       {currentVariantAxes(capabilities, edit).map((axis) => (
         <CollapsibleProperties
           key={axis.name}
@@ -118,6 +125,9 @@ export function ComponentProperties() {
                   <StyleGroupNotice
                     member={{ component: slug, part: part.name }}
                     classes={effective}
+                  />
+                  <PartDependencyBadge
+                    member={{ component: slug, part: part.name }}
                   />
                   <AppearancePart
                     member={{ component: slug, part: part.name }}

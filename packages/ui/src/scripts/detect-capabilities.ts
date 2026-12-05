@@ -10,6 +10,8 @@ import {
   analyzeComponentSource,
   type DetectedComponent,
 } from "./capability-analyzer";
+import { analyzeComponentDependencies } from "./dependency-analyzer";
+import type { ComponentDependency } from "../registry/component-dependencies";
 
 /**
  * Refreshes `src/registry/capabilities.detected.ts`: every registered component
@@ -22,25 +24,40 @@ const OUTPUT_RELATIVE = path.join("registry", "capabilities.detected.ts");
 
 // The registry files are read as text on purpose: importing them here would mean
 // importing the very file this script writes.
-const REGISTRY_SOURCES = ["registry/components.ts", "registry/base_components.ts"];
+const REGISTRY_SOURCES = [
+  "registry/components.ts",
+  "registry/base_components.ts",
+];
 
 export async function detectCapabilities(srcDir: string) {
   const items = await registryItemPaths(srcDir);
   const detected: Record<string, DetectedComponent> = {};
+  const dependencies: Record<string, ComponentDependency[]> = {};
 
-  for (const [id, itemPath] of Object.entries(items).sort(([a], [b]) => a.localeCompare(b))) {
+  for (const [id, itemPath] of Object.entries(items).sort(([a], [b]) =>
+    a.localeCompare(b)
+  )) {
     try {
       const file = await componentSource(srcDir, itemPath);
       const text = await fs.readFile(file, "utf8");
       detected[id] = analyzeComponentSource({ fileName: file, text, slug: id });
+      const links = analyzeComponentDependencies({
+        fileName: file,
+        sourcePath: itemPath,
+        text,
+        registryPaths: items,
+      });
+      if (links.length) dependencies[id] = links;
     } catch (error) {
       // A component that cannot be read simply gets no properties panel: it must
       // not take the whole detection down.
-      console.warn(`[capabilities] ${id}: detection skipped (${String(error)})`);
+      console.warn(
+        `[capabilities] ${id}: detection skipped (${String(error)})`
+      );
     }
   }
 
-  return writeDetectedFile(srcDir, detected);
+  return writeDetectedFile(srcDir, detected, dependencies);
 }
 
 // A registry path is the file it installs, so it normally carries its extension;
@@ -88,7 +105,8 @@ async function registryItemPaths(srcDir: string) {
             if (!id) continue;
 
             const pathEntry = property.initializer.properties.find(
-              (entry) => ts.isPropertyAssignment(entry) && keyOf(entry.name) === "path"
+              (entry) =>
+                ts.isPropertyAssignment(entry) && keyOf(entry.name) === "path"
             );
 
             if (
@@ -113,7 +131,11 @@ async function registryItemPaths(srcDir: string) {
 
 // An object key as written: `accordion`, `"alert-dialog"`, or `4`.
 function keyOf(name: ts.PropertyName): string | undefined {
-  if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNumericLiteral(name)) {
+  if (
+    ts.isIdentifier(name) ||
+    ts.isStringLiteral(name) ||
+    ts.isNumericLiteral(name)
+  ) {
     return name.text;
   }
 
@@ -135,12 +157,16 @@ function toManifest(detected: Record<string, DetectedComponent>) {
     const entry = JSON.parse(JSON.stringify(component.capabilities));
 
     if (Object.keys(entry).length > 0) capabilities[id] = entry;
-    if (Object.keys(component.classes).length > 0) classes[id] = component.classes;
+    if (Object.keys(component.classes).length > 0)
+      classes[id] = component.classes;
 
     // A part the source never marked with a `data-slot` cannot be pointed at, so
     // only the ones carrying a slot are worth listing.
     const own = Object.fromEntries(
-      component.parts.map((part) => [part.name, { slot: part.slot, classes: part.classes }])
+      component.parts.map((part) => [
+        part.name,
+        { slot: part.slot, classes: part.classes },
+      ])
     );
 
     if (Object.keys(own).length > 0) parts[id] = own;
@@ -165,7 +191,8 @@ function fileHeader() {
 
 async function writeDetectedFile(
   srcDir: string,
-  detected: Record<string, DetectedComponent>
+  detected: Record<string, DetectedComponent>,
+  dependencies: Record<string, ComponentDependency[]>
 ) {
   const { capabilities, classes, parts } = toManifest(detected);
 
@@ -176,6 +203,7 @@ import type {
   ComponentPart,
   ComponentVariantClasses,
 } from "@rlz/registry";
+import type { ComponentDependency } from "./component-dependencies";
 
 export const detectedCapabilities: Record<string, ComponentCapabilities> = ${JSON.stringify(
     capabilities,
@@ -191,6 +219,12 @@ export const detectedVariantClasses: Record<string, ComponentVariantClasses> = $
 
 export const detectedParts: Record<string, Record<string, ComponentPart>> = ${JSON.stringify(
     parts,
+    null,
+    2
+  )};
+
+export const detectedDependencies: Record<string, ComponentDependency[]> = ${JSON.stringify(
+    dependencies,
     null,
     2
   )};

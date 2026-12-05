@@ -15,6 +15,7 @@ import type {
   ComponentPart,
   ComponentVariantClasses,
 } from "@rlz/registry";
+import type { ComponentDependency } from "./component-dependencies";
 
 export const detectedCapabilities: Record<string, ComponentCapabilities> = {
   "accordion": {
@@ -2332,4 +2333,824 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
       "classes": "ring-offset-background absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none data-open:bg-accent data-open:text-muted-foreground focus:ring-ring focus:ring-2 focus:ring-offset-2 focus:outline-hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
     }
   }
+};
+
+export const detectedDependencies: Record<string, ComponentDependency[]> = {
+  "alert-dialog": [
+    {
+      "component": "backdrop",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Backdrop",
+          "props": [
+            "blur"
+          ]
+        }
+      ]
+    }
+  ],
+  "autocomplete": [
+    {
+      "component": "input",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "InputProps",
+          "part": "Input",
+          "slot": "autocomplete-input",
+          "props": [
+            "variant"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "Input",
+          "part": "Input",
+          "slot": "autocomplete-input",
+          "props": [
+            "variant"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "popup-arrow",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "PopupArrow",
+          "part": "Arrow",
+          "slot": "autocomplete-arrow",
+          "props": [
+            "border"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "scroll-area",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "ScrollArea",
+          "part": "List",
+          "slot": "autocomplete-list",
+          "props": [
+            "scrollFade",
+            "scrollbarGutter"
+          ]
+        }
+      ]
+    }
+  ],
+  "combobox": [
+    {
+      "component": "input",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "InputProps",
+          "part": "Input",
+          "slot": "combobox-input",
+          "props": [
+            "variant"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "Input",
+          "part": "Input",
+          "slot": "combobox-input",
+          "props": [
+            "variant"
+          ]
+        },
+        {
+          "kind": "types",
+          "symbol": "InputProps",
+          "part": "ChipsInput",
+          "slot": "combobox-chips-input",
+          "props": [
+            "variant"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "popup-arrow",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "PopupArrow",
+          "part": "Arrow",
+          "slot": "combobox-arrow",
+          "props": [
+            "border"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "scroll-area",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "ScrollArea",
+          "part": "List",
+          "slot": "combobox-list",
+          "props": [
+            "scrollFade",
+            "scrollbarGutter"
+          ]
+        }
+      ]
+    }
+  ],
+  "command": [
+    {
+      "component": "autocomplete",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "Autocomplete",
+          "part": "Root"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete",
+          "part": "Root",
+          "props": [
+            "autoHighlight",
+            "inline",
+            "keepHighlight",
+            "open"
+          ]
+        },
+        {
+          "kind": "types",
+          "symbol": "Autocomplete.Input",
+          "part": "Input",
+          "slot": "command-input"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete.Input",
+          "part": "Input",
+          "slot": "command-input",
+          "props": [
+            "variant"
+          ]
+        },
+        {
+          "kind": "types",
+          "symbol": "Autocomplete.Empty",
+          "part": "Empty",
+          "slot": "command-empty"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete.Empty",
+          "part": "Empty",
+          "slot": "command-empty"
+        },
+        {
+          "kind": "types",
+          "symbol": "Autocomplete.List",
+          "part": "List",
+          "slot": "command-list"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete.List",
+          "part": "List",
+          "slot": "command-list"
+        },
+        {
+          "kind": "types",
+          "symbol": "Autocomplete.Group",
+          "part": "Group",
+          "slot": "command-group"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete.Group",
+          "part": "Group",
+          "slot": "command-group"
+        },
+        {
+          "kind": "types",
+          "symbol": "Autocomplete.GroupLabel",
+          "part": "GroupLabel",
+          "slot": "command-group-label"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete.GroupLabel",
+          "part": "GroupLabel",
+          "slot": "command-group-label"
+        },
+        {
+          "kind": "types",
+          "symbol": "Autocomplete.Collection",
+          "part": "Collection",
+          "slot": "command-collection"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete.Collection",
+          "part": "Collection",
+          "slot": "command-collection"
+        },
+        {
+          "kind": "types",
+          "symbol": "Autocomplete.Item",
+          "part": "Item",
+          "slot": "command-item"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete.Item",
+          "part": "Item",
+          "slot": "command-item"
+        },
+        {
+          "kind": "types",
+          "symbol": "Autocomplete.Separator",
+          "part": "Separator",
+          "slot": "command-separator"
+        },
+        {
+          "kind": "render",
+          "symbol": "Autocomplete.Separator",
+          "part": "Separator",
+          "slot": "command-separator"
+        }
+      ]
+    },
+    {
+      "component": "backdrop",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Backdrop",
+          "part": "Backdrop",
+          "slot": "command-dialog-backdrop",
+          "props": [
+            "blur"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "shortcut",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "Shortcut",
+          "part": "Shortcut",
+          "slot": "command-shortcut"
+        },
+        {
+          "kind": "render",
+          "symbol": "Shortcut",
+          "part": "Shortcut",
+          "slot": "command-shortcut"
+        }
+      ]
+    }
+  ],
+  "dialog": [
+    {
+      "component": "backdrop",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Backdrop",
+          "part": "Backdrop",
+          "slot": "dialog-backdrop",
+          "props": [
+            "blur"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "scroll-area",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "ScrollArea",
+          "part": "Body",
+          "slot": "dialog-body"
+        },
+        {
+          "kind": "render",
+          "symbol": "ScrollArea",
+          "part": "Body",
+          "slot": "dialog-body",
+          "props": [
+            "scrollFade"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "x-close",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "XClose"
+        }
+      ]
+    }
+  ],
+  "drawer": [
+    {
+      "component": "backdrop",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Backdrop",
+          "part": "Backdrop",
+          "slot": "drawer-backdrop",
+          "props": [
+            "blur"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "scroll-area",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "ScrollArea",
+          "part": "Body",
+          "slot": "drawer-body"
+        },
+        {
+          "kind": "render",
+          "symbol": "ScrollArea",
+          "part": "Body",
+          "slot": "drawer-body",
+          "props": [
+            "scrollFade"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "x-close",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "XClose"
+        }
+      ]
+    }
+  ],
+  "input-group": [
+    {
+      "component": "input",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "InputVariant"
+        },
+        {
+          "kind": "variants",
+          "symbol": "inputVariants",
+          "part": "Root",
+          "slot": "input-group",
+          "props": [
+            "variant"
+          ]
+        }
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "component": "input",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "InputProps",
+          "part": "Input",
+          "slot": "menu-input",
+          "props": [
+            "variant"
+          ]
+        },
+        {
+          "kind": "variants",
+          "symbol": "inputVariants",
+          "part": "Input",
+          "slot": "menu-input",
+          "props": [
+            "variant"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "popup-arrow",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "PopupArrow",
+          "part": "Arrow",
+          "slot": "menu-arrow",
+          "props": [
+            "border"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "shortcut",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "Shortcut",
+          "part": "Shortcut",
+          "slot": "menu-shortcut"
+        },
+        {
+          "kind": "render",
+          "symbol": "Shortcut",
+          "part": "Shortcut",
+          "slot": "menu-shortcut"
+        }
+      ]
+    }
+  ],
+  "number-field": [
+    {
+      "component": "group",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Group",
+          "part": "Group"
+        }
+      ]
+    },
+    {
+      "component": "label",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Label",
+          "part": "ScrubArea",
+          "slot": "number-field-scrub-area",
+          "props": [
+            "htmlFor"
+          ]
+        }
+      ]
+    }
+  ],
+  "otp-field": [
+    {
+      "component": "separator",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "Separator",
+          "part": "Separator",
+          "slot": "otp-field-separator"
+        },
+        {
+          "kind": "render",
+          "symbol": "Separator",
+          "part": "Separator",
+          "slot": "otp-field-separator",
+          "props": [
+            "orientation"
+          ]
+        }
+      ]
+    }
+  ],
+  "popover": [
+    {
+      "component": "popup-arrow",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "PopupArrow",
+          "part": "Arrow",
+          "slot": "popover-arrow",
+          "props": [
+            "border"
+          ]
+        }
+      ]
+    }
+  ],
+  "preview-card": [
+    {
+      "component": "popup-arrow",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "PopupArrow",
+          "part": "Arrow",
+          "slot": "preview-card-arrow",
+          "props": [
+            "border"
+          ]
+        }
+      ]
+    }
+  ],
+  "select": [
+    {
+      "component": "button",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "ButtonProps",
+          "props": [
+            "size"
+          ]
+        },
+        {
+          "kind": "variants",
+          "symbol": "buttonVariants",
+          "part": "Trigger",
+          "slot": "select-trigger",
+          "props": [
+            "size"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "scroll-area",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "ScrollArea",
+          "part": "List",
+          "slot": "select-list",
+          "props": [
+            "scrollFade",
+            "scrollbarGutter"
+          ]
+        }
+      ]
+    }
+  ],
+  "sidebar": [
+    {
+      "component": "button",
+      "uses": [
+        {
+          "kind": "classes",
+          "symbol": "buttonDefaultClass"
+        },
+        {
+          "kind": "types",
+          "symbol": "ButtonProps",
+          "part": "Trigger",
+          "slot": "sidebar-trigger"
+        },
+        {
+          "kind": "render",
+          "symbol": "Button",
+          "part": "Trigger",
+          "slot": "sidebar-trigger",
+          "props": [
+            "onClick",
+            "size",
+            "variant"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "collapsible",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "Collapsible",
+          "part": "Sub",
+          "slot": "sidebar-sub"
+        },
+        {
+          "kind": "render",
+          "symbol": "Collapsible",
+          "part": "Sub",
+          "slot": "sidebar-sub",
+          "props": [
+            "onOpenChange",
+            "open"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "Collapsible.Trigger",
+          "part": "SubTrigger",
+          "props": [
+            "render"
+          ]
+        },
+        {
+          "kind": "types",
+          "symbol": "Collapsible.Panel",
+          "part": "SubList",
+          "slot": "sidebar-sub-list"
+        },
+        {
+          "kind": "render",
+          "symbol": "Collapsible.Panel",
+          "part": "SubList",
+          "slot": "sidebar-sub-list"
+        }
+      ]
+    },
+    {
+      "component": "drawer",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Drawer",
+          "part": "Root",
+          "slot": "sidebar",
+          "props": [
+            "onOpenChange",
+            "open",
+            "swipeDirection",
+            "variant"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "Drawer.Popup",
+          "part": "Root",
+          "slot": "sidebar",
+          "props": [
+            "dir",
+            "showCloseButton",
+            "style"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "Drawer.Header",
+          "part": "Root",
+          "slot": "sidebar"
+        },
+        {
+          "kind": "render",
+          "symbol": "Drawer.Title",
+          "part": "Root",
+          "slot": "sidebar"
+        },
+        {
+          "kind": "render",
+          "symbol": "Drawer.Description",
+          "part": "Root",
+          "slot": "sidebar"
+        },
+        {
+          "kind": "render",
+          "symbol": "Drawer.Content",
+          "part": "Root",
+          "slot": "sidebar"
+        }
+      ]
+    },
+    {
+      "component": "scroll-area",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "ScrollArea",
+          "part": "Body",
+          "slot": "sidebar-content",
+          "props": [
+            "scrollFade"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "tooltip",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "Tooltip.Popup",
+          "part": "Button",
+          "slot": "sidebar-menu-button"
+        },
+        {
+          "kind": "render",
+          "symbol": "Tooltip.Provider",
+          "part": "Button",
+          "slot": "sidebar-menu-button",
+          "props": [
+            "closeDelay",
+            "delay"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "Tooltip.Root",
+          "part": "Button",
+          "slot": "sidebar-menu-button"
+        },
+        {
+          "kind": "render",
+          "symbol": "Tooltip.Trigger",
+          "part": "Button",
+          "slot": "sidebar-menu-button",
+          "props": [
+            "render"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "Tooltip.Popup",
+          "part": "Button",
+          "slot": "sidebar-menu-button",
+          "props": [
+            "hidden",
+            "positionerProps"
+          ]
+        }
+      ]
+    }
+  ],
+  "textarea": [
+    {
+      "component": "input",
+      "uses": [
+        {
+          "kind": "types",
+          "symbol": "InputVariant"
+        },
+        {
+          "kind": "variants",
+          "symbol": "inputVariants",
+          "part": "Root",
+          "slot": "textarea",
+          "props": [
+            "variant"
+          ]
+        }
+      ]
+    }
+  ],
+  "toast": [
+    {
+      "component": "button",
+      "uses": [
+        {
+          "kind": "variants",
+          "symbol": "buttonVariants",
+          "props": [
+            "size"
+          ]
+        }
+      ]
+    }
+  ],
+  "toggle": [
+    {
+      "component": "group",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Group",
+          "part": "Group",
+          "props": [
+            "attached",
+            "orientation"
+          ]
+        }
+      ]
+    }
+  ],
+  "tooltip": [
+    {
+      "component": "popup-arrow",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "PopupArrow",
+          "part": "Arrow",
+          "slot": "tooltip-arrow",
+          "props": [
+            "bgClassName",
+            "border",
+            "borderClassName"
+          ]
+        }
+      ]
+    }
+  ]
 };
