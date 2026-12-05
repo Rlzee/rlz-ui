@@ -50,14 +50,14 @@ export function GroupedClassEditor({
         </InputGroup.Addon>
         <Input
           aria-label="Filter applied classes"
-          placeholder={`Find among ${count} classes…`}
+          placeholder="Filter applied classes…"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
       </InputGroup>
       <p className="text-xs text-muted-foreground">
-        {count} classes · {groups.length} groups. Click a class to edit it.
-        Original order is preserved.
+        {count} {count === 1 ? "class" : "classes"} · {groups.length}{" "}
+        {groups.length === 1 ? "group" : "groups"} · Click a class to edit
       </p>
       {filtered.length === 0 && (
         <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
@@ -69,16 +69,17 @@ export function GroupedClassEditor({
       {filtered.map((group) => (
         <CollapsibleSection
           key={group.name}
+          className="border-border/50 bg-transparent shadow-none [&>button]:py-2 [&>button]:text-xs [&>button]:font-medium [&>button]:hover:bg-accent/40"
           header={
             <>
-              {group.name}
-              <span className="ml-auto rounded bg-accent px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground">
+              {group.name === "Other" ? "Custom & other" : group.name}
+              <span className="ml-auto rounded bg-accent/50 px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground">
                 {group.entries.length}
               </span>
             </>
           }
         >
-          <div className="flex min-w-0 flex-wrap gap-1.5 border-t border-border/50 p-3">
+          <div className="flex min-w-0 flex-wrap gap-1.5 px-3 pt-1 pb-3">
             {group.entries.map(({ token, index }) =>
               editing?.index === index ? (
                 <input
@@ -110,14 +111,14 @@ export function GroupedClassEditor({
               ) : (
                 <span
                   key={index}
-                  className="inline-flex max-w-full items-start rounded-lg border bg-accent text-xs"
+                  className="inline-flex max-w-full items-start rounded-md border border-border/60 bg-accent/40 text-xs"
                 >
                   <button
                     type="button"
-                    title={token}
+                    title={`Click to edit ${token}`}
                     aria-label={`Edit ${token}`}
                     onClick={() => setEditing({ index, text: token })}
-                    className="min-w-0 rounded-l-md px-2 py-1 text-left font-mono break-all hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="min-w-0 cursor-text rounded-l-md px-2 py-1 text-left font-mono break-all transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {token}
                   </button>
@@ -125,7 +126,7 @@ export function GroupedClassEditor({
                     type="button"
                     aria-label={`Remove ${token}`}
                     onClick={() => onChange(replaceClass(value, index, ""))}
-                    className="shrink-0 rounded-r-md p-1.5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="shrink-0 rounded-r-md p-1.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <X className="size-3" />
                   </button>

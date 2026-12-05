@@ -57,7 +57,7 @@ function ClassEditorSession({
   };
   return (
     <div
-      className="flex min-h-0 flex-1 flex-col overflow-hidden"
+      className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background"
       onKeyDown={(event) => {
         if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
           event.preventDefault();
@@ -65,9 +65,11 @@ function ClassEditorSession({
         }
       }}
     >
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-background px-4 py-3">
         <div className="min-w-0">
-          <h2 className="truncate text-sm font-medium">{request.label}</h2>
+          <h2 className="truncate text-sm font-semibold">
+            Classes for {request.label}
+          </h2>
           <p className="text-xs text-muted-foreground">
             {request.status} · Edit Tailwind classes
           </p>
@@ -84,8 +86,14 @@ function ClassEditorSession({
         )}
       </div>
       <ScrollArea className="min-h-0 flex-1 **:data-[slot=scroll-area-scrollbar]:hidden">
-        <div className="grid min-w-0 gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.8fr)]">
-          <div className="flex min-w-0 flex-col gap-3">
+        <div className="grid min-w-0 items-start gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.85fr)]">
+          <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-border/60 bg-accent/20 p-4">
+            <div>
+              <h3 className="text-sm font-semibold">Applied classes</h3>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Edit or remove classes. Changes are saved when you apply.
+              </p>
+            </div>
             <Tabs
               value={mode}
               onValueChange={(value) => {
@@ -118,6 +126,7 @@ function ClassEditorSession({
             </Tabs>
           </div>
           <TailwindClassExplorer
+            value={draft}
             colorTokens={colorTokens}
             utilities={preset.base.utilities}
             insertionMode={mode === "grouped" ? "append" : "cursor"}
@@ -136,7 +145,7 @@ function ClassEditorSession({
           />
         </div>
       </ScrollArea>
-      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border px-4 py-3">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border bg-background px-4 py-3">
         <div className="hidden flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground sm:flex">
           {mode === "raw" && (
             <span className="inline-flex items-center gap-1">
@@ -158,7 +167,7 @@ function ClassEditorSession({
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="button" variant="outline" onClick={apply}>
+          <Button type="button" onClick={apply}>
             Apply classes
           </Button>
         </div>
