@@ -569,6 +569,7 @@
           "Footer",
           "Header",
           "Body",
+          "Viewport",
           "Backdrop"
         ],
         "editableProperties": [
@@ -1333,6 +1334,18 @@
         "button"
       ],
       "capabilities": {
+        "variants": [
+          {
+            "name": "appearance",
+            "values": [
+              "default"
+            ],
+            "default": "default"
+          }
+        ],
+        "parts": [
+          "Root"
+        ],
         "editableProperties": [
           "tooltipStyle"
         ]

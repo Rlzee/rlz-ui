@@ -96,6 +96,15 @@ test("alert-dialog allows viewport customization while keeping blur internal", (
   assert.ok(partsOf("alert-dialog").some((part) => part.name === "Popup"));
 });
 
+test("dialog exposes its viewport styles in the resolved registry", () => {
+  assert.ok(capabilitiesOf("dialog")?.parts?.includes("Viewport"));
+  assert.ok(REGISTRY.items.dialog.capabilities?.parts?.includes("Viewport"));
+  const viewport = partsOf("dialog").find(({ name }) => name === "Viewport");
+  assert.equal(viewport?.slot, "dialog-viewport");
+  assert.ok(viewport?.classes.includes("p-4"));
+  assert.ok(!partsOf("dialog").some(({ name }) => name === "Close"));
+});
+
 test("Input exposes its variant colors without the removed styling flags", () => {
   const classes = variantClassesOf("input");
   assert.equal(classes?.byValue?.variant?.primary, "bg-input");

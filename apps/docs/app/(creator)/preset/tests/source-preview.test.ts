@@ -21,6 +21,32 @@ import { previewSelection } from "../lib/source-preview/selection";
 
 const dependencies = sourcePreviewExternals;
 
+test("compound preview exports never mutate a shared host primitive", () => {
+  const nativeTrigger = () => React.createElement("button", { className: "native-control" }, "Native");
+  const nativeRoot = Object.freeze(Object.assign(
+    ({ children }: { children?: React.ReactNode }) => React.createElement("div", null, children),
+    { Trigger: nativeTrigger }
+  ));
+  const bundleFor = (color: string) => fixture(`
+    import { Select as Primitive } from "@base-ui/react/select";
+    const SelectRoot = Primitive.Root;
+    function SelectTrigger() { return <button className="${color}">Preview</button>; }
+    const Select = Object.assign(SelectRoot, { Trigger: SelectTrigger });
+    export default function Example() { return <Select><Select.Trigger /></Select>; }
+  `);
+  const runtime = new SourcePreviewRuntime();
+  for (const color of ["bg-red-500", "bg-blue-500"]) {
+    const bundle = bundleFor(color);
+    const loaded = runtime.load(bundle, {
+      ...dependencies(bundle),
+      "@base-ui/react/select": { Select: { Root: nativeRoot } },
+    });
+    assert.ok(renderToStaticMarkup(React.createElement(loaded.preview)).includes(color));
+    assert.equal(nativeRoot.Trigger, nativeTrigger);
+    assert.ok(renderToStaticMarkup(React.createElement(nativeRoot.Trigger)).includes("native-control"));
+  }
+});
+
 function fixture(text: string, selection?: SourcePreviewSelectionDefinition) {
   const source = new Project({ useInMemoryFileSystem: true }).createSourceFile(
     "/fixture.tsx",

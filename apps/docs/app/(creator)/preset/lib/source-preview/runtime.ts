@@ -154,6 +154,15 @@ export class SourcePreviewRuntime {
         return next;
       },
       component,
+      // Compound roots may alias a host Base UI primitive. Never attach preview
+      // parts to that shared object: it would restyle the Creator's own controls.
+      compound: (key: string, type: unknown) => {
+        if (!react?.createElement)
+          throw new Error("React is unavailable to the source preview");
+        return component(`${key}:compound`, (props: unknown) =>
+          react.createElement(type, props)
+        );
+      },
       resource,
       value: (key: string, signature: string, factory: () => unknown) => {
         const previous = values.get(key);

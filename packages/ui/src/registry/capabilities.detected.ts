@@ -2009,7 +2009,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "select": {
     "Trigger": {
       "slot": "select-trigger",
-      "classes": "relative inline-flex w-full min-w-36 select-none items-center justify-between gap-2 rounded-md border bg-popover not-dark:bg-clip-padding text-left text-sm text-foreground outline-none hover:bg-accent/70 data-popup-open:bg-accent data-popup-open:text-muted-foreground focus-visible:state-focus-ring"
+      "classes": "relative inline-flex w-full min-w-36 select-none items-center justify-between gap-2 rounded-md border border-border bg-popover not-dark:bg-clip-padding text-left text-sm text-foreground outline-none hover:bg-accent/70 data-popup-open:bg-accent data-popup-open:text-muted-foreground focus-visible:state-focus-ring"
     },
     "Value": {
       "slot": "select-value",

@@ -260,7 +260,20 @@ export function instrumentPreviewSource(
         declaration.setInitializer(
           `__rlzPreview.component(${key}, ${initializer.getText()})`
         );
-      else if (signatures.has(declaration))
+      else if (
+        Node.isCallExpression(initializer) &&
+        initializer.getExpression().getText() === "Object.assign"
+      ) {
+        const [root, parts] = initializer.getArguments();
+        if (
+          Node.isIdentifier(root) &&
+          /^[A-Z]/.test(root.getText()) &&
+          Node.isObjectLiteralExpression(parts)
+        )
+          root.replaceWithText(
+            `__rlzPreview.compound(${key}, ${root.getText()})`
+          );
+      } else if (signatures.has(declaration))
         declaration.setInitializer(
           `__rlzPreview.value(${key}, ${JSON.stringify(
             signatures.get(declaration)

@@ -10,14 +10,14 @@ import { ChevronDown, Check } from "lucide-react";
 const SelectRoot: typeof SelectPrimitive.Root = SelectPrimitive.Root;
 
 type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
-  size?: Omit<
+  size?: Exclude<
     ButtonProps["size"],
     "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | "icon-xl"
   >;
 };
 
 function SelectTrigger({
-  size = "md",
+  size,
   className,
   ...props
 }: SelectTriggerProps) {
@@ -25,8 +25,8 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        buttonVariants({ size } as SelectTriggerProps["size"]),
-        "relative inline-flex w-full min-w-36 select-none items-center justify-between gap-2 rounded-md border bg-popover not-dark:bg-clip-padding text-left text-sm text-foreground outline-none",
+        buttonVariants({ size, variant: null }),
+        "relative inline-flex w-full min-w-36 select-none items-center justify-between gap-2 rounded-md border border-border bg-popover not-dark:bg-clip-padding text-left text-sm text-foreground outline-none",
         "hover:bg-accent/70 data-popup-open:bg-accent data-popup-open:text-muted-foreground",
         "focus-visible:state-focus-ring",
         className

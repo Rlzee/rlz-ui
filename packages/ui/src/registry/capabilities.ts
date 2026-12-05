@@ -76,9 +76,8 @@ export const componentCapabilitiesOverrides: Record<
 
   dialog: {
     exclude: {
-      // Structure of the popup, not style: hiding them leaves the parts and props
-      // a preset is actually meant to restyle.
-      parts: ["Viewport", "Close"],
+      // The viewport's spacing and layout are editable; Close stays behavioral.
+      parts: ["Close"],
       editableProperties: ["blur", "scrollFade"],
     },
   },
