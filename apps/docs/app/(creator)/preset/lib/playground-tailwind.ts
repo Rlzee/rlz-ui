@@ -39,7 +39,7 @@ export async function compilePlaygroundCss(
   const compiler = await compile(
     // The first @theme controls where Tailwind emits variables. If the reference
     // goes first, the draft's --animate-* declarations are treated as reference-only.
-    `@layer utilities { @tailwind utilities; }\n${theme}\n@reference "@rlz/ui/globals.css";`,
+    `@layer utilities { @tailwind utilities; }\n@theme inline { --font-heading: var(--font-heading, var(--font-sans)); }\n${theme}\n@reference "@rlz/ui/globals.css";`,
     {
       async loadStylesheet(id) {
         if (!Object.hasOwn(sources, id))

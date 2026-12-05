@@ -758,6 +758,18 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
     ]
   },
   "toast": {
+    "variants": [
+      {
+        "name": "appearance",
+        "values": [
+          "default"
+        ],
+        "default": "default"
+      }
+    ],
+    "parts": [
+      "Root"
+    ],
     "editableProperties": [
       "tooltipStyle"
     ]
@@ -1032,6 +1044,11 @@ export const detectedVariantClasses: Record<string, ComponentVariantClasses> = {
       }
     }
   },
+  "toast": {
+    "byValue": {
+      "appearance": {}
+    }
+  },
   "toggle": {
     "byValue": {
       "variant": {
@@ -1167,8 +1184,8 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
       "classes": "flex"
     },
     "Popup": {
-      "slot": "autocomplete-portal",
-      "classes": ""
+      "slot": "autocomplete-popup",
+      "classes": "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-foreground shadow-md data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 data-disabled:pointer-events-none data-disabled:opacity-50 has-data-[slot=autocomplete-input]:p-2 **:data-[slot=input-control]:has-focus-visible:ring-0 **:data-[slot=input-control]:has-focus-visible:border-border"
     },
     "Arrow": {
       "slot": "autocomplete-arrow",
@@ -1893,8 +1910,8 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
       "classes": ""
     },
     "Popup": {
-      "slot": "popover-portal",
-      "classes": ""
+      "slot": "popover-popup",
+      "classes": "h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md bg-popover px-3 py-4 shadow-md border data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2"
     },
     "Arrow": {
       "slot": "popover-arrow",
@@ -1927,8 +1944,8 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
       "classes": ""
     },
     "Popup": {
-      "slot": "preview-card-portal",
-      "classes": ""
+      "slot": "preview-card-popup",
+      "classes": "flex w-60 origin-(--transform-origin) flex-col gap-2 rounded-lg bg-popover text-popover-foreground p-2 shadow-md outline-1 outline-border transition-[transform,scale,opacity] dark:shadow-none dark:-outline-offset-1 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0"
     },
     "Arrow": {
       "slot": "preview-card-arrow",
@@ -2251,7 +2268,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   },
   "toast": {
     "Root": {
-      "slot": "toast-portal",
+      "slot": "toast",
       "classes": ""
     }
   },

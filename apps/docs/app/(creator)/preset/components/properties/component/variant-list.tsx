@@ -138,7 +138,9 @@ export function VariantList({
 
   return (
     <div className="flex flex-col gap-1 py-2 px-2">
-      <p className="mb-1 text-[11px] text-muted-foreground">Checkbox: component default</p>
+      {options.length > 0 && (
+        <p className="mb-1 text-[11px] text-muted-foreground">Checkbox: component default</p>
+      )}
       <div
         role="group"
         aria-label={titleCase(axis.name)}
@@ -165,7 +167,9 @@ export function VariantList({
       </div>
       {options.length === 0 && (
         <p role="status" className="text-[11px] text-muted-foreground">
-          Axis removed. Add a value to restore it. When no axes remain, the installed component uses ordinary classes instead of CVA.
+          {axis.values.length > 0
+            ? "Axis removed. Add a value to restore it."
+            : "No variants yet. Add a value, then customize its classes."}
         </p>
       )}
 

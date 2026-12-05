@@ -10,6 +10,8 @@ import type {
   PresetVariantValue,
 } from "@rlz/registry";
 import { addVariantValues } from "./add-variants";
+import { addVariantAxis } from "./add-axis";
+import { createVariantAxis } from "./create-axis";
 import { removeVariantValues } from "./remove-variants";
 import { removeVariantAxis } from "./remove-axis";
 import { applyPresetVariantDefaults } from "./set-variant-defaults";
@@ -263,7 +265,7 @@ export function applyPresetVariantClasses(
   if (!overrides || !Object.keys(overrides).length)
     return applyPresetVariantDefaults(source, componentId, defaults);
   const skipped: string[] = [];
-  const targets = discoverStyleTargets(source, componentId);
+  let targets = discoverStyleTargets(source, componentId);
   const existing: {
     axis: string;
     uses: Map<string, CallExpression>;
@@ -271,6 +273,14 @@ export function applyPresetVariantClasses(
     options: PresetVariantValue[];
   }[] = [];
   for (const [axis, options] of Object.entries(overrides)) {
+    const hasAxis = [...targets.values()].some((target) =>
+      findCvaUses(source, target.classes).some((call) => getAxis(source, call, axis))
+    );
+    if (!hasAxis && options.length) {
+      if (!addVariantAxis(source, targets, axis, options[0]!.value))
+        createVariantAxis(source, targets, axis, options);
+      targets = discoverStyleTargets(source, componentId);
+    }
     const uses = new Map<string, CallExpression>();
     const native = new Set<string>();
     for (const [part, target] of targets) {
@@ -285,13 +295,14 @@ export function applyPresetVariantClasses(
       );
     }
     if (!uses.size) {
-      skipped.push(axis);
+      if (options.length) skipped.push(axis);
       continue;
     }
     const selectable = [...uses].filter(
       ([, call]) => fixedVariant(call, axis) === undefined
     );
     const defaultPart =
+      !hasAxis && uses.has("Root") ? "Root" :
       selectable.length === 1 ? selectable[0]?.[0] : undefined;
     const orderedValues = [...new Set(options.map(({ value }) => value))];
     const requested = new Set(orderedValues);

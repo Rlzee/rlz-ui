@@ -459,3 +459,35 @@ test(
     assert.deepEqual(pageErrors, []);
   }
 );
+
+test("Toast appearances style both layouts and Preview Card variants style the popup", { timeout: 120_000 }, async () => {
+  await select("toast", edits("toast", {
+    variants: { appearance: [
+      { value: "default" },
+      { value: "brand", classes: "bg-[#123abc] text-white" },
+    ] },
+    defaultVariants: { appearance: "brand" },
+  }));
+  await scenario("toast").getByRole("button", { name: "Show toast", exact: true }).click();
+  const stacked = popup("toast").filter({ hasText: "Changes saved" }).first();
+  await stacked.waitFor();
+  assert.ok((await stacked.getAttribute("class"))?.includes("bg-[#123abc]"));
+  assert.equal(await stacked.evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(18, 58, 188)");
+  await scenario("toast-anchored").getByRole("button", { name: "Show anchored toast", exact: true }).click();
+  const anchored = popup("toast-popup").filter({ hasText: "Changes saved" }).first();
+  await anchored.waitFor();
+  assert.ok((await anchored.getAttribute("class"))?.includes("bg-[#123abc]"));
+  assert.equal(await anchored.evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(18, 58, 188)");
+
+  await select("preview-card", edits("preview-card", {
+    variants: { variant: [{ value: "brand", partClasses: { Popup: "bg-[#123abc] text-white" } }] },
+    defaultVariants: { variant: "brand" },
+  }));
+  const trigger = scenario("preview-card").locator('[data-slot="preview-card-trigger"]').first();
+  await trigger.hover();
+  const card = popup("preview-card-popup").first();
+  await card.waitFor();
+  assert.ok((await card.getAttribute("class"))?.includes("bg-[#123abc]"));
+  assert.equal(await card.evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(18, 58, 188)");
+  assert.deepEqual(pageErrors, []);
+});

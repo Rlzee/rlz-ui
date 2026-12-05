@@ -20,7 +20,7 @@ export type VariantTarget = {
   values: ObjectLiteralExpression;
 };
 
-function isNewValue(value: string) {
+export function isNewValue(value: string) {
   return (
     /^[A-Za-z][A-Za-z0-9_-]*$/.test(value) &&
     value !== "true" &&
@@ -32,7 +32,6 @@ function isNewValue(value: string) {
 
 function isStringDomain(native: Set<string>, targets: VariantTarget[]) {
   if (
-    !native.size ||
     [...native].some(
       (value) =>
         value === "true" || value === "false" || /^\d+(?:\.\d+)?$/.test(value)

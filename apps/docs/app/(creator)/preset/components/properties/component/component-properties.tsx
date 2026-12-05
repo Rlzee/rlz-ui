@@ -8,7 +8,7 @@ import { useSelectedComponent } from "@/hooks/use-selected-component";
 import { getCapabilities } from "@/lib/component-capabilities";
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import { slugFromId } from "../../../lib/slug";
-import { currentBool, titleCase } from "../../../lib/component-edits";
+import { currentBool, currentVariantAxes, titleCase } from "../../../lib/component-edits";
 import { appearanceFields, setAppearanceValue } from "../../../lib/appearance";
 import {
   componentEditsAtom,
@@ -29,9 +29,9 @@ export function ComponentProperties() {
     Record<string, string>
   >({});
   const slug = selected ? slugFromId(selected.id) : "";
-  const capabilities = getCapabilities(slug);
+  const capabilities = getCapabilities(slug) ?? {};
   const parts = partsOf(slug);
-  if (!selected || !capabilities) return null;
+  if (!selected) return null;
 
   const edit = edits[slug];
   const update = (patch: PresetComponentCustomization) => setEdit(slug, patch);
@@ -48,7 +48,7 @@ export function ComponentProperties() {
 
   return (
     <section id="editor-component" className="flex flex-col gap-2 px-2 py-3">
-      {capabilities.variants?.map((axis) => (
+      {currentVariantAxes(capabilities, edit).map((axis) => (
         <CollapsibleProperties
           key={axis.name}
           name={titleCase(axis.name)}

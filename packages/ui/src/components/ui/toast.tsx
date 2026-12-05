@@ -3,6 +3,7 @@
 import { Toast } from "@base-ui/react/toast";
 import type { ToastManagerAddOptions } from "@base-ui/react/toast";
 import { cn } from "cn";
+import { cva, type VariantProps } from "class-variance-authority";
 import { buttonVariants } from "@rlz/ui/components/ui/button";
 import {
   CircleAlert,
@@ -58,7 +59,37 @@ const anchoredToastManager = Toast.createToastManager();
 
 /* ------------------------------ Toast Provider ------------------------------ */
 
-type ToasterProps = {
+const toastVariants = cva("", {
+  variants: {
+    appearance: {
+      default: "",
+    },
+  },
+  defaultVariants: {
+    appearance: "default",
+  },
+});
+
+/** Shared styling for both layouts; layout selection stays on Toaster.variant. */
+function ToastRoot({
+  appearance,
+  baseClassName,
+  className,
+  ...props
+}: Toast.Root.Props &
+  VariantProps<typeof toastVariants> & {
+    baseClassName?: string;
+  }) {
+  return (
+    <Toast.Root
+      data-slot="toast"
+      className={cn(baseClassName, toastVariants({ appearance }), className)}
+      {...props}
+    />
+  );
+}
+
+type ToasterProps = VariantProps<typeof toastVariants> & {
   variant?: "stacked" | "anchored";
   defaultPosition?: ToastPosition;
 };
@@ -66,6 +97,7 @@ type ToasterProps = {
 function Toaster({
   variant = "stacked",
   defaultPosition = "bottom-right",
+  appearance,
   children,
 }: React.PropsWithChildren<ToasterProps>) {
   const manager =
@@ -75,9 +107,12 @@ function Toaster({
     <Toast.Provider toastManager={manager}>
       {children}
       {variant === "anchored" ? (
-        <AnchoredToasts />
+        <AnchoredToasts appearance={appearance} />
       ) : (
-        <StackedToasts defaultPosition={defaultPosition} />
+        <StackedToasts
+          defaultPosition={defaultPosition}
+          appearance={appearance}
+        />
       )}
     </Toast.Provider>
   );
@@ -87,7 +122,8 @@ function Toaster({
 
 function StackedToasts({
   defaultPosition = "bottom-right",
-}: {
+  appearance,
+}: VariantProps<typeof toastVariants> & {
   defaultPosition?: ToastPosition;
 }) {
   const { toasts } = Toast.useToastManager();
@@ -131,8 +167,9 @@ function StackedToasts({
                     : null;
 
                   return (
-                    <Toast.Root
-                      className={cn(
+                    <ToastRoot
+                      appearance={appearance}
+                      baseClassName={cn(
                         "absolute z-[calc(9999-var(--toast-index))] h-(--toast-calc-height) w-full select-none rounded-lg border bg-popover not-dark:bg-clip-padding text-popover-foreground shadow-xs [transition:transform_.5s_cubic-bezier(.22,1,.36,1),opacity_.5s,height_.15s] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] before:shadow-[0_1px_--theme(--color-black/6%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
                         // Base positioning using data-position
                         "data-[position*=right]:right-0 data-[position*=right]:left-auto",
@@ -215,7 +252,7 @@ function StackedToasts({
                           </Toast.Action>
                         )}
                       </Toast.Content>
-                    </Toast.Root>
+                    </ToastRoot>
                   );
                 })}
               </Toast.Viewport>
@@ -229,7 +266,7 @@ function StackedToasts({
 
 /* ------------------------------ Anchored Toasts ------------------------------ */
 
-function AnchoredToasts() {
+function AnchoredToasts({ appearance }: VariantProps<typeof toastVariants>) {
   const { toasts } = Toast.useToastManager();
 
   return (
@@ -258,8 +295,9 @@ function AnchoredToasts() {
               sideOffset={positionerProps.sideOffset ?? 4}
               toast={toast}
             >
-              <Toast.Root
-                className={cn(
+              <ToastRoot
+                appearance={appearance}
+                baseClassName={cn(
                   "relative text-balance border bg-popover not-dark:bg-clip-padding text-popover-foreground text-xs transition-[scale,opacity] before:pointer-events-none before:absolute before:inset-0 before:shadow-[0_1px_--theme(--color-black/6%)] data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
                   tooltipStyle
                     ? "rounded-md shadow-md/5 before:rounded-[calc(var(--radius-md)-1px)]"
@@ -305,7 +343,7 @@ function AnchoredToasts() {
                     )}
                   </Toast.Content>
                 )}
-              </Toast.Root>
+              </ToastRoot>
             </Toast.Positioner>
           );
         })}
@@ -316,5 +354,11 @@ function AnchoredToasts() {
 
 /* ------------------------------ Exports ------------------------------ */
 
+const ToasterExport = Object.assign(Toaster, { Root: ToastRoot });
+
 // eslint-disable-next-line react-refresh/only-export-components
-export { Toaster, stackedToastManager as toastManager, anchoredToastManager };
+export {
+  ToasterExport as Toaster,
+  stackedToastManager as toastManager,
+  anchoredToastManager,
+};

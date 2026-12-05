@@ -9,6 +9,23 @@ import type {
 // once the Creator touched it, its own classes.
 export type VariantOption = PresetVariantValue;
 
+/** Imported presets can introduce axes that are not in the native manifest. */
+export function currentVariantAxes(
+  capabilities: ComponentCapabilities | undefined,
+  edit?: PresetComponentCustomization
+): ComponentVariant[] {
+  const native = capabilities?.variants ?? [];
+  const names = new Set(native.map((axis) => axis.name));
+  const defaultAxis = names.has("appearance") ? "appearance" : "variant";
+  const custom = new Set([...Object.keys(edit?.variants ?? {}), defaultAxis]);
+  return [
+    ...native,
+    ...[...custom]
+      .filter((name) => !names.has(name))
+      .map((name) => ({ name, values: [] })),
+  ];
+}
+
 // Drafts saved before class editing stored plain strings, so both shapes are
 // accepted on read and normalised to options.
 function toOptions(

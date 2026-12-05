@@ -557,11 +557,14 @@ function slotInSubtree(node: ts.Node) {
 
 /**
  * The element a component function draws: the JSX attributes, or the props object,
- * carrying the first `data-slot`. Wrappers that only nest other components are
+ * carrying the first styled `data-slot` (falling back to the first slot).
+ * A portal must not hide the styled popup rendered inside it.
+ * Wrappers that only nest other components are
  * walked through, since the mark sits on the element that finally renders.
  */
 function slotOwner(node: ts.Node) {
   let owner: ts.ObjectLiteralExpression | ts.JsxAttributes | undefined;
+  let fallback: ts.ObjectLiteralExpression | ts.JsxAttributes | undefined;
 
   (function visit(current: ts.Node) {
     if (owner) return;
@@ -570,14 +573,17 @@ function slotOwner(node: ts.Node) {
       (ts.isObjectLiteralExpression(current) || ts.isJsxAttributes(current)) &&
       slotOf(current)
     ) {
-      owner = current;
-      return;
+      fallback ??= current;
+      if (classNameOf(current)) {
+        owner = current;
+        return;
+      }
     }
 
     current.forEachChild(visit);
   })(node);
 
-  return owner;
+  return owner ?? fallback;
 }
 
 /** The expression building the `className` of that same element, when it has one. */

@@ -80,6 +80,7 @@ function componentFunctions(source: SourceFile) {
 }
 
 function slotAndClass(component: Node | undefined): StyleTarget | undefined {
+  let fallback: StyleTarget | undefined;
   for (const node of component?.getDescendants() ?? []) {
     if (
       Node.isJsxAttribute(node) &&
@@ -95,7 +96,7 @@ function slotAndClass(component: Node | undefined): StyleTarget | undefined {
       const initializer = Node.isJsxAttribute(item)
         ? item.getInitializer()
         : undefined;
-      return {
+      const target = {
         slot: slot.getLiteralText(),
         classes: Node.isJsxExpression(initializer)
           ? initializer.getExpression()
@@ -103,6 +104,8 @@ function slotAndClass(component: Node | undefined): StyleTarget | undefined {
           ? initializer
           : undefined,
       };
+      if (target.classes) return target;
+      fallback ??= target;
     }
     if (
       Node.isPropertyAssignment(node) &&
@@ -111,14 +114,16 @@ function slotAndClass(component: Node | undefined): StyleTarget | undefined {
       const slot = node.getInitializer();
       const owner = node.getParentIfKind(SyntaxKind.ObjectLiteralExpression);
       if (owner && Node.isStringLiteral(slot)) {
-        return {
+        const target = {
           slot: slot.getLiteralText(),
           classes: assignment(owner, "className")?.getInitializer(),
         };
+        if (target.classes) return target;
+        fallback ??= target;
       }
     }
   }
-  return undefined;
+  return fallback;
 }
 
 type StyleTarget = { slot: string; classes: Expression | undefined };

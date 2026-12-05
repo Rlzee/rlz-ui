@@ -4,7 +4,6 @@ import { useSetAtom } from "jotai";
 import type { ComponentType } from "react";
 
 import { useSelectedComponent } from "@/hooks/use-selected-component";
-import { getCapabilities } from "@/lib/component-capabilities";
 import type { DocsNavSection, PresetSection } from "@/lib/docs";
 import { BorderFlash } from "@rlz/ui/components/animations/border-flash";
 import { Breadcrumb } from "@rlz/ui/components/ui/breadcrumb";
@@ -46,15 +45,9 @@ export function PropertiesPanel({ sections }: { sections: DocsNavSection[] }) {
     ? FOUNDATION_EDITORS[selected.id as PresetSection]
     : undefined;
 
-  const capabilities =
-    selected && !FoundationEditor
-      ? getCapabilities(slugFromId(selected.id))
-      : undefined;
-
-  // Components fall back to the generated editor when capabilities are known,
-  // and to nothing (handled below) for components without a manifest entry.
+  // Every component can start a variant list, even without native capabilities.
   const Editor =
-    FoundationEditor ?? (capabilities ? ComponentProperties : undefined);
+    FoundationEditor ?? (selected ? ComponentProperties : undefined);
 
   const menu =
     selected && slugFromId(selected.id) === "context-menu"

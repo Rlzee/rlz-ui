@@ -1,6 +1,6 @@
 import type { PresetComponentCustomization } from "@rlz/registry";
 import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
-import { currentVariantOptions, currentVariantValue, titleCase } from "../component-edits";
+import { currentVariantAxes, currentVariantOptions, currentVariantValue, titleCase } from "../component-edits";
 import type {
   SourcePreviewSelection,
   SourcePreviewSelectionDefinition,
@@ -11,9 +11,10 @@ export function previewSelectionDefinition(
   edit?: PresetComponentCustomization
 ): SourcePreviewSelectionDefinition {
   const capabilities = capabilitiesOf(slug);
+  const axes = currentVariantAxes(capabilities, edit);
   return {
     axes: Object.fromEntries(
-      (capabilities?.variants ?? []).filter((axis) => edit?.variants?.[axis.name]?.length !== 0).map((axis) => [
+      axes.filter((axis) => currentVariantOptions(axis, edit).length > 0).map((axis) => [
         axis.name,
         [
           ...new Set([
@@ -24,7 +25,7 @@ export function previewSelectionDefinition(
       ])
     ),
     props: capabilities?.editableProperties ?? [],
-    variantScenarios: (capabilities?.variants ?? []).flatMap((axis) =>
+    variantScenarios: axes.flatMap((axis) =>
       currentVariantOptions(axis, edit)
         .map(({ value }) => ({
           axis: axis.name,
@@ -47,8 +48,8 @@ export function previewSelection(
       selected[name] =
         value === "true" ? true : value === "false" ? false : value;
   }
-  for (const axis of capabilities?.variants ?? []) {
-    if (edit?.variants?.[axis.name]?.length === 0) continue;
+  for (const axis of currentVariantAxes(capabilities, edit)) {
+    if (currentVariantOptions(axis, edit).length === 0) continue;
     const value = currentVariantValue(axis, edit);
     selected[axis.name] = typedVariantValue(axis.values, value);
   }
@@ -56,7 +57,7 @@ export function previewSelection(
 }
 
 function typedVariantValue(values: string[], value: string): string | boolean | number {
-  if (values.every((value) => value === "true" || value === "false")) {
+  if (values.length && values.every((value) => value === "true" || value === "false")) {
     return value === "true";
   }
   if (values.length && values.every((value) => value.trim() !== "" && Number.isFinite(Number(value)))) {
