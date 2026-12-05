@@ -11,9 +11,12 @@ import {
 import { Separator } from "@rlz/ui/components/ui/separator";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Combobox } from "@rlz/ui/components/ui/combobox";
-import { Plus, X } from "lucide-react";
+import { Link2, Plus, TriangleAlert, X } from "lucide-react";
 import { AppearanceField } from "./appearance-field";
 import { AppearanceConflicts } from "./appearance-conflicts";
+import { usePartGroupStatuses } from "../../shared/style-group-notice";
+import { sharedAppearanceAnnotations } from "../../../lib/style-group-status";
+import type { GroupMember } from "../../../lib/style-groups";
 
 /** Appearance controls and the add menu share the parser's property registry. */
 export function AppearancePart({
@@ -22,6 +25,7 @@ export function AppearancePart({
   fields,
   onValue,
   onRemoveValue,
+  member,
 }: {
   slot: string;
   label: string;
@@ -30,8 +34,14 @@ export function AppearancePart({
   edited: boolean;
   onValue: (prefix: string, value: string) => void;
   onRemoveValue?: (prefix: string) => void;
+  member?: GroupMember;
 }) {
   const [adding, setAdding] = React.useState(false);
+  const groupStatuses = usePartGroupStatuses(member, classes);
+  const sharedFields = React.useMemo(
+    () => sharedAppearanceAnnotations(groupStatuses),
+    [groupStatuses]
+  );
   const available = APPEARANCE_PROPERTIES.filter(
     ({ prefix }) => !fields.some((field) => field.prefix === prefix)
   );
@@ -74,6 +84,33 @@ export function AppearancePart({
                       onValue={(value) => onValue(field.prefix, value)}
                     />
                   </div>
+                  {sharedFields[field.prefix] && (
+                    <span
+                      className="shrink-0"
+                      title={`${
+                        sharedFields[field.prefix].changed
+                          ? "Differs from"
+                          : "Shared with"
+                      } ${sharedFields[field.prefix].groups.join(", ")}`}
+                      aria-label={`${field.label}: ${
+                        sharedFields[field.prefix].changed
+                          ? "shared style differs"
+                          : "shared style"
+                      }`}
+                    >
+                      {sharedFields[field.prefix].changed ? (
+                        <TriangleAlert
+                          className="size-3.5 text-warning"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Link2
+                          className="size-3.5 text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </span>
+                  )}
                   {onRemoveValue && (
                     <Button
                       type="button"

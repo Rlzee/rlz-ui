@@ -8,7 +8,11 @@ import { useSelectedComponent } from "@/hooks/use-selected-component";
 import { getCapabilities } from "@/lib/component-capabilities";
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import { slugFromId } from "../../../lib/slug";
-import { currentBool, currentVariantAxes, titleCase } from "../../../lib/component-edits";
+import {
+  currentBool,
+  currentVariantAxes,
+  titleCase,
+} from "../../../lib/component-edits";
 import { appearanceFields, setAppearanceValue } from "../../../lib/appearance";
 import {
   componentEditsAtom,
@@ -20,6 +24,7 @@ import { VariantList } from "./variant-list";
 import { AppearancePart } from "./appearance-part";
 import { PartRow } from "./part-row";
 import { BoolRow } from "./bool-row";
+import { StyleGroupNotice } from "../../shared/style-group-notice";
 
 export function ComponentProperties() {
   const [selected] = useSelectedComponent();
@@ -36,7 +41,8 @@ export function ComponentProperties() {
   const edit = edits[slug];
   const update = (patch: PresetComponentCustomization) => setEdit(slug, patch);
   const appearanceBoxes = parts.map((part) => {
-    const override = edit?.partClasses?.[part.name] ?? edit?.baseClasses?.[part.name];
+    const override =
+      edit?.partClasses?.[part.name] ?? edit?.baseClasses?.[part.name];
     const effective = override ?? part.classes;
     return { part, override, effective, fields: appearanceFields(effective) };
   });
@@ -108,22 +114,28 @@ export function ComponentProperties() {
             {appearanceBoxes
               .filter((box) => box === selectedAppearance)
               .map(({ part, override, effective, fields }) => (
-                <AppearancePart
-                  key={part.name}
-                  slot={part.slot}
-                  label={partLabel(part.name)}
-                  fields={fields}
-                  classes={effective}
-                  edited={override !== undefined}
-                  onValue={(prefix, value) => {
-                    const next = setAppearanceValue(effective, prefix, value);
-                    update({
-                      partClasses: {
-                        [part.name]: next === part.classes ? undefined : next,
-                      },
-                    });
-                  }}
-                />
+                <div key={part.name} className="flex min-w-0 flex-col gap-2">
+                  <StyleGroupNotice
+                    member={{ component: slug, part: part.name }}
+                    classes={effective}
+                  />
+                  <AppearancePart
+                    member={{ component: slug, part: part.name }}
+                    slot={part.slot}
+                    label={partLabel(part.name)}
+                    fields={fields}
+                    classes={effective}
+                    edited={override !== undefined}
+                    onValue={(prefix, value) => {
+                      const next = setAppearanceValue(effective, prefix, value);
+                      update({
+                        partClasses: {
+                          [part.name]: next === part.classes ? undefined : next,
+                        },
+                      });
+                    }}
+                  />
+                </div>
               ))}
           </div>
         </CollapsibleProperties>
@@ -139,7 +151,11 @@ export function ComponentProperties() {
                 key={part.name}
                 part={part}
                 label={partLabel(part.name)}
-                override={edit?.partClasses?.[part.name] ?? edit?.baseClasses?.[part.name]}
+                member={{ component: slug, part: part.name }}
+                override={
+                  edit?.partClasses?.[part.name] ??
+                  edit?.baseClasses?.[part.name]
+                }
                 onClasses={(classes) =>
                   update({
                     partClasses: {

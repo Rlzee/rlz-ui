@@ -7,6 +7,8 @@ import { cn } from "@rlz/ui/lib/cn";
 import { Code } from "lucide-react";
 
 import { ClassesField } from "../../shared/classes-field";
+import { StyleGroupBadge } from "../../shared/style-group-notice";
+import type { GroupMember } from "../../../lib/style-groups";
 
 /**
  * One box of the component - itself, or a part it exports - with the classes it was
@@ -18,11 +20,13 @@ export function PartRow({
   label,
   override,
   onClasses,
+  member,
 }: {
   part: { slot: string; classes: string };
   label: string;
   override?: string;
   onClasses: (classes: string) => void;
+  member?: GroupMember;
 }) {
   const [open, setOpen] = React.useState(false);
   const edited = override !== undefined;
@@ -49,6 +53,7 @@ export function PartRow({
         >
           {label}
         </span>
+        <StyleGroupBadge member={member} classes={override ?? part.classes} />
         <span className="shrink-0 text-[11px] text-muted-foreground">
           {edited ? "Custom" : part.classes ? "Built-in" : "Empty"}
         </span>
@@ -58,7 +63,7 @@ export function PartRow({
       {open && (
         <div className="px-1.5 pb-2">
           <ClassesField
-            target={{ subject: label, builtIn: part.classes, override }}
+            target={{ subject: label, builtIn: part.classes, override, member }}
             onClasses={onClasses}
           />
         </div>

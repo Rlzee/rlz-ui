@@ -16,6 +16,11 @@ import {
 import { TailwindCodeEditor } from "./tailwind-code-editor";
 import { TailwindClassExplorer } from "./tailwind-class-explorer";
 import { GroupedClassEditor } from "./grouped-class-editor";
+import {
+  StyleGroupNotice,
+  usePartGroupStatuses,
+} from "../../shared/style-group-notice";
+import { sharedClassAnnotations } from "../../../lib/style-group-status";
 
 export function ClassEditorPanel({ onClose }: { onClose: () => void }) {
   const request = useAtomValue(classEditorRequestAtom);
@@ -35,6 +40,11 @@ function ClassEditorSession({
   const preset = useAtomValue(presetBuilderAtom);
   const isMac = useIsMac();
   const [draft, setDraft] = React.useState(request.initial);
+  const groupStatuses = usePartGroupStatuses(request.member, draft);
+  const classAnnotations = React.useMemo(
+    () => sharedClassAnnotations(groupStatuses),
+    [groupStatuses]
+  );
   const [mode, setMode] = React.useState("grouped");
   const [insertRequest, setInsertRequest] = React.useState<{
     id: number;
@@ -94,6 +104,7 @@ function ClassEditorSession({
                 Edit or remove classes. Changes are saved when you apply.
               </p>
             </div>
+            <StyleGroupNotice member={request.member} classes={draft} editing />
             <Tabs
               value={mode}
               onValueChange={(value) => {
@@ -111,7 +122,11 @@ function ClassEditorSession({
                 </Tabs.Tab>
               </Tabs.List>
               <Tabs.Panel value="grouped">
-                <GroupedClassEditor value={draft} onChange={setDraft} />
+                <GroupedClassEditor
+                  value={draft}
+                  onChange={setDraft}
+                  annotations={classAnnotations}
+                />
               </Tabs.Panel>
               <Tabs.Panel value="raw">
                 <TailwindCodeEditor

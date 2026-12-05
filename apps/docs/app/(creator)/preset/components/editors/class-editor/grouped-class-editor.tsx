@@ -1,18 +1,22 @@
 "use client";
 
 import * as React from "react";
-import { Search, X } from "lucide-react";
+import { Link2, Search, TriangleAlert, X } from "lucide-react";
 import { Input } from "@rlz/ui/components/ui/input";
 import { InputGroup } from "@rlz/ui/components/ui/input-group";
 import { CollapsibleSection } from "../../shared/collapsible-section";
 import { groupedClasses, replaceClass } from "../../../lib/class-editor-groups";
+import { cn } from "@rlz/ui/lib/cn";
+import type { SharedClassAnnotation } from "../../../lib/style-group-status";
 
 export function GroupedClassEditor({
   value,
   onChange,
+  annotations = {},
 }: {
   value: string;
   onChange: (value: string) => void;
+  annotations?: Record<string, SharedClassAnnotation>;
 }) {
   const [search, setSearch] = React.useState("");
   const [editing, setEditing] = React.useState<{
@@ -111,16 +115,40 @@ export function GroupedClassEditor({
               ) : (
                 <span
                   key={index}
-                  className="inline-flex max-w-full items-start rounded-md border border-border/60 bg-accent/40 text-xs"
+                  className={cn(
+                    "inline-flex max-w-full items-start rounded-md border border-border/60 bg-accent/40 text-xs",
+                    annotations[token]?.changed &&
+                      "border-warning/40 bg-warning/5"
+                  )}
                 >
                   <button
                     type="button"
-                    title={`Click to edit ${token}`}
+                    title={`Click to edit ${token}${
+                      annotations[token]
+                        ? ` · ${
+                            annotations[token].changed
+                              ? "Differs from"
+                              : "Shared with"
+                          } ${annotations[token].groups.join(", ")}`
+                        : ""
+                    }`}
                     aria-label={`Edit ${token}`}
                     onClick={() => setEditing({ index, text: token })}
                     className="min-w-0 cursor-text rounded-l-md px-2 py-1 text-left font-mono break-all transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {token}
+                    {annotations[token] &&
+                      (annotations[token].changed ? (
+                        <TriangleAlert
+                          aria-hidden="true"
+                          className="ml-1 inline size-3 text-warning"
+                        />
+                      ) : (
+                        <Link2
+                          aria-hidden="true"
+                          className="ml-1 inline size-3 text-muted-foreground"
+                        />
+                      ))}
                   </button>
                   <button
                     type="button"

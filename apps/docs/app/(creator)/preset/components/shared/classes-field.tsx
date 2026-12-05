@@ -7,12 +7,15 @@ import { InputGroup } from "@rlz/ui/components/ui/input-group";
 import { Pencil } from "lucide-react";
 import { classEditorRequestAtom } from "../../state/class-editor-state";
 import { animationStudioOpenAtom } from "../../state/animation-panel-state";
+import type { GroupMember } from "../../lib/style-groups";
+import { StyleGroupNotice } from "./style-group-notice";
 
 export type ClassesFieldTarget = {
   subject: string;
   part?: string;
   builtIn: string;
   override?: string;
+  member?: GroupMember;
 };
 
 let nextRequestId = 0;
@@ -50,6 +53,7 @@ export function ClassesField({
           {part}
         </span>
       )}
+      <StyleGroupNotice member={target.member} classes={effective} />
       <InputGroup className="group relative !h-14 min-w-0 overflow-hidden border-border/60 bg-transparent p-0 shadow-none transition-colors hover:border-border hover:bg-accent/20">
         <pre
           aria-hidden="true"
@@ -71,6 +75,7 @@ export function ClassesField({
               builtIn,
               initial: effective,
               status,
+              member: target.member,
               onApply: onClasses,
             });
           }}

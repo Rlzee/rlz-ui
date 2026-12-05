@@ -12,7 +12,7 @@ import type { AnimationMode, CreatorAnimation } from "./animation-model";
 const prefixOf = (phase: AnimationPhase) =>
   phase === "enter" ? "data-open:" : "data-ending-style:";
 
-function isAnimationClass(token: string, phase: AnimationPhase) {
+export function isAnimationClass(token: string, phase: AnimationPhase) {
   const prefix = prefixOf(phase);
   if (!token.startsWith(prefix)) return false;
   const utility = token.slice(prefix.length);

@@ -1,4 +1,5 @@
 import { atom } from "jotai";
+import type { GroupMember } from "../lib/style-groups";
 
 export type ClassEditorRequest = {
   id: number;
@@ -6,6 +7,7 @@ export type ClassEditorRequest = {
   builtIn: string;
   initial: string;
   status: string;
+  member?: GroupMember;
   onApply: (classes: string) => void;
 };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Alert } from "@rlz/ui/components/ui/alert";
 import { Input } from "@rlz/ui/components/ui/input";
@@ -9,7 +9,7 @@ import { Select } from "@rlz/ui/components/ui/select";
 import { Combobox } from "@rlz/ui/components/ui/combobox";
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import { registryComponents } from "@rlz/ui/registry/components";
-import { Plus, Trash2, X, RefreshCw, Info } from "lucide-react";
+import { Plus, Trash2, X, RefreshCw, Info, TriangleAlert } from "lucide-react";
 import {
   styleGroupsAtom,
   selectedStyleGroupAtom,
@@ -17,6 +17,11 @@ import {
 import { APPEARANCE_PROPERTIES } from "../../lib/appearance-options";
 import { appearanceFields, setAppearanceValue } from "../../lib/appearance";
 import type { StyleGroup } from "../../lib/style-groups";
+import { partGroupStatuses } from "../../lib/style-group-status";
+import {
+  componentEditsAtom,
+  presetBuilderAtom,
+} from "../../state/preset-builder";
 import { AppearancePart } from "./component/appearance-part";
 import { CollapsibleProperties } from "../shared/collapsible-properties";
 import { ClassesField } from "../shared/classes-field";
@@ -46,6 +51,24 @@ export function GroupsProperties() {
   const applyClasses = useSetAtom(applyGroupClassesAtom);
   const reapply = useSetAtom(reapplyStyleGroupAtom);
   const group = groups.find(({ id }) => id === selectedId) ?? groups[0];
+  const edits = useAtomValue(componentEditsAtom);
+  const preset = useAtomValue(presetBuilderAtom);
+  const members =
+    group?.members.map((member) => {
+      const classes =
+        edits[member.component]?.partClasses?.[member.part] ??
+        edits[member.component]?.baseClasses?.[member.part] ??
+        partsOf(member.component).find(({ name }) => name === member.part)
+          ?.classes ??
+        "";
+      return {
+        member,
+        status: partGroupStatuses([group], member, classes, preset)[0]!,
+      };
+    }) ?? [];
+  const changedMembers = members.filter(
+    ({ status }) => status.differences.length > 0
+  ).length;
   const available = MEMBER_OPTIONS.filter(
     (option) =>
       !group?.members.some(
@@ -206,12 +229,31 @@ export function GroupsProperties() {
               {group.description}
             </p>
           )}
+          {changedMembers > 0 && (
+            <Alert
+              variant="warning"
+              aria-label="Style group differences"
+              className="mx-2 w-auto"
+            >
+              <TriangleAlert aria-hidden="true" />
+              <Alert.Title>
+                {changedMembers}{" "}
+                {changedMembers === 1 ? "member differs" : "members differ"}{" "}
+                from shared styles
+              </Alert.Title>
+              <Alert.Description className="mt-1 text-xs">
+                Individual edits changed shared classes or properties. Editing
+                or reapplying this group may replace those differences. Other
+                independent styles are kept.
+              </Alert.Description>
+            </Alert>
+          )}
           <CollapsibleProperties
             name={`Members (${group.members.length})`}
             defaultOpen
           >
             <div className="flex flex-col gap-2 px-2 py-2">
-              {group.members.map((member) => (
+              {members.map(({ member, status }) => (
                 <div
                   key={`${member.component}:${member.part}`}
                   className="flex items-center justify-between gap-1 text-xs"
@@ -219,6 +261,22 @@ export function GroupsProperties() {
                   <span className="min-w-0 truncate">
                     {member.component} · {member.part}
                   </span>
+                  {status.differences.length > 0 && (
+                    <span
+                      className="ml-auto inline-flex shrink-0 items-center gap-1 text-[10px] text-warning"
+                      title={status.differences
+                        .map(
+                          ({ expected, actual, key }) =>
+                            `${key}: expected ${
+                              expected.join(" ") || "none"
+                            }; this part ${actual.join(" ") || "missing"}`
+                        )
+                        .join("\n")}
+                    >
+                      <TriangleAlert aria-hidden="true" className="size-3" />
+                      {status.differences.length} to review
+                    </span>
+                  )}
                   <Button
                     type="button"
                     size="icon-xs"
