@@ -52,22 +52,45 @@ npm install @base-ui/react
 
 ```tsx
 import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 ```
 
 ```tsx
 <Field>
-  <FieldLabel>Name</FieldLabel>
+  <Field.Label>Name</Field.Label>
   <Input type="text" placeholder="Enter your name" />
-  <FieldDescription>Visible on your profile</FieldDescription>
-  <FieldError>Please enter a valid name</FieldError>
-  <FieldValidity>
-    {(validity) => (
-      {validity.error && <p>{validity.error}</p>}
-    )}
-  </FieldValidity>
+  <Field.Description>Visible on your profile</Field.Description>
+  <Field.Error>Please enter a valid name</Field.Error>
 </Field>
 ```
 
 ## API Reference
+
+Each component extends its Base UI counterpart, except for the custom `Field.Group` layout container.
+Only additions and modifications are listed here.
+
+### Field
+
+Renders a grid container with `data-slot="field"` and the named Tailwind group `group/field`.
+
+### Field Label
+
+Automatically applies shared disabled styling when its parent `<Field disabled>` exposes `data-disabled`. The state is scoped to `group/field`, so unrelated parent groups do not disable the label.
+
+### Field Group
+
+Custom `<div>` layout container with `data-slot="field-group"`. Uses a flex layout with a gap and `min-w-0` so it can shrink within flex and grid layouts. Accepts standard `<div>` props.
+
+### Field Validity
+
+`Field.Validity` (also exported as `FieldValidity`) is a direct alias of Base UI's Validity component. It accepts a render function with the field's validation state and does not render a wrapper element or expose `data-slot="field-validity"`.
+
+Use it inside `<Field>` for custom validation feedback:
+
+```tsx
+<Field.Validity>
+  {({ error }) => (error ? <p className="text-destructive">{error}</p> : null)}
+</Field.Validity>
+```
 
 See the [Base UI](https://base-ui.com/react/components/field/#api-reference) documentation for more information.

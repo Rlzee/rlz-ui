@@ -7,7 +7,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="field-group"
-      className={cn("flex gap-3", className)}
+      className={cn("flex min-w-0 gap-3", className)}
       {...props}
     />
   );
@@ -17,7 +17,7 @@ function FieldRoot({ className, ...props }: FieldPrimitive.Root.Props) {
   return (
     <FieldPrimitive.Root
       data-slot="field"
-      className={cn("grid gap-1.5", className)}
+      className={cn("group/field grid gap-1.5", className)}
       {...props}
     />
   );
@@ -29,7 +29,8 @@ function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
       data-slot="field-label"
       className={cn(
         "inline-flex items-center justify-between text-sm font-medium text-foreground leading-none select-none",
-        "group-data-[disabled=true]:state-disabled peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        "group-data-disabled/field:state-disabled",
+        "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
         className
       )}
       {...props}
@@ -77,9 +78,7 @@ function FieldError({ className, ...props }: FieldPrimitive.Error.Props) {
   );
 }
 
-function FieldValidity(props: FieldPrimitive.Validity.Props) {
-  return <FieldPrimitive.Validity data-slot="field-validity" {...props} />;
-}
+const FieldValidity: typeof FieldPrimitive.Validity = FieldPrimitive.Validity;
 
 const FieldExports = Object.assign(FieldRoot, {
   Group: FieldGroup,
