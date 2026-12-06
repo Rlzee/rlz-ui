@@ -7,7 +7,7 @@ export default function Example() {
       <Dialog.Trigger render={<Button variant="outline" />}>
         Terms & Conditions
       </Dialog.Trigger>
-      <Dialog.Popup>
+      <Dialog.Content>
         <Dialog.Header>
           <Dialog.Title>Terms & Conditions</Dialog.Title>
           <Dialog.Description>
@@ -115,7 +115,7 @@ export default function Example() {
           </Dialog.Close>
           <Button type="button">I agree</Button>
         </Dialog.Footer>
-      </Dialog.Popup>
+      </Dialog.Content>
     </Dialog>
   );
 }

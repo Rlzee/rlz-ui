@@ -135,7 +135,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
       {!ready &&
         (candidate ? (
           <Dialog open onOpenChange={() => {}}>
-            <Dialog.Popup showCloseButton={false}>
+            <Dialog.Content showCloseButton={false}>
               <Dialog.Header>
                 <Dialog.Title>
                   {candidate === "invalid"
@@ -185,7 +185,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
                   </Button>
                 )}
               </Dialog.Footer>
-            </Dialog.Popup>
+            </Dialog.Content>
           </Dialog>
         ) : (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/60 backdrop-blur-sm">

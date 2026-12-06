@@ -30,7 +30,7 @@ const dialogPopupVariants = cva(
         "bare-top": "bg-background",
       },
     },
-  },
+  }
 );
 
 const dialogHeaderVariants = cva("flex flex-col text-left gap-0.5 pt-4 px-6", {
@@ -57,7 +57,7 @@ const dialogFooterVariants = cva(
         "bare-top": "pt-4 border-t border-border/50 bg-popover rounded-b-lg",
       },
     },
-  },
+  }
 );
 
 const DialogCreateHandle = DialogPrimitive.createHandle;
@@ -90,7 +90,7 @@ function DialogViewport({
       data-slot="dialog-viewport"
       className={cn(
         "fixed inset-0 z-50 grid grid-rows-[1fr_auto_2fr] justify-items-center p-4",
-        className,
+        className
       )}
       {...props}
     />
@@ -127,32 +127,46 @@ function DialogCloseButton(props: DialogPrimitive.Close.Props) {
   );
 }
 
-function DialogPopup({
-  backdrop = true,
-  backdropBlur,
-  showCloseButton = true,
-  children,
-  className,
-  ...props
-}: DialogPrimitive.Popup.Props & {
-  backdrop?: boolean;
-  backdropBlur?: boolean;
-  showCloseButton?: boolean;
-}) {
+function DialogPopup({ className, ...props }: DialogPrimitive.Popup.Props) {
   const variant = useDialogVariant();
 
   return (
-    <DialogPortal>
-      {backdrop && <DialogBackdrop blur={backdropBlur} />}
-      <DialogViewport>
-        <DialogPrimitive.Popup
-          data-slot="dialog-popup"
-          className={cn(dialogPopupVariants({ variant }), className)}
-          {...props}
-        >
+    <DialogPrimitive.Popup
+      data-slot="dialog-popup"
+      className={cn(dialogPopupVariants({ variant }), className)}
+      {...props}
+    />
+  );
+}
+
+type DialogContentProps = DialogPrimitive.Popup.Props & {
+  backdrop?: boolean;
+  showCloseButton?: boolean;
+  backdropProps?: React.ComponentProps<typeof DialogBackdrop>;
+  portalProps?: React.ComponentProps<typeof DialogPortal>;
+  viewportProps?: React.ComponentProps<typeof DialogViewport>;
+  closeButtonProps?: React.ComponentProps<typeof DialogCloseButton>;
+};
+
+function DialogContent({
+  backdrop = true,
+  showCloseButton = true,
+  backdropProps,
+  portalProps,
+  viewportProps,
+  closeButtonProps,
+  children,
+  ...props
+}: DialogContentProps) {
+  return (
+    <DialogPortal {...portalProps}>
+      {backdrop && <DialogBackdrop {...backdropProps} />}
+
+      <DialogViewport {...viewportProps}>
+        <DialogPopup {...props}>
           {children}
-          {showCloseButton && <DialogCloseButton />}
-        </DialogPrimitive.Popup>
+          {showCloseButton && <DialogCloseButton {...closeButtonProps} />}
+        </DialogPopup>
       </DialogViewport>
     </DialogPortal>
   );
@@ -181,28 +195,36 @@ function DialogDescription({
   );
 }
 
+type DialogBodyProps = useRender.ComponentProps<"div"> & {
+  scrollArea?: boolean;
+  scrollFade?: React.ComponentProps<typeof ScrollArea>["scrollFade"];
+  scrollClassName?: React.ComponentProps<typeof ScrollArea>["className"];
+};
+
 function DialogBody({
+  scrollArea = true,
   scrollClassName,
   scrollFade = true,
   className,
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  scrollFade?: React.ComponentProps<typeof ScrollArea>["scrollFade"];
-  scrollClassName?: React.ComponentProps<typeof ScrollArea>["className"];
-}) {
+}: DialogBodyProps) {
   const defaultProps = {
     "data-slot": "dialog-body",
     className: cn("flex flex-col gap-6 px-6 py-6", className),
   };
 
+  const body = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(defaultProps, props),
+    render,
+  });
+
+  if (!scrollArea) return body;
+
   return (
     <ScrollArea scrollFade={scrollFade} className={scrollClassName}>
-      {useRender({
-        defaultTagName: "div",
-        props: mergeProps<"div">(defaultProps, props),
-        render,
-      })}
+      {body}
     </ScrollArea>
   );
 }
@@ -253,10 +275,12 @@ const DialogExports = Object.assign(DialogRoot, {
   Portal: DialogPortal,
   Trigger: DialogTrigger,
   Popup: DialogPopup,
+  Content: DialogContent,
   Title: DialogTitle,
   Description: DialogDescription,
   Footer: DialogFooter,
   Close: DialogClose,
+  CloseButton: DialogCloseButton,
   Header: DialogHeader,
   Body: DialogBody,
   Viewport: DialogViewport,
@@ -281,4 +305,9 @@ export {
   DialogViewport,
   DialogBackdrop,
   useDialogVariant,
+  DialogContent,
+  DialogCloseButton,
+  type DialogVariant,
+  type DialogContentProps,
+  type DialogBodyProps,
 };

@@ -64,7 +64,7 @@ export function CssPreviewDialog({
         <FileCode />
         CSS
       </Dialog.Trigger>
-      <Dialog.Popup className="max-w-3xl">
+      <Dialog.Content className="max-w-3xl">
         <Dialog.Header>
           <Dialog.Title>{name}</Dialog.Title>
           <Dialog.Description>
@@ -116,7 +116,7 @@ export function CssPreviewDialog({
             </>
           )}
         </Dialog.Footer>
-      </Dialog.Popup>
+      </Dialog.Content>
     </Dialog>
   );
 }

@@ -57,7 +57,7 @@ import { Dialog } from "@/components/ui/dialog";
 ```tsx
 <Dialog>
   <Dialog.Trigger>Open Dialog</Dialog.Trigger>
-  <Dialog.Popup>
+  <Dialog.Content>
     <Dialog.Header>
       <Dialog.Title>Dialog Title</Dialog.Title>
       <Dialog.Description>Dialog Description</Dialog.Description>
@@ -66,7 +66,7 @@ import { Dialog } from "@/components/ui/dialog";
     <Dialog.Footer>
       <Dialog.Close>Close</Dialog.Close>
     </Dialog.Footer>
-  </Dialog.Popup>
+  </Dialog.Content>
 </Dialog>
 ```
 
@@ -85,18 +85,35 @@ Only additions and modifications are listed here.
 
 - `"default"` — header has a bottom border, footer has a top border
 - `"bare"` — no borders on either
-- `"bare-bottom"` — footer has a top border, header has none
-- `"bare-top"` — header has a bottom border, footer has none
+- `"bare-bottom"` — header has a bottom border, footer has none
+- `"bare-top"` — footer has a top border, header has none
+
+`DialogVariant` is exported for typing variant values.
+
+### Dialog Content
+
+Includes `Portal`, `Viewport`, and `Backdrop` internally, plus a close button by default. Popup props, including `className` and `initialFocus`, are forwarded to `Dialog.Popup`.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `backdrop` | `boolean` | `true` |
+| `showCloseButton` | `boolean` | `true` |
+| `backdropProps` | `React.ComponentProps<typeof DialogBackdrop>` | - |
+| `portalProps` | `React.ComponentProps<typeof DialogPortal>` | - |
+| `viewportProps` | `React.ComponentProps<typeof DialogViewport>` | - |
+| `closeButtonProps` | `React.ComponentProps<typeof DialogCloseButton>` | - |
+
+Use `backdropProps={{ blur: true }}` to blur the backdrop. `DialogContentProps` is exported for typing custom wrappers.
 
 ### Dialog Popup
 
-Includes `Portal`, `Viewport`, and `Backdrop` internally.
+Renders only the popup panel and applies the root's variant styles. Replace previous standalone `Dialog.Popup` uses with `Dialog.Content`, and replace `backdropBlur` with `backdropProps={{ blur: true }}` (or `false` to disable blur).
 
-| Prop              | Type      | Default |
-| ----------------- | --------- | ------- |
-| `backdrop`        | `boolean` | `true`  |
-| `backdropBlur`    | `boolean` | -       |
-| `showCloseButton` | `boolean` | `true`  |
+For manual composition, place `Dialog.Popup` inside `Dialog.Viewport` within `Dialog.Portal`, with an optional `Dialog.Backdrop` alongside the viewport. The popup does not add a close button automatically.
+
+### Dialog Close Button
+
+`Dialog.CloseButton` renders a styled close control using the shared X Close component. Accepts Base UI Close props, including `render`. Content includes it automatically unless `showCloseButton={false}`.
 
 ### Dialog Header
 
@@ -105,14 +122,19 @@ Supports the `render` prop for custom element rendering.
 
 ### Dialog Body
 
-Scrollable content area wrapping children in a `<ScrollArea>`.
+Content area wrapping children in a `<ScrollArea>` by default.
 
 | Prop              | Type      | Default |
 | ----------------- | --------- | ------- |
+| `scrollArea`      | `boolean` | `true`  |
 | `scrollFade`      | `boolean` | `true`  |
 | `scrollClassName` | `string`  | -       |
 
 Supports the `render` prop for custom element rendering.
+
+Set `scrollArea={false}` to render the body without Scroll Area wrappers. In that case, `scrollFade` and `scrollClassName` have no effect; add your own overflow classes if scrolling is needed.
+
+`DialogBodyProps` is exported for typing custom body wrappers.
 
 ### Dialog Footer
 
@@ -123,13 +145,17 @@ Supports the `render` prop for custom element rendering.
 
 Extends Base Component [Backdrop](/docs/base-components#backdrop).
 
-See the [Base UI](https://base-ui.com/react/components/combobox/#api-reference) documentation for more information.
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `blur` | `boolean` | - |
+
+See the [Base UI](https://base-ui.com/react/components/dialog/#api-reference) documentation for more information.
 
 ## Examples
 
 ### Variant
 
-Use prop `variant"`.
+Use the `variant` prop on `<Dialog>`.
 
 <ComponentPreview name="dialog-variant" />
 

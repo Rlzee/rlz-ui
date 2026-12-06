@@ -24,7 +24,7 @@ export function InstallDialog({ preset }: { preset: RegistryPreset }) {
         <Download />
         Install
       </Dialog.Trigger>
-      <Dialog.Popup className="max-w-2xl">
+      <Dialog.Content className="max-w-2xl">
         <Dialog.Header>
           <Dialog.Title>Install your preset</Dialog.Title>
           <Dialog.Description>
@@ -82,7 +82,7 @@ export function InstallDialog({ preset }: { preset: RegistryPreset }) {
             project so future installs use the same preset.
           </p>
         </Dialog.Body>
-      </Dialog.Popup>
+      </Dialog.Content>
     </Dialog>
   );
 }

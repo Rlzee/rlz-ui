@@ -10,7 +10,7 @@ export default function Example() {
       <Dialog.Trigger render={<Button variant="outline" />}>
         Open parent dialog
       </Dialog.Trigger>
-      <Dialog.Popup showCloseButton={false}>
+      <Dialog.Content showCloseButton={false}>
         <Dialog.Header>
           <Dialog.Title>Manage team member</Dialog.Title>
           <Dialog.Description>
@@ -32,7 +32,7 @@ export default function Example() {
             <Dialog.Trigger render={<Button variant="outline" />}>
               Edit details
             </Dialog.Trigger>
-            <Dialog.Popup showCloseButton={false}>
+            <Dialog.Content showCloseButton={false}>
               <Dialog.Header>
                 <Dialog.Title>Edit details</Dialog.Title>
                 <Dialog.Description>
@@ -57,10 +57,10 @@ export default function Example() {
                 </Dialog.Close>
                 <Button type="submit">Save changes</Button>
               </Dialog.Footer>
-            </Dialog.Popup>
+            </Dialog.Content>
           </Dialog>
         </Dialog.Footer>
-      </Dialog.Popup>
+      </Dialog.Content>
     </Dialog>
   );
 }

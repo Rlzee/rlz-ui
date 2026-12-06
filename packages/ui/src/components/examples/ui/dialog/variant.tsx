@@ -11,7 +11,7 @@ export default function Example() {
         <Dialog.Trigger render={<Button variant="outline" />}>
           Default
         </Dialog.Trigger>
-        <Dialog.Popup>
+        <Dialog.Content>
           <Dialog.Header>
             <Dialog.Title>Edit profile</Dialog.Title>
             <Dialog.Description>
@@ -37,14 +37,14 @@ export default function Example() {
             </Dialog.Close>
             <Button type="submit">Save</Button>
           </Dialog.Footer>
-        </Dialog.Popup>
+        </Dialog.Content>
       </Dialog>
 
       <Dialog variant="bare">
         <Dialog.Trigger render={<Button variant="outline" />}>
           Bare
         </Dialog.Trigger>
-        <Dialog.Popup>
+        <Dialog.Content>
           <Dialog.Header>
             <Dialog.Title>Edit profile</Dialog.Title>
             <Dialog.Description>
@@ -70,14 +70,14 @@ export default function Example() {
             </Dialog.Close>
             <Button type="submit">Save</Button>
           </Dialog.Footer>
-        </Dialog.Popup>
+        </Dialog.Content>
       </Dialog>
 
       <Dialog variant="bare-bottom">
         <Dialog.Trigger render={<Button variant="outline" />}>
           Bare Bottom
         </Dialog.Trigger>
-        <Dialog.Popup>
+        <Dialog.Content>
           <Dialog.Header>
             <Dialog.Title>Edit profile</Dialog.Title>
             <Dialog.Description>
@@ -103,14 +103,14 @@ export default function Example() {
             </Dialog.Close>
             <Button type="submit">Save</Button>
           </Dialog.Footer>
-        </Dialog.Popup>
+        </Dialog.Content>
       </Dialog>
 
       <Dialog variant="bare-top">
         <Dialog.Trigger render={<Button variant="outline" />}>
           Bare Top
         </Dialog.Trigger>
-        <Dialog.Popup>
+        <Dialog.Content>
           <Dialog.Header>
             <Dialog.Title>Edit profile</Dialog.Title>
             <Dialog.Description>
@@ -136,7 +136,7 @@ export default function Example() {
             </Dialog.Close>
             <Button type="submit">Save</Button>
           </Dialog.Footer>
-        </Dialog.Popup>
+        </Dialog.Content>
       </Dialog>
     </div>
   );

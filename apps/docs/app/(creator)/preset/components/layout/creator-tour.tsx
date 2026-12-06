@@ -9,7 +9,7 @@ import { CREATOR_TOUR_KEY, CREATOR_TOUR_STEPS } from "../../lib/creator-tour";
 import { creatorTourStepAtom } from "../../state/creator-tour";
 
 // Only left/top are animated here; the shared Dialog owns its entry/exit effects.
-const TourPopup = motion.create(Dialog.Popup);
+const TourPopup = motion.create(Dialog.Content);
 
 /** Mounted only once the draft choice has been resolved. */
 export function CreatorTour() {
@@ -95,7 +95,6 @@ export function CreatorTour() {
           )}
           <TourPopup
             backdrop={false}
-            backdropBlur={false}
             showCloseButton={false}
             className="w-[min(24rem,calc(100vw-2rem))]"
             initial={false}

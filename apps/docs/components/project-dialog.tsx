@@ -68,7 +68,7 @@ export function ProjectDialog() {
 
   return (
     <Dialog handle={dialogHandle} variant="bare-bottom">
-      <Dialog.Popup>
+      <Dialog.Content>
         <Dialog.Header className="pb-0">
           <Tabs
             value={activeTab}
@@ -172,7 +172,7 @@ export function ProjectDialog() {
             __bun__={`bunx --bun ${command}`}
           />
         </Dialog.Footer>
-      </Dialog.Popup>
+      </Dialog.Content>
     </Dialog>
   );
 }

@@ -114,7 +114,7 @@ export function PresetDialog({
         <Braces />
         Preset
       </Dialog.Trigger>
-      <Dialog.Popup className="max-w-3xl">
+      <Dialog.Content className="max-w-3xl">
         <Dialog.Header>
           <Dialog.Title>{name}</Dialog.Title>
           <Dialog.Description>
@@ -188,7 +188,7 @@ export function PresetDialog({
             </>
           )}
         </Dialog.Footer>
-      </Dialog.Popup>
+      </Dialog.Content>
     </Dialog>
   );
 }
