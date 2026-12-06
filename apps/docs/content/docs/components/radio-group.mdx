@@ -52,12 +52,13 @@ npm install @base-ui/react
 
 ```tsx
 import { Radio } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 ```
 
 ### Shorthand
 
 ```tsx
-<Radio.Group aria-label="Select frameworks" defaultValue={["next"]}>
+<Radio.Group aria-label="Select a framework" defaultValue="next">
   <Label>
     <Radio value="next" />
     Next.js
@@ -76,7 +77,7 @@ import { Radio } from "@/components/ui/radio-group";
 ### Compound
 
 ```tsx
-<Radio.Group aria-label="Select frameworks" defaultValue={["next"]}>
+<Radio.Group aria-label="Select a framework" defaultValue="next">
   <Label>
     <Radio.Root value="next">
       <Radio.Indicator />
@@ -99,6 +100,24 @@ import { Radio } from "@/components/ui/radio-group";
 ```
 
 ## API Reference
+
+### Radio
+
+Shorthand that combines `Radio.Root` and `Radio.Indicator`. Other props are forwarded to the root.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `indicatorProps` | `RadioPrimitive.Indicator.Props` | - |
+
+Use `indicatorProps` to customize the built-in indicator. `RadioProps` is exported for typing custom wrappers.
+
+### Radio Root
+
+Uses shared focus, invalid, and disabled styles. The control does not shrink in flex layouts.
+
+### Radio Group
+
+Groups single-choice options in a grid layout. `value` and `defaultValue` represent a single selected value, not an array. Also available as the named export `RadioGroup`.
 
 See the [Base UI](https://base-ui.com/react/components/radio#api-reference) documentation for more information.
 

@@ -9,8 +9,10 @@ function RadioRoot({ className, ...props }: RadioPrimitive.Root.Props) {
     <RadioPrimitive.Root
       data-slot="radio"
       className={cn(
-        "flex size-4 bg-transparent items-center justify-center rounded-full data-checked:bg-foreground data-unchecked:border",
-        "focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+        "flex size-4 shrink-0 items-center justify-center rounded-full bg-transparent",
+        "data-checked:bg-foreground data-unchecked:border",
+        "focus-visible:state-focus-ring aria-invalid:state-invalid",
+        "data-disabled:state-disabled",
         className
       )}
       {...props}
@@ -34,10 +36,14 @@ function RadioIndicator({
   );
 }
 
-function Radio(props: RadioPrimitive.Root.Props) {
+type RadioProps = RadioPrimitive.Root.Props & {
+  indicatorProps?: RadioPrimitive.Indicator.Props;
+};
+
+function Radio({ indicatorProps, ...props }: RadioProps) {
   return (
     <RadioRoot {...props}>
-      <RadioIndicator />
+      <RadioIndicator {...indicatorProps} />
     </RadioRoot>
   );
 }
@@ -58,4 +64,10 @@ const RadioExports = Object.assign(Radio, {
   Group: RadioGroup,
 });
 
-export { RadioExports as Radio, RadioRoot, RadioIndicator, RadioGroup };
+export {
+  RadioExports as Radio,
+  RadioRoot,
+  RadioIndicator,
+  RadioGroup,
+  type RadioProps,
+};

@@ -3,7 +3,7 @@ import { Label } from "@rlz/ui/components/ui/label";
 
 export default function Example() {
   return (
-    <Radio.Group aria-label="Select frameworks" defaultValue={["next"]}>
+    <Radio.Group aria-label="Select a framework" defaultValue="next">
       <Label>
         <Radio value="next" />
         Next.js
