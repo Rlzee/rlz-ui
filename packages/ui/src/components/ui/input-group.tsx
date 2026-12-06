@@ -53,25 +53,25 @@ function InputGroupRoot({
 
   return (
     <div
+      role="group"
       data-slot="input-group"
       data-variant={variant}
+      data-focus-visible={focusVisible}
       className={cn(
         inputVariants({ variant }),
 
         "group/input-group inline-flex h-9 min-w-0 items-center text-base transition-[color,box-shadow] md:text-sm",
 
         // States
-        "has-disabled:state-disabled",
-        focusVisible &&
-          !isGhost && [
-            "has-focus-visible:state-focus-ring",
-            "has-focus-visible:has-aria-invalid:state-invalid",
-          ],
+        "has-[:is(input,textarea):not([type=hidden]):disabled]:state-disabled",
+        !isGhost && [
+          focusVisible && "has-focus-visible:state-focus-ring",
+          "has-aria-invalid:state-invalid",
+        ],
 
         // Own the appearance of controls, including those rendered through wrappers.
         "[&_input]:h-full",
         "[&_:is(input,textarea)]:border-0",
-        // The group owns the surface, even when a preset adds dark/state backgrounds.
         "[&_:is(input,textarea)]:bg-transparent!",
         "[&_:is(input,textarea)]:data-popup-open:bg-transparent",
         "[&_:is(input,textarea)]:rounded-none",
@@ -100,8 +100,8 @@ function InputGroupRoot({
         "has-[>[data-align^=block]]:[&_:has(input)]:h-auto",
 
         // Inline
-        "has-[>[data-align=inline-start]]:[&_input]:ps-2",
-        "has-[>[data-align=inline-end]]:[&>input]:pe-2",
+        "has-[>[data-align=inline-start]]:[&_:is(input,textarea)]:ps-2",
+        "has-[>[data-align=inline-end]]:[&_:is(input,textarea)]:pe-2",
 
         className
       )}
@@ -110,12 +110,15 @@ function InputGroupRoot({
   );
 }
 
+type InputGroupAddonProps = React.ComponentProps<"div"> &
+  VariantProps<typeof inputGroupAddonVariants>;
+
 function InputGroupAddon({
   className,
   align = "inline-start",
   onMouseDown,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
+}: InputGroupAddonProps) {
   return (
     <div
       {...props}
@@ -124,17 +127,15 @@ function InputGroupAddon({
       className={cn(inputGroupAddonVariants({ align }), className)}
       onMouseDown={(e) => {
         onMouseDown?.(e);
-        if (e.defaultPrevented) return;
-
-        const target = e.target as HTMLElement;
-        if (target.closest(INTERACTIVE_SELECTOR)) return;
-
-        e.preventDefault();
-        const parent = e.currentTarget.parentElement;
-        const input = parent?.querySelector<
+        if (e.defaultPrevented || e.button !== 0) return;
+        if (!(e.target instanceof Element)) return;
+        if (e.target.closest(INTERACTIVE_SELECTOR)) return;
+        const input = e.currentTarget.parentElement?.querySelector<
           HTMLInputElement | HTMLTextAreaElement
-        >("input, textarea");
-        if (input && document.activeElement !== input) {
+        >("input:not([type=hidden]):not(:disabled), textarea:not(:disabled)");
+        if (!input) return;
+        e.preventDefault();
+        if (input.ownerDocument.activeElement !== input) {
           input.focus();
         }
       }}
@@ -157,4 +158,12 @@ const InputGroup = Object.assign(InputGroupRoot, {
   Text: InputGroupText,
 });
 
-export { InputGroup, type InputGroupProps, type InputVariant };
+export {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupText,
+  inputGroupAddonVariants,
+  type InputGroupProps,
+  type InputGroupAddonProps,
+  type InputVariant,
+};

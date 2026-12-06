@@ -73,6 +73,8 @@ Input renders a single Base UI input. Inside InputGroup, the group manages the b
 
 Use `variant="ghost"` for an input without a border, background, horizontal padding, shadow, or built-in focus ring. Disabled styling still applies.
 
+For `primary` and `secondary`, `aria-invalid="true"` applies the shared invalid border and ring colors even when the input is not focused. The focus ring is shown on `focus-visible`. The `ghost` variant does not apply these built-in invalid styles.
+
 ## Examples
 
 ### Disabled

@@ -72,7 +72,13 @@ Use Combobox.Field for a ready-made field with its trigger and optional clear bu
 
 Use `variant="ghost"` on InputGroup to remove the group's border, background, horizontal padding, shadow, and built-in focus ring. Disabled styling still applies. `focusVisible={false}` only disables the group's focus ring; it does not change its other styles.
 
-InputGroup does not add an ARIA role automatically. Add `role="group"` and an accessible name when the group needs a semantic label.
+InputGroup renders a `<div role="group">`. Use `aria-label` or `aria-labelledby` to give the group an accessible name when needed. Its `data-variant` and `data-focus-visible` attributes reflect the current props.
+
+For `primary` and `secondary`, a descendant with `aria-invalid="true"` applies the group's invalid styling even without focus or when `focusVisible={false}`. The `ghost` variant does not apply the group's built-in invalid styling.
+
+The group applies disabled styling when it contains a disabled input or textarea, excluding hidden inputs. A disabled addon button alone does not disable the group's appearance.
+
+`InputGroupProps`, `InputGroupAddonProps`, and `InputVariant` are exported for typing custom wrappers. `InputGroupAddon`, `InputGroupText`, and `inputGroupAddonVariants` are also available as named exports.
 
 ### Input Group Addon
 
@@ -84,6 +90,10 @@ InputGroup does not add an ARIA role automatically. Add `role="group"` and an ac
 
 - `"inline-start"` / `"inline-end"` — placed to the left or right of the input
 - `"block-start"` / `"block-end"` — placed above or below the input, stacking the group vertically
+
+Inline addons adjust the adjacent control's padding for both inputs and textareas, including nested controls.
+
+A primary-button mouse press on a non-interactive part of an addon focuses the first enabled, non-hidden input or textarea in the group. Interactive children retain their own behavior. Call `event.preventDefault()` in the addon's `onMouseDown` handler to prevent the automatic focus.
 
 ### Input Group Text
 

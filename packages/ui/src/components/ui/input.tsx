@@ -11,7 +11,7 @@ const inputVariants = cva(
     "outline-none placeholder:text-muted-foreground disabled:state-disabled",
     "[:where(&:not([data-variant=ghost]))]:px-3 [:where(&:not([data-variant=ghost]))]:shadow-xs",
     "[:where(&:not([data-variant=ghost]))]:focus-visible:state-focus-ring",
-    "[:where(&:not([data-variant=ghost]))]:focus-visible:aria-invalid:state-invalid",
+    "[:where(&:not([data-variant=ghost]))]:aria-invalid:state-invalid",
   ],
   {
     variants: {
