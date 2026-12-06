@@ -20,10 +20,10 @@ export default function Example() {
     <Accordion className="w-full max-w-md" multiple>
       {items.map((item) => (
         <Accordion.Item key={item.id} value={String(item.id)}>
-          <Accordion.Trigger>
+          <Accordion.Heading>
             {item.title}
             <Accordion.Icon />
-          </Accordion.Trigger>
+          </Accordion.Heading>
           <Accordion.Panel>{item.content}</Accordion.Panel>
         </Accordion.Item>
       ))}

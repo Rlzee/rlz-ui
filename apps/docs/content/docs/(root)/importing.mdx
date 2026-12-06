@@ -24,7 +24,7 @@ import { Accordion } from "@/components/ui/accordion";
 
 <Accordion>
   <Accordion.Item value="getting-started">
-    <Accordion.Trigger>Title</Accordion.Trigger>
+    <Accordion.Heading>Title</Accordion.Heading>
     <Accordion.Panel>Content</Accordion.Panel>
   </Accordion.Item>
 </Accordion>;
@@ -38,13 +38,13 @@ Import each part explicitly if you prefer separate component names:
 import {
   Accordion,
   AccordionItem,
-  AccordionTrigger,
+  AccordionHeading,
   AccordionPanel,
 } from "@/components/ui/accordion";
 
 <Accordion>
   <AccordionItem value="getting-started">
-    <AccordionTrigger>Title</AccordionTrigger>
+    <AccordionHeading>Title</AccordionHeading>
     <AccordionPanel>Content</AccordionPanel>
   </AccordionItem>
 </Accordion>;

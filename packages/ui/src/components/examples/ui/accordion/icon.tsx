@@ -21,10 +21,10 @@ export default function Example() {
     <Accordion className="w-full max-w-md">
       {items.map((item) => (
         <Accordion.Item key={item.id} value={String(item.id)}>
-          <Accordion.Trigger className="[&[data-panel-open]>svg]:rotate-180">
+          <Accordion.Heading className="[&[data-panel-open]>svg]:rotate-180">
             {item.title}
             <Accordion.Icon icon={ChevronDown} />
-          </Accordion.Trigger>
+          </Accordion.Heading>
           <Accordion.Panel>{item.content}</Accordion.Panel>
         </Accordion.Item>
       ))}

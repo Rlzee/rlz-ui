@@ -26,10 +26,10 @@ export default function Example() {
           value={String(item.id)}
           disabled={item.disabled}
         >
-          <Accordion.Trigger>
+          <Accordion.Heading>
             {item.title}
             <Accordion.Icon />
-          </Accordion.Trigger>
+          </Accordion.Heading>
           <Accordion.Panel>{item.content}</Accordion.Panel>
         </Accordion.Item>
       ))}

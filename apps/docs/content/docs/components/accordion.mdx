@@ -57,10 +57,10 @@ import { Accordion } from "@/components/ui/accordion";
 ```tsx
 <Accordion>
   <Accordion.Item>
-    <Accordion.Trigger>
+    <Accordion.Heading>
       Accordion Item 1
       <Accordion.Icon />
-    </Accordion.Trigger>
+    </Accordion.Heading>
     <Accordion.Panel>
       Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, minima.
       Mollitia expedita, doloribus dolores quae officia esse asperiores odio
@@ -69,10 +69,10 @@ import { Accordion } from "@/components/ui/accordion";
     </Accordion.Panel>
   </Accordion.Item>
   <Accordion.Item>
-    <Accordion.Trigger>
+    <Accordion.Heading>
       Accordion Item 2
       <Accordion.Icon />
-    </Accordion.Trigger>
+    </Accordion.Heading>
     <Accordion.Panel>
       Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nemo placeat
       quibusdam porro voluptates, suscipit neque quisquam fugit dolore quasi.
@@ -85,7 +85,29 @@ import { Accordion } from "@/components/ui/accordion";
 
 ## API Reference
 
-See the [Base UI](https://base-ui.com/react/components/accordion#api-reference) documentation for more information.
+Each component extends its [Base UI](https://base-ui.com/react/components/accordion#api-reference) counterpart.
+Only additions and modifications are listed here.
+
+### Accordion Heading
+
+Combines `Accordion.Header` and `Accordion.Trigger`. Accepts Trigger props, including `className`, which styles the trigger button.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `headerProps` | `AccordionPrimitive.Header.Props` | - |
+
+Use `headerProps` to customize the heading element, for example `headerProps={{ render: <h2 /> }}`.
+
+### Accordion Trigger
+
+Renders only the trigger button; it no longer includes `Accordion.Header`. Place it inside `Accordion.Header` when composing the parts manually, or use `Accordion.Heading` for the combined version.
+
+### Accordion Icon
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `icon` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `Plus` |
+| `className` | `string` | - |
 
 ## Examples
 

@@ -40,16 +40,26 @@ function AccordionTrigger({
   ...props
 }: AccordionPrimitive.Trigger.Props) {
   return (
-    <AccordionHeader>
-      <AccordionPrimitive.Trigger
-        data-slot="accordion-trigger"
-        className={cn(
-          "cursor-pointer relative flex w-full items-baseline justify-between gap-3 py-4 bg-transparent text-left text-sm font-medium",
-          "[&[data-panel-open]>svg]:rotate-45 [&[data-panel-open]>svg]:scale-110",
-          className
-        )}
-        {...props}
-      />
+    <AccordionPrimitive.Trigger
+      data-slot="accordion-trigger"
+      className={cn(
+        "cursor-pointer relative flex w-full items-baseline justify-between gap-3 py-4 bg-transparent text-left text-sm font-medium",
+        "[&[data-panel-open]>svg]:rotate-45 [&[data-panel-open]>svg]:scale-110",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+type AccordionHeadingProps = AccordionPrimitive.Trigger.Props & {
+  headerProps?: AccordionPrimitive.Header.Props;
+};
+
+function AccordionHeading({ headerProps, ...props }: AccordionHeadingProps) {
+  return (
+    <AccordionHeader {...headerProps}>
+      <AccordionTrigger {...props} />
     </AccordionHeader>
   );
 }
@@ -93,17 +103,20 @@ function AccordionPanel({
 
 const AccordionExport = Object.assign(AccordionRoot, {
   Item: AccordionItem,
+  Header: AccordionHeader,
   Trigger: AccordionTrigger,
+  Heading: AccordionHeading,
   Icon: AccordionIcon,
   Panel: AccordionPanel,
-  Header: AccordionHeader,
 });
 
 export {
   AccordionExport as Accordion,
   AccordionItem,
+  AccordionHeader,
   AccordionTrigger,
+  AccordionHeading,
   AccordionIcon,
   AccordionPanel,
-  AccordionHeader,
+  type AccordionHeadingProps,
 };
