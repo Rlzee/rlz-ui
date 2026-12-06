@@ -81,9 +81,15 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 ### Checkbox Icon
 
+Accepts standard SVG props, including `className`, `style`, and event handlers, and forwards them to the selected icon component. Icons are decorative by default (`aria-hidden="true"`); label the checkbox itself.
+
 | Prop   | Type                                                 | Default   |
 | ------ | ---------------------------------------------------- | --------- |
 | `icon` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `"Check"` |
+
+`CheckboxProps` and `CheckboxIconProps` are exported for typing custom wrappers.
+
+`Checkbox.Group` uses `data-slot="checkbox-group"`.
 
 See the [Base UI](https://base-ui.com/react/components/checkbox#api-reference) documentation for more information.
 

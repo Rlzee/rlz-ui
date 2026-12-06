@@ -39,32 +39,38 @@ function CheckboxIndicator({
   );
 }
 
+type CheckboxIconProps = React.ComponentProps<"svg"> & {
+  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+};
+
 function CheckboxIcon({
   icon: Icon = Check,
   className,
-}: {
-  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-  className?: string;
-}) {
+  ...props
+}: CheckboxIconProps) {
   return (
     <Icon
       data-slot="checkbox-icon"
+      aria-hidden="true"
       className={cn(
         "size-3.5 text-primary-foreground flex items-center justify-center",
         className
       )}
+      {...props}
     />
   );
 }
+
+type CheckboxProps = CheckboxPrimitive.Root.Props & {
+  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  indeterminateIcon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+};
 
 function Checkbox({
   icon: Icon = Check,
   indeterminateIcon: IndeterminateIcon = Minus,
   ...props
-}: CheckboxPrimitive.Root.Props & {
-  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-  indeterminateIcon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-}) {
+}: CheckboxProps) {
   return (
     <CheckboxRoot {...props}>
       <CheckboxIndicator
@@ -88,6 +94,7 @@ function Checkbox({
 function CheckboxGroup({ className, ...props }: CheckboxGroupPrimitive.Props) {
   return (
     <CheckboxGroupPrimitive
+      data-slot="checkbox-group"
       className={cn("flex flex-col items-start gap-2", className)}
       {...props}
     />
@@ -107,4 +114,6 @@ export {
   CheckboxIndicator,
   CheckboxIcon,
   CheckboxGroup,
+  type CheckboxProps,
+  type CheckboxIconProps,
 };

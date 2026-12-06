@@ -60,10 +60,10 @@ import { Avatar } from "@/components/ui/avatar";
 ### Compound
 
 ```tsx
-<Avatar>
+<Avatar.Root>
   <Avatar.Image src="/example.png" alt="Example" />
   <Avatar.Fallback>EX</Avatar.Fallback>
-</Avatar>
+</Avatar.Root>
 ```
 
 ## API Reference
@@ -77,15 +77,17 @@ Only additions and modifications are listed here.
 | ---------- | -------------------------------------- | ---------- |
 | `src`      | `string`                               | -          |
 | `alt`      | `string`                               | `"Avatar"` |
-| `fallback` | `string`                               | `"A"`      |
-| `size`     | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`     |
+| `fallback` | `React.ReactNode`                      | `"A"`      |
+| `size`     | `"sm" \| "md" \| "lg" \| "xl"`         | `"md"`     |
 | `loading`  | `"eager" \| "lazy"`                    | `"lazy"`   |
 
 ### Avatar (Root)
 
 | Prop   | Type                                   | Default |
 | ------ | -------------------------------------- | ------- |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`  |
+| `size` | `"sm" \| "md" \| "lg" \| "xl"`         | `"md"`  |
+
+`size` controls both the avatar dimensions and the inherited fallback text size: `sm` uses `text-xs`, `md` uses `text-sm`, `lg` uses `text-base`, and `xl` uses `text-xl`.
 
 ### Avatar Stack
 

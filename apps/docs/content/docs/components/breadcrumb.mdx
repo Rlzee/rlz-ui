@@ -53,15 +53,17 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 
 ```tsx
 <Breadcrumb>
-  <Breadcrumb.Item>
-    <Breadcrumb.Link href="#">Home</Breadcrumb.Link>
-  </Breadcrumb.Item>
-  <Breadcrumb.Separator />
-  <Breadcrumb.Item>
-    <Breadcrumb.Link href="#" isActive>
-      Laptops
-    </Breadcrumb.Link>
-  </Breadcrumb.Item>
+  <Breadcrumb.List>
+    <Breadcrumb.Item>
+      <Breadcrumb.Link href="#">Home</Breadcrumb.Link>
+    </Breadcrumb.Item>
+    <Breadcrumb.Separator />
+    <Breadcrumb.Item>
+      <Breadcrumb.Link href="#" isActive>
+        Laptops
+      </Breadcrumb.Link>
+    </Breadcrumb.Item>
+  </Breadcrumb.List>
 </Breadcrumb>
 ```
 
@@ -75,11 +77,11 @@ The `<Breadcrumb>` component is the root navigation container.
 
 ### Breadcrumb List
 
-Ordered list container for `<Breadcrumb.Item>`
+Ordered list container for `<Breadcrumb.Item>`. Uses `data-slot="breadcrumb-list"` (previously `breadcrumb-group`).
 
 ### Breadcrumb Items
 
-Individual breadcrumb item container.
+Individual breadcrumb item container. Uses `data-slot="breadcrumb-item"` (previously `breadcrumb-list`).
 
 ### Breadcrumb Link
 
@@ -88,10 +90,15 @@ Link element for navigable breadcrumb items.
 | Prop      | Type                                                                                   | Default     |
 | --------- | -------------------------------------------------------------------------------------- | ----------- |
 | `render`  | `React.ReactElement`                                                                   | -           |
+| `isActive` | `boolean` | - |
+
+`isActive` applies active styling and sets `aria-current="page"`.
 
 ### Breadcrumb Separator
 
 The `<Breadcrumb.Separator>` component displays a separator between breadcrumb items. You can pass custom children to override the default separator.
+
+The default `/` is used only when children are `null` or `undefined`; values such as `0` or an empty string are preserved.
 
 ## Examples
 

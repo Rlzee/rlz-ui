@@ -82,7 +82,9 @@ const data = [
 </Chart>;
 ```
 
-Colors defined in `config` are automatically injected as `--color-<key>` CSS variables scoped to each chart instance. You can reference them with `var(--color-<key>)` directly on any Recharts element.
+Colors defined in `config` are automatically applied as inline `--color-<key>` CSS variables on the chart container. You can reference them with `var(--color-<key>)` directly on any Recharts element. Variables remain scoped to each chart instance.
+
+`Chart.Style` and the named `ChartStyle` export have been removed; no separate style component is needed.
 
 If no `color` is provided for a series, colors are auto-assigned from the theme palette (`--chart-1` through `--chart-5`) in order.
 
@@ -97,10 +99,14 @@ If no `color` is provided for a series, colors are auto-assigned from the theme 
 
 `config` is required. Each key maps a data series to its label, color, and optional icon.
 
+Accepts standard `<div>` props. `id` is forwarded to the container, and `style` is merged after the generated color variables so it can override them.
+
+`ChartConfig`, `ChartRootProps`, `ChartTooltipContentProps`, and `ChartLegendContentProps` are exported for typing configurations and custom wrappers.
+
 ### ChartConfig
 
 ```tsx
-type ChartConfig = Record
+type ChartConfig = Record<
   string,
   {
     label?: React.ReactNode;
@@ -132,7 +138,9 @@ Passed as the `content` prop to `<Chart.Legend>`.
 | --------------- | ------------------- | ---------- |
 | `hideIcon`      | `boolean`           | `false`    |
 | `nameKey`       | `string`            | -          |
-| `verticalAlign` | `"top" \| "bottom"` | `"bottom"` |
+| `verticalAlign` | `"top" \| "middle" \| "bottom"` | `"bottom"` |
+
+Accepts standard `<div>` props, which are forwarded to the legend container. Legend items wrap onto multiple lines when needed. If a payload item has no color, its configured series color is used.
 
 ### Recharts
 

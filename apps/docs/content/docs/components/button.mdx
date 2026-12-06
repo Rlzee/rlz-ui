@@ -68,7 +68,9 @@ This is a custom component, using Base UI's `useRender` hook, not a direct Base 
 | `loading` | `boolean`                                                                                                 | `false`     |
 | `render`  | `React.ReactElement`                                                                                      | -           |
 
-When `loading` is `true`, a spinner is appended automatically and the button is disabled.
+When `loading` is `true`, a spinner is appended automatically and the button is disabled. It also exposes `aria-disabled="true"`, `aria-busy="true"`, and `data-loading`.
+
+The `icon-*` sizes use zero padding to keep icon-only buttons square.
 
 ## Examples
 

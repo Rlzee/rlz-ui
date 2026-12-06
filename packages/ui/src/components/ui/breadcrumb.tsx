@@ -12,7 +12,7 @@ function BreadcrumbRoot(props: React.ComponentProps<"nav">) {
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
-      data-slot="breadcrumb-group"
+      data-slot="breadcrumb-list"
       className={cn(
         "wrap-break-word flex flex-wrap items-center gap-1.5 text-muted-foreground text-sm sm:gap-2.5",
         className
@@ -25,7 +25,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
 function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
-      data-slot="breadcrumb-list"
+      data-slot="breadcrumb-item"
       className={cn("inline-flex items-center gap-1.5", className)}
       {...props}
     />
@@ -70,7 +70,7 @@ function BreadcrumbSeparator({
       className={cn("text-muted-foreground [&>svg]:size-4", className)}
       {...props}
     >
-      {children || "/"}
+      {children ?? "/"}
     </li>
   );
 }

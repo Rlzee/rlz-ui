@@ -3,19 +3,17 @@
 import * as React from "react";
 import * as RechartsPrimitive from "recharts";
 import type { TooltipValueType } from "recharts";
-
 import { cn } from "cn";
 
-export type ChartConfig = Record<
+type ChartConfig = Record<
   string,
   {
     label?: React.ReactNode;
     icon?: React.ComponentType;
-    color?: string; // "var(--chart-N)" | custom color | omitted = auto-assigned
+    color?: string;
   }
 >;
 
-// Default palette, cycled automatically for series without a color.
 const DEFAULT_CHART_COLORS = [
   "var(--chart-1)",
   "var(--chart-2)",
@@ -24,18 +22,15 @@ const DEFAULT_CHART_COLORS = [
   "var(--chart-5)",
 ] as const;
 
-// Fills in missing colors from the default palette for any series that
-// didn't specify one.
 function resolveChartConfig(config: ChartConfig): ChartConfig {
-  const keys = Object.keys(config);
   return Object.fromEntries(
-    keys.map((key, i) => [
+    Object.entries(config).map(([key, value], index) => [
       key,
       {
-        ...config[key],
+        ...value,
         color:
-          config[key].color ??
-          DEFAULT_CHART_COLORS[i % DEFAULT_CHART_COLORS.length],
+          value.color ??
+          DEFAULT_CHART_COLORS[index % DEFAULT_CHART_COLORS.length],
       },
     ])
   );
@@ -49,18 +44,14 @@ const ChartContext = React.createContext<ChartContextProps | null>(null);
 
 function useChart() {
   const context = React.useContext(ChartContext);
+
   if (!context) {
-    throw new Error("useChart must be used within a <ChartRoot />");
+    throw new Error("useChart must be used within a <Chart />");
   }
+
   return context;
 }
 
-// Resolves the right ChartConfig key from a Recharts payload item. Needed
-// for chart types where the key isn't directly dataKey/name — e.g. Pie or
-// RadialBar charts, where dataKey is often generic across all slices and
-// the real identifying info sits elsewhere: either as a string carried by
-// the `key` field itself, or nested in `item.payload`, the source data
-// object before Recharts transforms it.
 function getPayloadConfigFromPayload(
   config: ChartConfig,
   payload: unknown,
@@ -77,7 +68,7 @@ function getPayloadConfigFromPayload(
       ? payload.payload
       : undefined;
 
-  let configLabelKey: string = key;
+  let configLabelKey = key;
 
   if (
     key in payload &&
@@ -97,32 +88,54 @@ function getPayloadConfigFromPayload(
   return configLabelKey in config ? config[configLabelKey] : config[key];
 }
 
-const INITIAL_DIMENSION = { width: 320, height: 200 } as const;
+const INITIAL_DIMENSION = {
+  width: 320,
+  height: 200,
+} as const;
+
+type ChartRootProps = React.ComponentProps<"div"> & {
+  config: ChartConfig;
+  children: React.ComponentProps<
+    typeof RechartsPrimitive.ResponsiveContainer
+  >["children"];
+  initialDimension?: {
+    width: number;
+    height: number;
+  };
+};
 
 function ChartRoot({
   id,
   className,
   children,
   config,
+  style,
   initialDimension = INITIAL_DIMENSION,
   ...props
-}: React.ComponentProps<"div"> & {
-  config: ChartConfig;
-  children: React.ComponentProps<
-    typeof RechartsPrimitive.ResponsiveContainer
-  >["children"];
-  initialDimension?: { width: number; height: number };
-}) {
+}: ChartRootProps) {
   const uniqueId = React.useId();
   const chartId = `chart-${id ?? uniqueId.replace(/:/g, "")}`;
+
   const resolvedConfig = React.useMemo(
     () => resolveChartConfig(config),
     [config]
   );
 
+  const chartStyle = React.useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(resolvedConfig).map(([key, value]) => [
+          `--color-${key}`,
+          value.color,
+        ])
+      ) as React.CSSProperties,
+    [resolvedConfig]
+  );
+
   return (
     <ChartContext.Provider value={{ config: resolvedConfig }}>
       <div
+        id={id}
         data-slot="chart"
         data-chart={chartId}
         className={cn(
@@ -130,12 +143,12 @@ function ChartRoot({
           "[&_.recharts-sector]:outline-hidden [&_.recharts-surface]:outline-hidden [&_.recharts-layer]:outline-hidden",
           "[&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-dot[stroke='#fff']]:stroke-transparent",
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
-          "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground  [&_.recharts-radial-bar-background-sector]:fill-accent [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-accent",
+          "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-radial-bar-background-sector]:fill-accent [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-accent",
           className
         )}
+        style={{ ...chartStyle, ...style }}
         {...props}
       >
-        <ChartStyle id={chartId} config={resolvedConfig} />
         <RechartsPrimitive.ResponsiveContainer
           initialDimension={initialDimension}
         >
@@ -146,38 +159,17 @@ function ChartRoot({
   );
 }
 
-// Injects --color-<key> per series, scoped to this chart instance. No
-// light/dark logic needed here: --chart-N tokens already switch on their
-// own via the .dark rule defined in the global theme.
-const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
-  const colorConfig = Object.entries(config).filter(([, cfg]) => cfg.color);
-
-  if (!colorConfig.length) return null;
-
-  return (
-    <style
-      dangerouslySetInnerHTML={{
-        __html: `
-[data-chart=${id}] {
-${colorConfig.map(([key, cfg]) => `  --color-${key}: ${cfg.color};`).join("\n")}
-}
-`,
-      }}
-    />
-  );
-};
-
 const ChartTooltip = RechartsPrimitive.Tooltip;
 
-// TooltipContentProps is the type Recharts uses to call `content`
-// (active, payload, label...) — different from the <Tooltip> component's
-// own props.
 type BaseTooltipContentProps = RechartsPrimitive.TooltipContentProps<
   TooltipValueType,
   string
 >;
 
-type ChartTooltipContentProps = Partial<BaseTooltipContentProps> & {
+type ChartTooltipContentProps = Omit<
+  Partial<BaseTooltipContentProps>,
+  "labelFormatter"
+> & {
   hideLabel?: boolean;
   hideIndicator?: boolean;
   labelFormatter?: (
@@ -185,8 +177,6 @@ type ChartTooltipContentProps = Partial<BaseTooltipContentProps> & {
     payload: BaseTooltipContentProps["payload"]
   ) => React.ReactNode;
   className?: string;
-  // Explicit key override for cases where dataKey/name don't directly
-  // match a ChartConfig key.
   nameKey?: string;
   labelKey?: string;
 };
@@ -208,6 +198,7 @@ function ChartTooltipContent({
     if (labelKey && typeof label !== "undefined") {
       return config[labelKey]?.label ?? label;
     }
+
     return typeof label === "string" ? config[label]?.label ?? label : label;
   }, [label, labelKey, config]);
 
@@ -230,45 +221,48 @@ function ChartTooltipContent({
             : resolvedLabel}
         </div>
       )}
+
       <div className="grid gap-1.5">
         {payload
-          // Recharts can mark a series "none" to keep it in the data
-          // without showing it in the tooltip.
           .filter(
             (item: BaseTooltipContentProps["payload"][number]) =>
               item.type !== "none"
           )
-          .map((item: BaseTooltipContentProps["payload"][number]) => {
-            // dataKey can be a string OR an accessor function in Recharts;
-            // we skip the function case, we just need a displayable key.
+          .map((item: BaseTooltipContentProps["payload"][number], index) => {
             const resolvedKey =
-              typeof item.dataKey === "function"
+              nameKey ??
+              (typeof item.dataKey === "function"
                 ? item.name
-                : nameKey ?? item.dataKey ?? item.name;
+                : item.dataKey ?? item.name);
+
             const key = resolvedKey != null ? String(resolvedKey) : undefined;
+
             const itemConfig = key
               ? getPayloadConfigFromPayload(config, item, key)
               : undefined;
-            // Falls back to item.payload.fill for chart types where color
-            // lives on the data object itself (e.g. Pie, RadialBar) rather
-            // than on item.color directly.
+
             const indicatorColor =
               item.color ??
               (item.payload as { fill?: string } | undefined)?.fill ??
               itemConfig?.color;
 
             return (
-              <div key={key} className="flex w-full items-center gap-2">
+              <div
+                key={`${key ?? "item"}-${index}`}
+                className="flex w-full items-center gap-2"
+              >
                 {!hideIndicator && (
                   <span
                     className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
                     style={{ backgroundColor: indicatorColor }}
                   />
                 )}
-                <div className="flex flex-1 justify-between leading-none">
+
+                <div className="flex flex-1 justify-between gap-4 leading-none">
                   <span className="text-muted-foreground">
                     {itemConfig?.label ?? item.name}
                   </span>
+
                   <span className="font-mono font-medium tabular-nums">
                     {item.value == null
                       ? null
@@ -287,18 +281,21 @@ function ChartTooltipContent({
 
 const ChartLegend = RechartsPrimitive.Legend;
 
+type ChartLegendContentProps = React.ComponentProps<"div"> & {
+  payload?: readonly RechartsPrimitive.LegendPayload[];
+  verticalAlign?: "top" | "middle" | "bottom";
+  hideIcon?: boolean;
+  nameKey?: string;
+};
+
 function ChartLegendContent({
   className,
   hideIcon = false,
   payload,
   verticalAlign = "bottom",
   nameKey,
-}: React.ComponentProps<"div"> & {
-  payload?: readonly RechartsPrimitive.LegendPayload[];
-  verticalAlign?: "top" | "middle" | "bottom";
-  hideIcon?: boolean;
-  nameKey?: string;
-}) {
+  ...props
+}: ChartLegendContentProps) {
   const { config } = useChart();
 
   if (!payload?.length) {
@@ -309,23 +306,30 @@ function ChartLegendContent({
     <div
       data-slot="chart-legend-content"
       className={cn(
-        "flex items-center justify-center gap-4",
+        "flex flex-wrap items-center justify-center gap-4",
         verticalAlign === "top" ? "pb-3" : "pt-3",
         className
       )}
+      {...props}
     >
       {payload
         .filter((item) => item.type !== "none")
-        .map((item) => {
-          const resolvedKey = nameKey ?? item.dataKey ?? item.value;
+        .map((item, index) => {
+          const resolvedKey =
+            nameKey ??
+            (typeof item.dataKey === "function"
+              ? item.value
+              : item.dataKey ?? item.value);
+
           const key = resolvedKey != null ? String(resolvedKey) : undefined;
+
           const itemConfig = key
             ? getPayloadConfigFromPayload(config, item, key)
             : undefined;
 
           return (
             <div
-              key={key ?? item.value}
+              key={`${key ?? "item"}-${index}`}
               className="flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground"
             >
               {itemConfig?.icon && !hideIcon ? (
@@ -333,7 +337,9 @@ function ChartLegendContent({
               ) : (
                 <span
                   className="h-2 w-2 shrink-0 rounded-[2px]"
-                  style={{ backgroundColor: item.color }}
+                  style={{
+                    backgroundColor: item.color ?? itemConfig?.color,
+                  }}
                 />
               )}
 
@@ -348,7 +354,6 @@ function ChartLegendContent({
 }
 
 const ChartExports = Object.assign(ChartRoot, {
-  Style: ChartStyle,
   Tooltip: ChartTooltip,
   TooltipContent: ChartTooltipContent,
   Legend: ChartLegend,
@@ -356,17 +361,17 @@ const ChartExports = Object.assign(ChartRoot, {
 });
 
 export {
-  useChart,
-  resolveChartConfig,
   ChartExports as Chart,
-  ChartStyle,
   ChartTooltip,
   ChartTooltipContent,
   ChartLegend,
   ChartLegendContent,
+  useChart,
+  resolveChartConfig,
+  type ChartConfig,
+  type ChartRootProps,
+  type ChartTooltipContentProps,
+  type ChartLegendContentProps,
 };
 
-// Re-exported under its own namespace so BarChart, XAxis, CartesianGrid...
-// are available without a separate `recharts` import, without risking a
-// name collision with our own exports above.
 export * as Recharts from "recharts";
