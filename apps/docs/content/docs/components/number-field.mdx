@@ -56,7 +56,7 @@ import { NumberField } from "@/components/ui/number-field";
 
 ```tsx
 <NumberField defaultValue={0}>
-  <NumberField.ScrubArea label="Quantity" />
+  <NumberField.ScrubLabel label="Quantity" />
   <NumberField.Group>
     <NumberField.Decrement />
     <NumberField.Input />
@@ -72,13 +72,23 @@ Only additions and modifications are listed here.
 
 ### Number Field Scrub Area
 
+Styled Base UI ScrubArea. Accepts its native props and children for custom scrub content. Use `NumberField.ScrubLabel` for a ready-made label and cursor.
+
+### Number Field Scrub Label
+
+Combines `NumberField.ScrubArea`, the shared Label, and an optional `NumberField.ScrubAreaCursor`. Must be used inside `<NumberField>`.
+
 | Prop              | Type      | Default |
 | ----------------- | --------- | ------- |
-| `label`           | `string`  | -       |
+| `label`           | `React.ReactNode` | - |
 | `scrubAreaCursor` | `boolean` | `true`  |
+| `labelProps` | `React.ComponentProps<typeof Label>` | - |
+| `cursorProps` | `NumberFieldScrubAreaCursorProps` | - |
 
 `label` is required for accessibility — it renders as a `<Label>` linked to the input.
 When `scrubAreaCursor` is `false`, the custom cursor icon is not rendered.
+
+The label inherits disabled styling from the root's `group/number-field` state. Other props are forwarded to the scrub area.
 
 ### Number Field Scrub Area Cursor
 
@@ -86,11 +96,24 @@ When `scrubAreaCursor` is `false`, the custom cursor icon is not rendered.
 | -------- | ---------------------------------------------------- | ---------------- |
 | `cursor` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `CursorGrowIcon` |
 
+Custom `children` take priority over the `cursor` component. The default icon is decorative.
+
+### Number Field Group
+
+Uses the shared [Group](/docs/components/group) component for its layout.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `attached` | `boolean` | `true` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
 ### Number Field Decrement
 
 | Prop   | Type              | Default     |
 | ------ | ----------------- | ----------- |
 | `icon` | `React.ReactNode` | `<Minus />` |
+
+Custom `children` take priority over `icon`. The default icon is decorative; focus and disabled states use the shared state utilities.
 
 ### Number Field Increment
 
@@ -98,9 +121,21 @@ When `scrubAreaCursor` is `false`, the custom cursor icon is not rendered.
 | ------ | ----------------- | ---------- |
 | `icon` | `React.ReactNode` | `<Plus />` |
 
+Custom `children` take priority over `icon`. The default icon is decorative; focus and disabled states use the shared state utilities.
+
+### Number Field Input
+
+Uses a full border and rounded corners, with shared focus, invalid, and disabled styles. The parent group's `attached` setting controls how adjoining borders and corners are joined.
+
 ### Number Field Separator
 
 Visual divider between the decrement button, input, and increment button. Inherits the orientation of the parent group.
+
+Also available as the named export `NumberFieldSeparator`.
+
+### Exported Types
+
+`NumberFieldScrubAreaCursorProps`, `NumberFieldScrubLabelProps`, `NumberFieldGroupProps`, `NumberFieldDecrementProps`, and `NumberFieldIncrementProps` are exported for typing custom wrappers.
 
 ## Examples
 
