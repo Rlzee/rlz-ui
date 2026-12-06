@@ -36,7 +36,7 @@ npx rlz@latest add field
 npm install @base-ui/react
 ```
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>Install the [Label](/docs/components/label) component, then copy and paste the following code into your project.</Step>
 
 <ComponentSource name="field" />
 
@@ -75,7 +75,11 @@ Renders a grid container with `data-slot="field"` and the named Tailwind group `
 
 ### Field Label
 
-Automatically applies shared disabled styling when its parent `<Field disabled>` exposes `data-disabled`. The state is scoped to `group/field`, so unrelated parent groups do not disable the label.
+Uses the shared [Label](/docs/components/label) component for rendering and styling while retaining Base UI Field Label's behavior and props.
+
+Applies shared disabled styling through a parent `group/field` or `group` with `data-disabled`, as well as disabled peer styling. Inside `<Field disabled>`, the named `group/field` supplies the disabled state automatically.
+
+The `render` prop can replace the default Label renderer; custom renderers are responsible for their own styling.
 
 ### Field Group
 

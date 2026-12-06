@@ -4,16 +4,15 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 
-function Label({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<"label">) {
+type LabelProps = useRender.ComponentProps<"label">;
+
+function Label({ className, render, ...props }: LabelProps) {
   const defaultProps = {
     "data-slot": "label",
     className: cn(
       "inline-flex items-center gap-2 text-sm font-medium text-foreground leading-none select-none",
-      "group-data-[disabled=true]:state-disabled peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+      "group-data-disabled:state-disabled group-data-disabled/field:state-disabled",
+      "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
       className
     ),
   };
@@ -25,4 +24,4 @@ function Label({
   });
 }
 
-export { Label };
+export { Label, type LabelProps };

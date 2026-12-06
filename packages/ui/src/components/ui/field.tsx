@@ -1,6 +1,7 @@
 "use client";
 
 import { Field as FieldPrimitive } from "@base-ui/react/field";
+import { Label } from "@rlz/ui/components/ui/label";
 import { cn } from "cn";
 
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
@@ -23,16 +24,11 @@ function FieldRoot({ className, ...props }: FieldPrimitive.Root.Props) {
   );
 }
 
-function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
+function FieldLabel(props: FieldPrimitive.Label.Props) {
   return (
     <FieldPrimitive.Label
       data-slot="field-label"
-      className={cn(
-        "inline-flex items-center justify-between text-sm font-medium text-foreground leading-none select-none",
-        "group-data-disabled/field:state-disabled",
-        "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
-        className
-      )}
+      render={<Label />}
       {...props}
     />
   );

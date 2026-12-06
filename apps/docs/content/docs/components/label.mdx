@@ -62,3 +62,7 @@ This is a custom component, using Base UI's `useRender` hook, not a direct Base 
 ### Label
 
 Renders as a styled `<label>`. Supports the `render` prop for custom element rendering.
+
+Accepts native label props, including `htmlFor`. `LabelProps` is exported for typing custom wrappers.
+
+Applies shared disabled styling when an ancestor with `group` or `group/field` has the `data-disabled` attribute. A disabled `peer` control also applies disabled cursor and opacity styles. These are visual states, not a native `disabled` prop on the label.
