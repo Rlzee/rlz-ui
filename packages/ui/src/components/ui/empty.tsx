@@ -21,8 +21,7 @@ const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        secondary:
-          "mb-2 bg-accent text-foreground flex shrink-0 items-center justify-center rounded-lg",
+        secondary: "mb-2 bg-accent text-foreground rounded-lg",
       },
       size: {
         sm: "size-8 [&_svg:not([class*='size-'])]:size-4",
@@ -115,4 +114,6 @@ export {
   EmptyTitle,
   EmptyDescription,
   EmptyActions,
+  emptyMediaVariants,
+  type EmptyMediaProps,
 };
