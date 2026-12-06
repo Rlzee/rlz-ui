@@ -90,7 +90,11 @@ import { CommandDialog, Command } from "@/components/ui/command";
   <CommandDialog.Trigger render={<Button variant="outline" />}>
     Open Command Palette
   </CommandDialog.Trigger>
-  <CommandDialog.Popup>
+  <CommandDialog.Content>
+    <CommandDialog.Title>Command palette</CommandDialog.Title>
+    <CommandDialog.Description>
+      Search for a command to run.
+    </CommandDialog.Description>
     <Command>
       <Command.Input placeholder="Type a command or search..." />
       <Command.Empty>No Results Found.</Command.Empty>
@@ -114,7 +118,7 @@ import { CommandDialog, Command } from "@/components/ui/command";
       </Command.List>
       <Command.Footer>Command Footer</Command.Footer>
     </Command>
-  </CommandDialog.Popup>
+  </CommandDialog.Content>
 </CommandDialog>
 ```
 
@@ -131,12 +135,24 @@ Only additions and modifications are listed here.
 | `autoHighlight` | `string`  | `"always"` |
 | `keepHighlight` | `boolean` | `true`     |
 
+`className` styles the outer container, which uses `data-slot="command"`. `CommandProps` is exported for typing custom wrappers.
+
 ### Command Input
 
 | Prop      | Type                       | Default       |
 | --------- | -------------------------- | ------------- |
-| `variant` | `"primary" \| "secondary" \| "ghost"` | `"primary"` |
+| `variant` | `"primary" \| "secondary" \| "ghost"` | `"secondary"` |
 | `clearable` | `boolean` | `false` |
+
+### Command List
+
+Extends `Autocomplete.List`, including its `scrollArea` prop.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `scrollArea` | `boolean` | `true` |
+
+Set `scrollArea={false}` to use native vertical scrolling instead of the custom Scroll Area.
 
 ### Command Shortcut
 
@@ -146,15 +162,36 @@ Renders a keyboard shortcut hint inside a `<Command.Item>`. Extends Base Compone
 
 A footer bar rendered at the bottom of the command panel. Renders as a styled `<div>`.
 
-### CommandDialog Popup
+### CommandDialog Content
 
 Includes `Portal`, `Backdrop`, and `Viewport` internally.
+Accepts Popup props, including `className` and `initialFocus`, which are forwarded to `CommandDialog.Popup`.
 
-| Prop           | Type      | Default |
-| -------------- | --------- | ------- |
-| `backdrop`     | `boolean` | `true`  |
-| `backdropBlur` | `boolean` | -       |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `backdrop` | `boolean` | `true` |
+| `backdropProps` | `React.ComponentProps<typeof CommandDialogBackdrop>` | - |
+| `portalProps` | `React.ComponentProps<typeof CommandDialogPortal>` | - |
+| `viewportProps` | `React.ComponentProps<typeof CommandDialogViewport>` | - |
+
+Use `backdropProps={{ blur: true }}` to blur the backdrop. `CommandDialogContentProps` is exported for typing custom wrappers.
+
+### CommandDialog Popup
+
+Renders only the popup itself. Replace previous standalone `CommandDialog.Popup` uses with `CommandDialog.Content`, and replace `backdropBlur` with `backdropProps={{ blur: true }}` (or `false` to disable blur).
+
+For manual composition, place `CommandDialog.Popup` inside `CommandDialog.Viewport` within `CommandDialog.Portal`, with an optional `CommandDialog.Backdrop` alongside the viewport.
+
+### CommandDialog Title and Description
+
+Extend Base UI's Title and Description components and are visually hidden by default (`sr-only`). Include a title to give the dialog an accessible name; an optional description can explain its purpose.
+
+`CommandDialog.Popup`, `Viewport`, `Backdrop`, `Title`, and `Description` support static or state-based `className` values.
 
 ### CommandDialog Backdrop
 
 Extends Base Component [Backdrop](/docs/base-components#backdrop).
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `blur` | `boolean` | - |

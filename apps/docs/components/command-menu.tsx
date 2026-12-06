@@ -100,7 +100,11 @@ export function CommandMenu({
       }}
       {...props}
     >
-      <CommandDialog.Popup>
+      <CommandDialog.Content>
+        <CommandDialog.Title>Search documentation</CommandDialog.Title>
+        <CommandDialog.Description>
+          Search for pages, guides, and components.
+        </CommandDialog.Description>
         <Command
           items={groupedItems}
           onItemHighlighted={(highlightedValue) => {
@@ -189,7 +193,7 @@ export function CommandMenu({
             </>
           )}
         </Command>
-      </CommandDialog.Popup>
+      </CommandDialog.Content>
     </CommandDialog>
   );
 }

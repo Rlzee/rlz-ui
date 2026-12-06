@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-
 import { Dialog as CommandDialogPrimitive } from "@base-ui/react/dialog";
 import { Backdrop } from "@rlz/ui/components/base/backdrop";
 import {
@@ -39,17 +38,18 @@ function CommandDialogBackdrop({
   className,
   blur,
   ...props
-}: CommandDialogPrimitive.Backdrop.Props & {
-  blur?: boolean;
-}) {
+}: CommandDialogPrimitive.Backdrop.Props & { blur?: boolean }) {
   return (
     <CommandDialogPrimitive.Backdrop
       data-slot="command-dialog-backdrop"
-      render={(renderProps) => (
+      render={(renderProps, state) => (
         <Backdrop
           {...renderProps}
           blur={blur}
-          className={cn(renderProps.className, className)}
+          className={cn(
+            renderProps.className,
+            typeof className === "function" ? className(state) : className
+          )}
         />
       )}
       {...props}
@@ -61,48 +61,104 @@ function CommandDialogViewport({
   className,
   ...props
 }: CommandDialogPrimitive.Viewport.Props) {
+  const classes =
+    "fixed inset-0 z-50 grid grid-rows-[1fr_auto_2fr] justify-items-center p-4";
   return (
     <CommandDialogPrimitive.Viewport
       data-slot="command-dialog-viewport"
-      className={cn(
-        "fixed inset-0 z-50 grid grid-rows-[1fr_auto_2fr] justify-items-center p-4",
-        className
-      )}
+      className={
+        typeof className === "function"
+          ? (state) => cn(classes, className(state))
+          : cn(classes, className)
+      }
       {...props}
     />
   );
 }
 
 function CommandDialogPopup({
-  backdrop = true,
-  backdropBlur,
-  children,
   className,
   ...props
-}: CommandDialogPrimitive.Popup.Props & {
-  backdrop?: boolean;
-  backdropBlur?: boolean;
-}) {
+}: CommandDialogPrimitive.Popup.Props) {
+  const classes = cn(
+    "relative row-start-2 flex w-full max-w-xl min-h-0 min-w-0 flex-col",
+    "-translate-y-[calc(1.25rem*var(--nested-dialogs))] scale-[calc(1-0.1*var(--nested-dialogs))]",
+    "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95"
+  );
   return (
-    <CommandDialogPortal>
-      {backdrop && <CommandDialogBackdrop blur={backdropBlur} />}
-      <CommandDialogViewport>
-        <CommandDialogPrimitive.Popup
-          data-slot="command-dialog-popup"
-          className={cn(
-            "relative row-start-2 flex w-full max-w-xl min-h-0 min-w-0 flex-col",
-            "-translate-y-[calc(1.25rem*var(--nested-dialogs))] scale-[calc(1-0.1*var(--nested-dialogs))]",
-            "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
-            className
-          )}
-          {...props}
-        >
-          {children}
-        </CommandDialogPrimitive.Popup>
+    <CommandDialogPrimitive.Popup
+      data-slot="command-dialog-popup"
+      className={
+        typeof className === "function"
+          ? (state) => cn(classes, className(state))
+          : cn(classes, className)
+      }
+      {...props}
+    />
+  );
+}
+
+type CommandDialogContentProps = CommandDialogPrimitive.Popup.Props & {
+  backdrop?: boolean;
+  backdropProps?: React.ComponentProps<typeof CommandDialogBackdrop>;
+  portalProps?: React.ComponentProps<typeof CommandDialogPortal>;
+  viewportProps?: React.ComponentProps<typeof CommandDialogViewport>;
+};
+
+function CommandDialogContent({
+  backdrop = true,
+  backdropProps,
+  portalProps,
+  viewportProps,
+  ...props
+}: CommandDialogContentProps) {
+  return (
+    <CommandDialogPortal {...portalProps}>
+      {backdrop && <CommandDialogBackdrop {...backdropProps} />}
+      <CommandDialogViewport {...viewportProps}>
+        <CommandDialogPopup {...props} />
       </CommandDialogViewport>
     </CommandDialogPortal>
   );
 }
+
+function CommandDialogTitle({
+  className,
+  ...props
+}: CommandDialogPrimitive.Title.Props) {
+  return (
+    <CommandDialogPrimitive.Title
+      data-slot="command-dialog-title"
+      className={
+        typeof className === "function"
+          ? (state) => cn("sr-only", className(state))
+          : cn("sr-only", className)
+      }
+      {...props}
+    />
+  );
+}
+
+function CommandDialogDescription({
+  className,
+  ...props
+}: CommandDialogPrimitive.Description.Props) {
+  return (
+    <CommandDialogPrimitive.Description
+      data-slot="command-dialog-description"
+      className={
+        typeof className === "function"
+          ? (state) => cn("sr-only", className(state))
+          : cn("sr-only", className)
+      }
+      {...props}
+    />
+  );
+}
+
+type CommandProps = React.ComponentProps<typeof Autocomplete> & {
+  className?: string;
+};
 
 function CommandRoot({
   children,
@@ -110,11 +166,10 @@ function CommandRoot({
   autoHighlight = "always",
   keepHighlight = true,
   ...props
-}: React.ComponentProps<typeof Autocomplete> & {
-  className?: string;
-}) {
+}: CommandProps) {
   return (
     <div
+      data-slot="command"
       className={cn(
         "flex size-full flex-col overflow-hidden rounded-lg bg-popover p-2 border",
         className
@@ -182,11 +237,8 @@ function CommandGroupLabel(
   return <Autocomplete.GroupLabel data-slot="command-group-label" {...props} />;
 }
 
-function CommandCollection({
-  ...props
-}: React.ComponentProps<typeof Autocomplete.Collection>) {
-  return <Autocomplete.Collection data-slot="command-collection" {...props} />;
-}
+const CommandCollection: typeof Autocomplete.Collection =
+  Autocomplete.Collection;
 
 function CommandItem({
   className,
@@ -244,6 +296,9 @@ const CommandDialogExports = Object.assign(CommandDialogRoot, {
   Backdrop: CommandDialogBackdrop,
   Viewport: CommandDialogViewport,
   Popup: CommandDialogPopup,
+  Content: CommandDialogContent,
+  Title: CommandDialogTitle,
+  Description: CommandDialogDescription,
 });
 
 const CommandExports = Object.assign(CommandRoot, {
@@ -267,6 +322,9 @@ export {
   CommandDialogTrigger,
   CommandDialogBackdrop,
   CommandDialogPopup,
+  CommandDialogContent,
+  CommandDialogTitle,
+  CommandDialogDescription,
   CommandInput,
   CommandList,
   CommandEmpty,
@@ -277,4 +335,6 @@ export {
   CommandSeparator,
   CommandShortcut,
   CommandFooter,
+  type CommandProps,
+  type CommandDialogContentProps,
 };
