@@ -68,30 +68,32 @@ const langs = [
   { id: "rust", value: "Rust" },
   { id: "swift", value: "Swift" },
 ];
+
+type ProgrammingLanguage = (typeof langs)[number];
 ```
 
 ### Single Selection
 
 ```tsx
-<Combobox items={langs}>
+<Combobox items={langs} itemToStringLabel={(lang) => lang.value}>
   <Combobox.Field placeholder="Select a language" />
-  <Combobox.Popup>
+  <Combobox.Content>
     <Combobox.Empty>No language found.</Combobox.Empty>
     <Combobox.List>
       {(item) => (
-        <Combobox.Item key={item.id} value={item.value}>
+        <Combobox.Item key={item.id} value={item}>
           {item.value}
         </Combobox.Item>
       )}
     </Combobox.List>
-  </Combobox.Popup>
+  </Combobox.Content>
 </Combobox>
 ```
 
 ### Multiple Selection
 
 ```tsx
-<Combobox items={langs} multiple>
+<Combobox items={langs} itemToStringLabel={(lang) => lang.value} multiple>
   <Combobox.Chips>
     <Combobox.Value>
       {(value: ProgrammingLanguage[]) => (
@@ -110,7 +112,7 @@ const langs = [
     </Combobox.Value>
   </Combobox.Chips>
 
-  <Combobox.Popup>
+  <Combobox.Content>
     <Combobox.Empty>No languages found.</Combobox.Empty>
     <Combobox.List>
       {(language: ProgrammingLanguage) => (
@@ -120,7 +122,7 @@ const langs = [
         </Combobox.Item>
       )}
     </Combobox.List>
-  </Combobox.Popup>
+  </Combobox.Content>
 </Combobox>
 ```
 
@@ -152,19 +154,40 @@ Combobox.Field works inside InputGroup without extra styling props. For full con
 | ------ | ---------------------------------------------------- | ------------- |
 | `icon` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `ChevronDown` |
 
+### Combobox Chips
+
+Accepts Base UI Chips props, including `ref`, `render`, and static or state-based `className` and `style`. Clicking the container outside an existing chip focuses its input. Call `event.preventDefault()` in `onMouseDown` to prevent this behavior.
+
 ### Combobox Chips Input
 
-| Prop      | Type                                    | Default     |
-| --------- | --------------------------------------- | ----------- |
-| `variant` | `"default" \| "background" \| "accent"` | `"default"` |
+Accepts Base UI Input props. This is the unstyled input inside the chips container; it does not expose a `variant` prop.
 
-### Combobox Popup
+### Combobox Content
+
+Includes `Portal` and `Positioner` internally, with an optional `Backdrop`. Popup props, including `className`, are forwarded to `Combobox.Popup`.
+
+`ComboboxContentProps` is exported for typing custom wrappers around `Combobox.Content`.
 
 | Prop              | Type                                              | Default             |
 | ----------------- | ------------------------------------------------- | ------------------- |
-| `backdrop`        | `boolean`                                         | -                   |
+| `backdrop`        | `boolean`                                         | `false`             |
 | `backdropProps`   | `React.ComponentProps<typeof ComboboxBackdrop>`   | -                   |
+| `portalProps`     | `React.ComponentProps<typeof ComboboxPortal>`     | -                   |
 | `positionerProps` | `React.ComponentProps<typeof ComboboxPositioner>` | `{ sideOffset: 6 }` |
+
+When a chips container is mounted, Content uses it as the positioning anchor unless `positionerProps.anchor` is provided.
+
+### Combobox Popup
+
+Renders only the popup panel. Replace previous standalone `Combobox.Popup` uses with `Combobox.Content`, keeping positioning and backdrop props on Content. For manual composition, use `Combobox.Portal`, an optional `Combobox.Backdrop`, and `Combobox.Positioner` around `Combobox.Popup`.
+
+### Combobox List
+
+Uses a custom Scroll Area with a vertical scrollbar, scrollbar gutter, and scroll fade by default. Set `scrollArea={false}` to use native vertical scrolling without the Scroll Area wrappers.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `scrollArea` | `boolean` | `true` |
 
 ### Combobox Item Text
 
@@ -186,13 +209,13 @@ Use `disabled` prop in `<Combobox>` to disable the combobox.
 
 ### Autohighlight
 
-Use `autohighlight` prop in `<Combobox>` to disable the combobox.
+Use `autoHighlight` on `<Combobox>` to automatically highlight the first matching item.
 
 <ComponentPreview name="combobox-autohighlight" />
 
 ### With Clear Button
 
-Use `clearable` prop in `<Combobox.Field>` to disable the combobox.
+Use `clearable` on `<Combobox.Field>` to display a clear button.
 
 <ComponentPreview name="combobox-clear" />
 

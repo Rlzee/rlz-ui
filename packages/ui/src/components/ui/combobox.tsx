@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { mergeProps } from "@base-ui/react/merge-props";
+
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 import { Input, type InputProps } from "@rlz/ui/components/ui/input";
@@ -54,7 +56,6 @@ function ComboboxInput({
   ...props
 }: ComboboxPrimitive.Input.Props & {
   variant?: InputProps["variant"];
-  clearable?: boolean;
   ref?: React.Ref<HTMLInputElement>;
 }) {
   return (
@@ -127,7 +128,7 @@ function ComboboxBackdrop({
 }: ComboboxPrimitive.Backdrop.Props) {
   return (
     <ComboboxPrimitive.Backdrop
-      data-slot="autocomplete-backdrop"
+      data-slot="combobox-backdrop"
       className={cn("fixed inset-0", className)}
       {...props}
     />
@@ -151,53 +152,50 @@ function ComboboxPortal(props: ComboboxPrimitive.Portal.Props) {
   return <ComboboxPrimitive.Portal data-slot="combobox-portal" {...props} />;
 }
 
-function ComboboxPopup({
-  children,
-  backdrop,
-  backdropProps,
-  positionerProps,
-  className,
-  ...props
-}: ComboboxPrimitive.Popup.Props & {
+function ComboboxPopup({ className, ...props }: ComboboxPrimitive.Popup.Props) {
+  return (
+    <ComboboxPrimitive.Popup
+      data-slot="combobox-popup"
+      className={cn(
+        "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md",
+        "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
+        "has-data-[slot=combobox-input]:p-2",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+type ComboboxContentProps = ComboboxPrimitive.Popup.Props & {
   backdrop?: boolean;
   backdropProps?: React.ComponentProps<typeof ComboboxBackdrop>;
+  portalProps?: React.ComponentProps<typeof ComboboxPortal>;
   positionerProps?: React.ComponentProps<typeof ComboboxPositioner>;
-}) {
-  const { chipsRef } = React.useContext(ComboboxContext);
+};
 
-  const {
-    sideOffset = 6,
-    className: positionerClassName,
-    anchor: positionerAnchor,
-    ...restPositionerProps
-  } = positionerProps ?? {};
+function ComboboxContent({
+  backdrop = false,
+  backdropProps,
+  portalProps,
+  positionerProps,
+  ...props
+}: ComboboxContentProps) {
+  const { chipsRef, multiple } = React.useContext(ComboboxContext);
 
   return (
-    <ComboboxPortal>
-      {backdrop && (
-        <ComboboxBackdrop
-          className={backdropProps?.className}
-          {...backdropProps}
-        />
-      )}
+    <ComboboxPortal {...portalProps}>
+      {backdrop && <ComboboxBackdrop {...backdropProps} />}
+
       <ComboboxPositioner
-        {...restPositionerProps}
-        anchor={chipsRef?.current != null ? chipsRef : positionerAnchor}
-        sideOffset={sideOffset}
-        className={positionerClassName}
+        sideOffset={6}
+        {...positionerProps}
+        anchor={
+          positionerProps?.anchor ??
+          (multiple ? chipsRef : undefined)
+        }
       >
-        <ComboboxPrimitive.Popup
-          data-slot="combobox-popup"
-          className={cn(
-            "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md",
-            "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
-            "has-data-[slot=combobox-input]:p-2",
-            className
-          )}
-          {...props}
-        >
-          {children}
-        </ComboboxPrimitive.Popup>
+        <ComboboxPopup {...props} />
       </ComboboxPositioner>
     </ComboboxPortal>
   );
@@ -242,18 +240,31 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   );
 }
 
-function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
+function ComboboxList({
+  className,
+  scrollArea = true,
+  ...props
+}: ComboboxPrimitive.List.Props & {
+  scrollArea?: boolean;
+}) {
+  const list = (
+    <ComboboxPrimitive.List
+      data-slot="combobox-list"
+      className={cn(
+        "relative min-h-0 flex-1 overflow-y-auto py-1 scroll-py-6 max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] data-empty:hidden",
+        className
+      )}
+      {...props}
+    />
+  );
+
+  if (!scrollArea) return list;
+
   return (
-    <ScrollArea scrollbarGutter scrollFade>
-      <ComboboxPrimitive.List
-        data-slot="combobox-list"
-        className={cn(
-          "relative py-1 scroll-py-6 max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] data-empty:hidden",
-          className
-        )}
-        {...props}
-      />
-    </ScrollArea>
+    <ScrollArea.Root className="min-h-0 flex-1">
+      <ScrollArea.Viewport render={list} scrollbarGutter scrollFade />
+      <ScrollArea.Scrollbar orientation="vertical" />
+    </ScrollArea.Root>
   );
 }
 
@@ -262,7 +273,7 @@ function ComboboxItem({ className, ...props }: ComboboxPrimitive.Item.Props) {
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "has-data-[slot=select-item-indicator]:grid has-data-[slot=select-item-indicator]:grid-cols-[0.75rem_1fr]",
+        "has-data-[slot=combobox-item-indicator]:grid has-data-[slot=combobox-item-indicator]:grid-cols-[0.75rem_1fr]",
         "flex cursor-default items-center gap-3 py-2 pl-3 text-sm leading-4 outline-none select-none",
         "pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem]",
         "hover:relative hover:text-accent-foreground hover:z-0 hover:before:absolute hover:before:inset-x-1 hover:before:inset-y-0 hover:before:z-[-1] hover:before:rounded-sm hover:before:bg-accent/70",
@@ -355,35 +366,63 @@ function ComboboxRow(props: ComboboxPrimitive.Row.Props) {
 
 function ComboboxChips({
   className,
+  style,
+  render,
+  ref,
   ...props
 }: React.ComponentProps<typeof ComboboxPrimitive.Chips>) {
   const { chipsRef } = React.useContext(ComboboxContext);
 
+  const mergedRef = React.useCallback(
+    (element: HTMLDivElement | null) => {
+      if (chipsRef) {
+        chipsRef.current = element;
+      }
+      if (typeof ref === "function") {
+        const cleanup = ref(element);
+        if (typeof cleanup === "function") {
+          return () => {
+            if (chipsRef) {
+              chipsRef.current = null;
+            }
+            cleanup();
+          };
+        }
+      } else if (ref) {
+        ref.current = element;
+      }
+    },
+    [chipsRef, ref]
+  );
+
+  const defaultProps: React.ComponentProps<"div"> = {
+    onMouseDown: (e) => {
+      if (e.defaultPrevented || !chipsRef?.current) return;
+      if (!(e.target instanceof Element)) return;
+      if (e.target.closest('[data-slot="combobox-chip"]')) return;
+      e.preventDefault();
+      const input = chipsRef.current.querySelector<HTMLInputElement>("input");
+      if (input && document.activeElement !== input) {
+        input.focus();
+      }
+    },
+  };
+
+  const chipsClassName =
+    "relative inline-flex min-h-9 w-full flex-wrap gap-1 rounded-md border bg-input text-sm p-[calc(--spacing(1)-1px)] outline-none *:min-h-7 focus-within:state-focus-ring has-aria-invalid:state-invalid has-disabled:state-disabled";
+
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
-      ref={chipsRef as React.Ref<HTMLDivElement> | null}
-      onMouseDown={(e) => {
-        if (!chipsRef?.current) return;
-
-        const target = e.target as HTMLElement;
-        if (target.closest('[data-slot="combobox-chip"]')) return;
-
-        e.preventDefault();
-
-        const input = chipsRef.current.querySelector<HTMLInputElement>("input");
-        if (input && document.activeElement !== input) {
-          input.focus();
-        }
-      }}
-      className={cn(
-        "relative inline-flex min-h-9 w-full flex-wrap gap-1 rounded-md border bg-input text-sm p-[calc(--spacing(1)-1px)] outline-none *:min-h-7",
-        "focus-within:state-focus-ring",
-        "has-aria-invalid:state-invalid",
-        "has-disabled:state-disabled",
-        className
-      )}
-      {...props}
+      {...mergeProps<"div">(defaultProps, props)}
+      className={
+        typeof className === "function"
+          ? (state) => cn(chipsClassName, className(state))
+          : cn(chipsClassName, className)
+      }
+      style={style}
+      render={render}
+      ref={mergedRef}
     />
   );
 }
@@ -420,11 +459,9 @@ function ComboboxChipRemove({
 }
 
 function ComboboxChipsInput({
-  variant = "primary",
   className,
   ...props
 }: ComboboxPrimitive.Input.Props & {
-  variant?: InputProps["variant"];
   ref?: React.Ref<HTMLInputElement>;
 }) {
   return (
@@ -451,7 +488,10 @@ const ComboboxExports = Object.assign(ComboboxRoot, {
   Field: ComboboxField,
   Icon: ComboboxIcon,
   Portal: ComboboxPortal,
+  Backdrop: ComboboxBackdrop,
+  Positioner: ComboboxPositioner,
   Popup: ComboboxPopup,
+  Content: ComboboxContent,
   Arrow: ComboboxArrow,
   Empty: ComboboxEmpty,
   Status: ComboboxStatus,
@@ -474,7 +514,10 @@ export {
   ComboboxExports as Combobox,
   ComboboxArrow,
   ComboboxPortal,
+  ComboboxBackdrop,
+  ComboboxPositioner,
   ComboboxPopup,
+  ComboboxContent,
   ComboboxTrigger,
   ComboboxInput,
   ComboboxItem,
@@ -495,6 +538,8 @@ export {
   ComboboxChip,
   ComboboxChipRemove,
   ComboboxChipsInput,
+  ComboboxField,
   useComboboxFilter,
   useComboboxFilteredItems,
+  type ComboboxContentProps,
 };

@@ -163,7 +163,7 @@ export function AppearancePart({
                     aria-label={`Search appearance properties for ${label}`}
                     className="min-w-0 flex-1"
                   />
-                  <Combobox.Popup
+                  <Combobox.Content
                     positionerProps={{ side: "bottom", sideOffset: 4 }}
                   >
                     <Combobox.Empty>No properties found.</Combobox.Empty>
@@ -181,7 +181,7 @@ export function AppearancePart({
                         </Combobox.Group>
                       ))}
                     </Combobox.List>
-                  </Combobox.Popup>
+                  </Combobox.Content>
                 </Combobox>
                 <Button
                   type="button"

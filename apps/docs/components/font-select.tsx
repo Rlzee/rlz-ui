@@ -52,7 +52,7 @@ export function FontSelect({
         className="w-full"
       />
 
-      <Combobox.Popup
+      <Combobox.Content
         positionerProps={{
           className: "z-60",
         }}
@@ -78,7 +78,7 @@ export function FontSelect({
             ))}
           </Combobox.Group>
         </Combobox.List>
-      </Combobox.Popup>
+      </Combobox.Content>
     </Combobox>
   );
 }

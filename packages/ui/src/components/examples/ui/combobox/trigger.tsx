@@ -32,7 +32,7 @@ export default function Example() {
         <Combobox.Value />
         <Combobox.Icon />
       </Combobox.Trigger>
-      <Combobox.Popup>
+      <Combobox.Content>
         <Combobox.Input placeholder="Select fruit" />
         <Combobox.Empty className="pt-2">No fruits found.</Combobox.Empty>
         <Combobox.List className="pt-2">
@@ -42,7 +42,7 @@ export default function Example() {
             </Combobox.Item>
           )}
         </Combobox.List>
-      </Combobox.Popup>
+      </Combobox.Content>
     </Combobox>
   );
 }

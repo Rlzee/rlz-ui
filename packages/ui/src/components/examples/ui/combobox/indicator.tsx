@@ -20,7 +20,7 @@ export default function Example() {
   return (
     <Combobox items={langs} defaultValue={langs[0].value}>
       <Combobox.Field placeholder="Select a language" />
-      <Combobox.Popup>
+      <Combobox.Content>
         <Combobox.Empty>No fruits found.</Combobox.Empty>
         <Combobox.List>
           {(item) => (
@@ -30,7 +30,7 @@ export default function Example() {
             </Combobox.Item>
           )}
         </Combobox.List>
-      </Combobox.Popup>
+      </Combobox.Content>
     </Combobox>
   );
 }

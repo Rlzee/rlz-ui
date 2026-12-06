@@ -316,7 +316,7 @@ export function GroupsProperties() {
                   placeholder="Add a component part…"
                   aria-label="Add group member"
                 />
-                <Combobox.Popup>
+                <Combobox.Content>
                   <Combobox.Empty>No parts found.</Combobox.Empty>
                   <Combobox.List className="max-h-64">
                     {available.map((member) => (
@@ -325,7 +325,7 @@ export function GroupsProperties() {
                       </Combobox.Item>
                     ))}
                   </Combobox.List>
-                </Combobox.Popup>
+                </Combobox.Content>
               </Combobox>
             </div>
           </CollapsibleProperties>

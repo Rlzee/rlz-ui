@@ -47,7 +47,7 @@ export default function Example() {
         </Combobox.Value>
       </Combobox.Chips>
 
-      <Combobox.Popup
+      <Combobox.Content
         positionerProps={{
           sideOffset: 8,
         }}
@@ -61,7 +61,7 @@ export default function Example() {
             </Combobox.Item>
           )}
         </Combobox.List>
-      </Combobox.Popup>
+      </Combobox.Content>
     </Combobox>
   );
 }

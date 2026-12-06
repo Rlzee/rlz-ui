@@ -22,7 +22,7 @@ export function IconLibSelect({
     >
       <Combobox.Field className="w-full" />
 
-      <Combobox.Popup
+      <Combobox.Content
         positionerProps={{
           className: "z-60",
         }}
@@ -35,7 +35,7 @@ export function IconLibSelect({
             </Combobox.Item>
           )}
         </Combobox.List>
-      </Combobox.Popup>
+      </Combobox.Content>
     </Combobox>
   );
 }

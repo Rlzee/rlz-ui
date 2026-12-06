@@ -34,7 +34,7 @@ export default function Example() {
           className="[&>div]:-right-1"
         />
       </InputGroup>
-      <Combobox.Popup
+      <Combobox.Content
         positionerProps={{
           anchor: inputRef,
         }}
@@ -48,7 +48,7 @@ export default function Example() {
             </Combobox.Item>
           )}
         </Combobox.List>
-      </Combobox.Popup>
+      </Combobox.Content>
     </Combobox>
   );
 }

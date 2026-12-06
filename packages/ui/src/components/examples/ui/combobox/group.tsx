@@ -50,7 +50,7 @@ export default function Example() {
         placeholder="Search tags..."
         className="mx-auto w-60"
       />
-      <Combobox.Popup>
+      <Combobox.Content>
         <Combobox.Empty>No results found.</Combobox.Empty>
         <Combobox.List>
           {(group: Group) => (
@@ -69,7 +69,7 @@ export default function Example() {
             </Fragment>
           )}
         </Combobox.List>
-      </Combobox.Popup>
+      </Combobox.Content>
     </Combobox>
   );
 }
