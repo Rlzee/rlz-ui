@@ -118,6 +118,7 @@ export const demoPaths: Record<string, string> = {
   // Menu
   menu: "menu/default",
   "menu-checkbox-variant": "menu/checkbox-variant",
+  "menu-filter": "menu/filter",
   // Menubar
   menubar: "menubar",
   // Meter

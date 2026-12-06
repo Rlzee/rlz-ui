@@ -4,6 +4,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { PopupArrow } from "@rlz/ui/components/base/popup-arrow";
 import { Shortcut } from "@rlz/ui/components/base/shortcut";
 import { inputVariants, type InputProps } from "@rlz/ui/components/ui/input";
+import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { Check, X } from "lucide-react";
@@ -19,7 +20,7 @@ const menuItemVariants = cva(
     "data-highlighted:before:-z-10",
 
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
-    "[&_svg:not([class*='size-'])]:size-4",
+    "[&_svg:not([class*='size-'])]:size-4"
   ),
   {
     variants: {
@@ -39,7 +40,7 @@ const menuItemVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  },
+  }
 );
 
 const menuCheckboxItemVariants = cva(
@@ -63,7 +64,7 @@ const menuCheckboxItemVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  },
+  }
 );
 
 const MenuCreateHandle: typeof MenuPrimitive.createHandle =
@@ -85,70 +86,79 @@ function MenuPortal(props: MenuPrimitive.Portal.Props) {
   return <MenuPrimitive.Portal data-slot="menu-portal" {...props} />;
 }
 
-function MenuPositioner(props: MenuPrimitive.Positioner.Props) {
-  return <MenuPrimitive.Positioner data-slot="menu-positioner" {...props} />;
+function MenuPositioner({
+  className,
+  ...props
+}: MenuPrimitive.Positioner.Props) {
+  return (
+    <MenuPrimitive.Positioner
+      data-slot="menu-positioner"
+      className={cn("z-50", className)}
+      {...props}
+    />
+  );
 }
 
 function MenuBackdrop(props: MenuPrimitive.Backdrop.Props) {
   return <MenuPrimitive.Backdrop data-slot="menu-backdrop" {...props} />;
 }
 
-function MenuPopup({
-  children,
-  backdrop,
-  backdropProps,
-  positionnerProps,
-  className,
-  ...props
-}: MenuPrimitive.Popup.Props & {
+function MenuPopup({ className, ...props }: MenuPrimitive.Popup.Props) {
+  return (
+    <MenuPrimitive.Popup
+      data-slot="menu-popup"
+      className={cn(
+        "bg-popover text-popover-foreground z-50 flex min-w-32 flex-col max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border p-1 shadow-md outline-none",
+        "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
+        "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2",
+        "has-data-[slot=menu-input]:p-2",
+        "has-data-[slot=menu-list]:overflow-hidden",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+type MenuContentProps = MenuPrimitive.Popup.Props & {
   backdrop?: boolean;
   backdropProps?: MenuPrimitive.Backdrop.Props;
-  positionnerProps?: MenuPrimitive.Positioner.Props;
-}) {
-  const {
-    sideOffset = 8,
-    className: positionnerClassName,
-    ...restPositionerProps
-  } = positionnerProps ?? {};
+  portalProps?: MenuPrimitive.Portal.Props;
+  positionerProps?: MenuPrimitive.Positioner.Props;
+};
 
+function MenuContent({
+  backdrop = false,
+  backdropProps,
+  portalProps,
+  positionerProps,
+  ...props
+}: MenuContentProps) {
   return (
-    <MenuPortal>
+    <MenuPortal {...portalProps}>
       {backdrop && <MenuBackdrop {...backdropProps} />}
-      <MenuPositioner
-        style={{ zIndex: 50 }}
-        {...restPositionerProps}
-        sideOffset={sideOffset}
-        className={positionnerClassName}
-      >
-        <MenuPrimitive.Popup
-          data-slot="menu-popup"
-          className={cn(
-            "bg-popover text-popover-foreground z-50 min-w-32 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border p-1 shadow-md outline-none",
-            "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
-            "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2",
-            "has-data-[slot=menu-input]:p-2",
-            className,
-          )}
-          {...props}
-        >
-          {children}
-        </MenuPrimitive.Popup>
+      <MenuPositioner sideOffset={8} {...positionerProps}>
+        <MenuPopup {...props} />
       </MenuPositioner>
     </MenuPortal>
   );
 }
 
-function MenuClear({ className, ...props }: MenuPrimitive.Clear.Props) {
+function MenuClear({
+  children,
+  className,
+  ...props
+}: MenuPrimitive.Clear.Props) {
   return (
     <MenuPrimitive.Clear
       data-slot="menu-clear"
       className={cn(
         "cursor-pointer flex text-muted-foreground hover:text-foreground",
-        className,
+        className
       )}
       {...props}
     >
-      <X className="h-3.5 w-3.5" />
+      {children ?? <X className="size-3.5" />}
     </MenuPrimitive.Clear>
   );
 }
@@ -168,7 +178,7 @@ function MenuInput({
       data-variant={variant}
       className={cn(
         inputVariants({ variant }),
-        "h-9",
+        "h-9 shrink-0",
         !clearable && "mb-1",
         className
       )}
@@ -181,7 +191,7 @@ function MenuInput({
   return (
     <div
       data-slot="input-wrapper"
-      className="relative [&>input]:pr-10 w-auto mb-1 has-disabled:state-disabled [&>input]:disabled:opacity-100"
+      className="relative shrink-0 [&>input]:pr-10 w-auto mb-1 has-disabled:state-disabled [&>input]:disabled:opacity-100"
     >
       {input}
       <div className="absolute right-2.5 bottom-0 flex h-9 items-center gap-1">
@@ -201,17 +211,30 @@ function MenuArrow(props: MenuPrimitive.Arrow.Props) {
   );
 }
 
-function MenuList({ className, ...props }: MenuPrimitive.List.Props) {
-  return (
+type MenuListProps = MenuPrimitive.List.Props & {
+  scrollArea?: boolean;
+};
+
+function MenuList({ className, scrollArea = true, ...props }: MenuListProps) {
+  const list = (
     <MenuPrimitive.List
       data-slot="menu-list"
       className={cn(
-        "relative py-1 scroll-py-6 max-h-(--available-height) data-empty:hidden",
+        "relative min-h-0 flex-1 overflow-y-auto py-1 scroll-py-6 max-h-(--available-height) data-empty:hidden",
         "[&>[data-filter-section]:not([hidden])~[data-filter-section]:not([hidden])>[data-filter-separator]]:block",
-        className,
+        className
       )}
       {...props}
     />
+  );
+
+  if (!scrollArea) return list;
+
+  return (
+    <ScrollArea.Root className="min-h-0 flex-1 has-[[data-slot=menu-list][data-empty]]:hidden">
+      <ScrollArea.Viewport render={list} scrollbarGutter scrollFade />
+      <ScrollArea.Scrollbar orientation="vertical" />
+    </ScrollArea.Root>
   );
 }
 
@@ -221,7 +244,7 @@ function MenuEmpty({ className, ...props }: MenuPrimitive.Empty.Props) {
       data-slot="menu-empty"
       className={cn(
         "text-center text-sm text-muted-foreground empty:m-0 empty:p-0 my-2",
-        className,
+        className
       )}
       {...props}
     />
@@ -241,7 +264,7 @@ function MenuGroupLabel({
       data-slot="menu-group-label"
       className={cn(
         "px-2.5 py-1.5 text-xs font-medium text-muted-foreground",
-        className,
+        className
       )}
       {...props}
     />
@@ -305,7 +328,7 @@ function MenuCheckboxItem({
             data-slot="menu-checkbox-indicator"
             className={cn(
               "inline-flex h-(--checkbox-size) w-(--checkbox-size) [--checkbox-size:--spacing(4.5)] shrink-0 items-center rounded-sm p-px outline-none",
-              "border data-unchecked:bg-transparent data-checked:bg-primary",
+              "border data-unchecked:bg-transparent data-checked:bg-primary"
             )}
             keepMounted
           >
@@ -353,7 +376,7 @@ function MenuSwitchItem({
           "[--thumb-size:--spacing(3.5)]",
           "shrink-0 items-center rounded-full p-px",
           "data-checked:bg-primary data-unchecked:bg-accent",
-          "transition-[background-color,box-shadow] duration-200",
+          "transition-[background-color,box-shadow] duration-200"
         )}
       >
         <span
@@ -365,7 +388,7 @@ function MenuSwitchItem({
             "in-data-checked:bg-primary-foreground",
             "transition-transform",
             "in-data-checked:translate-x-[calc(85%-2px)]",
-            "in-data-unchecked:translate-x-0",
+            "in-data-unchecked:translate-x-0"
           )}
         />
       </MenuPrimitive.CheckboxItemIndicator>
@@ -390,7 +413,7 @@ function MenuRadioItem({
         "rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none",
         "data-highlighted:bg-accent/70 data-highlighted:text-accent-foreground",
         "data-disabled:state-disabled",
-        className,
+        className
       )}
       {...props}
     >
@@ -440,7 +463,7 @@ function MenuSubmenuTrigger({
 
         "data-highlighted:data-popup-open:before:bg-accent",
 
-        className,
+        className
       )}
       {...props}
     >
@@ -457,7 +480,11 @@ const useMenuFilter: typeof MenuPrimitive.useFilter = MenuPrimitive.useFilter;
 
 const MenuExports = Object.assign(MenuRoot, {
   Trigger: MenuTrigger,
+  Portal: MenuPortal,
+  Backdrop: MenuBackdrop,
+  Positioner: MenuPositioner,
   Popup: MenuPopup,
+  Content: MenuContent,
   Arrow: MenuArrow,
   Input: MenuInput,
   Clear: MenuClear,
@@ -480,7 +507,11 @@ const MenuExports = Object.assign(MenuRoot, {
 export {
   MenuExports as Menu,
   MenuTrigger,
+  MenuPortal,
+  MenuBackdrop,
+  MenuPositioner,
   MenuPopup,
+  MenuContent,
   MenuArrow,
   MenuInput,
   MenuClear,
@@ -493,10 +524,15 @@ export {
   MenuSeparator,
   MenuCheckboxItem,
   MenuSwitchItem,
+  MenuRadioGroup,
   MenuRadioItem,
   MenuSubmenu,
   MenuSubmenuTrigger,
   MenuShortcut,
   MenuCreateHandle,
   useMenuFilter,
+  menuItemVariants,
+  menuCheckboxItemVariants,
+  type MenuContentProps,
+  type MenuListProps,
 };

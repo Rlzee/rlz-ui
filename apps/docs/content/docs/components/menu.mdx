@@ -54,7 +54,7 @@ import { Menu } from "@/components/ui/menu";
 ```tsx
 <Menu>
   <Menu.Trigger>Open</Menu.Trigger>
-  <Menu.Popup>
+  <Menu.Content>
     <Menu.Arrow />
 
     <Menu.Group>
@@ -92,11 +92,11 @@ import { Menu } from "@/components/ui/menu";
     <Menu.Separator />
     <Menu.Submenu>
       <Menu.SubmenuTrigger>Export as</Menu.SubmenuTrigger>
-      <Menu.Popup>
+      <Menu.Content>
         <Menu.Item>PNG</Menu.Item>
         <Menu.Item>SVG</Menu.Item>
         <Menu.Item>PDF</Menu.Item>
-      </Menu.Popup>
+      </Menu.Content>
     </Menu.Submenu>
 
     <Menu.Separator />
@@ -107,7 +107,7 @@ import { Menu } from "@/components/ui/menu";
       <Trash2 /> Delete
       <Menu.Shortcut>⌘ ⌫</Menu.Shortcut>
     </Menu.Item>
-  </Menu.Popup>
+  </Menu.Content>
 </Menu>
 ```
 
@@ -116,24 +116,49 @@ import { Menu } from "@/components/ui/menu";
 Each component extends its [Base UI](https://base-ui.com/react/components/menu/#api-reference) counterpart.
 Only additions and modifications are listed here.
 
-### Menu Popup
+### Menu Content
 
-Renders the Portal, Positioner, and Popup with shared animation and layout.
+Includes `Portal` and `Positioner`, with an optional `Backdrop`. Popup props, including `className`, are forwarded to `Menu.Popup`. Use Content for both root menus and submenus.
 
 | Prop              | Type                             | Default             |
 | ----------------- | -------------------------------- | ------------------- |
-| `backdrop`        | `boolean`                        | -                   |
+| `backdrop`        | `boolean`                        | `false`             |
 | `backdropProps`   | `MenuPrimitive.Backdrop.Props`   | -                   |
-| `positionnerProps`| `MenuPrimitive.Positioner.Props` | `{ sideOffset: 8 }` |
+| `portalProps`     | `MenuPrimitive.Portal.Props`     | -                   |
+| `positionerProps` | `MenuPrimitive.Positioner.Props` | `{ sideOffset: 8 }` |
+
+`MenuContentProps` is exported for typing custom wrappers.
+
+### Menu Popup
+
+Renders only the popup panel with shared animation and layout. Use `Menu.Content` for the combined overlay. For manual composition, place `Menu.Popup` inside `Menu.Positioner` within `Menu.Portal`, with an optional `Menu.Backdrop`.
+
+### Menu Clear
+
+Clears the menu's search query. Accepts Base UI Clear props and custom `children`; defaults to an X icon.
 
 ### Menu Input
 
 Search input rendered inside the popup. Composes the [Input](/docs/components/input) component.
 
+`Menu` includes Base UI's FilterProvider. Place `Menu.Input`, `Menu.Empty`, and `Menu.List` inside `Menu.Content` to filter menu items. An item's `label` prop overrides the text used for filtering.
+
 | Prop        | Type                       | Default     |
 | ----------- | -------------------------- | ----------- |
 | `variant`   | `"primary" \| "secondary" \| "ghost"` | `"primary"` |
 | `clearable` | `boolean`                  | `false`     |
+
+### Menu List
+
+Uses a custom Scroll Area with a vertical scrollbar, scrollbar gutter, and scroll fade by default. Set `scrollArea={false}` to use native vertical scrolling without the Scroll Area wrappers.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `scrollArea` | `boolean` | `true` |
+
+When a list is present, it owns scrolling inside the popup so the search input stays outside the scrolling area. The list and its Scroll Area wrapper are hidden when filtering produces no results.
+
+`MenuListProps` is exported for typing custom wrappers.
 
 ### Menu Item
 
@@ -146,6 +171,8 @@ Search input rendered inside the popup. Composes the [Input](/docs/components/in
 | Prop      | Type                   | Default     |
 | --------- | ---------------------- | ----------- |
 | `variant` | `"default" \| "solid"` | `"default"` |
+
+`menuItemVariants` and `menuCheckboxItemVariants` are exported for shared styling. `MenuRadioGroup` is available as a named export as well as `Menu.RadioGroup`.
 
 ### Menu Switch Item
 
@@ -166,3 +193,7 @@ See the [Base UI](https://base-ui.com/react/components/menu/#api-reference) docu
 ### Checkbox Solid Variant
 
 <ComponentPreview name="menu-checkbox-variant" />
+
+### With Filtering
+
+<ComponentPreview name="menu-filter" />

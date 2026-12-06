@@ -170,8 +170,8 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
         >
           <ChevronDown />
         </Menu.Trigger>
-        <Menu.Popup
-          positionnerProps={{
+        <Menu.Content
+          positionerProps={{
             align: "end",
           }}
         >
@@ -185,7 +185,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
               </Menu.Item>
             ))}
           </Menu.Group>
-        </Menu.Popup>
+        </Menu.Content>
       </Menu>
     </Group>
   );

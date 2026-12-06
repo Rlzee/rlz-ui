@@ -72,7 +72,7 @@ export function PresetWorkspace() {
             <Menu.Trigger render={<Button size="sm" variant="outline" />}>
               <Plus /> Add
             </Menu.Trigger>
-            <Menu.Popup positionnerProps={{ align: "start" }}>
+            <Menu.Content positionerProps={{ align: "start" }}>
               <Menu.Item onClick={openCode}>
                 <FileCode /> Code
               </Menu.Item>
@@ -82,7 +82,7 @@ export function PresetWorkspace() {
               <Menu.Item onClick={openHistory}>
                 <History /> History
               </Menu.Item>
-            </Menu.Popup>
+            </Menu.Content>
           </Menu>
           <Tabs.List className="min-w-0 overflow-x-auto items-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <Tabs.Tab

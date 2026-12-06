@@ -54,14 +54,14 @@ import { Menu } from "@/components/ui/menu";
 
 `ContextMenu` is the root component and exposes `ContextMenu.Trigger`. The popup, items, groups, separators, checkboxes, radios, submenus, and shortcuts are provided by the [Menu](/docs/components/menu) component, which shares the same underlying primitive.
 
-Use `Menu.Popup` with `positionnerProps={{ sideOffset: 0, alignOffset: 0 }}` to position the popup at the pointer without an extra offset.
+Use `Menu.Content` with `positionerProps={{ sideOffset: 0, alignOffset: 0 }}` to position the popup at the pointer without an extra offset.
 
 ```tsx
 <ContextMenu>
   <ContextMenu.Trigger className="flex h-48 w-96 items-center justify-center rounded border border-dashed text-muted-foreground select-none">
     Right click here
   </ContextMenu.Trigger>
-  <Menu.Popup positionnerProps={{ sideOffset: 0, alignOffset: 0 }}>
+  <Menu.Content positionerProps={{ sideOffset: 0, alignOffset: 0 }}>
     <Menu.Group>
       <Menu.Item>
         <Send /> Forward
@@ -97,11 +97,11 @@ Use `Menu.Popup` with `positionnerProps={{ sideOffset: 0, alignOffset: 0 }}` to 
     <Menu.Separator />
     <Menu.Submenu>
       <Menu.SubmenuTrigger>Export as</Menu.SubmenuTrigger>
-      <Menu.Popup>
+      <Menu.Content>
         <Menu.Item>PNG</Menu.Item>
         <Menu.Item>SVG</Menu.Item>
         <Menu.Item>PDF</Menu.Item>
-      </Menu.Popup>
+      </Menu.Content>
     </Menu.Submenu>
 
     <Menu.Separator />
@@ -112,21 +112,22 @@ Use `Menu.Popup` with `positionnerProps={{ sideOffset: 0, alignOffset: 0 }}` to 
       <Trash2 /> Delete
       <Menu.Shortcut>⌘ ⌫</Menu.Shortcut>
     </Menu.Item>
-  </Menu.Popup>
+  </Menu.Content>
 </ContextMenu>
 ```
 
 ## API Reference
 
-### Popup
+### Content
 
-Use the shared [Menu Popup](/docs/components/menu#menu-popup) directly.
+Use the shared [Menu Content](/docs/components/menu#menu-content) directly.
 
 | Prop               | Type                             | Default             |
 | ------------------ | -------------------------------- | ------------------- |
-| `backdrop`         | `boolean`                        | -                   |
+| `backdrop`         | `boolean`                        | `false`             |
 | `backdropProps`    | `MenuPrimitive.Backdrop.Props`   | -                   |
-| `positionnerProps` | `MenuPrimitive.Positioner.Props` | `{ sideOffset: 8 }` |
+| `portalProps`      | `MenuPrimitive.Portal.Props`     | -                   |
+| `positionerProps`  | `MenuPrimitive.Positioner.Props` | `{ sideOffset: 8 }` |
 
 The example above overrides `sideOffset` and `alignOffset` to `0`.
 

@@ -6,7 +6,7 @@ export default function Example() {
   return (
     <Menu>
       <Menu.Trigger render={<Button variant="outline" />}>Open</Menu.Trigger>
-      <Menu.Popup className="w-40">
+      <Menu.Content className="w-40">
         <Menu.Arrow />
         <Menu.Group>
           <Menu.Item>
@@ -45,11 +45,11 @@ export default function Example() {
 
         <Menu.Submenu>
           <Menu.SubmenuTrigger>Export as</Menu.SubmenuTrigger>
-          <Menu.Popup>
+          <Menu.Content>
             <Menu.Item>PNG</Menu.Item>
             <Menu.Item>SVG</Menu.Item>
             <Menu.Item>PDF</Menu.Item>
-          </Menu.Popup>
+          </Menu.Content>
         </Menu.Submenu>
 
         <Menu.Separator />
@@ -60,7 +60,7 @@ export default function Example() {
           <Trash2 /> Delete
           <Menu.Shortcut>⌘ ⌫</Menu.Shortcut>
         </Menu.Item>
-      </Menu.Popup>
+      </Menu.Content>
     </Menu>
   );
 }

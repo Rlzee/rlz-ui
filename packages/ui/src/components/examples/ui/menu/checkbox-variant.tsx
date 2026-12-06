@@ -5,7 +5,7 @@ export default function Example() {
   return (
     <Menu>
       <Menu.Trigger render={<Button variant="outline" />}>Open</Menu.Trigger>
-      <Menu.Popup className="w-40">
+      <Menu.Content className="w-40">
         <Menu.Arrow />
         <Menu.Group>
           <Menu.GroupLabel>View</Menu.GroupLabel>
@@ -14,7 +14,7 @@ export default function Example() {
           </Menu.CheckboxItem>
           <Menu.CheckboxItem variant="solid">Show rulers</Menu.CheckboxItem>
         </Menu.Group>
-      </Menu.Popup>
+      </Menu.Content>
     </Menu>
   );
 }

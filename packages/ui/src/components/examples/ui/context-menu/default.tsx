@@ -8,9 +8,9 @@ export default function Example() {
       <ContextMenu.Trigger className="flex h-48 w-96 items-center justify-center rounded border border-dashed text-muted-foreground select-none">
         Right click here
       </ContextMenu.Trigger>
-      <Menu.Popup
+      <Menu.Content
         className="w-40"
-        positionnerProps={{ sideOffset: 0, alignOffset: 0 }}
+        positionerProps={{ sideOffset: 0, alignOffset: 0 }}
       >
         <Menu.Group>
           <Menu.Item>
@@ -49,11 +49,11 @@ export default function Example() {
 
         <Menu.Submenu>
           <Menu.SubmenuTrigger>Export as</Menu.SubmenuTrigger>
-          <Menu.Popup>
+          <Menu.Content>
             <Menu.Item>PNG</Menu.Item>
             <Menu.Item>SVG</Menu.Item>
             <Menu.Item>PDF</Menu.Item>
-          </Menu.Popup>
+          </Menu.Content>
         </Menu.Submenu>
 
         <Menu.Separator />
@@ -64,7 +64,7 @@ export default function Example() {
           <Trash2 /> Delete
           <Menu.Shortcut>⌘ ⌫</Menu.Shortcut>
         </Menu.Item>
-      </Menu.Popup>
+      </Menu.Content>
     </ContextMenu>
   );
 }

@@ -6,7 +6,7 @@ export default function Example() {
     <Menubar>
       <Menu>
         <Menubar.Trigger>File</Menubar.Trigger>
-        <Menu.Popup>
+        <Menu.Content>
           <Menu.Item>
             New Window<Menu.Shortcut>⌘N</Menu.Shortcut>
           </Menu.Item>
@@ -23,12 +23,12 @@ export default function Example() {
           <Menu.Item>
             Close Window<Menu.Shortcut>⌘W</Menu.Shortcut>
           </Menu.Item>
-        </Menu.Popup>
+        </Menu.Content>
       </Menu>
 
       <Menu>
         <Menubar.Trigger>Edit</Menubar.Trigger>
-        <Menu.Popup>
+        <Menu.Content>
           <Menu.Item>
             Undo<Menu.Shortcut>⌘Z</Menu.Shortcut>
           </Menu.Item>
@@ -45,12 +45,12 @@ export default function Example() {
           <Menu.Item>
             Paste<Menu.Shortcut>⌘V</Menu.Shortcut>
           </Menu.Item>
-        </Menu.Popup>
+        </Menu.Content>
       </Menu>
 
       <Menu>
         <Menubar.Trigger>View</Menubar.Trigger>
-        <Menu.Popup>
+        <Menu.Content>
           <Menu.Item>
             Reload<Menu.Shortcut>⌘R</Menu.Shortcut>
           </Menu.Item>
@@ -60,7 +60,7 @@ export default function Example() {
           <Menu.Item>
             Toggle Developer Tools<Menu.Shortcut>⌥⌘I</Menu.Shortcut>
           </Menu.Item>
-        </Menu.Popup>
+        </Menu.Content>
       </Menu>
 
       <Menu disabled>

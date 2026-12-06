@@ -139,7 +139,7 @@ export function PropertiesPanel({ sections }: { sections: DocsNavSection[] }) {
         ) : menu ? (
           <div className="flex flex-col items-start gap-3 px-4 py-6">
             <p className="text-sm text-muted-foreground">
-              ContextMenu uses Menu.Popup directly. Its content is composed of
+              ContextMenu uses Menu.Content directly. Its content is composed of
               Menu components (items, groups, separators…). Edit Menu to style
               those parts. ContextMenu.Trigger is styled separately where it is
               used.

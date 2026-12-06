@@ -52,23 +52,23 @@ import { Menubar } from "@/components/ui/menubar";
 import { Menu } from "@/components/ui/menu";
 ```
 
-Compose each menu with `Menu`, `Menubar.Trigger`, and `Menu.Popup`:
+Compose each menu with `Menu`, `Menubar.Trigger`, and `Menu.Content`:
 
 ```tsx
 <Menubar>
   <Menu>
     <Menubar.Trigger>File</Menubar.Trigger>
-    <Menu.Popup>
+    <Menu.Content>
       <Menu.Item>New file</Menu.Item>
       <Menu.Item>Open file</Menu.Item>
-    </Menu.Popup>
+    </Menu.Content>
   </Menu>
   <Menu>
     <Menubar.Trigger>Edit</Menubar.Trigger>
-    <Menu.Popup>
+    <Menu.Content>
       <Menu.Item>Undo</Menu.Item>
       <Menu.Item>Redo</Menu.Item>
-    </Menu.Popup>
+    </Menu.Content>
   </Menu>
 </Menubar>
 ```
