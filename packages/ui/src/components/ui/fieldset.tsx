@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
 import { cn } from "cn";
 
@@ -7,17 +8,7 @@ function FieldsetRoot({ className, ...props }: FieldsetPrimitive.Root.Props) {
   return (
     <FieldsetPrimitive.Root
       data-slot="fieldset"
-      className={cn("flex flex-col gap-6", className)}
-      {...props}
-    />
-  );
-}
-
-function FieldsetHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="fieldset-header"
-      className={cn("grid gap-0.5", className)}
+      className={cn("flex min-w-0 flex-col gap-6", className)}
       {...props}
     />
   );
@@ -31,7 +22,7 @@ function FieldsetLegend({
     <FieldsetPrimitive.Legend
       data-slot="fieldset-legend"
       className={cn(
-        "text-lg text-card-foreground leading-none font-semibold",
+        "text-lg text-foreground leading-none font-semibold",
         className
       )}
       {...props}
@@ -46,21 +37,19 @@ function FieldsetDescription({
   return (
     <p
       data-slot="fieldset-description"
-      className={cn("ui-description", className)}
+      className={cn(
+        "ui-description",
+        "[[data-slot=fieldset-legend]+&]:-mt-5.5",
+        className
+      )}
       {...props}
     />
   );
 }
 
 const FieldsetExports = Object.assign(FieldsetRoot, {
-  Header: FieldsetHeader,
   Legend: FieldsetLegend,
   Description: FieldsetDescription,
 });
 
-export {
-  FieldsetExports as Fieldset,
-  FieldsetHeader,
-  FieldsetLegend,
-  FieldsetDescription,
-};
+export { FieldsetExports as Fieldset, FieldsetLegend, FieldsetDescription };

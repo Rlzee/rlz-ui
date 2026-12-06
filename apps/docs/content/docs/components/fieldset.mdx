@@ -56,22 +56,26 @@ import { Fieldset } from "@/components/ui/fieldset";
 
 ```tsx
 <Fieldset>
-  <Fieldset.Header>
-    <Fieldset.Legend>Legend</Fieldset>
-    <Fieldset.Description>Description</Fieldset.Description>
-  </Fieldset.Header>
+  <Fieldset.Legend>Legend</Fieldset.Legend>
+  <Fieldset.Description>Description</Fieldset.Description>
 </Fieldset>
 ```
 
 ## API Reference
 
-Each component extends its [Base UI](https://base-ui.com/react/components/fieldset/#api-reference) counterpart.
+`Fieldset` and `Fieldset.Legend` extend their [Base UI](https://base-ui.com/react/components/fieldset/#api-reference) counterparts. `Fieldset.Description` is a custom layout component.
 Only additions and modifications are listed here.
 
-### Fieldset Header
+### Fieldset
 
-Wrapper for `<Fieldset.Legend>` and `<Fieldset.Description>`. Renders as a styled `<div>`.
+Uses a vertical flex layout with a gap and `min-w-0` so it can shrink within flex and grid layouts.
+
+### Fieldset Legend
+
+The accessible label for the fieldset. Uses `text-foreground` rather than the card-specific foreground color.
+
+Place the legend and description directly inside `<Fieldset>`; no wrapper is needed.
 
 ### Fieldset Description
 
-Renders as a styled `<p>`.
+Renders as a styled `<p>` using `ui-description`. Accepts standard paragraph props. When placed immediately after an element with `data-slot="fieldset-legend"`, its negative top margin compensates for the fieldset's gap to keep the description close to the legend.

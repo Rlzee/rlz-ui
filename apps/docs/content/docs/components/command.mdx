@@ -178,7 +178,7 @@ Use `backdropProps={{ blur: true }}` to blur the backdrop. `CommandDialogContent
 
 ### CommandDialog Popup
 
-Renders only the popup itself. Replace previous standalone `CommandDialog.Popup` uses with `CommandDialog.Content`, and replace `backdropBlur` with `backdropProps={{ blur: true }}` (or `false` to disable blur).
+Renders only the popup itself. Use `CommandDialog.Content` for the combined overlay.
 
 For manual composition, place `CommandDialog.Popup` inside `CommandDialog.Viewport` within `CommandDialog.Portal`, with an optional `CommandDialog.Backdrop` alongside the viewport.
 

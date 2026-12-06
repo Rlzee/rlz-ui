@@ -117,7 +117,7 @@ Use `backdropProps={{ blur: true }}` to blur the backdrop. `DrawerPanelProps` is
 
 ### Drawer Popup
 
-Renders only the popup panel, using the root's variant, layout, and swipe direction. Replace previous standalone `Drawer.Popup` uses with `Drawer.Panel` (not `Drawer.Content`), and replace `backdropBlur` with `backdropProps={{ blur: true }}` (or `false` to disable blur).
+Renders only the popup panel, using the root's variant, layout, and swipe direction. Use `Drawer.Panel` for the combined overlay; `Drawer.Content` is the native content container.
 
 For manual composition, place `Drawer.Popup` inside `Drawer.Viewport` within `Drawer.Portal`, with an optional `Drawer.Backdrop` alongside the viewport. The popup does not add a close button automatically.
 

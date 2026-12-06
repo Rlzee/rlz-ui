@@ -5,12 +5,10 @@ import { Input } from "@rlz/ui/components/ui/input";
 export default function Example() {
   return (
     <Fieldset className="w-full max-w-xs">
-      <Fieldset.Header>
-        <Fieldset.Legend>Billing address</Fieldset.Legend>
-        <Fieldset.Description>
-          Enter the address associated with your payment method.
-        </Fieldset.Description>
-      </Fieldset.Header>
+      <Fieldset.Legend>Billing address</Fieldset.Legend>
+      <Fieldset.Description>
+        Enter the address associated with your payment method.
+      </Fieldset.Description>
       <Field name="address">
         <Field.Label>Street address</Field.Label>
         <Input placeholder="123 Main St" type="text" />

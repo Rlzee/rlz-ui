@@ -107,7 +107,7 @@ Use `backdropProps={{ blur: true }}` to blur the backdrop. `DialogContentProps` 
 
 ### Dialog Popup
 
-Renders only the popup panel and applies the root's variant styles. Replace previous standalone `Dialog.Popup` uses with `Dialog.Content`, and replace `backdropBlur` with `backdropProps={{ blur: true }}` (or `false` to disable blur).
+Renders only the popup panel and applies the root's variant styles. Use `Dialog.Content` for the combined overlay.
 
 For manual composition, place `Dialog.Popup` inside `Dialog.Viewport` within `Dialog.Portal`, with an optional `Dialog.Backdrop` alongside the viewport. The popup does not add a close button automatically.
 
