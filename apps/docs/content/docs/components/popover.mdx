@@ -56,14 +56,14 @@ import { Popover } from "@/components/ui/popover";
 
 ```tsx
 <Popover>
-  <PopoverTrigger>Open Popover</PopoverTrigger>
-  <PopoverPopup>
+  <Popover.Trigger>Open Popover</Popover.Trigger>
+  <Popover.Content>
     <Popover.Header>
-      <PopoverTitle>Popover Title</PopoverTitle>
-      <PopoverDescription>Popover Description</PopoverDescription>
+      <Popover.Title>Popover Title</Popover.Title>
+      <Popover.Description>Popover Description</Popover.Description>
     </Popover.Header>
-    <PopoverClose>Close</PopoverClose>
-  </PopoverPopup>
+    <Popover.Close>Close</Popover.Close>
+  </Popover.Content>
 </Popover>
 ```
 
@@ -72,15 +72,22 @@ import { Popover } from "@/components/ui/popover";
 Each component extends its [Base UI](https://base-ui.com/react/components/popover/#api-reference) counterpart.
 Only additions and modifications are listed here.
 
-### Popover Popup
+### Popover Content
 
-Includes `Portal`, `Backdrop`, and `Positioner` internally.
+Includes `Portal` and `Positioner`, with an optional `Backdrop`. Popup props, including `className`, are forwarded to `Popover.Popup`.
 
 | Prop              | Type                                             | Default             |
 | ----------------- | ------------------------------------------------ | ------------------- |
 | `backdrop`        | `boolean`                                        | `false`             |
 | `backdropProps`   | `React.ComponentProps<typeof PopoverBackdrop>`   | -                   |
+| `portalProps`     | `React.ComponentProps<typeof PopoverPortal>`     | -                   |
 | `positionerProps` | `React.ComponentProps<typeof PopoverPositioner>` | `{ sideOffset: 6 }` |
+
+`PopoverContentProps` is exported for typing custom wrappers.
+
+### Popover Popup
+
+Renders only the popup panel, using `bg-popover` and `text-popover-foreground`. Use `Popover.Content` for the combined overlay. For manual composition, place `Popover.Popup` inside `Popover.Positioner` within `Popover.Portal`, with an optional `Popover.Backdrop`.
 
 ### Popover Header
 

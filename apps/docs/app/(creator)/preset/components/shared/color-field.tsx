@@ -81,7 +81,7 @@ export function ColorField({
           className="size-5 shrink-0 cursor-pointer rounded-sm border outline-none focus-visible:state-focus-ring"
           style={{ background: stripColorTerminator(value) }}
         />
-        <Popover.Popup
+        <Popover.Content
           className="w-80 max-w-[calc(100vw-2rem)] space-y-3 p-3"
           positionerProps={{ align: "start" }}
         >
@@ -140,7 +140,7 @@ export function ColorField({
               Apply
             </Button>
           </div>
-        </Popover.Popup>
+        </Popover.Content>
       </Popover>
 
       <Input

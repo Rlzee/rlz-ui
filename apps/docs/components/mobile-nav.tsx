@@ -58,7 +58,7 @@ export function MobileNav({
           Menu
         </span>*/}
       </Popover.Trigger>
-      <Popover.Popup
+      <Popover.Content
         className="lg:hidden h-full min-h-0 w-full overflow-hidden rounded-none border-0 border-t border-border backdrop-blur bg-background/82 p-0 shadow-none duration-100 data-open:animate-none!"
         positionerProps={{
           align: "start",
@@ -91,7 +91,7 @@ export function MobileNav({
           ))}
         </div>
         </ScrollArea>
-      </Popover.Popup>
+      </Popover.Content>
     </Popover>
   );
 }

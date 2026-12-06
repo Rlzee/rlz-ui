@@ -59,7 +59,7 @@ export function TailwindColorsSelector({
       <Popover.Trigger render={<Button size="icon-xs" variant="secondary" />}>
         <TailwindCSS className="text-foreground group-hover:text-accent-foreground size-4 transition-colors" />
       </Popover.Trigger>
-      <Popover.Popup
+      <Popover.Content
         className="size-auto gap-0 overflow-hidden p-0"
         positionerProps={{
           align: "end",
@@ -183,7 +183,7 @@ export function TailwindColorsSelector({
             </ScrollArea>
           </Tabs.Panel>
         </Tabs>
-      </Popover.Popup>
+      </Popover.Content>
     </Popover>
   );
 }

@@ -9,7 +9,7 @@ export default function Particle() {
       <Popover.Trigger render={<Button variant="outline" />}>
         Open Popover
       </Popover.Trigger>
-      <Popover.Popup className="w-80">
+      <Popover.Content className="w-80">
         <Popover.Arrow />
         <Popover.Header>
           <Popover.Title>New message</Popover.Title>
@@ -20,7 +20,7 @@ export default function Particle() {
         <Popover.Close render={<Button className="w-full mt-3" />}>
           Close
         </Popover.Close>
-      </Popover.Popup>
+      </Popover.Content>
     </Popover>
   );
 }

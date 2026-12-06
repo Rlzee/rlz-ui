@@ -15,6 +15,10 @@ function PopoverTrigger(props: PopoverPrimitive.Trigger.Props) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
 }
 
+function PopoverPortal(props: PopoverPrimitive.Portal.Props) {
+  return <PopoverPrimitive.Portal data-slot="popover-portal" {...props} />;
+}
+
 function PopoverBackdrop({
   className,
   ...props
@@ -34,51 +38,43 @@ function PopoverPositioner(props: PopoverPrimitive.Positioner.Props) {
   );
 }
 
-function PopoverPopup({
-  children,
-  className,
-  backdrop = false,
-  backdropProps,
-  positionerProps,
-  ...props
-}: PopoverPrimitive.Popup.Props & {
+function PopoverPopup({ className, ...props }: PopoverPrimitive.Popup.Props) {
+  return (
+    <PopoverPrimitive.Popup
+      data-slot="popover-popup"
+      className={cn(
+        "h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md bg-popover text-popover-foreground px-3 py-4 shadow-md border",
+        "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
+        "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+type PopoverContentProps = PopoverPrimitive.Popup.Props & {
   backdrop?: boolean;
   backdropProps?: React.ComponentProps<typeof PopoverBackdrop>;
+  portalProps?: React.ComponentProps<typeof PopoverPortal>;
   positionerProps?: React.ComponentProps<typeof PopoverPositioner>;
-}) {
-  const {
-    sideOffset = 6,
-    className: positionerClassName,
-    ...restPositionerProps
-  } = positionerProps ?? {};
+};
 
+function PopoverContent({
+  backdrop = false,
+  backdropProps,
+  portalProps,
+  positionerProps,
+  ...props
+}: PopoverContentProps) {
   return (
-    <PopoverPrimitive.Portal data-slot="popover-portal">
-      {backdrop && (
-        <PopoverBackdrop
-          className={backdropProps?.className}
-          {...backdropProps}
-        />
-      )}
-      <PopoverPositioner
-        {...restPositionerProps}
-        sideOffset={sideOffset}
-        className={positionerClassName}
-      >
-        <PopoverPrimitive.Popup
-          data-slot="popover-popup"
-          className={cn(
-            "h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md bg-popover px-3 py-4 shadow-md border",
-            "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
-            "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2",
-            className,
-          )}
-          {...props}
-        >
-          {children}
-        </PopoverPrimitive.Popup>
+    <PopoverPortal {...portalProps}>
+      {backdrop && <PopoverBackdrop {...backdropProps} />}
+
+      <PopoverPositioner sideOffset={6} {...positionerProps}>
+        <PopoverPopup {...props} />
       </PopoverPositioner>
-    </PopoverPrimitive.Portal>
+    </PopoverPortal>
   );
 }
 
@@ -142,7 +138,11 @@ function PopoverClose(props: PopoverPrimitive.Close.Props) {
 
 const PopoverExports = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,
+  Portal: PopoverPortal,
+  Backdrop: PopoverBackdrop,
+  Positioner: PopoverPositioner,
   Popup: PopoverPopup,
+  Content: PopoverContent,
   Arrow: PopoverArrow,
   Viewport: PopoverViewport,
   Header: PopoverHeader,
@@ -154,7 +154,11 @@ const PopoverExports = Object.assign(PopoverRoot, {
 export {
   PopoverExports as Popover,
   PopoverTrigger,
+  PopoverPortal,
+  PopoverBackdrop,
+  PopoverPositioner,
   PopoverPopup,
+  PopoverContent,
   PopoverArrow,
   PopoverViewport,
   PopoverHeader,
@@ -162,4 +166,5 @@ export {
   PopoverDescription,
   PopoverClose,
   PopoverCreateHandle,
+  type PopoverContentProps,
 };
