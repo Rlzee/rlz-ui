@@ -53,18 +53,27 @@ function MeterIndicator({
   return (
     <MeterPrimitive.Indicator
       data-slot="meter-indicator"
-      className={cn("block bg-primary transition-all duration-500", className)}
+      className={cn(
+        "block bg-primary transition-[width] duration-500 motion-reduce:transition-none",
+        className
+      )}
       {...props}
     />
   );
 }
 
-function Meter({ children, ...props }: MeterPrimitive.Root.Props) {
+type MeterProps = MeterPrimitive.Root.Props & {
+  trackProps?: MeterPrimitive.Track.Props;
+  indicatorProps?: MeterPrimitive.Indicator.Props;
+};
+
+function Meter({ children, trackProps, indicatorProps, ...props }: MeterProps) {
   return (
     <MeterRoot {...props}>
       {children}
-      <MeterTrack>
-        <MeterIndicator />
+
+      <MeterTrack {...trackProps}>
+        <MeterIndicator {...indicatorProps} />
       </MeterTrack>
     </MeterRoot>
   );
@@ -85,4 +94,5 @@ export {
   MeterValue,
   MeterTrack,
   MeterIndicator,
+  type MeterProps,
 };

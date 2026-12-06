@@ -81,6 +81,19 @@ Only additions and modifications are listed here.
 
 Shorthand that composes `<Meter.Root>`, `<Meter.Track>`, and `<Meter.Indicator>`.
 
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `trackProps` | `MeterPrimitive.Track.Props` | - |
+| `indicatorProps` | `MeterPrimitive.Indicator.Props` | - |
+
+Use `trackProps` and `indicatorProps` to customize the built-in track and indicator without composing the parts manually. Other props are forwarded to the root, and children render before the track.
+
+`MeterProps` is exported for typing custom wrappers.
+
+### Meter Indicator
+
+Animates width changes over 500 ms. The transition is disabled when the user prefers reduced motion.
+
 ## Examples
 
 ### With Label
