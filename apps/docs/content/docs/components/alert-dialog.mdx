@@ -59,7 +59,7 @@ import { AlertDialog } from "@/components/ui/alert-dialog";
   <AlertDialog.Trigger render={<Button variant="outline" />}>
     Open Alert Dialog
   </AlertDialog.Trigger>
-  <AlertDialog.Popup>
+  <AlertDialog.Content>
     <AlertDialog.Media>
       <Icon />
     </AlertDialog.Media>
@@ -73,7 +73,7 @@ import { AlertDialog } from "@/components/ui/alert-dialog";
         Confirm
       </AlertDialog.Close>
     </AlertDialog.Actions>
-  </AlertDialog.Popup>
+  </AlertDialog.Content>
 </AlertDialog>
 ```
 
@@ -82,19 +82,38 @@ import { AlertDialog } from "@/components/ui/alert-dialog";
 Each component extends its [Base UI](https://base-ui.com/react/components/alert-dialog/#api-reference) counterpart, except for the custom layout components below.
 Only additions and modifications are listed here.
 
-### Alert Dialog Popup
+### Alert Dialog Content
 
 Includes `Portal`, `Viewport`, and `Backdrop` internally.
+Accepts Popup props, including `className` and `initialFocus`, which are forwarded to `AlertDialog.Popup`.
 
-| Prop           | Type      | Default |
-| -------------- | --------- | ------- |
-| `backdrop`     | `boolean` | `true`  |
-| `backdropBlur` | `boolean` | -       |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `backdrop` | `boolean` | `true` |
+| `backdropProps` | `React.ComponentProps<typeof AlertDialogBackdrop>` | - |
+| `portalProps` | `React.ComponentProps<typeof AlertDialogPortal>` | - |
+| `viewportProps` | `React.ComponentProps<typeof AlertDialogViewport>` | - |
+
+Use `backdropProps={{ blur: true }}` to blur the backdrop.
+
+### Alert Dialog Popup
+
+Renders only the popup itself. For manual composition, place it inside `AlertDialog.Viewport` within `AlertDialog.Portal`, with an optional `AlertDialog.Backdrop` alongside the viewport.
+
+Previously, `AlertDialog.Popup` included these wrappers. Replace standalone uses with `AlertDialog.Content`, and replace `backdropBlur` with `backdropProps={{ blur: true }}` (or `false` to disable blur).
+
+### Alert Dialog Backdrop
+
+Extends Base UI's Backdrop props.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `blur` | `boolean` | - |
 
 ### Alert Dialog Media
 
 Optional container for an icon or other visual content, rendered as a `<div>`.
-Place it directly inside `<AlertDialog.Popup>`, before the title and description.
+Place it directly inside `<AlertDialog.Content>` (or `<AlertDialog.Popup>` when composing manually), before the title and description.
 When present, the popup automatically positions the media to the left of the title and description.
 
 Accepts standard `<div>` props, including `className`. SVG icons default to `size-6` unless they have an explicit `size-*` class.

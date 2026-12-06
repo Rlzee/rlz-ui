@@ -8,7 +8,7 @@ export default function Example() {
       <AlertDialog.Trigger render={<Button variant="outline" />}>
         Open Alert Dialog
       </AlertDialog.Trigger>
-      <AlertDialog.Popup>
+      <AlertDialog.Content>
         <AlertDialog.Media>
           <Info aria-hidden="true" />
         </AlertDialog.Media>
@@ -25,7 +25,7 @@ export default function Example() {
             Continue
           </AlertDialog.Close>
         </AlertDialog.Actions>
-      </AlertDialog.Popup>
+      </AlertDialog.Content>
     </AlertDialog>
   );
 }

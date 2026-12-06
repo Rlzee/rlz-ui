@@ -7,7 +7,7 @@ export default function Example() {
       <AlertDialog.Trigger render={<Button variant="outline" />}>
         Open Alert Dialog
       </AlertDialog.Trigger>
-      <AlertDialog.Popup>
+      <AlertDialog.Content>
         <AlertDialog.Title>Are you absolutely sure?</AlertDialog.Title>
         <AlertDialog.Description>
           This action cannot be undone. This will permanently delete your
@@ -19,7 +19,7 @@ export default function Example() {
           </AlertDialog.Close>
           <AlertDialog.Close render={<Button />}>Continue</AlertDialog.Close>
         </AlertDialog.Actions>
-      </AlertDialog.Popup>
+      </AlertDialog.Content>
     </AlertDialog>
   );
 }

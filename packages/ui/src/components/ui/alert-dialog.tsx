@@ -60,33 +60,43 @@ function AlertDialogBackdrop({
 }
 
 function AlertDialogPopup({
-  backdrop = true,
-  backdropBlur,
-  portalProps,
-  children,
   className,
   ...props
-}: AlertDialogPrimitive.Popup.Props & {
+}: AlertDialogPrimitive.Popup.Props) {
+  return (
+    <AlertDialogPrimitive.Popup
+      data-slot="alert-dialog-popup"
+      className={cn(
+        "bg-background relative row-start-2 grid w-full max-w-lg grid-cols-1 content-start rounded-lg border border-border/70 text-popover-foreground gap-x-0 gap-y-2 min-h-0 min-w-0 max-h-[calc(100vh-8rem)]",
+        "has-[[data-slot=alert-dialog-media]]:grid-cols-[auto_1fr] has-[[data-slot=alert-dialog-media]]:*:data-[slot=alert-dialog-title]:pl-4 has-[[data-slot=alert-dialog-media]]:*:data-[slot=alert-dialog-description]:pl-4",
+        "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+type AlertDialogContentProps = AlertDialogPrimitive.Popup.Props & {
   backdrop?: boolean;
-  backdropBlur?: boolean;
+  backdropProps?: React.ComponentProps<typeof AlertDialogBackdrop>;
   portalProps?: React.ComponentProps<typeof AlertDialogPortal>;
-}) {
+  viewportProps?: React.ComponentProps<typeof AlertDialogViewport>;
+};
+
+function AlertDialogContent({
+  backdrop = true,
+  backdropProps,
+  portalProps,
+  viewportProps,
+  ...props
+}: AlertDialogContentProps) {
   return (
     <AlertDialogPortal {...portalProps}>
-      {backdrop && <AlertDialogBackdrop blur={backdropBlur} />}
-      <AlertDialogViewport>
-        <AlertDialogPrimitive.Popup
-          data-slot="alert-dialog-popup"
-          className={cn(
-            "bg-background relative row-start-2 grid w-full max-w-lg grid-cols-1 content-start rounded-lg border border-border/70 text-popover-foreground gap-x-0 gap-y-2 min-h-0 min-w-0 max-h-[calc(100vh-8rem)]",
-            "has-[[data-slot=alert-dialog-media]]:grid-cols-[auto_1fr] has-[[data-slot=alert-dialog-media]]:*:data-[slot=alert-dialog-title]:pl-4 has-[[data-slot=alert-dialog-media]]:*:data-[slot=alert-dialog-description]:pl-4",
-            "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
-            className
-          )}
-          {...props}
-        >
-          {children}
-        </AlertDialogPrimitive.Popup>
+      {backdrop && <AlertDialogBackdrop {...backdropProps} />}
+
+      <AlertDialogViewport {...viewportProps}>
+        <AlertDialogPopup {...props} />
       </AlertDialogViewport>
     </AlertDialogPortal>
   );
@@ -160,8 +170,10 @@ function AlertDialogClose(props: AlertDialogPrimitive.Close.Props) {
 const AlertDialogExports = Object.assign(AlertDialogRoot, {
   Portal: AlertDialogPortal,
   Viewport: AlertDialogViewport,
+  Backdrop: AlertDialogBackdrop,
   Trigger: AlertDialogTrigger,
   Popup: AlertDialogPopup,
+  Content: AlertDialogContent,
   Title: AlertDialogTitle,
   Description: AlertDialogDescription,
   Media: AlertDialogMedia,
@@ -174,11 +186,14 @@ export {
   AlertDialogExports as AlertDialog,
   AlertDialogPortal,
   AlertDialogViewport,
+  AlertDialogBackdrop,
   AlertDialogTrigger,
   AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogDescription,
   AlertDialogClose,
   AlertDialogActions,
+  type AlertDialogContentProps,
 };

@@ -31,7 +31,7 @@ export function RestoreHistoryVersionDialog() {
         setError("");
       }}
     >
-      <AlertDialog.Popup
+      <AlertDialog.Content
         initialFocus={cancelRef}
         portalProps={{
           container: fullscreenElement && fullscreenElement instanceof HTMLElement ? fullscreenElement : undefined,
@@ -81,7 +81,7 @@ export function RestoreHistoryVersionDialog() {
             Restore version
           </Button>
         </AlertDialog.Actions>
-      </AlertDialog.Popup>
+      </AlertDialog.Content>
     </AlertDialog>
   );
 }
