@@ -1,0 +1,94 @@
+---
+title: OTP Field
+description: A set of inputs for entering a one-time verification code.
+links:
+  doc: https://base-ui.com/react/components/otp-field
+  api: https://base-ui.com/react/components/otp-field/#api-reference
+---
+
+<ComponentPreview name="otp-field" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+  <TabsIndicator />
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx rlz@latest add otp-field
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step className="mb-4">Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react class-variance-authority cn
+```
+
+<Step>Install the [Separator](/docs/components/separator) component, then copy and paste the following code into your project.</Step>
+
+<ComponentSource name="otp-field" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { OTPField } from "@/components/ui/otp-field";
+```
+
+```tsx
+<OTPField length={6} aria-label="Verification code">
+  <OTPField.Input aria-label="Digit 1" />
+  <OTPField.Input aria-label="Digit 2" />
+  <OTPField.Input aria-label="Digit 3" />
+  <OTPField.Separator />
+  <OTPField.Input aria-label="Digit 4" />
+  <OTPField.Input aria-label="Digit 5" />
+  <OTPField.Input aria-label="Digit 6" />
+</OTPField>
+```
+
+## API Reference
+
+Each component extends its [Base UI](https://base-ui.com/react/components/otp-field/#api-reference) counterpart.
+Only additions and modifications are listed here.
+
+### OTP Field
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `size` | `"md" \| "lg"` | `"md"` |
+
+`size` controls all child inputs: `md` uses `size-9`, and `lg` uses `size-10`. The root exposes the selected value through `data-size`.
+
+Use `disabled` on `OTPField` to disable the inputs. The root applies shared `state-disabled` styling when it contains a disabled input.
+
+### OTP Field Input
+
+Inherits its size from `OTPField` and includes shared focus and invalid styles. Spell checking is disabled by default.
+
+### OTP Field Separator
+
+Renders a short horizontal divider using the shared [Separator](/docs/components/separator) component. Accepts Base UI Separator props, including `className`, `style`, and `render`, which are forwarded to the primitive.
+
+### Exported Types and Styles
+
+`OTPFieldProps`, `OTPFieldSize`, and `otpFieldInputVariants` are exported for typed wrappers and shared input styling. `OTPFieldInput` and `OTPFieldSeparator` are also available as named exports.
