@@ -37,20 +37,24 @@ const groupVariants = cva(
       orientation: "horizontal",
       attached: true,
     },
-  },
+  }
 );
+
+type GroupProps = React.ComponentProps<"div"> &
+  VariantProps<typeof groupVariants>;
 
 function GroupRoot({
   className,
   orientation = "horizontal",
   attached = true,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof groupVariants>) {
+}: GroupProps) {
   return (
     <div
       role="group"
       data-slot="group"
       data-orientation={orientation}
+      data-attached={attached}
       className={cn(groupVariants({ orientation, attached }), className)}
       {...props}
     />
@@ -60,7 +64,7 @@ function GroupRoot({
 function GroupSeparator({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      role="separator"
+      aria-hidden="true"
       data-slot="group-separator"
       className={cn(
         "pointer-events-none relative z-2 shrink-0 bg-border",
@@ -70,7 +74,7 @@ function GroupSeparator({ className, ...props }: React.ComponentProps<"div">) {
         "in-data-[orientation=horizontal]:has-[+[data-slot=input]:focus-visible,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*,+[data-slot=number-field]:focus-within]:translate-x-px",
         "in-data-[orientation=vertical]:[[data-slot=input]:focus-visible+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&,[data-slot=number-field]:focus-within+input+&]:-translate-y-px",
         "in-data-[orientation=vertical]:has-[+[data-slot=input]:focus-visible,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*,+[data-slot=number-field]:focus-within]:translate-y-px",
-        className,
+        className
       )}
       {...props}
     />
@@ -86,13 +90,13 @@ function GroupText({
     "data-slot": "group-text",
     className: cn(
       "relative inline-flex self-stretch items-center gap-2 whitespace-nowrap rounded-md border bg-secondary px-[calc(--spacing(3)-1px)] text-sm text-muted-foreground",
-      className,
+      className
     ),
   };
 
   return useRender({
     defaultTagName: "div",
-    props: mergeProps(defaultProps, props),
+    props: mergeProps<"div">(defaultProps, props),
     render,
   });
 }
@@ -102,4 +106,10 @@ const GroupExports = Object.assign(GroupRoot, {
   Text: GroupText,
 });
 
-export { GroupExports as Group, GroupSeparator };
+export {
+  GroupExports as Group,
+  GroupSeparator,
+  GroupText,
+  groupVariants,
+  type GroupProps,
+};

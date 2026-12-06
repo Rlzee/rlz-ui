@@ -73,9 +73,13 @@ This is a custom component, not a Base UI wrapper.
 
 When `attached` is `true`, the children share borders and corners to form a single connected control. When `false`, a small gap is added between children.
 
+Renders a `<div role="group">` with `data-orientation` and `data-attached` reflecting the current props. Accepts standard `<div>` props, including `aria-label` to name the group.
+
+`GroupProps` and `groupVariants` are exported for typed wrappers and shared styling. `GroupText` and `GroupSeparator` are also available as named exports.
+
 ### Group Separator
 
-Adapts automatically to the parent `<Group>` orientation. Renders as a styled `<div>`.
+Adapts automatically to the parent `<Group>` orientation. Renders as a styled, decorative `<div aria-hidden="true">`, hidden from assistive technologies.
 
 ### Group Text
 
