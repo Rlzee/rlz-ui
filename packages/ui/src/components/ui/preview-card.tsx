@@ -16,6 +16,12 @@ function PreviewCardTrigger(props: PreviewCardPrimitive.Trigger.Props) {
   );
 }
 
+function PreviewCardPortal(props: PreviewCardPrimitive.Portal.Props) {
+  return (
+    <PreviewCardPrimitive.Portal data-slot="preview-card-portal" {...props} />
+  );
+}
+
 function PreviewCardBackdrop({
   className,
   ...props
@@ -40,47 +46,43 @@ function PreviewCardPositioner(props: PreviewCardPrimitive.Positioner.Props) {
 
 function PreviewCardPopup({
   className,
-  backdrop = false,
-  backdropProps,
-  positionerProps,
   ...props
-}: PreviewCardPrimitive.Popup.Props & {
+}: PreviewCardPrimitive.Popup.Props) {
+  return (
+    <PreviewCardPrimitive.Popup
+      data-slot="preview-card-popup"
+      className={cn(
+        "flex w-60 origin-(--transform-origin) flex-col gap-2 rounded-lg bg-popover text-popover-foreground p-2 shadow-md outline-1 outline-border transition-[transform,scale,opacity] dark:shadow-none dark:-outline-offset-1",
+        "data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+type PreviewCardContentProps = PreviewCardPrimitive.Popup.Props & {
   backdrop?: boolean;
   backdropProps?: React.ComponentProps<typeof PreviewCardBackdrop>;
+  portalProps?: React.ComponentProps<typeof PreviewCardPortal>;
   positionerProps?: React.ComponentProps<typeof PreviewCardPositioner>;
-}) {
-  const {
-    sideOffset = 6,
-    className: positionerClassName,
-    ...restPositionerProps
-  } = positionerProps ?? {};
+};
 
+function PreviewCardContent({
+  backdrop = false,
+  backdropProps,
+  portalProps,
+  positionerProps,
+  ...props
+}: PreviewCardContentProps) {
   return (
-    <PreviewCardPrimitive.Portal data-slot="preview-card-portal">
-      {backdrop && (
-        <PreviewCardBackdrop
-          className={backdropProps?.className}
-          {...backdropProps}
-        />
-      )}
-      <PreviewCardPositioner
-        {...restPositionerProps}
-        sideOffset={sideOffset}
-        className={positionerClassName}
-      >
-        <PreviewCardPrimitive.Popup
-          data-slot="preview-card-popup"
-          className={cn(
-            "flex w-60 origin-(--transform-origin) flex-col gap-2 rounded-lg bg-popover text-popover-foreground p-2 shadow-md outline-1 outline-border transition-[transform,scale,opacity] dark:shadow-none dark:-outline-offset-1",
-            "data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0",
-            className,
-          )}
-          {...props}
-        >
-          {props.children}
-        </PreviewCardPrimitive.Popup>
+    <PreviewCardPortal {...portalProps}>
+      {backdrop && <PreviewCardBackdrop {...backdropProps} />}
+
+      <PreviewCardPositioner sideOffset={6} {...positionerProps}>
+        <PreviewCardPopup {...props} />
       </PreviewCardPositioner>
-    </PreviewCardPrimitive.Portal>
+    </PreviewCardPortal>
   );
 }
 
@@ -95,16 +97,24 @@ function PreviewCardArrow(props: PreviewCardPrimitive.Arrow.Props) {
 }
 
 const PreviewCardExports = Object.assign(PreviewCardRoot, {
-  Root: PreviewCardRoot,
   Trigger: PreviewCardTrigger,
+  Portal: PreviewCardPortal,
+  Backdrop: PreviewCardBackdrop,
+  Positioner: PreviewCardPositioner,
   Popup: PreviewCardPopup,
+  Content: PreviewCardContent,
   Arrow: PreviewCardArrow,
 });
 
 export {
   PreviewCardExports as PreviewCard,
   PreviewCardTrigger,
+  PreviewCardPortal,
+  PreviewCardBackdrop,
+  PreviewCardPositioner,
   PreviewCardPopup,
+  PreviewCardContent,
   PreviewCardArrow,
   PreviewCardCreateHandle,
+  type PreviewCardContentProps,
 };

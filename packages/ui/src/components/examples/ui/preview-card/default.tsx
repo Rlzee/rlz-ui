@@ -14,7 +14,7 @@ export default function Example() {
         remain in the digital age.
       </p>
 
-      <PreviewCard.Popup>
+      <PreviewCard.Content>
         <PreviewCard.Arrow />
         <img
           width="224"
@@ -28,7 +28,7 @@ export default function Example() {
           to make written language clear, visually appealing, and effective in
           communication.
         </p>
-      </PreviewCard.Popup>
+      </PreviewCard.Content>
     </PreviewCard>
   );
 }

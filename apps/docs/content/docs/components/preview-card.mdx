@@ -57,7 +57,7 @@ import { PreviewCard } from "@/components/ui/preview-card";
 ```tsx
 <PreviewCard>
   <PreviewCard.Trigger>Open Preview Card</PreviewCard.Trigger>
-  <PreviewCard.Popup>Preview Card Content</PreviewCard.Popup>
+  <PreviewCard.Content>Preview Card Content</PreviewCard.Content>
 </PreviewCard>
 ```
 
@@ -66,15 +66,22 @@ import { PreviewCard } from "@/components/ui/preview-card";
 Each component extends its [Base UI](https://base-ui.com/react/components/preview-card/#api-reference) counterpart.
 Only additions and modifications are listed here.
 
-### Preview Card Popup
+### Preview Card Content
 
-Includes `Portal`, `Backdrop`, and `Positioner` internally.
+Includes `Portal` and `Positioner`, with an optional `Backdrop`. Popup props, including `className`, are forwarded to `PreviewCard.Popup`.
 
 | Prop              | Type                                                    | Default             |
 | ----------------- | ------------------------------------------------------- | ------------------- |
 | `backdrop`        | `boolean`                                               | `false`             |
 | `backdropProps`   | `React.ComponentProps<typeof PreviewCardBackdrop>`      | -                   |
+| `portalProps`     | `React.ComponentProps<typeof PreviewCardPortal>`        | -                   |
 | `positionerProps` | `React.ComponentProps<typeof PreviewCardPositioner>`    | `{ sideOffset: 6 }` |
+
+`PreviewCardContentProps` is exported for typing custom wrappers.
+
+### Preview Card Popup
+
+Renders only the popup panel. Use `PreviewCard.Content` for the combined overlay. For manual composition, place `PreviewCard.Popup` inside `PreviewCard.Positioner` within `PreviewCard.Portal`, with an optional `PreviewCard.Backdrop`.
 
 ### Preview Card Arrow
 
