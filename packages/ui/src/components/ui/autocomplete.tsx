@@ -98,6 +98,12 @@ function AutocompleteIcon({
   );
 }
 
+function AutocompletePortal(props: AutocompletePrimitive.Portal.Props) {
+  return (
+    <AutocompletePrimitive.Portal data-slot="autocomplete-portal" {...props} />
+  );
+}
+
 function AutocompleteBackdrop({
   className,
   ...props
@@ -125,48 +131,46 @@ function AutocompletePositioner({
 }
 
 function AutocompletePopup({
-  backdrop = false,
-  backdropProps,
-  positionerProps,
   className,
   ...props
-}: AutocompletePrimitive.Popup.Props & {
+}: AutocompletePrimitive.Popup.Props) {
+  return (
+    <AutocompletePrimitive.Popup
+      data-slot="autocomplete-popup"
+      className={cn(
+        "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-foreground shadow-md",
+        "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
+        "data-disabled:state-disabled",
+        "has-data-[slot=autocomplete-input]:p-2 **:data-[slot=input-control]:has-focus-visible:ring-0 **:data-[slot=input-control]:has-focus-visible:border-border",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+type AutocompleteContentProps = AutocompletePrimitive.Popup.Props & {
   backdrop?: boolean;
   backdropProps?: React.ComponentProps<typeof AutocompleteBackdrop>;
+  portalProps?: React.ComponentProps<typeof AutocompletePortal>;
   positionerProps?: React.ComponentProps<typeof AutocompletePositioner>;
-}) {
-  const {
-    sideOffset = 6,
-    className: positionerClassName,
-    ...restPositionerProps
-  } = positionerProps ?? {};
+};
 
+function AutocompleteContent({
+  backdrop = false,
+  backdropProps,
+  portalProps,
+  positionerProps,
+  ...props
+}: AutocompleteContentProps) {
   return (
-    <AutocompletePrimitive.Portal data-slot="autocomplete-portal">
-      {backdrop && (
-        <AutocompleteBackdrop
-          className={backdropProps?.className}
-          {...backdropProps}
-        />
-      )}
-      <AutocompletePositioner
-        {...restPositionerProps}
-        sideOffset={sideOffset}
-        className={positionerClassName}
-      >
-        <AutocompletePrimitive.Popup
-          data-slot="autocomplete-popup"
-          className={cn(
-            "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-foreground shadow-md",
-            "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
-            "data-disabled:state-disabled",
-            "has-data-[slot=autocomplete-input]:p-2 **:data-[slot=input-control]:has-focus-visible:ring-0 **:data-[slot=input-control]:has-focus-visible:border-border",
-            className
-          )}
-          {...props}
-        ></AutocompletePrimitive.Popup>
+    <AutocompletePortal {...portalProps}>
+      {backdrop && <AutocompleteBackdrop {...backdropProps} />}
+
+      <AutocompletePositioner sideOffset={6} {...positionerProps}>
+        <AutocompletePopup {...props} />
       </AutocompletePositioner>
-    </AutocompletePrimitive.Portal>
+    </AutocompletePortal>
   );
 }
 
@@ -214,19 +218,29 @@ function AutocompleteEmpty({
 
 function AutocompleteList({
   className,
+  scrollArea = true,
   ...props
-}: AutocompletePrimitive.List.Props) {
+}: AutocompletePrimitive.List.Props & {
+  scrollArea?: boolean;
+}) {
+  const list = (
+    <AutocompletePrimitive.List
+      data-slot="autocomplete-list"
+      className={cn(
+        "relative min-h-0 flex-1 overflow-y-auto py-1 scroll-py-6 max-h-(--available-height) data-empty:hidden",
+        className
+      )}
+      {...props}
+    />
+  );
+
+  if (!scrollArea) return list;
+
   return (
-    <ScrollArea scrollbarGutter scrollFade>
-      <AutocompletePrimitive.List
-        data-slot="autocomplete-list"
-        className={cn(
-          "relative py-1 scroll-py-6 max-h-(--available-height) data-empty:hidden",
-          className
-        )}
-        {...props}
-      />
-    </ScrollArea>
+    <ScrollArea.Root className="min-h-0 flex-1">
+      <ScrollArea.Viewport render={list} scrollbarGutter scrollFade />
+      <ScrollArea.Scrollbar orientation="vertical" />
+    </ScrollArea.Root>
   );
 }
 
@@ -324,7 +338,11 @@ const AutocompleteExports = Object.assign(AutocompleteRoot, {
   Value: AutocompleteValue,
   Clear: AutocompleteClear,
   Icon: AutocompleteIcon,
+  Portal: AutocompletePortal,
+  Backdrop: AutocompleteBackdrop,
+  Positioner: AutocompletePositioner,
   Popup: AutocompletePopup,
+  Content: AutocompleteContent,
   Arrow: AutocompleteArrow,
   Status: AutocompleteStatus,
   Empty: AutocompleteEmpty,
@@ -344,7 +362,11 @@ export {
   AutocompleteValue,
   AutocompleteClear,
   AutocompleteIcon,
+  AutocompletePortal,
+  AutocompleteBackdrop,
+  AutocompletePositioner,
   AutocompletePopup,
+  AutocompleteContent,
   AutocompleteArrow,
   AutocompleteStatus,
   AutocompleteEmpty,
@@ -357,4 +379,5 @@ export {
   AutocompleteCollection,
   useAutocompleteFilter,
   useAutoCompleteFilteredItems,
+  type AutocompleteContentProps,
 };

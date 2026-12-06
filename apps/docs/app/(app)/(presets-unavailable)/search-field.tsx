@@ -24,11 +24,11 @@ export default function SearchField() {
             </Button>
           </InputGroup.Addon>
         </InputGroup>
-        <Autocomplete.Popup
+        <Autocomplete.Content
           positionerProps={{
             anchor: inputRef,
           }}
-        ></Autocomplete.Popup>
+        />
       </Autocomplete>
     </div>
   );

@@ -21,7 +21,7 @@ export default function Example() {
         aria-label="Search fruit"
         placeholder="Search fruit"
       />
-      <Autocomplete.Popup>
+      <Autocomplete.Content>
         <Autocomplete.Empty>No fruits found.</Autocomplete.Empty>
         <Autocomplete.List>
           {(item: string) => (
@@ -30,7 +30,7 @@ export default function Example() {
             </Autocomplete.Item>
           )}
         </Autocomplete.List>
-      </Autocomplete.Popup>
+      </Autocomplete.Content>
     </Autocomplete>
   );
 }

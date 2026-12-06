@@ -51,7 +51,7 @@ export default function Example() {
         placeholder="Search tags..."
         className="mx-auto w-60"
       />
-      <Autocomplete.Popup>
+      <Autocomplete.Content>
         <Autocomplete.Empty>No results found.</Autocomplete.Empty>
         <Autocomplete.List>
           {(group: Group) => (
@@ -70,7 +70,7 @@ export default function Example() {
             </Fragment>
           )}
         </Autocomplete.List>
-      </Autocomplete.Popup>
+      </Autocomplete.Content>
     </Autocomplete>
   );
 }

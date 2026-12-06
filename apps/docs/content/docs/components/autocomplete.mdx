@@ -57,14 +57,14 @@ import { Autocomplete } from "@/components/ui/autocomplete";
 ```tsx
 <Autocomplete>
   <Autocomplete.Input placeholder="Search..." />
-  <Autocomplete.Popup>
+  <Autocomplete.Content>
     <Autocomplete.Empty>No fruits found.</Autocomplete.Empty>
     <Autocomplete.List>
       <Autocomplete.Item value="Apple">Apple</Autocomplete.Item>
       <Autocomplete.Item value="Banana">Banana</Autocomplete.Item>
       <Autocomplete.Item value="Cherry">Cherry</Autocomplete.Item>
     </Autocomplete.List>
-  </Autocomplete.Popup>
+  </Autocomplete.Content>
 </Autocomplete>
 ```
 
@@ -77,8 +77,7 @@ Only additions and modifications are listed here.
 
 | Prop        | Type                       | Default     |
 | ----------- | -------------------------- | ----------- |
-| `variant`   | `"primary" \| "secondary"` | `"primary"` |
-| `unstyled`  | `boolean`                  | `false`     |
+| `variant`   | `"primary" \| "secondary" \| "ghost"` | `"primary"` |
 | `clearable` | `boolean`                  | `false`     |
 
 ### Autocomplete Icon
@@ -87,13 +86,31 @@ Only additions and modifications are listed here.
 | ------ | ---------------------------------------------------- | ------------- |
 | `icon` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `ChevronDown` |
 
-### Autocomplete Popup
+### Autocomplete Content
+
+Includes `Portal` and `Positioner` internally, with an optional `Backdrop`.
+Accepts Popup props, including `className`, which styles `Autocomplete.Popup`.
 
 | Prop              | Type                                                  | Default             |
 | ----------------- | ----------------------------------------------------- | ------------------- |
 | `backdrop`        | `boolean`                                             | `false`             |
 | `backdropProps`   | `React.ComponentProps<typeof AutocompleteBackdrop>`   | -                   |
+| `portalProps`     | `React.ComponentProps<typeof AutocompletePortal>`     | -                   |
 | `positionerProps` | `React.ComponentProps<typeof AutocompletePositioner>` | `{ sideOffset: 6 }` |
+
+### Autocomplete Popup
+
+Renders only the popup itself. For manual composition, place it inside `Autocomplete.Positioner` within `Autocomplete.Portal`, with an optional `Autocomplete.Backdrop` alongside the positioner.
+
+Previously, `Autocomplete.Popup` included these wrappers. Replace standalone uses with `Autocomplete.Content`, keeping `backdrop`, `backdropProps`, and `positionerProps` on Content.
+
+### Autocomplete List
+
+Uses a custom Scroll Area with a vertical scrollbar, scrollbar gutter, and scroll fade by default. Set `scrollArea={false}` to use native vertical scrolling without the Scroll Area wrappers.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `scrollArea` | `boolean` | `true` |
 
 See the [Base UI](https://base-ui.com/react/components/autocomplete/#api-reference) documentation for more information.
 
@@ -107,7 +124,7 @@ Use `disabled` prop in `<Autocomplete>` to disable the autocomplete.
 
 ### With Clear Button
 
-Use `clear` prop in `<Autocomplete.Input>`, Clear the input when the input is focused.
+Use `clearable` on `<Autocomplete.Input>` to display a clear button.
 
 <ComponentPreview name="autocomplete-clear" />
 

@@ -32,7 +32,7 @@ export default function Example() {
           placeholder="Search fruit"
         />
       </InputGroup>
-      <Autocomplete.Popup
+      <Autocomplete.Content
         positionerProps={{
           anchor: inputRef,
         }}
@@ -45,7 +45,7 @@ export default function Example() {
             </Autocomplete.Item>
           )}
         </Autocomplete.List>
-      </Autocomplete.Popup>
+      </Autocomplete.Content>
     </Autocomplete>
   );
 }
