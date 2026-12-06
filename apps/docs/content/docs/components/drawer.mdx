@@ -57,7 +57,7 @@ import { Drawer } from "@/components/ui/drawer";
 ```tsx
 <Drawer>
   <Drawer.Trigger>Open</Drawer.Trigger>
-  <Drawer.Popup>
+  <Drawer.Panel>
     <Drawer.Header>
       <Drawer.Title>Title</Drawer.Title>
       <Drawer.Description>Description</Drawer.Description>
@@ -66,11 +66,13 @@ import { Drawer } from "@/components/ui/drawer";
     <Drawer.Footer>
       <Drawer.Close>Cancel</Drawer.Close>
     </Drawer.Footer>
-  </Drawer.Popup>
+  </Drawer.Panel>
 </Drawer>
 ```
 
 ## API Reference
+
+**Naming exception:** unlike `Dialog.Content` and the other combined overlay components, Drawer uses `Drawer.Panel` for its ready-to-use overlay. `Drawer.Content` retains Base UI's native content container; it is not an alias for Panel.
 
 Each component extends its [Base UI](https://base-ui.com/react/components/drawer/#api-reference) counterpart.
 Only additions and modifications are listed here.
@@ -82,13 +84,14 @@ Only additions and modifications are listed here.
 | `variant` | `"default" \| "bare" \| "bare-bottom" \| "bare-top"` | `"default"` |
 | `layout`  | `"full" \| "inset"`                                  | `"full"`    |
 | `indent`  | `boolean`                                            | `false`     |
+| `swipeDirection` | `"up" \| "down" \| "left" \| "right"` | `"right"` |
 
 `variant` controls the visual style of `<Drawer.Header>` and `<Drawer.Footer>`:
 
 - `"default"` — header has a bottom border, footer has a top border
 - `"bare"` — no borders on either
-- `"bare-bottom"` — footer has a top border, header has none
-- `"bare-top"` — header has a bottom border, footer has none
+- `"bare-bottom"` — header has a bottom border, footer has none
+- `"bare-top"` — footer has a top border, header has none
 
 `layout` controls the drawer's positioning and shape:
 
@@ -97,17 +100,34 @@ Only additions and modifications are listed here.
 
 `indent` enables the indent animation on the content behind the drawer when opening.
 
-### Drawer Popup
+### Drawer Panel
 
-Includes `Portal`, `Viewport`, and `Backdrop` internally.
+Includes `Portal`, `Viewport`, and `Backdrop` internally, plus a close button by default. Popup props, including `className` and `initialFocus`, are forwarded to `Drawer.Popup`.
 
 | Prop              | Type                                          | Default |
 | ----------------- | --------------------------------------------- | ------- |
 | `backdrop`        | `boolean`                                     | `true`  |
-| `backdropBlur`    | `boolean`                                     | -       |
+| `backdropProps`   | `React.ComponentProps<typeof DrawerBackdrop>` | -       |
 | `showCloseButton` | `boolean`                                     | `true`  |
 | `portalProps`     | `React.ComponentProps<typeof DrawerPortal>`   | -       |
 | `viewportProps`   | `React.ComponentProps<typeof DrawerViewport>` | -       |
+| `closeButtonProps` | `React.ComponentProps<typeof DrawerCloseButton>` | - |
+
+Use `backdropProps={{ blur: true }}` to blur the backdrop. `DrawerPanelProps` is exported for typing custom wrappers.
+
+### Drawer Popup
+
+Renders only the popup panel, using the root's variant, layout, and swipe direction. Replace previous standalone `Drawer.Popup` uses with `Drawer.Panel` (not `Drawer.Content`), and replace `backdropBlur` with `backdropProps={{ blur: true }}` (or `false` to disable blur).
+
+For manual composition, place `Drawer.Popup` inside `Drawer.Viewport` within `Drawer.Portal`, with an optional `Drawer.Backdrop` alongside the viewport. The popup does not add a close button automatically.
+
+### Drawer Content
+
+The native Base UI content container, rendered as a `<div>` inside the popup. It does not create a portal, backdrop, viewport, or popup.
+
+### Drawer Close Button
+
+`Drawer.CloseButton` renders a styled close control using the shared X Close component. Accepts Base UI Close props, including `render`. Panel includes it automatically unless `showCloseButton={false}`.
 
 ### Drawer Header
 
@@ -116,14 +136,19 @@ Supports the `render` prop for custom element rendering.
 
 ### Drawer Body
 
-Scrollable content area wrapping children in a `<ScrollArea>`.
+Content area wrapping children in a `<ScrollArea>` by default.
 
 | Prop              | Type      | Default |
 | ----------------- | --------- | ------- |
+| `scrollArea`      | `boolean` | `true`  |
 | `scrollFade`      | `boolean` | `true`  |
 | `scrollClassName` | `string`  | -       |
 
 Supports the `render` prop for custom element rendering.
+
+Set `scrollArea={false}` to render the body without Scroll Area wrappers. In that case, `scrollFade` and `scrollClassName` have no effect; add your own overflow classes if scrolling is needed.
+
+`DrawerBodyProps` is exported for typing custom body wrappers.
 
 ### Drawer Footer
 
@@ -133,6 +158,20 @@ Supports the `render` prop for custom element rendering.
 ### Drawer Backdrop
 
 Extends Base Component [Backdrop](/docs/base-components#backdrop).
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `blur` | `boolean` | - |
+
+### Drawer Swipe Area
+
+The swipe target adapts to `swipeDirection`: left/right drawers use a full-height edge strip, while up/down drawers use a full-width edge strip.
+
+### useDrawer and Exported Types
+
+`useDrawer()` returns the current `layout`, `variant`, and `indent` values and must be called within `<Drawer>`. It throws outside that provider.
+
+`DrawerVariant`, `DrawerLayout`, and `DrawerContextProps` are exported, along with `drawerPopupVariants`, `drawerHeaderVariants`, and `drawerFooterVariants`.
 
 See the [Base UI](https://base-ui.com/react/components/drawer/#api-reference) documentation for more information.
 

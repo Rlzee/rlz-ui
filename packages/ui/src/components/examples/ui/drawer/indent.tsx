@@ -20,7 +20,7 @@ export default function Example() {
             <Drawer.Trigger render={<Button variant="outline" />}>
               Open Drawer indent
             </Drawer.Trigger>
-            <Drawer.Popup
+            <Drawer.Panel
               portalProps={{
                 container: portalContainer,
               }}
@@ -31,7 +31,7 @@ export default function Example() {
                   You are all caught up. Good job!
                 </Drawer.Description>
               </Drawer.Header>
-            </Drawer.Popup>
+            </Drawer.Panel>
           </Drawer>
         </Drawer.Indent>
       </div>

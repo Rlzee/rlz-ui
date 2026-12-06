@@ -26,7 +26,7 @@ export default function Example() {
       <Drawer.Trigger render={<Button variant="outline" />}>
         Open Drawer actions
       </Drawer.Trigger>
-      <Drawer.Popup
+      <Drawer.Panel
         className="w-100 gap-2 bg-transparent border-none"
         showCloseButton={false}
         viewportProps={{
@@ -62,7 +62,7 @@ export default function Example() {
             Block User
           </Button>
         </div>
-      </Drawer.Popup>
+      </Drawer.Panel>
     </Drawer>
   );
 }

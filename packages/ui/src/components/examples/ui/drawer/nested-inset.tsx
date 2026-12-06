@@ -10,7 +10,7 @@ export default function Example() {
       <Drawer.Trigger render={<Button variant="outline" />}>
         Open parent drawer inset
       </Drawer.Trigger>
-      <Drawer.Popup showCloseButton={false}>
+      <Drawer.Panel showCloseButton={false}>
         <Drawer.Header>
           <Drawer.Title>Manage team member</Drawer.Title>
           <Drawer.Description>
@@ -32,7 +32,7 @@ export default function Example() {
             <Drawer.Trigger render={<Button variant="outline" />}>
               Edit details
             </Drawer.Trigger>
-            <Drawer.Popup showCloseButton={false}>
+            <Drawer.Panel showCloseButton={false}>
               <Drawer.Header>
                 <Drawer.Title>Edit details</Drawer.Title>
                 <Drawer.Description>
@@ -55,10 +55,10 @@ export default function Example() {
                 </Dialog.Close>
                 <Button type="submit">Save changes</Button>
               </Drawer.Footer>
-            </Drawer.Popup>
+            </Drawer.Panel>
           </Drawer>
         </Drawer.Footer>
-      </Drawer.Popup>
+      </Drawer.Panel>
     </Drawer>
   );
 }

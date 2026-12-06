@@ -53,7 +53,7 @@ export function OpenDocsButton() {
       />
 
       <Drawer open={open} onOpenChange={setOpen} swipeDirection="right">
-        <Drawer.Popup className="data-[swipe-direction=right]:max-w-3xl">
+        <Drawer.Panel className="data-[swipe-direction=right]:max-w-3xl">
           <Drawer.Header>
             <Drawer.Title>{selected.name}</Drawer.Title>
             {selected.description && (
@@ -66,7 +66,7 @@ export function OpenDocsButton() {
             title={`${selected.name} documentation`}
             className="min-h-0 w-full flex-1 border-0"
           />
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
     </>
   );

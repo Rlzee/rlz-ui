@@ -12,7 +12,7 @@ export default function Example() {
         <Drawer.Trigger render={<Button variant="outline" />}>
           Default
         </Drawer.Trigger>
-        <Drawer.Popup>
+        <Drawer.Panel>
           <Drawer.Header>
             <Drawer.Title>Edit profile</Drawer.Title>
             <Drawer.Description>
@@ -40,14 +40,14 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save changes</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
 
       <Drawer variant="bare">
         <Drawer.Trigger render={<Button variant="outline" />}>
           Bare
         </Drawer.Trigger>
-        <Drawer.Popup>
+        <Drawer.Panel>
           <Drawer.Header>
             <Drawer.Title>Edit profile</Drawer.Title>
             <Drawer.Description>
@@ -75,14 +75,14 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save changes</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
 
       <Drawer variant="bare-bottom">
         <Drawer.Trigger render={<Button variant="outline" />}>
           Bare Bottom
         </Drawer.Trigger>
-        <Drawer.Popup>
+        <Drawer.Panel>
           <Drawer.Header>
             <Drawer.Title>Edit profile</Drawer.Title>
             <Drawer.Description>
@@ -110,14 +110,14 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save changes</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
 
       <Drawer variant="bare-top">
         <Drawer.Trigger render={<Button variant="outline" />}>
           Bare Top
         </Drawer.Trigger>
-        <Drawer.Popup>
+        <Drawer.Panel>
           <Drawer.Header>
             <Drawer.Title>Edit profile</Drawer.Title>
             <Drawer.Description>
@@ -145,7 +145,7 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save changes</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
     </div>
   );

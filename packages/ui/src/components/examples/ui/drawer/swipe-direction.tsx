@@ -12,7 +12,7 @@ export default function Example() {
         <Drawer.Trigger render={<Button variant="outline" />}>
           Right
         </Drawer.Trigger>
-        <Drawer.Popup>
+        <Drawer.Panel>
           <Drawer.Header>
             <Drawer.Title>Edit profile</Drawer.Title>
             <Drawer.Description>
@@ -40,14 +40,14 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save changes</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
 
       <Drawer swipeDirection="left">
         <Drawer.Trigger render={<Button variant="outline" />}>
           Left
         </Drawer.Trigger>
-        <Drawer.Popup>
+        <Drawer.Panel>
           <Drawer.Header>
             <Drawer.Title>Edit profile</Drawer.Title>
             <Drawer.Description>
@@ -75,14 +75,14 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save changes</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
 
       <Drawer swipeDirection="down">
         <Drawer.Trigger render={<Button variant="outline" />}>
           Down
         </Drawer.Trigger>
-        <Drawer.Popup>
+        <Drawer.Panel>
           <Drawer.Header>
             <Drawer.Title>Edit profile</Drawer.Title>
             <Drawer.Description>
@@ -110,14 +110,14 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save changes</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
 
       <Drawer swipeDirection="up">
         <Drawer.Trigger render={<Button variant="outline" />}>
           Up
         </Drawer.Trigger>
-        <Drawer.Popup>
+        <Drawer.Panel>
           <Drawer.Header>
             <Drawer.Title>Edit profile</Drawer.Title>
             <Drawer.Description>
@@ -145,7 +145,7 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save changes</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
     </div>
   );

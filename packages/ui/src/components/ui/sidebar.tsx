@@ -214,7 +214,7 @@ function SidebarRoot({
         swipeDirection={side}
         {...props}
       >
-        <Drawer.Popup
+        <Drawer.Panel
           dir={dir}
           data-sidebar="sidebar"
           data-slot="sidebar"
@@ -234,7 +234,7 @@ function SidebarRoot({
           <Drawer.Content className="flex h-full w-full flex-col">
             {children}
           </Drawer.Content>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
     );
   }

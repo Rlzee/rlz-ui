@@ -19,7 +19,7 @@ export default function Example() {
             Swipe here
           </span>
         </Drawer.SwipeArea>
-        <Drawer.Popup
+        <Drawer.Panel
           portalProps={{
             container: portalContainer,
           }}
@@ -40,7 +40,7 @@ export default function Example() {
             </Drawer.Close>
             <Button>Save</Button>
           </Drawer.Footer>
-        </Drawer.Popup>
+        </Drawer.Panel>
       </Drawer>
     </div>
   );
