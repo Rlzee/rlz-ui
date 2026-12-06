@@ -81,6 +81,19 @@ Only additions and modifications are listed here.
 
 Shorthand that composes `<Progress.Root>`, `<Progress.Track>`, and `<Progress.Indicator>`.
 
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `trackProps` | `ProgressPrimitive.Track.Props` | - |
+| `indicatorProps` | `ProgressPrimitive.Indicator.Props` | - |
+
+Use `trackProps` and `indicatorProps` to customize the built-in track and indicator without composing the parts manually. Other props are forwarded to the root, and children render before the track.
+
+`ProgressProps` is exported for typing custom wrappers.
+
+### Progress Indicator
+
+Animates width and transform changes over 200 ms. The transition is disabled when the user prefers reduced motion.
+
 ## Examples
 
 ### With Label

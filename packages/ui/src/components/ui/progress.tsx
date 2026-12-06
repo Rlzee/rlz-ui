@@ -54,7 +54,7 @@ function ProgressIndicator({
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
       className={cn(
-        "h-full w-full bg-primary transition-all duration-200 ease-in-out",
+        "h-full w-full bg-primary transition-[width,transform] duration-200 ease-in-out motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -62,12 +62,23 @@ function ProgressIndicator({
   );
 }
 
-function Progress({ children, ...props }: ProgressPrimitive.Root.Props) {
+type ProgressProps = ProgressPrimitive.Root.Props & {
+  trackProps?: ProgressPrimitive.Track.Props;
+  indicatorProps?: ProgressPrimitive.Indicator.Props;
+};
+
+function Progress({
+  children,
+  trackProps,
+  indicatorProps,
+  ...props
+}: ProgressProps) {
   return (
     <ProgressRoot {...props}>
       {children}
-      <ProgressTrack>
-        <ProgressIndicator />
+
+      <ProgressTrack {...trackProps}>
+        <ProgressIndicator {...indicatorProps} />
       </ProgressTrack>
     </ProgressRoot>
   );
@@ -88,4 +99,5 @@ export {
   ProgressValue,
   ProgressTrack,
   ProgressIndicator,
+  type ProgressProps,
 };
