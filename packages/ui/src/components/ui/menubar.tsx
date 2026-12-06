@@ -1,8 +1,10 @@
+"use client";
+
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cn } from "cn";
 
-function Menubar({ className, ...props }: MenubarPrimitive.Props) {
+function MenubarRoot({ className, ...props }: MenubarPrimitive.Props) {
   return (
     <MenubarPrimitive
       data-slot="menubar"
@@ -22,7 +24,7 @@ function MenubarTrigger({ className, ...props }: MenuPrimitive.Trigger.Props) {
       className={cn(
         "flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none",
         "hover:bg-accent hover:text-accent-foreground data-popup-open:bg-accent data-popup-open:text-foreground",
-        "data-disabled:opacity-50 focus-visible:state-focus-ring",
+        "data-disabled:state-disabled focus-visible:state-focus-ring",
         className
       )}
       {...props}
@@ -30,7 +32,7 @@ function MenubarTrigger({ className, ...props }: MenuPrimitive.Trigger.Props) {
   );
 }
 
-const MenubarExports = Object.assign(Menubar, {
+const MenubarExports = Object.assign(MenubarRoot, {
   Trigger: MenubarTrigger,
 });
 
