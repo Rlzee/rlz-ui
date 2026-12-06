@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { cn } from "cn";
 
 function KbdRoot({ className, ...props }: React.ComponentProps<"kbd">) {
@@ -13,7 +14,7 @@ function KbdRoot({ className, ...props }: React.ComponentProps<"kbd">) {
   );
 }
 
-function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
+function KbdGroup({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
       data-slot="kbd-group"
@@ -23,8 +24,8 @@ function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-const KbdExport = Object.assign(KbdRoot, {
+const KbdExports = Object.assign(KbdRoot, {
   Group: KbdGroup,
 });
 
-export { KbdExport as Kbd, KbdGroup };
+export { KbdExports as Kbd, KbdGroup };
