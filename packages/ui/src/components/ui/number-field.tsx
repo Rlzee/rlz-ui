@@ -102,7 +102,7 @@ function NumberFieldGroup({
     <NumberFieldPrimitive.Group
       render={<Group />}
       className={cn(
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-disabled:state-disabled",
         "has-data-[slot=group-separator]:**:data-[slot=number-field-input]:bg-background",
         className
       )}

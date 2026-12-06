@@ -29,7 +29,7 @@ function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
       data-slot="field-label"
       className={cn(
         "inline-flex items-center justify-between text-sm font-medium text-foreground leading-none select-none",
-        "group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        "group-data-[disabled=true]:state-disabled peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
         className
       )}
       {...props}

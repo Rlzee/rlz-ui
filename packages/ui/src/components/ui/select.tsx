@@ -9,26 +9,23 @@ import { ChevronDown, Check } from "lucide-react";
 
 const SelectRoot: typeof SelectPrimitive.Root = SelectPrimitive.Root;
 
-type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
-  size?: Exclude<
-    ButtonProps["size"],
-    "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | "icon-xl"
-  >;
-};
-
 function SelectTrigger({
   size,
   className,
   ...props
-}: SelectTriggerProps) {
+}: SelectPrimitive.Trigger.Props & {
+  size?: Exclude<
+    ButtonProps["size"],
+    "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | "icon-xl"
+  >;
+}) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        buttonVariants({ size, variant: null }),
-        "relative inline-flex w-full min-w-36 select-none items-center justify-between gap-2 rounded-md border border-border bg-popover not-dark:bg-clip-padding text-left text-sm text-foreground outline-none",
-        "hover:bg-accent/70 data-popup-open:bg-accent data-popup-open:text-muted-foreground",
-        "focus-visible:state-focus-ring",
+        buttonVariants({ size, variant: "outline" }),
+        "relative w-full min-w-36 select-none justify-between gap-2 not-dark:bg-clip-padding text-left text-foreground",
+        "data-popup-open:bg-accent data-popup-open:text-muted-foreground",
         className
       )}
       {...props}
@@ -179,7 +176,7 @@ function SelectPopup({
         <SelectPrimitive.Popup
           data-slot="select-popup"
           className={cn(
-            "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md",
+            "relative flex flex-col border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md",
             className
           )}
           {...props}
@@ -191,40 +188,59 @@ function SelectPopup({
   );
 }
 
-function SelectList({ className, ...props }: SelectPrimitive.List.Props) {
+function SelectList({
+  className,
+  scrollArea = true,
+  ...props
+}: SelectPrimitive.List.Props & {
+  scrollArea?: boolean;
+}) {
+  const list = (
+    <SelectPrimitive.List
+      data-slot="select-list"
+      className={cn(
+        "relative min-h-0 flex-1 overflow-y-auto py-1 scroll-py-6 max-h-(--available-height)",
+        className
+      )}
+      {...props}
+    />
+  );
+
+  if (!scrollArea) return list;
+
   return (
-    <ScrollArea scrollbarGutter scrollFade>
-      <SelectPrimitive.List
-        data-slot="select-list"
-        className={cn(
-          "relative py-1 scroll-py-6 max-h-(--available-height)",
-          className
-        )}
-        {...props}
-      />
-    </ScrollArea>
+    <ScrollArea.Root className="min-h-0 flex-1">
+      <ScrollArea.Viewport render={list} scrollbarGutter scrollFade />
+      <ScrollArea.Scrollbar orientation="vertical" />
+    </ScrollArea.Root>
   );
 }
 
-function SelectItem({ className, ...props }: SelectPrimitive.Item.Props) {
+function SelectItem({
+  className,
+  children,
+  ...props
+}: SelectPrimitive.Item.Props) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        // The indicator must not push the item's text 28px to the right of
-        // the trigger value. Base UI aligns those two texts in overlap mode;
-        // an inline leading check therefore shifts the entire popup left.
-        // Use a slightly smaller leading inset to compensate for the remaining
-        // horizontal offset in Base UI's selected-item alignment. Keep the
-        // check at the end so it never affects the measured text position.
-        "relative flex cursor-default items-center gap-3 py-2 pl-2 pr-9 text-sm leading-4 outline-none select-none",
+        // Match the trigger's text inset: Base UI aligns ItemText with Value.
+        // Keep the indicator absolute so it does not shift that alignment.
+        "relative flex cursor-default items-center gap-3 py-2 pl-3 pr-9 text-sm leading-4 outline-none select-none",
         "pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem]",
         "hover:relative hover:text-accent-foreground hover:z-0 hover:before:absolute hover:before:inset-x-1 hover:before:inset-y-0 hover:before:z-[-1] hover:before:rounded-sm hover:before:bg-accent/70",
         "data-highlighted:relative data-highlighted:text-accent-foreground data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70",
         className
       )}
       {...props}
-    />
+    >
+      {typeof children === "string" || typeof children === "number" ? (
+        <SelectItemText>{children}</SelectItemText>
+      ) : (
+        children
+      )}
+    </SelectPrimitive.Item>
   );
 }
 

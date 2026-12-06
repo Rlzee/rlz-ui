@@ -11,7 +11,7 @@ import { Check, X } from "lucide-react";
 const menuItemVariants = cva(
   cn(
     "group/menu-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none",
-    "data-disabled:pointer-events-none data-disabled:opacity-50",
+    "data-disabled:state-disabled",
 
     "data-highlighted:relative data-highlighted:z-0",
     "data-highlighted:before:absolute data-highlighted:before:inset-0",
@@ -48,7 +48,7 @@ const menuCheckboxItemVariants = cva(
     "in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)]",
     "cursor-default text-sm text-foreground outline-none rounded-sm py-1.5 px-2",
     "data-highlighted:bg-accent/70 data-highlighted:text-accent-foreground",
-    "data-disabled:pointer-events-none data-disabled:opacity-50",
+    "data-disabled:state-disabled",
     "[&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
@@ -389,7 +389,7 @@ function MenuRadioItem({
         "relative flex cursor-default items-center gap-2",
         "rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none",
         "data-highlighted:bg-accent/70 data-highlighted:text-accent-foreground",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-disabled:state-disabled",
         className,
       )}
       {...props}
@@ -419,7 +419,7 @@ function MenuSubmenuTrigger({
       data-slot="menu-sub-trigger"
       className={cn(
         "relative flex cursor-default justify-between items-center rounded-sm px-2 py-1.5 text-sm outline-hidden select-none",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-disabled:state-disabled",
 
         "[&_svg]:pointer-events-none [&_svg]:shrink-0",
         "[&_svg:not([class*='size-'])]:size-4",

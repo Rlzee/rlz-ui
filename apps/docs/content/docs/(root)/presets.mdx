@@ -123,6 +123,14 @@ The shared transformation updates CVA defaults and supported typed parameter/con
 
 For advanced customization, a preset can override shared utilities:
 
+| Utility | Purpose |
+| ------- | ------- |
+| `state-focus-ring` | Shared focus border and ring styles |
+| `state-invalid` | Shared invalid border and ring colors |
+| `state-disabled` | Disables pointer events and applies a disabled cursor and reduced opacity |
+
+Components apply these utilities through state variants such as `focus-visible:state-focus-ring`, `aria-invalid:state-invalid`, and `disabled:state-disabled` (or the corresponding data/parent state variants). An override affects the components and parts that use that utility, not every component automatically.
+
 - An override replaces the utility's existing `@apply` classes.
 - A new utility is added to `@layer utilities`.
 - An empty class list clears that utility's `@apply` classes.

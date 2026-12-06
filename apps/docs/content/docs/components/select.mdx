@@ -54,12 +54,38 @@ npm install @base-ui/react
 import { Select } from "@/components/ui/select";
 ```
 
+```tsx
+const fonts = [
+  { label: "Sans-serif", value: "sans" },
+  { label: "Serif", value: "serif" },
+  { label: "Monospace", value: "mono" },
+];
+
+<Select items={fonts}>
+  <Select.Trigger>
+    <Select.Value placeholder="Select font" />
+    <Select.Icon />
+  </Select.Trigger>
+  <Select.Popup>
+    <Select.List>
+      {fonts.map(({ label, value }) => (
+        <Select.Item key={value} value={value}>
+          {label}
+        </Select.Item>
+      ))}
+    </Select.List>
+  </Select.Popup>
+</Select>
+```
+
 ## API Reference
 
 Each component extends its [Base UI](https://base-ui.com/react/components/select/#api-reference) counterpart.
 Only additions and modifications are listed here.
 
 ### Select Trigger
+
+Uses Button's `outline` variant styles and supports its non-icon sizes.
 
 | Prop   | Type                                   | Default |
 | ------ | -------------------------------------- | ------- |
@@ -81,6 +107,20 @@ Includes `Portal`, `Backdrop`, and `Positioner` internally.
 | `backdropProps`   | `React.ComponentProps<typeof SelectBackdrop>`   | -                                                                               |
 | `positionerProps` | `React.ComponentProps<typeof SelectPositioner>` | `{ sideOffset: 4, side: "bottom", align: "start", alignItemWithTrigger: true }` |
 
+### Select List
+
+Uses native vertical scrolling by default. Set `scrollArea` to use the custom Scroll Area with a vertical scrollbar, scrollbar gutter, and scroll fade.
+
+| Prop         | Type      | Default |
+| ------------ | --------- | ------- |
+| `scrollArea` | `boolean` | `false` |
+
+### Select Item
+
+String and number children are automatically wrapped in `Select.ItemText`. For composed content, such as text with an icon or selection indicator, include `Select.ItemText` explicitly so Base UI can align the item text with `Select.Value`.
+
+`Select.ItemIndicator` is opt-in; it is not added automatically.
+
 ## Examples
 
 ### Disabled
@@ -94,3 +134,15 @@ Includes `Portal`, `Backdrop`, and `Positioner` internally.
 ### With Group
 
 <ComponentPreview name="select-group" />
+
+### With Scroll Arrows
+
+Place `Select.ScrollUp` and `Select.ScrollDown` around the list to scroll through long lists. Set `scrollArea={false}` on `Select.List` so the arrows work with native scrolling.
+
+<ComponentPreview name="select-scroll-arrows" />
+
+### Multiple
+
+Use `multiple` on `Select` to select more than one option. `Select.Value` displays the selected labels, and `Select.ItemIndicator` marks each selected item.
+
+<ComponentPreview name="select-multiple" />

@@ -10,7 +10,7 @@ import { LoaderCircle } from "lucide-react";
 
 const defaultClass = cn(
   "px-3 inline-flex items-center justify-center gap-1.5 whitespace-nowrap outline-none rounded-md font-medium transition-[color,box-shadow]",
-  "disabled:pointer-events-none disabled:opacity-50",
+  "disabled:state-disabled",
   "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0",
   "focus-visible:state-focus-ring aria-invalid:state-invalid"
 );

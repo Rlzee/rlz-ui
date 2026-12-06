@@ -149,6 +149,8 @@ export const demoPaths: Record<string, string> = {
   "select-disabled": "select/disabled",
   "select-indicator": "select/indicator",
   "select-group": "select/group",
+  "select-scroll-arrows": "select/scroll-arrows",
+  "select-multiple": "select/multiple",
   // separator
   separator: "separator",
   // Sidebar
