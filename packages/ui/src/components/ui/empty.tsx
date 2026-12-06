@@ -15,7 +15,7 @@ function EmptyRoot({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-const emptyIconVariants = cva(
+const emptyMediaVariants = cva(
   "flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
@@ -37,18 +37,21 @@ const emptyIconVariants = cva(
   }
 );
 
+type EmptyMediaProps = React.ComponentProps<"div"> &
+  VariantProps<typeof emptyMediaVariants>;
+
 function EmptyMedia({
   className,
-  variant,
-  size,
+  variant = "default",
+  size = "md",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof emptyIconVariants>) {
+}: EmptyMediaProps) {
   return (
     <div
-      data-slot="empty-icon"
+      data-slot="empty-media"
       data-variant={variant}
       data-size={size}
-      className={cn(emptyIconVariants({ variant, size }), className)}
+      className={cn(emptyMediaVariants({ variant, size }), className)}
       {...props}
     />
   );
@@ -90,7 +93,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
 function EmptyActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      data-slot="empty-action"
+      data-slot="empty-actions"
       className={cn("flex gap-4 max-w-sm w-full justify-center")}
       {...props}
     />
