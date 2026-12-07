@@ -233,7 +233,9 @@ function MenuList({ className, scrollArea = true, ...props }: MenuListProps) {
   return (
     <ScrollArea.Root className="min-h-0 flex-1 has-[[data-slot=menu-list][data-empty]]:hidden">
       <ScrollArea.Viewport render={list} scrollbarGutter scrollFade />
-      <ScrollArea.Scrollbar orientation="vertical" />
+      <ScrollArea.Scrollbar orientation="vertical">
+        <ScrollArea.Thumb />
+      </ScrollArea.Scrollbar>
     </ScrollArea.Root>
   );
 }

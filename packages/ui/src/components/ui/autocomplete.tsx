@@ -239,7 +239,9 @@ function AutocompleteList({
   return (
     <ScrollArea.Root className="min-h-0 flex-1">
       <ScrollArea.Viewport render={list} scrollbarGutter scrollFade />
-      <ScrollArea.Scrollbar orientation="vertical" />
+      <ScrollArea.Scrollbar orientation="vertical">
+        <ScrollArea.Thumb />
+      </ScrollArea.Scrollbar>
     </ScrollArea.Root>
   );
 }

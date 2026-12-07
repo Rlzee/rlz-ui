@@ -88,9 +88,13 @@ import { ScrollArea } from "@/components/ui/scroll-area";
       and built by engineers.
     </p>
   </ScrollArea.Viewport>
-  <ScrollArea.ScrollBar orientation="vertical" />
-  <ScrollArea.ScrollBar orientation="horizontal" />
-  <ScrollArea.ScrollAreaCorner />
+  <ScrollArea.Scrollbar orientation="vertical">
+    <ScrollArea.Thumb />
+  </ScrollArea.Scrollbar>
+  <ScrollArea.Scrollbar orientation="horizontal">
+    <ScrollArea.Thumb />
+  </ScrollArea.Scrollbar>
+  <ScrollArea.Corner />
 </ScrollArea.Root>
 ```
 
@@ -101,12 +105,21 @@ Only additions and modifications are listed here.
 
 ### Scroll Area
 
-Shorthand that composes `<ScrollArea.Root>`, `<ScrollArea.Viewport>`, `<ScrollArea.Scrollbar>`, and `<ScrollArea.Corner>`.
+Shorthand that composes `<ScrollArea.Root>`, `<ScrollArea.Viewport>`, and scrollbars with their thumbs. Includes `<ScrollArea.Corner>` when `orientation="both"`.
 
 | Prop              | Type      | Default |
 | ----------------- | --------- | ------- |
 | `scrollFade`      | `boolean` | `false` |
 | `scrollbarGutter` | `boolean` | `false` |
+| `orientation` | `"vertical" \| "horizontal" \| "both"` | `"both"` |
+| `viewportProps` | `ScrollAreaViewportProps` | - |
+| `scrollbarProps` | `Omit<ScrollAreaPrimitive.Scrollbar.Props, "orientation">` | - |
+| `thumbProps` | `ScrollAreaPrimitive.Thumb.Props` | - |
+| `cornerProps` | `ScrollAreaPrimitive.Corner.Props` | - |
+
+Other props, including `className`, are forwarded to the root. `viewportProps` can override `scrollFade` and `scrollbarGutter` for the viewport. `scrollbarProps` and `thumbProps` apply to each rendered scrollbar and thumb; `cornerProps` applies only when both orientations are rendered.
+
+`ScrollAreaProps` and `ScrollAreaViewportProps` are exported for typing custom wrappers.
 
 ### Scroll Area Viewport
 
@@ -117,3 +130,15 @@ Shorthand that composes `<ScrollArea.Root>`, `<ScrollArea.Viewport>`, `<ScrollAr
 
 `scrollFade` adds a fade mask at the edges to indicate overflowing content.
 `scrollbarGutter` adds padding to prevent content from being hidden behind the scrollbar.
+
+### Scroll Area Scrollbar
+
+Accepts Base UI Scrollbar props. `orientation` defaults to `"vertical"`. Include a `<ScrollArea.Thumb />` inside each scrollbar when composing the parts manually.
+
+The scrollbar becomes visible while hovering or scrolling. Its opacity transition respects the user's reduced-motion preference.
+
+### Scroll Area Thumb
+
+The draggable handle inside a scrollbar. Accepts Base UI Thumb props, including `className` and `style`.
+
+All parts are also available as named exports: `ScrollAreaRoot`, `ScrollAreaViewport`, `ScrollAreaScrollbar`, `ScrollAreaThumb`, and `ScrollAreaCorner`.

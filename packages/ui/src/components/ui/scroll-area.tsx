@@ -1,6 +1,5 @@
 "use client";
 
-import type React from "react";
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { cn } from "cn";
 
@@ -17,20 +16,22 @@ function ScrollAreaRoot({
   );
 }
 
+type ScrollAreaViewportProps = ScrollAreaPrimitive.Viewport.Props & {
+  scrollFade?: boolean;
+  scrollbarGutter?: boolean;
+};
+
 function ScrollAreaViewport({
   scrollFade = true,
   scrollbarGutter = true,
   className,
   ...props
-}: ScrollAreaPrimitive.Viewport.Props & {
-  scrollFade?: boolean;
-  scrollbarGutter?: boolean;
-}) {
+}: ScrollAreaViewportProps) {
   return (
     <ScrollAreaPrimitive.Viewport
       data-slot="scroll-area-viewport"
       className={cn(
-        "h-full rounded-[inherit] transition-shadows outline-none data-has-overflow-y:overscroll-y-contain data-has-overflow-x:overscroll-x-contain",
+        "h-full rounded-[inherit] transition-shadow outline-none data-has-overflow-y:overscroll-y-contain data-has-overflow-x:overscroll-x-contain",
         "focus-visible:state-focus-ring",
         scrollFade &&
           "mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))] mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))] [--fade-size:1.5rem]",
@@ -43,13 +44,11 @@ function ScrollAreaViewport({
   );
 }
 
-function ScrollBar({
+function ScrollAreaScrollbar({
   className,
   orientation = "vertical",
   ...props
-}: ScrollAreaPrimitive.Scrollbar.Props & {
-  orientation?: "vertical" | "horizontal";
-}) {
+}: ScrollAreaPrimitive.Scrollbar.Props) {
   return (
     <ScrollAreaPrimitive.Scrollbar
       data-slot="scroll-area-scrollbar"
@@ -58,15 +57,24 @@ function ScrollBar({
         "m-1 flex opacity-0 transition-opacity delay-0",
         "data-hovering:opacity-100 data-scrolling:opacity-100 data-hovering:delay-0 data-scrolling:delay-0 data-hovering:duration-100 data-scrolling:duration-0",
         "data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:flex-col",
+        "motion-reduce:transition-none",
         className
       )}
       {...props}
-    >
-      <ScrollAreaPrimitive.Thumb
-        data-slot="scroll-area-thumb"
-        className="bg-border relative flex-1 rounded-full"
-      />
-    </ScrollAreaPrimitive.Scrollbar>
+    />
+  );
+}
+
+function ScrollAreaThumb({
+  className,
+  ...props
+}: ScrollAreaPrimitive.Thumb.Props) {
+  return (
+    <ScrollAreaPrimitive.Thumb
+      data-slot="scroll-area-thumb"
+      className={cn("relative flex-1 rounded-full bg-border", className)}
+      {...props}
+    />
   );
 }
 
@@ -76,35 +84,50 @@ function ScrollAreaCorner(props: ScrollAreaPrimitive.Corner.Props) {
   );
 }
 
+type ScrollAreaProps = ScrollAreaPrimitive.Root.Props & {
+  scrollFade?: boolean;
+  scrollbarGutter?: boolean;
+  orientation?: "vertical" | "horizontal" | "both";
+  viewportProps?: ScrollAreaViewportProps;
+  scrollbarProps?: Omit<ScrollAreaPrimitive.Scrollbar.Props, "orientation">;
+  thumbProps?: ScrollAreaPrimitive.Thumb.Props;
+  cornerProps?: ScrollAreaPrimitive.Corner.Props;
+};
+
 function ScrollArea({
   children,
-  className,
   scrollFade = false,
   scrollbarGutter = false,
   orientation = "both",
+  viewportProps,
+  scrollbarProps,
+  thumbProps,
+  cornerProps,
   ...props
-}: ScrollAreaPrimitive.Root.Props & {
-  scrollFade?: React.ComponentProps<typeof ScrollAreaViewport>["scrollFade"];
-  scrollbarGutter?: React.ComponentProps<
-    typeof ScrollAreaViewport
-  >["scrollbarGutter"];
-  orientation?: React.ComponentProps<typeof ScrollBar>["orientation"] | "both";
-}) {
+}: ScrollAreaProps) {
   return (
-    <ScrollAreaRoot className={className} {...props}>
+    <ScrollAreaRoot {...props}>
       <ScrollAreaViewport
         scrollFade={scrollFade}
         scrollbarGutter={scrollbarGutter}
+        {...viewportProps}
       >
         {children}
       </ScrollAreaViewport>
+
       {(orientation === "both" || orientation === "vertical") && (
-        <ScrollBar orientation="vertical" />
+        <ScrollAreaScrollbar {...scrollbarProps} orientation="vertical">
+          <ScrollAreaThumb {...thumbProps} />
+        </ScrollAreaScrollbar>
       )}
+
       {(orientation === "both" || orientation === "horizontal") && (
-        <ScrollBar orientation="horizontal" />
+        <ScrollAreaScrollbar {...scrollbarProps} orientation="horizontal">
+          <ScrollAreaThumb {...thumbProps} />
+        </ScrollAreaScrollbar>
       )}
-      <ScrollAreaCorner />
+
+      {orientation === "both" && <ScrollAreaCorner {...cornerProps} />}
     </ScrollAreaRoot>
   );
 }
@@ -112,14 +135,18 @@ function ScrollArea({
 const ScrollAreaExports = Object.assign(ScrollArea, {
   Root: ScrollAreaRoot,
   Viewport: ScrollAreaViewport,
-  Scrollbar: ScrollBar,
+  Scrollbar: ScrollAreaScrollbar,
+  Thumb: ScrollAreaThumb,
   Corner: ScrollAreaCorner,
 });
 
 export {
   ScrollAreaExports as ScrollArea,
-  ScrollAreaViewport,
-  ScrollBar,
-  ScrollAreaCorner,
   ScrollAreaRoot,
+  ScrollAreaViewport,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaCorner,
+  type ScrollAreaProps,
+  type ScrollAreaViewportProps,
 };
