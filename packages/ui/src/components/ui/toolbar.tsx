@@ -4,13 +4,16 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
+import { Separator } from "./separator";
 
 function ToolbarRoot({ className, ...props }: ToolbarPrimitive.Root.Props) {
   return (
     <ToolbarPrimitive.Root
       data-slot="toolbar"
       className={cn(
-        "relative flex gap-2 rounded-lg border bg-popover not-dark:bg-clip-padding p-1 text-foreground transition-colors",
+        "relative flex gap-2 rounded-lg border bg-popover not-dark:bg-clip-padding p-1 text-foreground",
+        "data-[orientation=vertical]:flex-col",
+        "transition-colors motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -22,7 +25,11 @@ function ToolbarGroup({ className, ...props }: ToolbarPrimitive.Group.Props) {
   return (
     <ToolbarPrimitive.Group
       data-slot="toolbar-group"
-      className={cn("flex items-center gap-1", className)}
+      className={cn(
+        "flex items-center gap-1",
+        "data-[orientation=vertical]:flex-col",
+        className
+      )}
       {...props}
     />
   );
@@ -39,10 +46,10 @@ function ToolbarSeparator({
   return (
     <ToolbarPrimitive.Separator
       data-slot="toolbar-separator"
+      render={<Separator />}
       className={cn(
-        "shrink-0 bg-border",
-        "data-[orientation=horizontal]:my-0.5 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",
-        "data-[orientation=vertical]:my-1.5 data-[orientation=vertical]:w-px data-[orientation=vertical]:not-[[class^='h-']]:not-[[class*='_h-']]:self-stretch",
+        "data-[orientation=horizontal]:my-0.5",
+        "data-[orientation=vertical]:my-1.5",
         className
       )}
       {...props}
@@ -58,15 +65,13 @@ function ToolbarInput(props: ToolbarPrimitive.Input.Props) {
   return <ToolbarPrimitive.Input data-slot="toolbar-input" {...props} />;
 }
 
-function ToolbarText({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<"div">) {
+type ToolbarTextProps = useRender.ComponentProps<"div">;
+
+function ToolbarText({ className, render, ...props }: ToolbarTextProps) {
   const defaultProps = {
     "data-slot": "toolbar-text",
     className: cn(
-      "relative inline-flex self-stretch items-center gap-2 whitespace-nowrap text-sm text-muted-foreground pr-1",
+      "relative inline-flex self-stretch items-center gap-2 whitespace-nowrap text-sm text-muted-foreground pe-1",
       className
     ),
   };
@@ -89,10 +94,12 @@ const ToolbarExports = Object.assign(ToolbarRoot, {
 
 export {
   ToolbarExports as Toolbar,
+  ToolbarRoot,
   ToolbarGroup,
   ToolbarButton,
   ToolbarSeparator,
   ToolbarLink,
   ToolbarInput,
   ToolbarText,
+  type ToolbarTextProps,
 };
