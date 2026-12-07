@@ -15,9 +15,9 @@ import {
 } from "../../../lib/component-edits";
 import { appearanceFields, setAppearanceValue } from "../../../lib/appearance";
 import {
-  componentEditsAtom,
   setComponentEditAtom,
 } from "../../../state/preset-builder";
+import { selectedComponentEditAtom } from "../../../state/editor-selectors";
 import { CollapsibleProperties } from "../../shared/collapsible-properties";
 import { AnimationProperties } from "./animation-properties";
 import { VariantList } from "./variant-list";
@@ -32,7 +32,7 @@ import {
 
 export function ComponentProperties() {
   const [selected] = useSelectedComponent();
-  const edits = useAtomValue(componentEditsAtom);
+  const edit = useAtomValue(selectedComponentEditAtom);
   const setEdit = useSetAtom(setComponentEditAtom);
   const [appearanceParts, setAppearanceParts] = useState<
     Record<string, string>
@@ -42,7 +42,6 @@ export function ComponentProperties() {
   const parts = partsOf(slug);
   if (!selected) return null;
 
-  const edit = edits[slug];
   const update = (patch: PresetComponentCustomization) => setEdit(slug, patch);
   const appearanceBoxes = parts.map((part) => {
     const override =

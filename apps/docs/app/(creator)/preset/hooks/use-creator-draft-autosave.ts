@@ -40,7 +40,10 @@ export function useCreatorDraftAutosave(
     }
     const persistence = cursor.current;
     let lastContent = JSON.stringify(store.get(creatorDraftSnapshotAtom));
+    let lastSnapshot = store.get(creatorDraftSnapshotAtom);
+    let lastStatus = store.get(draftSaveStatusAtom);
     let dirty = false;
+    let saveInitial = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const emptyFingerprint = draftFingerprint(empty);
     const flush = () => {
@@ -48,6 +51,14 @@ export function useCreatorDraftAutosave(
       if (!dirty) return;
       try {
         const content = store.get(creatorDraftSnapshotAtom);
+        // Comparing the complete persisted history belongs in the debounced
+        // flush, not in every keystroke/slider event.
+        const serialized = JSON.stringify(content);
+        if (!saveInitial && serialized === lastContent) {
+          dirty = false;
+          store.set(draftSaveStatusAtom, lastStatus);
+          return;
+        }
         const history = content.review?.history;
         const hasHistory = history && (history.past.length > 0 || history.future.length > 0);
         if (draftFingerprint(content) === emptyFingerprint &&
@@ -72,8 +83,10 @@ export function useCreatorDraftAutosave(
           persistence.createdAt ??= now;
           store.set(draftSaveStatusAtom, { state: "saved", updatedAt: now });
         }
-        lastContent = JSON.stringify(content);
+        lastContent = serialized;
+        lastStatus = store.get(draftSaveStatusAtom);
         dirty = false;
+        saveInitial = false;
       } catch (error) {
         store.set(draftSaveStatusAtom, {
           state: "error",
@@ -85,8 +98,10 @@ export function useCreatorDraftAutosave(
       }
     };
     const unsubscribe = store.sub(creatorDraftSnapshotAtom, () => {
-      if (JSON.stringify(store.get(creatorDraftSnapshotAtom)) === lastContent)
-        return;
+      const snapshot = store.get(creatorDraftSnapshotAtom);
+      if (snapshot === lastSnapshot) return;
+      lastSnapshot = snapshot;
+      if (!dirty) lastStatus = store.get(draftSaveStatusAtom);
       dirty = true;
       store.set(draftSaveStatusAtom, { state: "saving" });
       clearTimeout(timer);
@@ -96,6 +111,7 @@ export function useCreatorDraftAutosave(
     // Save that starting point too, so reloading does not lose the imported design.
     if (!initial.draft && persistence.raw === null &&
         draftFingerprint(store.get(creatorDraftSnapshotAtom)) !== emptyFingerprint) {
+      saveInitial = true;
       dirty = true;
       store.set(draftSaveStatusAtom, { state: "saving" });
       timer = setTimeout(flush, 400);

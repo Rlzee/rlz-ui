@@ -1,6 +1,6 @@
 import { SidebarProvider, SidebarInset } from "@rlz/ui/components/ui/sidebar";
-import { BorderFlashFrame } from "@rlz/ui/components/animations/border-flash";
-import { getDocsExplorerSections } from "@/lib/docs";
+import { BorderFlashFrame } from "@/components/border-flash";
+import { getDocsExplorerSections } from "@/lib/docs.server";
 import { Navbar } from "../components/layout/navbar";
 import { Explorer } from "../components/layout/explorer";
 import { PropertiesPanel } from "../components/properties/properties-panel";

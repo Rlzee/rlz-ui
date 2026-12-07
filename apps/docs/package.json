@@ -7,8 +7,10 @@
     "dev": "next dev",
     "start": "next start",
     "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
-    "test:preset": "tsx --test \"app/(creator)/preset/tests/*.test.ts\"",
-    "test:preset:browser": "tsx --test \"app/(creator)/preset/tests/*.browser.ts\"",
+    "test:preset": "tsx --test --test-concurrency=1 \"app/(creator)/preset/tests/*.test.ts\"",
+    "test:preset:browser": "tsx --test --test-concurrency=1 \"app/(creator)/preset/tests/*.browser.ts\"",
+    "perf:measure": "node scripts/measure-performance.mjs",
+    "test:perf:browser": "tsx --test \"app/(creator)/preset/tests/performance.browser.ts\"",
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
@@ -25,6 +27,7 @@
     "@takumi-rs/image-response": "^0.71.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "esbuild": "~0.27.3",
     "framer-motion": "^12.36.0",
     "fumadocs-core": "16.6.16",
     "fumadocs-mdx": "14.2.9",

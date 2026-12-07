@@ -13,4 +13,10 @@ export default defineConfig({
   },
 });
 
-export const docs = defineDocs({ dir: "content/docs" });
+export const docs = defineDocs({
+  dir: "content/docs",
+  docs: {
+    // The static Markdown endpoints call getText("processed").
+    postprocess: { includeProcessedMarkdown: true },
+  },
+});

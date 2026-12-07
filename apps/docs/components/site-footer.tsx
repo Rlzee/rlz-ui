@@ -2,7 +2,7 @@
 
 import { usePathname } from "fumadocs-core/framework";
 
-import { BorderFlash } from "@rlz/ui/components/animations/border-flash";
+import { BorderFlash } from "@/components/border-flash";
 import { cn } from "@rlz/ui/lib/cn";
 
 export function SiteFooter() {

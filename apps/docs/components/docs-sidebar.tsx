@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { PAGES_NEW } from "@/lib/docs";
 import type { source } from "@/lib/source";
 
@@ -15,7 +16,6 @@ type Props = ComponentProps<typeof Sidebar> & {
 
 export function DocsSidebar({ tree, ...props }: Props) {
   const pathname = usePathname();
-  const router = useRouter();
 
   return (
     <Sidebar
@@ -47,7 +47,7 @@ export function DocsSidebar({ tree, ...props }: Props) {
                         size="sm"
                         className="cursor-pointer"
                         isActive={isActive}
-                        onClick={() => router.push(page.url)}
+                        render={<Link href={page.url} />}
                       >
                         {page.name}
                       </Sidebar.Button>

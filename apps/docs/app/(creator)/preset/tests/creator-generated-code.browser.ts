@@ -42,14 +42,14 @@ test("Add Code shows live transformed source, follows selection and downloads ex
     await page.getByRole("button", { name: "Apply classes", exact: true }).click();
     await page.getByRole("tab", { name: "Code", exact: true }).click();
     await page.waitForFunction(() =>
-      document.querySelector('[data-generated-component="input"]')?.textContent?.includes('className: "bg-cyan-500"'),
+      document.querySelector('[data-generated-component="input"]')?.textContent?.includes('primary: "bg-cyan-500"'),
       undefined, { timeout: 60_000 });
     const downloadEvent = page.waitForEvent("download");
     await region.getByRole("button", { name: "Download TSX", exact: true }).click();
     const download = await downloadEvent;
     assert.equal(download.suggestedFilename(), "input.tsx");
     const downloaded = await readFile((await download.path())!, "utf8");
-    assert.ok(downloaded.includes('className: "bg-cyan-500"'));
+    assert.ok(downloaded.includes('primary: "bg-cyan-500"'));
     assert.ok(!downloaded.includes("__rlzPreview"));
     await page.waitForFunction((key) =>
       JSON.parse(localStorage.getItem(key) ?? "null")?.edits.input?.variants?.variant?.some(

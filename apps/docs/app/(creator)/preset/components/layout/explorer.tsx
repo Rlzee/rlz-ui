@@ -8,7 +8,7 @@ import { useSelectedComponent } from "@/hooks/use-selected-component";
 import { classEditorRequestAtom } from "../../state/class-editor-state";
 
 import { Sidebar } from "@rlz/ui/components/ui/sidebar";
-import { BorderFlash } from "@rlz/ui/components/animations/border-flash";
+import { BorderFlash } from "@/components/border-flash";
 import { InputGroup } from "@rlz/ui/components/ui/input-group";
 import { Input } from "@rlz/ui/components/ui/input";
 

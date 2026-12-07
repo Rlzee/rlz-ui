@@ -1,10 +1,11 @@
-import { readFile, realpath } from "node:fs/promises";
+import { realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { Project } from "ts-morph";
 import type { PresetComponentCustomization } from "@rlz/registry";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import { isSourcePreviewComponent, sourcePreviewComponents } from "./source-preview/catalog";
+import { createSourceCache } from "./source-cache.server";
 
 export type GeneratedComponentSource = {
   slug: string;
@@ -13,6 +14,7 @@ export type GeneratedComponentSource = {
   code: string;
   warnings: string[];
 };
+const cachedSource = createSourceCache<GeneratedComponentSource>(2 * 1024 * 1024, 20);
 
 /** The installer's preset transform, with no preview instrumentation or execution. */
 export async function generateComponentSource(
@@ -21,6 +23,17 @@ export async function generateComponentSource(
   componentEdits?: Record<string, PresetComponentCustomization>
 ): Promise<GeneratedComponentSource> {
   if (!isSourcePreviewComponent(slug)) throw new Error("Unsupported component");
+  return cachedSource([slug, edit, componentEdits], (readSource) =>
+    buildComponentSource(slug, edit, componentEdits, readSource)
+  );
+}
+
+async function buildComponentSource(
+  slug: string,
+  edit: PresetComponentCustomization | undefined,
+  componentEdits: Record<string, PresetComponentCustomization> | undefined,
+  readSource: (filename: string) => Promise<string>
+): Promise<GeneratedComponentSource> {
   const require = createRequire(path.join(process.cwd(), "package.json"));
   const root = path.dirname(path.dirname(await realpath(require.resolve("@rlz/ui/globals.css"))));
   const item = sourcePreviewComponents[slug]!;
@@ -29,7 +42,7 @@ export async function generateComponentSource(
   if (relative.startsWith("..") || path.isAbsolute(relative) || !/\.tsx?$/.test(relative))
     throw new Error("Component sources must stay inside the registry");
   const source = new Project({ useInMemoryFileSystem: true }).createSourceFile(
-    `/${slug}.tsx`, await readFile(filename, "utf8")
+    `/${slug}.tsx`, await readSource(filename)
   );
   const result = transformPresetComponent(source, slug, edit, componentEdits);
   return {

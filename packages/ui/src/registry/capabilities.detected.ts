@@ -1079,7 +1079,7 @@ export const detectedVariantClasses: Record<string, ComponentVariantClasses> = {
   "tabs": {
     "byValue": {
       "variant": {
-        "default": "rounded-md bg-accent data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:h-(--active-tab-height) data-[orientation=horizontal]:-translate-y-1/2 data-[orientation=vertical]:left-1/2 data-[orientation=vertical]:w-(--active-tab-width) data-[orientation=vertical]:-translate-x-1/2",
+        "default": "rounded-md bg-accent [:where(&[data-orientation=horizontal])]:top-1/2 [:where(&[data-orientation=horizontal])]:h-(--active-tab-height) [:where(&[data-orientation=horizontal])]:-translate-y-1/2 [:where(&[data-orientation=vertical])]:left-1/2 [:where(&[data-orientation=vertical])]:w-(--active-tab-width) [:where(&[data-orientation=vertical])]:-translate-x-1/2",
         "underline": "bg-primary data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:h-0.5 data-[orientation=vertical]:end-0 data-[orientation=vertical]:w-0.5"
       }
     }
@@ -1340,7 +1340,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "card": {
     "Root": {
       "slot": "card",
-      "classes": "bg-card text-card-foreground flex flex-col gap-6 rounded-lg border py-4 overflow-hidden"
+      "classes": "bg-card dark:ring-1 dark:ring-ring/17 dark:border-0 not-dark:bg-clip-padding text-card-foreground flex flex-col gap-6 rounded-lg border py-4 overflow-hidden shadow-xs/5"
     },
     "Header": {
       "slot": "card-header",

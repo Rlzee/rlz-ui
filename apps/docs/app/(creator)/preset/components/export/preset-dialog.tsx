@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
+import { useVisibleAtom } from "../../hooks/use-visible-atom";
 import { RegistryPresetSchema, type RegistryPreset } from "@rlz/registry";
 
 import { Dialog } from "@rlz/ui/components/ui/dialog";
@@ -46,14 +47,18 @@ export function PresetDialog({
 }) {
   // Merge the live per-component edits into the exported preset so the JSON
   // carries Creator customizations (only when present, to avoid empty noise).
-  const edits = useAtomValue(componentEditsAtom);
+  const [open, setOpen] = React.useState(false);
+  const edits = useVisibleAtom(componentEditsAtom, open);
   const exported: RegistryPreset = {
     ...preset,
     components: Object.keys(edits).length ? edits : undefined,
   };
 
   // Single formatted source, used for both the display and the copy button.
-  const code = JSON.stringify(exported, null, 2);
+  const code = React.useMemo(
+    () => open ? JSON.stringify(exported, null, 2) : "",
+    [open, preset, edits]
+  );
 
   const setPreset = useSetAtom(importCreatorPresetAtom);
 
@@ -109,7 +114,7 @@ export function PresetDialog({
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <Dialog.Trigger render={<Button variant="ghost" size="sm" />}>
         <Braces />
         Preset

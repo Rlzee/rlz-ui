@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Eye } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
 import { WorkspaceScrollArea } from "../layout/workspace-scroll-area";
@@ -73,17 +73,19 @@ function CanvasContent({ state, detached, status, onReconnect }: {
   >({});
   // A rejected source update must not strip the classes still used by the last
   // committed components from the next Tailwind compilation.
-  const { css, error } = usePlaygroundCss(
-    themeUtilitiesCss(preset),
-    [
+  const theme = useMemo(() => themeUtilitiesCss(preset), [preset.base]);
+  const foundation = useMemo(() => foundationCss(preset), [
+    preset.base, preset.colors, preset.recommendations,
+  ]);
+  const candidateKey = useMemo(() => [
       ...new Set([
         ...playgroundCandidates(edits),
         ...playgroundCandidates(appliedSourceEdits),
       ]),
     ]
       .sort()
-      .join("\n")
-  );
+      .join("\n"), [edits, appliedSourceEdits]);
+  const { css, error } = usePlaygroundCss(theme, candidateKey);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -97,7 +99,7 @@ function CanvasContent({ state, detached, status, onReconnect }: {
 
   return (
     <>
-      <style>{`${foundationCss(preset)}
+      <style>{`${foundation}
         html { font-family: var(--font-sans); }
         html, body { height: 100%; overflow: hidden; }
         body { background-color: var(--background); color: var(--foreground); }

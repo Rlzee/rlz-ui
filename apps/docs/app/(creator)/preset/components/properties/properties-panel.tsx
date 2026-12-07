@@ -6,7 +6,7 @@ import type { ComponentType } from "react";
 
 import { useSelectedComponent } from "@/hooks/use-selected-component";
 import type { DocsNavSection, PresetSection } from "@/lib/docs";
-import { BorderFlash } from "@rlz/ui/components/animations/border-flash";
+import { BorderFlash } from "@/components/border-flash";
 import { Breadcrumb } from "@rlz/ui/components/ui/breadcrumb";
 import { Button } from "@rlz/ui/components/ui/button";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";

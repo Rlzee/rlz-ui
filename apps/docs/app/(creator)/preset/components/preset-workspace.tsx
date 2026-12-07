@@ -1,7 +1,8 @@
 "use client";
 
 import { ModeSwitcher } from "@/components/mode-switcher";
-import { useAtomValue } from "jotai";
+import { useVisibleAtom } from "../hooks/use-visible-atom";
+import dynamic from "next/dynamic";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Select } from "@rlz/ui/components/ui/select";
 import { Tabs } from "@rlz/ui/components/ui/tabs";
@@ -20,20 +21,20 @@ import {
 } from "lucide-react";
 import { usePlaygroundFullscreen } from "../hooks/use-playground-fullscreen";
 import { usePresetWorkspace } from "../hooks/use-preset-workspace";
-import { AnimationStudio } from "./editors/animation-studio/animation-studio";
-import { ClassEditorPanel } from "./editors/class-editor/class-editor-panel";
 import { PlaygroundFrame } from "./preview/playground-frame";
 import { OpenDocsButton } from "./preview/open-docs-button";
 import { OpenPreviewButton } from "./preview/open-preview-button";
-import { DiffPreview } from "./preview/diff-preview";
-import { HistoryPreview } from "./preview/history-preview";
-import { GeneratedCodePreview } from "./preview/generated-code-preview";
 import { RestoreHistoryVersionDialog } from "./preview/restore-history-version-dialog";
 import { WorkspacePanel } from "./layout/workspace-panel";
 import { creatorHistoryDiffAtom } from "../state/creator-history";
 
+const AnimationStudio = dynamic(() => import("./editors/animation-studio/animation-studio").then((m) => m.AnimationStudio));
+const ClassEditorPanel = dynamic(() => import("./editors/class-editor/class-editor-panel").then((m) => m.ClassEditorPanel));
+const DiffPreview = dynamic(() => import("./preview/diff-preview").then((m) => m.DiffPreview));
+const HistoryPreview = dynamic(() => import("./preview/history-preview").then((m) => m.HistoryPreview));
+const GeneratedCodePreview = dynamic(() => import("./preview/generated-code-preview").then((m) => m.GeneratedCodePreview));
+
 export function PresetWorkspace() {
-  const historyDiff = useAtomValue(creatorHistoryDiffAtom);
   const { isFullscreen, toggleFullscreen } = usePlaygroundFullscreen();
   const {
     activeTab,
@@ -59,6 +60,7 @@ export function PresetWorkspace() {
     studioKey,
     animation,
   } = usePresetWorkspace();
+  const historyDiff = useVisibleAtom(creatorHistoryDiffAtom, activeTab === "diff");
 
   return (
     <Tabs
@@ -272,12 +274,12 @@ export function PresetWorkspace() {
           value="diff"
           keepMounted
         >
-          <DiffPreview onBackToHistory={openHistory} />
+          <DiffPreview active={activeTab === "diff"} onBackToHistory={openHistory} />
         </WorkspacePanel>
       )}
       {historyOpen && (
         <WorkspacePanel value="history" keepMounted>
-          <HistoryPreview onViewDiff={openHistoryDiff} />
+          <HistoryPreview active={activeTab === "history"} onViewDiff={openHistoryDiff} />
         </WorkspacePanel>
       )}
       {codeOpen && (

@@ -1,47 +1,20 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { cn } from "cn";
+import "./border-flash.css";
+import type { CSSProperties } from "react";
+import { cn } from "@rlz/ui/lib/cn";
 
 type Orientation = "top" | "right" | "bottom" | "left" | "x" | "y" | "all";
 type Animation = "bottom" | "top" | "left" | "right" | "none";
 
 const getBorderAnim = (side: Animation) => {
-  const base = { duration: 1, ease: "easeOut" as const };
-
-  switch (side) {
-    case "none":
-      return {};
-    case "bottom":
-      return {
-        initial: { scaleY: 0 },
-        animate: { scaleY: 1 },
-        transition: { ...base },
-        style: { transformOrigin: "bottom" as const },
-      };
-    case "top":
-      return {
-        initial: { scaleY: 0 },
-        animate: { scaleY: 1 },
-        transition: { ...base, delay: 0.1 },
-        style: { transformOrigin: "top" as const },
-      };
-    case "left":
-      return {
-        initial: { scaleX: 0 },
-        animate: { scaleX: 1 },
-        transition: { ...base, delay: 0.2 },
-        style: { transformOrigin: "left" as const },
-      };
-    case "right":
-      return {
-        initial: { scaleX: 0 },
-        animate: { scaleX: 1 },
-        transition: { ...base, delay: 0.3 },
-        style: { transformOrigin: "right" as const },
-      };
-  }
+  if (side === "none") return undefined;
+  const vertical = side === "top" || side === "bottom";
+  const delays = { bottom: 0, top: 0.1, left: 0.2, right: 0.3 };
+  return {
+    transformOrigin: side,
+    animation: `rlz-border-${vertical ? "y" : "x"} 1s ease-out ${delays[side]}s both, rlz-border-flash 600ms ease-in-out`,
+  } satisfies CSSProperties;
 };
 
 interface BorderFlashProps {
@@ -57,25 +30,6 @@ const BorderFlash = ({
   dashed = false,
   className,
 }: BorderFlashProps) => {
-  const [flash, setFlash] = useState(false);
-  const [removeFlash, setRemoveFlash] = useState(false);
-
-  useEffect(() => {
-    setFlash(true);
-    setRemoveFlash(false);
-
-    const timeout1 = setTimeout(() => setRemoveFlash(true), 250);
-    const timeout2 = setTimeout(() => {
-      setFlash(false);
-      setRemoveFlash(false);
-    }, 600);
-
-    return () => {
-      clearTimeout(timeout1);
-      clearTimeout(timeout2);
-    };
-  }, []);
-
   const borderClassMap: Record<Orientation, string> = {
     top: "border-t",
     right: "border-r",
@@ -87,33 +41,19 @@ const BorderFlash = ({
   };
 
   return (
-    <motion.div
+    <div
       data-slot="border-flash"
       aria-hidden="true"
       className={cn(
         "transition-[border-color,opacity]",
+        "rlz-border-flash",
         "duration-100 ease-in-out",
         borderClassMap[border],
         "border-border",
         className,
-        dashed && "border-dashed",
-        flash &&
-          (removeFlash
-            ? [
-                "opacity-0",
-                "transition-[border-color,opacity]",
-                "duration-600 ease-in-out",
-                "border-border",
-              ]
-            : [
-                "opacity-100",
-                "transition-[border-color,opacity]",
-                "duration-100 ease-in-out",
-                "border-[oklch(0_0_0)]",
-                "dark:border-[oklch(1_0_0)]",
-              ])
+        dashed && "border-dashed"
       )}
-      {...getBorderAnim(animation)}
+      style={getBorderAnim(animation)}
     />
   );
 };
@@ -159,18 +99,19 @@ const BorderFlashFrame = ({ className }: { className?: string }) => (
         className="absolute inset-0 rounded-[inherit]"
         style={{ clipPath: segment.clip }}
       >
-        <motion.div
-          className="absolute inset-0 rounded-[inherit]"
-          initial={{ clipPath: segment.initial }}
-          animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          transition={{ duration: 1, ease: "easeOut", delay: segment.delay }}
+        <div
+          className="rlz-border-segment absolute inset-0 rounded-[inherit]"
+          style={{
+            "--rlz-border-from": segment.initial,
+            animationDelay: `${segment.delay}s`,
+          } as CSSProperties}
         >
           <BorderFlash
             border="all"
             animation="none"
             className="absolute inset-0 rounded-[inherit]"
           />
-        </motion.div>
+        </div>
       </div>
     ))}
   </div>

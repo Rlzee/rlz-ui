@@ -8,7 +8,7 @@ import { builtinVariantClasses } from "../lib/variant-classes";
 import { previewSelection, previewSelectionDefinition } from "../lib/source-preview/selection";
 import { compileSourcePreview } from "../lib/source-preview/compile.server";
 import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
-import { sourcePreviewExternals } from "../lib/source-preview/externals";
+import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 
 test("Input colors from compound rules appear as the value's built-in classes", () => {
   const axis = capabilitiesOf("input")!.variants!.find(({ name }) => name === "variant")!;

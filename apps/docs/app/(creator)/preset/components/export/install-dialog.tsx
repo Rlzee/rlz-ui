@@ -1,6 +1,7 @@
 "use client";
 
-import { useAtomValue } from "jotai";
+import { useMemo, useState } from "react";
+import { useVisibleAtom } from "../../hooks/use-visible-atom";
 import type { RegistryPreset } from "@rlz/registry";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Dialog } from "@rlz/ui/components/ui/dialog";
@@ -11,15 +12,20 @@ import { CodeViewer } from "../shared/code-viewer";
 import { ExportButton, exportFileName } from "./export-button";
 
 export function InstallDialog({ preset }: { preset: RegistryPreset }) {
-  const edits = useAtomValue(componentEditsAtom);
+  const [open, setOpen] = useState(false);
+  const edits = useVisibleAtom(componentEditsAtom, open);
   const exported: RegistryPreset = {
     ...preset,
     components: Object.keys(edits).length ? edits : undefined,
   };
   const fileName = exportFileName(exported, "json");
+  const code = useMemo(
+    () => open ? JSON.stringify(exported, null, 2) : "",
+    [open, preset, edits]
+  );
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <Dialog.Trigger render={<Button size="sm" />}>
         <Download />
         Install
@@ -41,7 +47,7 @@ export function InstallDialog({ preset }: { preset: RegistryPreset }) {
             <div>
               <ExportButton
                 preset={exported}
-                content={JSON.stringify(exported, null, 2)}
+                content={code}
                 extension="json"
                 mediaType="application/json"
               >

@@ -6,9 +6,10 @@ import { Button } from "@rlz/ui/components/ui/button";
 import { Select } from "@rlz/ui/components/ui/select";
 import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
 import { previewSelection } from "../../lib/source-preview/selection";
+import { sourcePreviewCompileEdits } from "../../lib/source-preview/compile-edits";
 import type { PlaygroundState } from "../../lib/playground-state";
 import { SourcePreviewRuntime } from "../../lib/source-preview/runtime";
-import { sourcePreviewExternals } from "../../lib/source-preview/externals";
+import { sourcePreviewExternals } from "../../lib/source-preview/load-externals";
 import type { SourcePreviewBundle } from "../../lib/source-preview/types";
 import { WorkspacePanelHeader } from "../layout/workspace-panel";
 
@@ -41,7 +42,11 @@ export function SourceComponentPreview({
   const [error, setError] = React.useState("");
   const [pending, setPending] = React.useState(true);
   const [chosenScenario, setChosenScenario] = React.useState("");
-  const serialized = JSON.stringify(edits);
+  const serialized = React.useMemo(
+    () => JSON.stringify(sourcePreviewCompileEdits(edits)), [edits]
+  );
+  const selectedProps = JSON.stringify(previewSelection(slug, edits[slug]));
+  const selection = React.useRef(previewSelection(slug, edits[slug]));
   const installedDefaults = JSON.stringify(edits[slug]?.defaultVariants ?? {});
   const removedAxes = JSON.stringify(Object.entries(edits[slug]?.variants ?? {})
     .filter(([, values]) => values.length === 0).map(([axis]) => axis));
@@ -51,6 +56,13 @@ export function SourceComponentPreview({
   React.useEffect(() => {
     setRuntime(new SourcePreviewRuntime());
   }, [slug, installedDefaults, removedAxes]);
+
+  React.useEffect(() => {
+    selection.current = JSON.parse(selectedProps);
+    runtime.setSelection(selection.current);
+    // Refresh the existing wrappers without requesting or evaluating new source.
+    setView((current) => current ? { ...current } : current);
+  }, [runtime, selectedProps]);
 
   React.useEffect(() => {
     const controller = new AbortController();
@@ -66,9 +78,11 @@ export function SourceComponentPreview({
         if (!response.ok) throw new Error(await response.text());
         const bundle: SourcePreviewBundle = await response.json();
         if (controller.signal.aborted) return;
-        const next = runtime.load(bundle, sourcePreviewExternals(bundle));
+        const externals = await sourcePreviewExternals(bundle);
+        if (controller.signal.aborted) return;
+        const next = runtime.load(bundle, externals);
         const snapshot = JSON.parse(serialized) as PlaygroundState["edits"];
-        runtime.setSelection(previewSelection(slug, snapshot[slug]));
+        runtime.setSelection(selection.current);
         setView({
           scenarios: next.scenarios,
           warnings: bundle.warnings,

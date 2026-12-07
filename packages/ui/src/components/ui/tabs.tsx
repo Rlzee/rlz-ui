@@ -67,12 +67,12 @@ const tabsIndicatorVariants = cva(
       variant: {
         default: [
           "rounded-md bg-accent",
-          "data-[orientation=horizontal]:top-1/2",
-          "data-[orientation=horizontal]:h-(--active-tab-height)",
-          "data-[orientation=horizontal]:-translate-y-1/2",
-          "data-[orientation=vertical]:left-1/2",
-          "data-[orientation=vertical]:w-(--active-tab-width)",
-          "data-[orientation=vertical]:-translate-x-1/2",
+          "[:where(&[data-orientation=horizontal])]:top-1/2",
+          "[:where(&[data-orientation=horizontal])]:h-(--active-tab-height)",
+          "[:where(&[data-orientation=horizontal])]:-translate-y-1/2",
+          "[:where(&[data-orientation=vertical])]:left-1/2",
+          "[:where(&[data-orientation=vertical])]:w-(--active-tab-width)",
+          "[:where(&[data-orientation=vertical])]:-translate-x-1/2",
         ],
         underline: [
           "bg-primary",

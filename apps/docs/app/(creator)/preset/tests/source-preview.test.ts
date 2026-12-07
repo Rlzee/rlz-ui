@@ -12,7 +12,8 @@ import {
   sourcePreviewComponents,
   isSourcePreviewComponent,
 } from "../lib/source-preview/catalog";
-import { sourcePreviewExternals } from "../lib/source-preview/externals";
+import { sourcePreviewExternals } from "./helpers/source-preview-externals";
+import { sourcePreviewExternals as loadDependencies } from "../lib/source-preview/load-externals";
 import { playgroundExamples } from "../lib/playground-examples";
 import { injectScenarioConsumers } from "../lib/source-preview/consumers.server";
 import { instrumentPreviewSource } from "../lib/source-preview/instrument.server";
@@ -106,7 +107,7 @@ test("the entire component registry compiles and renders its documentation examp
           );
       }
       const runtime = new SourcePreviewRuntime();
-      const loaded = runtime.load(bundle, dependencies(bundle));
+      const loaded = runtime.load(bundle, await loadDependencies(bundle));
       assert.deepEqual(bundle.warnings, []);
       assert.doesNotThrow(
         () => renderToStaticMarkup(React.createElement(loaded.preview)),

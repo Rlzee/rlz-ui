@@ -1,3 +1,5 @@
+// Synchronous dependency host for Node/SSR runtime fixtures only.
+// The browser uses lib/source-preview/load-externals.ts instead.
 import * as React from "react";
 import * as JSXRuntime from "react/jsx-runtime";
 import * as ReactDOM from "react-dom";
@@ -7,9 +9,8 @@ import * as Icons from "lucide-react";
 import Link from "next/link";
 import { Recharts } from "@rlz/ui/components/ui/chart";
 import { cn } from "@rlz/ui/lib/cn";
-import type { SourcePreviewBundle } from "./types";
+import type { SourcePreviewBundle } from "../../lib/source-preview/types";
 
-/** Reuse host dependencies: recompiling local sources must not recreate React or Base UI. */
 export function sourcePreviewExternals(bundle: SourcePreviewBundle) {
   const dependencies: Record<string, unknown> = {
     react: React,

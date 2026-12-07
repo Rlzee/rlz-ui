@@ -23,7 +23,7 @@ export function NavLink({
           ? "px-2 hover:no-underline text-muted-foreground"
           : ""
       }
-      render={<Link href={href} className={cn(isActive && "text-primary")} />}
+      render={<Link href={href} prefetch={href.startsWith("/preset/") ? false : undefined} className={cn(isActive && "text-primary")} />}
     >
       {children}
     </Button>

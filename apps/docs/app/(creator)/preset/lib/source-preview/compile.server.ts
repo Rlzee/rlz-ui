@@ -1,4 +1,4 @@
-import { readFile, realpath } from "node:fs/promises";
+import { realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { Node, Project, ts, type SourceFile } from "ts-morph";
@@ -13,6 +13,10 @@ import {
   playgroundScenarios,
 } from "../playground-examples";
 import { type SourcePreviewBundle } from "./types";
+import { createSourceCache } from "../source-cache.server";
+import { sourcePreviewCompileEdits } from "./compile-edits";
+
+const cachedPreview = createSourceCache<SourcePreviewBundle>();
 
 const require = createRequire(path.join(process.cwd(), "package.json"));
 const EXTERNALS = new Set([
@@ -68,6 +72,15 @@ export async function compileSourcePreview(
   if (!isSourcePreviewComponent(slug))
     throw new Error("Unsupported source preview component");
 
+  edits = sourcePreviewCompileEdits(edits);
+  return cachedPreview([slug, edits], (readSource) => buildSourcePreview(slug, edits, readSource));
+}
+
+async function buildSourcePreview(
+  slug: string,
+  edits: Record<string, PresetComponentCustomization>,
+  readSource: (filename: string) => Promise<string>
+): Promise<SourcePreviewBundle> {
   const uiRoot = path.dirname(
     path.dirname(await realpath(require.resolve("@rlz/ui/globals.css")))
   );
@@ -99,7 +112,7 @@ export async function compileSourcePreview(
     loading.set(id, filename);
     const source = project.createSourceFile(
       `/${id}`,
-      await readFile(filename, "utf8")
+      await readSource(filename)
     );
     if (relative.startsWith("components/examples/")) {
       const removed = removedExampleUsages(

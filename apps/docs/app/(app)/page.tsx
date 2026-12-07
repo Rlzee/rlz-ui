@@ -4,7 +4,7 @@ import entrance from "@/components/home/home-entrance.module.css";
 import {
   BorderFlash,
   BorderFlashBox,
-} from "@rlz/ui/components/animations/border-flash";
+} from "@/components/border-flash";
 
 export default function IndexPage() {
   return (

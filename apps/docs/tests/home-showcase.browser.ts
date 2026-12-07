@@ -53,10 +53,10 @@ test("the homepage changes real preset styles without losing interactions or sav
     await showcase.getByRole("list", { name: "Demo conversation" }).getByText("Let’s design an onboarding flow.", { exact: true }).waitFor();
     await showcase.getByRole("textbox", { name: "Invite a teammate" }).fill("taylor@example.com");
     await showcase.getByRole("button", { name: "Invite to workspace", exact: true }).click();
-    await showcase.getByRole("status").getByText("Invitation added for taylor@example.com. No email was sent.", { exact: true }).waitFor();
+    await showcase.getByText("4 members · Studio workspace", { exact: true }).waitFor();
     await showcase.getByRole("textbox", { name: "Invite a teammate" }).fill("taylor@example.com");
     await showcase.getByRole("button", { name: "Invite to workspace", exact: true }).click();
-    await showcase.getByRole("status").getByText("This teammate is already invited.", { exact: true }).waitFor();
+    assert.equal(await showcase.getByRole("textbox", { name: "Invite a teammate" }).inputValue(), "taylor@example.com", "A duplicate invitation is not added or cleared");
     await showcase.getByText("4 members · Studio workspace", { exact: true }).waitFor();
     await showcase.getByRole("switch", { name: "Email updates" }).uncheck();
     await showcase.getByRole("switch", { name: "Yearly billing" }).check();
@@ -109,7 +109,8 @@ test("the homepage changes real preset styles without losing interactions or sav
       return {
         button: getComputedStyle(button).boxShadow,
         cardHighlight: getComputedStyle(card, "::before").boxShadow,
-        footerPadding: getComputedStyle(footer).paddingBottom,
+        footerPadding: getComputedStyle(footer).paddingLeft,
+        footerBottomPadding: getComputedStyle(footer).paddingBottom,
         input: getComputedStyle(input).boxShadow,
         thumb: getComputedStyle(thumb).width,
       };
@@ -117,6 +118,7 @@ test("the homepage changes real preset styles without losing interactions or sav
     assert.match(componentStyles.button, /inset/);
     assert.notEqual(componentStyles.cardHighlight, "none");
     assert.equal(componentStyles.footerPadding, "24px");
+    assert.equal(componentStyles.footerBottomPadding, "0px");
     assert.notEqual(componentStyles.input, "none");
     assert.equal(componentStyles.thumb, "16px");
     assert.equal(await canvas.locator('[data-slot="card-frame"]').count(), 0);
@@ -138,8 +140,8 @@ test("the homepage changes real preset styles without losing interactions or sav
     assert.ok(await showcase.locator('[data-slot="border-flash"]').count() >= 3);
     assert.equal(await showcase.getByRole("tabpanel").locator(':scope > [data-slot="border-flash"]').count(), 0, "The gallery reuses global side rails instead of drawing duplicate borders");
     assert.ok(await page.locator('main > [data-slot="border-flash-frame"] [data-slot="border-flash"]').evaluateAll((elements) =>
-      elements.length > 0 && elements.every((element) => getComputedStyle(element).borderLeftStyle === "dashed")
-    ), "The global frame uses dashed borders");
+      elements.length > 0 && elements.every((element) => getComputedStyle(element).borderLeftStyle === "solid")
+    ), "The global frame preserves its solid borders");
     await presets.getByRole("tab", { name: "coss", exact: true }).focus();
     await page.keyboard.press("ArrowRight");
     await page.waitForFunction(() => document.querySelector('[data-preset-demo]')?.getAttribute("data-preset-demo") === "atelier");

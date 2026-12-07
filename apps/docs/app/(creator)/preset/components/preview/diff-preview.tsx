@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment, useMemo, useState } from "react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
+import { useVisibleAtom } from "../../hooks/use-visible-atom";
 import { Check, ChevronsUpDown, FileDiff } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
 import { CollapsibleSection } from "../shared/collapsible-section";
@@ -221,13 +222,15 @@ function Section({
 
 export function DiffPreview({
   onBackToHistory,
+  active = true,
 }: {
   onBackToHistory: () => void;
+  active?: boolean;
 }) {
-  const baseline = useAtomValue(creatorDiffBaselineAtom);
-  const baselineOrigin = useAtomValue(creatorDiffBaselineOriginAtom);
-  const current = useAtomValue(creatorDraftContentAtom);
-  const comparison = useAtomValue(creatorHistoryDiffAtom);
+  const baseline = useVisibleAtom(creatorDiffBaselineAtom, active);
+  const baselineOrigin = useVisibleAtom(creatorDiffBaselineOriginAtom, active);
+  const current = useVisibleAtom(creatorDraftContentAtom, active);
+  const comparison = useVisibleAtom(creatorHistoryDiffAtom, active);
   const setHistoryDiffEntry = useSetAtom(creatorHistoryDiffEntryIdAtom);
   const requestRestore = useSetAtom(creatorHistoryRestoreEntryIdAtom);
   const before = comparison?.before ?? baseline;

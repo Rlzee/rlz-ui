@@ -1,6 +1,7 @@
 "use client";
 
 import { useAtomValue, useSetAtom } from "jotai";
+import { useVisibleAtom } from "../../hooks/use-visible-atom";
 import {
   Box,
   Clapperboard,
@@ -40,10 +41,12 @@ const icons: Record<CreatorHistoryDescription["kind"], typeof History> = {
 
 export function HistoryPreview({
   onViewDiff,
+  active = true,
 }: {
   onViewDiff: (id: number) => void;
+  active?: boolean;
 }) {
-  const entries = useAtomValue(creatorHistoryEntriesAtom);
+  const entries = useVisibleAtom(creatorHistoryEntriesAtom, active);
   const incomplete = useAtomValue(creatorHistoryIncompleteAtom);
   const requestRestore = useSetAtom(creatorHistoryRestoreEntryIdAtom);
   const actions = entries.filter((entry) => entry.kind !== "session").length;

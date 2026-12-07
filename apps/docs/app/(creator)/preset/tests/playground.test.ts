@@ -4,6 +4,7 @@ import { defaultPreset } from "@rlz/ui/styles/presets";
 import { foundationCss, themeCss, themeUtilitiesCss } from "../lib/preset-css";
 import {
   compilePlaygroundCss,
+  createPlaygroundCompiler,
   playgroundCandidates,
 } from "../lib/playground-tailwind";
 import { GET } from "../preview/styles/route";
@@ -60,4 +61,18 @@ test("coss heading utilities compile against the live recommended font variable"
     ["font-heading", "ui-title"]
   );
   assert.match(css, /font-family: var\(--font-heading, var\(--font-sans\)\)/);
+});
+
+test("incremental CSS builds retain new candidates and invalidate changed themes", async () => {
+  const compile = createPlaygroundCompiler();
+  const sources = await (await GET()).json();
+  const preset = structuredClone(defaultPreset);
+  preset.base.utilities = { ...preset.base.utilities, "state-focus-ring": "ring-4" };
+  const first = await compile(sources, themeUtilitiesCss(preset), ["bg-[#123456]"]);
+  assert.match(first, /background-color: #123456/);
+  const next = await compile(sources, themeUtilitiesCss(preset), ["bg-[#abcdef]"]);
+  assert.match(next, /background-color: #abcdef/);
+  preset.base.utilities["state-focus-ring"] = "ring-8";
+  const changed = await compile(sources, themeUtilitiesCss(preset), ["focus-visible:state-focus-ring"]);
+  assert.match(changed, /8px/);
 });

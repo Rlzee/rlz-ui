@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 import { findShowcasePreset } from "../../../../lib/showcase-presets";
 import { compileSourcePreview } from "../lib/source-preview/compile.server";
 import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
-import { sourcePreviewExternals } from "../lib/source-preview/externals";
+import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 import { themeCss } from "../lib/preset-css";
 import { GET } from "../preview/styles/route";
 

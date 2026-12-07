@@ -5,7 +5,7 @@ import { useAtomValue } from "jotai";
 import { Download, LoaderCircle, RefreshCw } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
 import { selectedComponentAtom } from "@/hooks/use-selected-component";
-import { componentEditsAtom } from "../../state/preset-builder";
+import { selectedComponentEditAtom } from "../../state/editor-selectors";
 import { slugFromId } from "../../lib/slug";
 import { isSourcePreviewComponent } from "../../lib/source-preview/catalog";
 import type { GeneratedComponentSource } from "../../lib/generated-source.server";
@@ -15,10 +15,10 @@ import { EmptyState } from "./preview-shell";
 
 export function GeneratedCodePreview({ active }: { active: boolean }) {
   const selected = useAtomValue(selectedComponentAtom);
-  const edits = useAtomValue(componentEditsAtom);
+  const edit = useAtomValue(selectedComponentEditAtom);
   const slug = selected ? slugFromId(selected.id) : "";
   const supported = isSourcePreviewComponent(slug);
-  const serialized = JSON.stringify(edits[slug] ?? {});
+  const serialized = JSON.stringify(edit ?? {});
   const [view, setView] = React.useState<{
     data: GeneratedComponentSource;
     signature: string;

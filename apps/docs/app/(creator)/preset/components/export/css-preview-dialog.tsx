@@ -32,6 +32,7 @@ export function CssPreviewDialog({
   preset: RegistryPreset;
 }) {
   const setPreset = useSetAtom(presetBuilderAtom);
+  const [open, setOpen] = React.useState(false);
 
   const [editing, setEditing] = React.useState(false);
 
@@ -41,7 +42,7 @@ export function CssPreviewDialog({
   const [before, setBefore] = React.useState<RegistryPreset | null>(null);
 
   // Recomputed as the draft moves, so the preview is never a snapshot.
-  const code = React.useMemo(() => themeCss(preset), [preset]);
+  const code = React.useMemo(() => open ? themeCss(preset) : "", [preset, open]);
 
   function startEdit() {
     setBefore(preset);
@@ -59,7 +60,10 @@ export function CssPreviewDialog({
   }
 
   return (
-    <Dialog onOpenChange={(open) => !open && stopEdit()}>
+    <Dialog open={open} onOpenChange={(next) => {
+      setOpen(next);
+      if (!next) stopEdit();
+    }}>
       <Dialog.Trigger render={<Button variant="ghost" size="sm" />}>
         <FileCode />
         CSS

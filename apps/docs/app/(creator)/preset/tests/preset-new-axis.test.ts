@@ -8,7 +8,7 @@ import { findShowcasePreset } from "../../../../lib/showcase-presets";
 import { cossBadgeSizes } from "../../../../lib/presets/coss/components/badge";
 import { compileSourcePreview } from "../lib/source-preview/compile.server";
 import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
-import { sourcePreviewExternals } from "../lib/source-preview/externals";
+import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 import { previewSelection } from "../lib/source-preview/selection";
 import { currentVariantAxes } from "../lib/component-edits";
 import { capabilitiesOf, partsOf } from "@rlz/ui/registry/resolve-capabilities";

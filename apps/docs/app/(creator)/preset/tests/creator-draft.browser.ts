@@ -157,19 +157,19 @@ test(
     const page = await browser.newPage();
     try {
       await skipCreatorTour(page);
-      await page.goto(`${baseUrl}/presets`, {
-        waitUntil: "networkidle",
+      await page.goto(`${baseUrl}/`, {
+        waitUntil: "domcontentloaded",
         timeout: 120_000,
       });
-      await page.getByRole("link", { name: "Create", exact: true }).click();
+      await page.getByRole("link", { name: "Presets", exact: true }).click();
       await nameInput(page).fill("Previous selection");
       await page
         .getByRole("button", { name: "Alert Dialog", exact: true })
         .click();
       await saved(page, "Previous selection");
       await page.getByRole("button", { name: "Back", exact: true }).click();
-      await page.waitForURL("**/presets");
-      await page.getByRole("link", { name: "Create", exact: true }).click();
+      await page.waitForURL(`${baseUrl}/`);
+      await page.getByRole("link", { name: "Presets", exact: true }).click();
       await page
         .getByRole("button", { name: "Start fresh", exact: true })
         .click();

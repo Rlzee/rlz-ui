@@ -1,14 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { useAtom } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 
 import { InputGroup } from "@rlz/ui/components/ui/input-group";
 import { Input } from "@rlz/ui/components/ui/input";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 
 import { CollapsibleProperties } from "../../shared/collapsible-properties";
-import { presetBuilderAtom } from "../../../state/preset-builder";
+import { presetColorsAtom, updatePresetColorAtom } from "../../../state/editor-selectors";
 
 import { Search } from "lucide-react";
 
@@ -17,43 +17,18 @@ import { ColorRowItem } from "./color-row-item";
 const DEFAULT_OPEN = new Set(["primary", "secondary-accent"]);
 
 export function ColorProperties() {
-  const [preset, setPreset] = useAtom(presetBuilderAtom);
+  const colors = useAtomValue(presetColorsAtom);
+  const updateColor = useSetAtom(updatePresetColorAtom);
 
   const [search, setSearch] = React.useState("");
 
-  const filtered = preset.colors.filter(
+  const filtered = colors.filter(
     (section) =>
       section.name.toLowerCase().includes(search.toLowerCase()) ||
       section.tokens.some((row) =>
         row.label.toLowerCase().includes(search.toLowerCase())
       )
   );
-
-  function updateColor(
-    sectionId: string,
-    cssVar: string,
-    mode: "light" | "dark",
-    value: string
-  ) {
-    setPreset((prev) => ({
-      ...prev,
-      colors: prev.colors.map((section) =>
-        section.id === sectionId
-          ? {
-              ...section,
-              tokens: section.tokens.map((token) =>
-                token.cssVar === cssVar
-                  ? {
-                      ...token,
-                      [mode]: { ...token[mode], value },
-                    }
-                  : token
-              ),
-            }
-          : section
-      ),
-    }));
-  }
 
   return (
     <section className="flex h-full min-h-0 flex-col">
@@ -82,10 +57,9 @@ export function ColorProperties() {
                 {section.tokens.map((row) => (
                   <ColorRowItem
                     key={row.cssVar}
-                    row={row}
-                    onChange={(mode, value) =>
-                      updateColor(section.id, row.cssVar, mode, value)
-                    }
+                     row={row}
+                    sectionId={section.id}
+                    onChange={updateColor}
                   />
                 ))}
               </div>

@@ -1,7 +1,8 @@
-import { BorderFlashFrame } from "@rlz/ui/components/animations/border-flash";
+import { BorderFlashFrame } from "@/components/border-flash";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GlobalDialogs } from "@/components/global-dialogs";
+import { source } from "@/lib/source";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,7 +10,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       data-slot="layout"
       className="relative isolate flex min-h-svh flex-col overflow-x-clip mx-2"
     >
-      <SiteHeader container />
+      <SiteHeader container tree={source.pageTree} />
       <main className="relative flex flex-1 flex-col overflow-clip rounded-md bg-background">
         <BorderFlashFrame className="z-10" />
         <div

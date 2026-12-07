@@ -1,6 +1,6 @@
 "use client";
 
-import { BorderFlash } from "@rlz/ui/components/animations/border-flash";
+import { BorderFlash } from "@/components/border-flash";
 import { Button } from "@rlz/ui/components/ui/button";
 import { CommandInput } from "./command-input";
 import { DialogTrigger } from "@rlz/ui/components/ui/dialog";
@@ -16,10 +16,13 @@ import Link from "next/link";
 
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/config";
-import { source } from "@/lib/source";
+import type { source } from "@/lib/source";
 import { dialogHandle } from "./project-dialog";
 
-export function SiteHeader({ container }: { container?: boolean }) {
+export function SiteHeader({ container, tree }: {
+  container?: boolean;
+  tree: typeof source.pageTree;
+}) {
   const pathname = usePathname();
 
   return (
@@ -60,7 +63,7 @@ export function SiteHeader({ container }: { container?: boolean }) {
           {/* left side nav & Mobile */}
           <MobileNav
             items={siteConfig.navItems}
-            tree={source.pageTree}
+            tree={tree}
             className="lg:hidden"
           />
 

@@ -24,6 +24,8 @@
 
 .gallery > div {
   animation-delay: 180ms;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 400px;
 }
 
 .gallery > div:nth-child(2) { animation-delay: 220ms; }

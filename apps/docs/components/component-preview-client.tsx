@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
 
 import { demoPaths } from "@rlz/ui/components/examples";
 import { CodeTriggerWrapper } from "./code-trigger-wrapper";
@@ -8,6 +9,19 @@ import { CodeBlock } from "./code-block";
 import { Pre } from "./Pre";
 
 import { cn } from "@rlz/ui/lib/cn";
+
+// A loadable component must retain its identity across its parent's renders.
+const demos = new Map<string, ComponentType>();
+function getDemo(entry: string) {
+  let component = demos.get(entry);
+  if (!component) {
+    component = dynamic(() => import(`@rlz/ui/components/examples/ui/${entry}`), {
+      ssr: false,
+    });
+    demos.set(entry, component);
+  }
+  return component;
+}
 
 export function ComponentPreviewClient({
   name,
@@ -23,11 +37,7 @@ export function ComponentPreviewClient({
   demoClassName?: string;
 }) {
   const entry = demoPaths[name];
-  const DemoComponent = entry
-    ? dynamic(() => import(`@rlz/ui/components/examples/ui/${entry}`), {
-        ssr: false,
-      })
-    : null;
+  const DemoComponent = entry ? getDemo(entry) : null;
 
   return (
     <div className={cn("flex flex-col", className)}>

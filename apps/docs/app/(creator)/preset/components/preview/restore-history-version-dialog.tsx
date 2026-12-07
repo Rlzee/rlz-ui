@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { AlertDialog } from "@rlz/ui/components/ui/alert-dialog";
 import { Button } from "@rlz/ui/components/ui/button";
+import { useVisibleAtom } from "../../hooks/use-visible-atom";
 import {
   canRedoCreatorAtom,
   creatorHistoryEntriesAtom,
@@ -15,7 +16,7 @@ import {
 /** A single confirmation dialog is shared by History and the action Diff. */
 export function RestoreHistoryVersionDialog() {
   const [id, setId] = useAtom(creatorHistoryRestoreEntryIdAtom);
-  const entries = useAtomValue(creatorHistoryEntriesAtom);
+  const entries = useVisibleAtom(creatorHistoryEntriesAtom, id !== null);
   const hasRedoBranch = useAtomValue(canRedoCreatorAtom);
   const restore = useSetAtom(restoreCreatorHistoryEntryAtom);
   const cancelRef = useRef<HTMLButtonElement>(null);

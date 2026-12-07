@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Palette } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
@@ -8,7 +8,7 @@ import { Tabs } from "@rlz/ui/components/ui/tabs";
 import {
   BorderFlash,
   BorderFlashBox,
-} from "@rlz/ui/components/animations/border-flash";
+} from "@/components/border-flash";
 import { presetVariables } from "@/lib/preset-variables";
 import { SHOWCASE_PRESETS, showcaseCreatorHref } from "@/lib/showcase-presets";
 import { PresetExamples } from "./preset-examples";
@@ -30,11 +30,14 @@ function GridIntersection({ className }: { className: string }) {
 export function PresetShowcase() {
   const [selectedId, setSelectedId] = useState<string>("default");
   const selected = SHOWCASE_PRESETS.find((item) => item.id === selectedId)!;
-  const declarations = (dark: boolean) =>
-    Object.entries(presetVariables(selected.preset, dark))
-      .map(([name, value]) => `--${name}:${value}`)
-      .join(";");
-  const themeSelector = `[data-showcase-theme="${selected.id}"]`;
+  const themeCss = useMemo(() => {
+    if (selected.id === "default") return "";
+    const declarations = (dark: boolean) =>
+      Object.entries(presetVariables(selected.preset, dark))
+        .map(([name, value]) => `--${name}:${value}`).join(";");
+    const selector = `[data-showcase-theme="${selected.id}"]`;
+    return `${selector}{${declarations(false)}}.dark ${selector}{${declarations(true)}}`;
+  }, [selected]);
 
   return (
     <section
@@ -42,13 +45,7 @@ export function PresetShowcase() {
       aria-labelledby="preset-showcase-heading"
       className="relative"
     >
-      <style>
-        {selected.id === "default"
-          ? ""
-          : `${themeSelector}{${declarations(
-              false
-            )}}.dark ${themeSelector}{${declarations(true)}}`}
-      </style>
+      <style>{themeCss}</style>
       <Tabs
         value={selectedId}
         onValueChange={(value) => {
@@ -140,7 +137,7 @@ export function PresetShowcase() {
                 </div>
                 <Button
                   size="sm"
-                  render={<Link href={showcaseCreatorHref(selected.id)} />}
+                  render={<Link href={showcaseCreatorHref(selected.id)} prefetch={false} />}
                 >
                   {selected.id === "default"
                     ? "Open Creator"

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PAGES_NEW, getDocsComponents } from "@/lib/docs";
+import { PAGES_NEW } from "@/lib/docs";
+import { getDocsComponents } from "@/lib/docs.server";
 
 export function ComponentsList() {
   const components = getDocsComponents();

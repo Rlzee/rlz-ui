@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { findShowcasePreset } from "../../../../lib/showcase-presets";
 import { compileSourcePreview } from "../lib/source-preview/compile.server";
 import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
-import { sourcePreviewExternals } from "../lib/source-preview/externals";
+import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 
 test("Select borrows the active Button's default sizing and outline styles", async () => {
   for (const id of ["default", "coss"]) {

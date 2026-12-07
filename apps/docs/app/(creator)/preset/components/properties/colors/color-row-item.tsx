@@ -1,6 +1,7 @@
 "use client";
 
 import type { PresetColorToken as ColorRow } from "@rlz/registry";
+import { memo } from "react";
 
 import { ColorField } from "../../shared/color-field";
 
@@ -11,12 +12,14 @@ import { ColorField } from "../../shared/color-field";
  * which scheme it was wearing to know which value to show. Each value is edited
  * with the shared ColorField - the swatch, the free value and the Tailwind picker.
  */
-export function ColorRowItem({
+export const ColorRowItem = memo(function ColorRowItem({
   row,
+  sectionId,
   onChange,
 }: {
   row: ColorRow;
-  onChange: (mode: "light" | "dark", value: string) => void;
+  sectionId: string;
+  onChange: (sectionId: string, cssVar: string, mode: "light" | "dark", value: string) => void;
 }) {
   return (
     <div className="flex flex-col gap-1 rounded px-2 py-1.5">
@@ -27,7 +30,7 @@ export function ColorRowItem({
         label="light"
         labelClassName="w-9 text-[11px] capitalize"
         ariaLabel={`light value of ${row.cssVar}`}
-        onChange={(value) => onChange("light", value)}
+        onChange={(value) => onChange(sectionId, row.cssVar, "light", value)}
       />
 
       <ColorField
@@ -35,8 +38,8 @@ export function ColorRowItem({
         label="dark"
         labelClassName="w-9 text-[11px] capitalize"
         ariaLabel={`dark value of ${row.cssVar}`}
-        onChange={(value) => onChange("dark", value)}
+        onChange={(value) => onChange(sectionId, row.cssVar, "dark", value)}
       />
     </div>
   );
-}
+});

@@ -1,0 +1,36 @@
+/* Styles owned by this site-only component, not the CLI's shared theme. */
+.rlz-border-flash {
+  animation: rlz-border-flash 600ms ease-in-out;
+}
+
+.rlz-border-segment {
+  animation: rlz-border-frame 1s ease-out both;
+}
+
+@keyframes rlz-border-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes rlz-border-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes rlz-border-frame {
+  from { clip-path: var(--rlz-border-from); }
+  to { clip-path: inset(0% 0% 0% 0%); }
+}
+
+@keyframes rlz-border-flash {
+  0%, 40% { border-color: var(--foreground); opacity: 1; }
+  42%, 99% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rlz-border-flash,
+  .rlz-border-segment {
+    animation: none !important;
+  }
+}
