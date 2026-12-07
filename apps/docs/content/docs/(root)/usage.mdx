@@ -1,0 +1,231 @@
+---
+title: Usage
+description: Learn how to import, compose, customize, and use rlz-ui components in your project.
+---
+
+## Where Components Live
+
+The CLI adds component source files to your project. Import them from your local files, not from an `rlz-ui` package.
+
+The destination directories are configured in `rlz.config.json`. For example, if Accordion is installed at `src/components/ui/accordion.tsx` and `@/` points to `src/`, import it from `@/components/ui/accordion`.
+
+Adjust the paths in the examples below to match your project.
+
+Installed components are part of your codebase. You can modify their styles, behavior, structure, and public API directly. Back up your changes before replacing a component with the CLI.
+
+## Import Styles
+
+Components with multiple parts expose both a compound API and individual named exports. Both styles use the same underlying components and can be mixed.
+
+### Compound (Recommended)
+
+Import the root component and access its parts through dot notation:
+
+```tsx
+import { Accordion } from "@/components/ui/accordion";
+
+<Accordion>
+  <Accordion.Item value="getting-started">
+    <Accordion.Heading>Title</Accordion.Heading>
+    <Accordion.Panel>Content</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>;
+```
+
+### Named
+
+Import each part explicitly if you prefer separate component names:
+
+```tsx
+import {
+  Accordion,
+  AccordionItem,
+  AccordionHeading,
+  AccordionPanel,
+} from "@/components/ui/accordion";
+
+<Accordion>
+  <AccordionItem value="getting-started">
+    <AccordionHeading>Title</AccordionHeading>
+    <AccordionPanel>Content</AccordionPanel>
+  </AccordionItem>
+</Accordion>;
+```
+
+We recommend the compound style to keep related parts grouped under one import. Named exports are an equivalent alternative, not a different implementation.
+
+## Composition Levels
+
+rlz-ui provides convenient abstractions without hiding the underlying component structure.
+
+Depending on the component, you can choose between a simplified API, precomposed parts, and independent primitives.
+
+Not every component needs all three levels. Simple components remain simple, while more complex components expose additional composition options when useful.
+
+### Simplified Components
+
+Some components provide a ready-to-use implementation that assembles their internal parts automatically.
+
+```tsx
+<Avatar
+  src="/avatar.png"
+  alt="Profile picture"
+  fallback="JD"
+/>
+
+<Switch defaultChecked />
+
+<Slider defaultValue={[25, 75]} />
+
+<Progress value={60} />
+```
+
+When available, additional props allow you to customize the internal parts without switching to manual composition.
+
+```tsx
+<Switch
+  defaultChecked
+  thumbProps={{ className: "shadow-sm" }}
+/>
+
+<Progress
+  value={60}
+  trackProps={{ className: "h-2" }}
+  indicatorProps={{ className: "bg-success" }}
+/>
+```
+
+### Precomposed Parts
+
+Some components provide convenience parts that assemble commonly used structures.
+
+For example, `Accordion.Heading` combines the header and trigger:
+
+```tsx
+<Accordion.Item value="example">
+  <Accordion.Heading>Title</Accordion.Heading>
+  <Accordion.Panel>Content</Accordion.Panel>
+</Accordion.Item>
+```
+
+You can replace it with its independent parts whenever you need more control:
+
+```tsx
+<Accordion.Item value="example">
+  <Accordion.Header>
+    <Accordion.Trigger>Title</Accordion.Trigger>
+  </Accordion.Header>
+
+  <Accordion.Panel>Content</Accordion.Panel>
+</Accordion.Item>
+```
+
+The convenience part is optional. It does not introduce a separate implementation.
+
+### Independent Primitives
+
+Complex components expose their underlying parts so you can control their structure directly.
+
+For example, a Switch can be composed manually:
+
+```tsx
+<Switch.Root>
+  <Switch.Thumb />
+</Switch.Root>
+```
+
+The same principle applies to components such as Avatar, Slider, Checkbox, Radio, Progress, Meter, and ScrollArea.
+
+Use the simplified API for common cases and independent primitives when your design requires a different structure.
+
+## Component Conventions
+
+rlz-ui follows shared naming conventions across its components.
+
+| Part | Purpose |
+| --- | --- |
+| `Root` | The underlying root component, when exposed separately. |
+| `Trigger` | The element that activates or controls a component. |
+| `Portal` | Renders content outside its original DOM hierarchy. |
+| `Positioner` | Controls the positioning of floating content. |
+| `Viewport` | Defines a positioning or scrolling area, depending on the component. |
+| `Backdrop` | Provides an overlay behind floating content. |
+| `Popup` | The styled popup primitive. |
+| `Content` | A convenient composition of commonly required popup parts, where applicable. |
+| `Heading` | A convenience composition of header and trigger parts in Accordion. |
+| `Indicator` | Represents a visual state, selection, or progress. |
+
+These conventions describe the role of each part rather than imposing the same structure on every component.
+
+### Popup and Content
+
+Floating components such as Dialog, Alert Dialog, Popover, Select, Combobox, Autocomplete, Menu, Preview Card, and Tooltip distinguish between `Popup` and `Content`.
+
+`Popup` is the independent styled primitive.
+
+`Content` assembles the surrounding parts required for common usage, such as a portal, positioner, viewport, or backdrop.
+
+```tsx
+<Popover>
+  <Popover.Trigger>Open</Popover.Trigger>
+
+  <Popover.Content>
+    Popover content
+  </Popover.Content>
+</Popover>
+```
+
+When you need full control, compose those parts yourself:
+
+```tsx
+<Popover>
+  <Popover.Trigger>Open</Popover.Trigger>
+
+  <Popover.Portal>
+    <Popover.Positioner sideOffset={6}>
+      <Popover.Popup>
+        Popover content
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover>
+```
+
+Convenience compositions may also expose props for their internal parts:
+
+```tsx
+<Popover.Content
+  backdrop
+  positionerProps={{ side: "bottom", sideOffset: 8 }}
+>
+  Popover content
+</Popover.Content>
+```
+
+The available parts and options depend on the component.
+
+### Component-Specific Conventions
+
+Some components use different names to preserve the semantics of their underlying primitives.
+
+Drawer, for example, already provides a native `Content` primitive. Its convenience composition is therefore named `Drawer.Panel`.
+
+Table uses `Table.Container` for its overflow wrapper and `Table.Root` for the underlying table element.
+
+```tsx
+<Table.Container>
+  <Table.Root>
+    {/* Table parts */}
+  </Table.Root>
+</Table.Container>
+```
+
+These exceptions preserve meaningful component APIs instead of forcing identical naming everywhere.
+
+## Render Composition
+
+Many rlz-ui components are built on Base UI and support the `render` prop.
+
+The `render` prop allows you to replace the default rendered element or compose a primitive with another component while retaining its behavior.
+
+For example, you can use a Button as a dialog trigger
