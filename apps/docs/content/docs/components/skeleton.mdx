@@ -1,0 +1,62 @@
+---
+title: Skeleton
+description: A placeholder that represents content while it is loading.
+---
+
+<ComponentPreview name="skeleton" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+  <TabsIndicator />
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx rlz@latest add skeleton
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="skeleton" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+```
+
+```tsx
+<Skeleton className="h-4 w-48" />
+```
+
+## API Reference
+
+This is a custom component, not a Base UI wrapper.
+
+### Skeleton
+
+Renders a `<div>` and accepts standard div props. Use `className` to set its dimensions and shape.
+
+The placeholder uses `bg-accent`, rounded corners, and a pulse animation. The animation is disabled when the user prefers reduced motion.
+
+Skeleton does not add loading announcements automatically. Provide an accessible loading status on the containing region when needed, and use `aria-hidden="true"` on decorative placeholders.
