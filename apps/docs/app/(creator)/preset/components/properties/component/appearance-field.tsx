@@ -139,7 +139,7 @@ function PresetField({
           <Select.Value />
           <Select.Icon />
         </Select.Trigger>
-        <Select.Popup
+        <Select.Content
           positionerProps={{
             alignItemWithTrigger: true,
             align: "start",
@@ -172,7 +172,7 @@ function PresetField({
               </Select.Item>
             )}
           </Select.List>
-        </Select.Popup>
+        </Select.Content>
       </Select>
       {selected === "__number" && (
         <NumberScaleField

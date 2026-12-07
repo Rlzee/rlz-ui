@@ -49,7 +49,7 @@ export default function Example() {
         <Select.Value placeholder="Select an option" />
         <Select.Icon />
       </Select.Trigger>
-      <Select.Popup>
+      <Select.Content>
         <Select.List>
           {groups.map((group, i) => (
             <React.Fragment key={group.value}>
@@ -65,7 +65,7 @@ export default function Example() {
             </React.Fragment>
           ))}
         </Select.List>
-      </Select.Popup>
+      </Select.Content>
     </Select>
   );
 }

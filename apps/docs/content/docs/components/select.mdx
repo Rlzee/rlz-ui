@@ -66,7 +66,7 @@ const fonts = [
     <Select.Value placeholder="Select font" />
     <Select.Icon />
   </Select.Trigger>
-  <Select.Popup>
+  <Select.Content>
     <Select.List>
       {fonts.map(({ label, value }) => (
         <Select.Item key={value} value={value}>
@@ -74,7 +74,7 @@ const fonts = [
         </Select.Item>
       ))}
     </Select.List>
-  </Select.Popup>
+  </Select.Content>
 </Select>
 ```
 
@@ -97,29 +97,44 @@ Uses Button's `outline` variant styles and supports its non-icon sizes.
 | ------ | ---------------------------------------------------- | ------------- |
 | `icon` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `ChevronDown` |
 
-### Select Popup
+Custom `children` take priority over `icon`. The default icon is decorative.
 
-Includes `Portal`, `Backdrop`, and `Positioner` internally.
+### Select Content
+
+Includes `Portal` and `Positioner`, with an optional `Backdrop`. Popup props, including `className`, are forwarded to `Select.Popup`.
 
 | Prop              | Type                                            | Default                                                                         |
 | ----------------- | ----------------------------------------------- | ------------------------------------------------------------------------------- |
 | `backdrop`        | `boolean`                                       | `false`                                                                         |
 | `backdropProps`   | `React.ComponentProps<typeof SelectBackdrop>`   | -                                                                               |
+| `portalProps`     | `React.ComponentProps<typeof SelectPortal>`     | -                                                                               |
 | `positionerProps` | `React.ComponentProps<typeof SelectPositioner>` | `{ sideOffset: 4, side: "bottom", align: "start", alignItemWithTrigger: true }` |
+
+`positionerProps` overrides the positioning defaults, including `alignOffset: 0`.
+
+### Select Popup
+
+Renders only the popup panel. Use `Select.Content` for the combined overlay. For manual composition, place `Select.Popup` inside `Select.Positioner` within `Select.Portal`, with an optional `Select.Backdrop`.
 
 ### Select List
 
-Uses native vertical scrolling by default. Set `scrollArea` to use the custom Scroll Area with a vertical scrollbar, scrollbar gutter, and scroll fade.
+Uses a custom Scroll Area with a vertical scrollbar, scrollbar gutter, and scroll fade by default. Set `scrollArea={false}` to use native vertical scrolling without the Scroll Area wrappers.
 
 | Prop         | Type      | Default |
 | ------------ | --------- | ------- |
-| `scrollArea` | `boolean` | `false` |
+| `scrollArea` | `boolean` | `true` |
 
 ### Select Item
 
 String and number children are automatically wrapped in `Select.ItemText`. For composed content, such as text with an icon or selection indicator, include `Select.ItemText` explicitly so Base UI can align the item text with `Select.Value`.
 
 `Select.ItemIndicator` is opt-in; it is not added automatically.
+
+Disabled items apply the shared `state-disabled` styles. The default indicator icon is decorative.
+
+### Exported Types
+
+`SelectTriggerProps`, `SelectIconProps`, `SelectContentProps`, and `SelectListProps` are exported for typing custom wrappers.
 
 ## Examples
 

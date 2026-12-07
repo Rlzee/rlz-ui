@@ -176,7 +176,7 @@ export function SourceComponentPreview({
                 </Select.Value>
                 <Select.Icon />
               </Select.Trigger>
-              <Select.Popup>
+              <Select.Content>
                 <Select.List>
                   {[{ id: "", label: "All" }, ...scenarioGroups].map(
                     ({ id, label }) => (
@@ -187,7 +187,7 @@ export function SourceComponentPreview({
                     )
                   )}
                 </Select.List>
-              </Select.Popup>
+              </Select.Content>
             </Select>
           )}
           <Button

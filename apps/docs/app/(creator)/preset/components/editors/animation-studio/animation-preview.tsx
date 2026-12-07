@@ -112,7 +112,7 @@ export function AnimationPreview({
               <Select.Value>{entry.split("/").pop()}</Select.Value>
               <Select.Icon />
             </Select.Trigger>
-            <Select.Popup
+            <Select.Content
               positionerProps={{ align: "start", className: "z-[60]" }}
             >
               <Select.List>
@@ -123,7 +123,7 @@ export function AnimationPreview({
                   </Select.Item>
                 ))}
               </Select.List>
-            </Select.Popup>
+            </Select.Content>
           </Select>
         </div>
       )}
@@ -140,7 +140,7 @@ export function AnimationPreview({
               <Select.Value>{selectedPart?.name ?? "Select part"}</Select.Value>
               <Select.Icon />
             </Select.Trigger>
-            <Select.Popup
+            <Select.Content
               positionerProps={{ align: "start", className: "z-[60]" }}
             >
               <Select.List>
@@ -151,7 +151,7 @@ export function AnimationPreview({
                   </Select.Item>
                 ))}
               </Select.List>
-            </Select.Popup>
+            </Select.Content>
           </Select>
         </div>
       )}

@@ -44,13 +44,13 @@ export default function Example() {
           <Select.Value />
           <Select.Icon />
         </Select.Trigger>
-        <Select.Popup>
+        <Select.Content>
           {items.map(({ label, value }) => (
             <Select.Item key={value} value={value}>
               <Select.ItemText>{label}</Select.ItemText>
             </Select.Item>
           ))}
-        </Select.Popup>
+        </Select.Content>
       </Select>
       <Toolbar.Separator />
       <Toolbar.Text className="pl-6">Edited 51m ago</Toolbar.Text>

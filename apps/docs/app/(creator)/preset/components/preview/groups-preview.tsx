@@ -43,7 +43,7 @@ export function GroupsPreview({
             <Select.Value>{component}</Select.Value>
             <Select.Icon />
           </Select.Trigger>
-          <Select.Popup>
+          <Select.Content>
             <Select.List>
               {components.map((slug) => (
                 <Select.Item key={slug} value={slug}>
@@ -52,7 +52,7 @@ export function GroupsPreview({
                 </Select.Item>
               ))}
             </Select.List>
-          </Select.Popup>
+          </Select.Content>
         </Select>
       </div>
       <ComponentExamplesPreview slug={component} edits={edits} />

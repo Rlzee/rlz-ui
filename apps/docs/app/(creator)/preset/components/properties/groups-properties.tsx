@@ -174,7 +174,7 @@ export function GroupsProperties() {
                 <Select.Value>{group.name}</Select.Value>
                 <Select.Icon />
               </Select.Trigger>
-              <Select.Popup>
+              <Select.Content>
                 <Select.List>
                   {groups.map((item) => (
                     <Select.Item key={item.id} value={item.id}>
@@ -183,7 +183,7 @@ export function GroupsProperties() {
                     </Select.Item>
                   ))}
                 </Select.List>
-              </Select.Popup>
+              </Select.Content>
             </Select>
             <Button
               type="button"

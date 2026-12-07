@@ -14,7 +14,7 @@ export default function Example() {
         <Select.Value placeholder="Select fonts" />
         <Select.Icon />
       </Select.Trigger>
-      <Select.Popup positionerProps={{ alignItemWithTrigger: false }}>
+      <Select.Content positionerProps={{ alignItemWithTrigger: false }}>
         <Select.List>
           {fonts.map(({ label, value }) => (
             <Select.Item key={value} value={value}>
@@ -23,7 +23,7 @@ export default function Example() {
             </Select.Item>
           ))}
         </Select.List>
-      </Select.Popup>
+      </Select.Content>
     </Select>
   );
 }

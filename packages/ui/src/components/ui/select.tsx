@@ -9,16 +9,14 @@ import { ChevronDown, Check } from "lucide-react";
 
 const SelectRoot: typeof SelectPrimitive.Root = SelectPrimitive.Root;
 
-function SelectTrigger({
-  size,
-  className,
-  ...props
-}: SelectPrimitive.Trigger.Props & {
+type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
   size?: Exclude<
     ButtonProps["size"],
     "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | "icon-xl"
   >;
-}) {
+};
+
+function SelectTrigger({ size, className, ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -46,22 +44,29 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   );
 }
 
+type SelectIconProps = SelectPrimitive.Icon.Props & {
+  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+};
+
 function SelectIcon({
+  children,
   className,
   icon: Icon = ChevronDown,
   ...props
-}: SelectPrimitive.Icon.Props & {
-  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-}) {
+}: SelectIconProps) {
   return (
     <SelectPrimitive.Icon
       data-slot="select-icon"
-      className={cn("text-muted", className)}
+      className={cn("text-muted-foreground", className)}
       {...props}
     >
-      <Icon className="h-4 w-4" />
+      {children ?? <Icon className="size-4" aria-hidden="true" />}
     </SelectPrimitive.Icon>
   );
+}
+
+function SelectPortal(props: SelectPrimitive.Portal.Props) {
+  return <SelectPrimitive.Portal data-slot="select-portal" {...props} />;
 }
 
 function SelectBackdrop({
@@ -122,79 +127,60 @@ function SelectScrollDownArrow({
   );
 }
 
-function SelectPortal(props: SelectPrimitive.Portal.Props) {
-  return <SelectPrimitive.Portal data-slot="select-portal" {...props} />;
+function SelectPopup({ className, ...props }: SelectPrimitive.Popup.Props) {
+  return (
+    <SelectPrimitive.Popup
+      data-slot="select-popup"
+      className={cn(
+        "relative flex flex-col border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md",
+        className
+      )}
+      {...props}
+    />
+  );
 }
 
-type SelectPopupProps = SelectPrimitive.Popup.Props & {
+type SelectContentProps = SelectPrimitive.Popup.Props & {
   backdrop?: boolean;
   backdropProps?: React.ComponentProps<typeof SelectBackdrop>;
-  scrollUp?: boolean;
-  scrollDown?: boolean;
-  scrollUpProps?: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>;
-  scrollDownProps?: React.ComponentProps<
-    typeof SelectPrimitive.ScrollDownArrow
-  >;
+  portalProps?: React.ComponentProps<typeof SelectPortal>;
   positionerProps?: React.ComponentProps<typeof SelectPositioner>;
 };
 
-function SelectPopup({
-  className,
+function SelectContent({
   backdrop = false,
   backdropProps,
+  portalProps,
   positionerProps,
-  children,
   ...props
-}: SelectPopupProps) {
-  const {
-    sideOffset = 4,
-    side = "bottom",
-    align = "start",
-    alignOffset = 0,
-    alignItemWithTrigger = true,
-    className: positionerClassName,
-    ...restPositionerProps
-  } = positionerProps ?? {};
-
+}: SelectContentProps) {
   return (
-    <SelectPortal>
-      {backdrop && (
-        <SelectBackdrop
-          className={backdropProps?.className}
-          {...backdropProps}
-        />
-      )}
+    <SelectPortal {...portalProps}>
+      {backdrop && <SelectBackdrop {...backdropProps} />}
+
       <SelectPositioner
-        {...restPositionerProps}
-        align={align}
-        alignItemWithTrigger={alignItemWithTrigger}
-        alignOffset={alignOffset}
-        sideOffset={sideOffset}
-        side={side}
-        className={positionerClassName}
+        sideOffset={4}
+        side="bottom"
+        align="start"
+        alignOffset={0}
+        alignItemWithTrigger
+        {...positionerProps}
       >
-        <SelectPrimitive.Popup
-          data-slot="select-popup"
-          className={cn(
-            "relative flex flex-col border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md",
-            className
-          )}
-          {...props}
-        >
-          {children}
-        </SelectPrimitive.Popup>
+        <SelectPopup {...props} />
       </SelectPositioner>
     </SelectPortal>
   );
 }
 
+type SelectListProps = SelectPrimitive.List.Props & {
+  scrollArea?: boolean;
+};
+
 function SelectList({
   className,
   scrollArea = true,
   ...props
-}: SelectPrimitive.List.Props & {
-  scrollArea?: boolean;
-}) {
+}: SelectListProps) {
   const list = (
     <SelectPrimitive.List
       data-slot="select-list"
@@ -211,6 +197,7 @@ function SelectList({
   return (
     <ScrollArea.Root className="min-h-0 flex-1">
       <ScrollArea.Viewport render={list} scrollbarGutter scrollFade />
+
       <ScrollArea.Scrollbar orientation="vertical">
         <ScrollArea.Thumb />
       </ScrollArea.Scrollbar>
@@ -233,6 +220,7 @@ function SelectItem({
         "pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem]",
         "hover:relative hover:text-accent-foreground hover:z-0 hover:before:absolute hover:before:inset-x-1 hover:before:inset-y-0 hover:before:z-[-1] hover:before:rounded-sm hover:before:bg-accent/70",
         "data-highlighted:relative data-highlighted:text-accent-foreground data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70",
+        "data-disabled:state-disabled data-disabled:pointer-events-none",
         className
       )}
       {...props}
@@ -274,7 +262,7 @@ function SelectItemIndicator({
       )}
       {...props}
     >
-      {children ?? <Check className="h-4 w-4" />}
+      {children ?? <Check className="size-4" aria-hidden="true" />}
     </SelectPrimitive.ItemIndicator>
   );
 }
@@ -328,6 +316,7 @@ const SelectExports = Object.assign(SelectRoot, {
   ScrollUp: SelectScrollUpArrow,
   ScrollDown: SelectScrollDownArrow,
   Popup: SelectPopup,
+  Content: SelectContent,
   List: SelectList,
   Item: SelectItem,
   ItemText: SelectItemText,
@@ -348,6 +337,7 @@ export {
   SelectScrollUpArrow,
   SelectScrollDownArrow,
   SelectPopup,
+  SelectContent,
   SelectList,
   SelectItem,
   SelectItemText,
@@ -355,4 +345,8 @@ export {
   SelectSeparator,
   SelectGroup,
   SelectGroupLabel,
+  type SelectTriggerProps,
+  type SelectIconProps,
+  type SelectContentProps,
+  type SelectListProps,
 };

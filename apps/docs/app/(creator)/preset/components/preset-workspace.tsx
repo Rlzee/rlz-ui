@@ -140,7 +140,7 @@ export function PresetWorkspace() {
                     </Select.Value>
                     <Select.Icon />
                   </Select.Trigger>
-                  <Select.Popup
+                  <Select.Content
                     positionerProps={{ align: "end", className: "z-[60]" }}
                   >
                     <Select.List>
@@ -153,7 +153,7 @@ export function PresetWorkspace() {
                         <Select.ItemText>Exit</Select.ItemText>
                       </Select.Item>
                     </Select.List>
-                  </Select.Popup>
+                  </Select.Content>
                 </Select>
               </div>
               <Button

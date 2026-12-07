@@ -90,7 +90,7 @@ export function StudioSelect({
           </Select.Value>
           <Select.Icon />
         </Select.Trigger>
-        <Select.Popup
+        <Select.Content
           positionerProps={{
             alignItemWithTrigger: true,
             align: "start",
@@ -105,7 +105,7 @@ export function StudioSelect({
               </Select.Item>
             ))}
           </Select.List>
-        </Select.Popup>
+        </Select.Content>
       </Select>
     </Field>
   );

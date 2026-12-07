@@ -13,7 +13,7 @@ export default function Example() {
         <Select.Value placeholder="Select an option" />
         <Select.Icon />
       </Select.Trigger>
-      <Select.Popup className="max-h-60">
+      <Select.Content className="max-h-60">
         <Select.ScrollUp className="absolute bg-popover text-popover-foreground">
           <ChevronUp className="size-4" />
         </Select.ScrollUp>
@@ -27,7 +27,7 @@ export default function Example() {
         <Select.ScrollDown className="absolute bg-popover text-popover-foreground">
           <ChevronDown className="size-4" />
         </Select.ScrollDown>
-      </Select.Popup>
+      </Select.Content>
     </Select>
   );
 }
