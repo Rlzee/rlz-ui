@@ -37,10 +37,33 @@ test("the homepage changes real preset styles without losing interactions or sav
       primary: getComputedStyle(element).getPropertyValue("--primary"),
     }));
     const outside = await page.getByRole("heading", { level: 1 }).evaluate((element) => getComputedStyle(element).color);
-    await showcase.getByRole("checkbox", { name: "Make the components yours" }).check();
-    await showcase.getByRole("textbox", { name: "Project name", exact: true }).fill("My test project");
-    await showcase.getByRole("button", { name: "Create project", exact: true }).click();
-    await showcase.getByRole("status").getByText("“My test project” created in this demo.", { exact: true }).waitFor();
+    assert.equal(await canvas.locator('[data-slot="card"]').count(), 8);
+    await showcase.getByRole("checkbox", { name: "Goal milestones" }).check();
+    await showcase.getByRole("slider", { name: "Minimum payout" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await showcase.getByRole("button", { name: "Save payout settings", exact: true }).click();
+    await showcase.getByRole("status").getByText("Demo threshold saved at $275.", { exact: true }).waitFor();
+    await showcase.getByRole("textbox", { name: "Notes", exact: true }).fill("Monthly studio expenses");
+    await showcase.getByRole("button", { name: "Add $250 to travel fund" }).click();
+    await showcase.getByText("75% funded", { exact: true }).waitFor();
+    await showcase.getByRole("button", { name: "View this week" }).click();
+    await showcase.getByRole("img", { name: /^Weekly contributions/ }).waitFor();
+    await showcase.getByRole("textbox", { name: "Chat message" }).fill("Let’s design an onboarding flow.");
+    await showcase.getByRole("button", { name: "Send message" }).click();
+    await showcase.getByRole("list", { name: "Demo conversation" }).getByText("Let’s design an onboarding flow.", { exact: true }).waitFor();
+    await showcase.getByRole("textbox", { name: "Invite a teammate" }).fill("taylor@example.com");
+    await showcase.getByRole("button", { name: "Invite to workspace", exact: true }).click();
+    await showcase.getByRole("status").getByText("Invitation added for taylor@example.com. No email was sent.", { exact: true }).waitFor();
+    await showcase.getByRole("textbox", { name: "Invite a teammate" }).fill("taylor@example.com");
+    await showcase.getByRole("button", { name: "Invite to workspace", exact: true }).click();
+    await showcase.getByRole("status").getByText("This teammate is already invited.", { exact: true }).waitFor();
+    await showcase.getByText("4 members · Studio workspace", { exact: true }).waitFor();
+    await showcase.getByRole("switch", { name: "Email updates" }).uncheck();
+    await showcase.getByRole("switch", { name: "Yearly billing" }).check();
+    await showcase.getByRole("button", { name: "Choose Studio", exact: true }).click();
+    await showcase.getByRole("status").getByText("Studio selected: $144, billed yearly. No charge was made.", { exact: true }).waitFor();
+    await showcase.getByRole("button", { name: "View all transactions" }).click();
+    await showcase.getByText("Font licensing", { exact: true }).waitFor();
     assert.equal(await presets.getByRole("tab").count(), 3);
     assert.equal(await presets.getByRole("tab", { name: "Default", exact: true }).getAttribute("aria-selected"), "true");
     assert.equal(await showcase.locator("style").first().textContent(), "", "Default does not inject a theme");
@@ -57,8 +80,12 @@ test("the homepage changes real preset styles without losing interactions or sav
       assert.notEqual(styled.font, original.font);
       assert.notEqual(styled.radius, original.radius);
       assert.notEqual(styled.primary, original.primary);
-      assert.equal(await showcase.getByRole("checkbox", { name: "Make the components yours" }).isChecked(), true);
-      assert.equal(await showcase.getByRole("textbox", { name: "Project name", exact: true }).inputValue(), "My test project");
+      assert.equal(await showcase.getByRole("checkbox", { name: "Goal milestones" }).isChecked(), true);
+      assert.equal(await showcase.getByRole("textbox", { name: "Notes", exact: true }).inputValue(), "Monthly studio expenses");
+      await showcase.getByText("4 members · Studio workspace", { exact: true }).waitFor();
+      await showcase.getByRole("list", { name: "Demo conversation" }).getByText("Let’s design an onboarding flow.", { exact: true }).waitFor();
+      assert.equal(await showcase.getByRole("switch", { name: "Email updates" }).isChecked(), false);
+      assert.equal(await showcase.getByRole("switch", { name: "Yearly billing" }).isChecked(), true);
       assert.equal(await page.getByRole("heading", { level: 1 }).evaluate((element) => getComputedStyle(element).color), outside);
     }
     await presets.getByRole("tab", { name: "Default", exact: true }).click();
@@ -82,16 +109,16 @@ test("the homepage changes real preset styles without losing interactions or sav
       return {
         button: getComputedStyle(button).boxShadow,
         cardHighlight: getComputedStyle(card, "::before").boxShadow,
-        footer: getComputedStyle(footer).backgroundColor,
+        footerPadding: getComputedStyle(footer).paddingBottom,
         input: getComputedStyle(input).boxShadow,
         thumb: getComputedStyle(thumb).width,
       };
     });
     assert.match(componentStyles.button, /inset/);
     assert.notEqual(componentStyles.cardHighlight, "none");
-    assert.notEqual(componentStyles.footer, "rgba(0, 0, 0, 0)");
+    assert.equal(componentStyles.footerPadding, "24px");
     assert.notEqual(componentStyles.input, "none");
-    assert.equal(componentStyles.thumb, "18px");
+    assert.equal(componentStyles.thumb, "16px");
     assert.equal(await canvas.locator('[data-slot="card-frame"]').count(), 0);
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), CREATOR_DRAFT_KEY), null);
     assert.deepEqual(hydrationErrors, [], "Dark-mode SSR hydrates without mismatching preset colors");
@@ -108,7 +135,7 @@ test("the homepage changes real preset styles without losing interactions or sav
       const sectionWidth = await showcase.evaluate((element) => element.getBoundingClientRect().width);
       assert.ok(Math.abs(panelWidth - Math.min(sectionWidth, 1440)) < 1, "The demo uses the full grid width without side gutters");
     }
-    assert.ok(await showcase.locator('[data-slot="border-flash"]').count() >= 6);
+    assert.ok(await showcase.locator('[data-slot="border-flash"]').count() >= 5);
     await presets.getByRole("tab", { name: "coss", exact: true }).focus();
     await page.keyboard.press("ArrowRight");
     await page.waitForFunction(() => document.querySelector('[data-preset-demo]')?.getAttribute("data-preset-demo") === "atelier");
