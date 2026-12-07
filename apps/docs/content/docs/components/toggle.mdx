@@ -70,19 +70,32 @@ Only additions and modifications are listed here.
 | `variant` | `"default" \| "outline"`                                                                                | `"default"` |
 | `size`    | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "icon-xs" \| "icon-sm" \| "icon-md" \| "icon-lg" \| "icon-xl"` | `"md"`      |
 
+Pressed toggles use accent colors. Disabled, invalid, and focus states use shared styling utilities. Icon-only sizes use zero padding, and color transitions respect the user's reduced-motion preference.
+
 ### Toggle Group
 
-`variant` and `size` set on `<Toggle.Group>` are inherited by all child `<Toggle>` components.
+`variant` and `size` set on `<Toggle.Group>` are inherited by child `<Toggle>` components unless the child explicitly sets its own value.
 
 | Prop          | Type                         | Default        |
 | ------------- | ---------------------------- | -------------- |
 | `variant`     | `"default" \| "outline"`     | `"default"`    |
 | `size`        | `"xs" \| "sm" \| ...`        | `"md"`         |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `attached` | `boolean` | `true` for `"outline"`, otherwise `false` |
+
+`attached` controls whether adjacent toggles share borders and corners. Set it explicitly to choose a connected or spaced layout independently of the group's variant.
+
+The group renders through the shared Group component with `data-slot="group"` and `data-toggle-group`, plus its orientation and attached-state attributes.
 
 ### Toggle Group Separator
 
 Visual divider between toggles inside a `<Toggle.Group>`. Adapts automatically to the group orientation.
+
+Use `Toggle.GroupSeparator` or the named export `ToggleGroupSeparator`.
+
+### Exported Types and Styles
+
+`ToggleProps`, `ToggleGroupProps`, `ToggleVariants`, and `toggleVariants` are exported for typed wrappers and shared styling. `ToggleRoot` and `ToggleGroup` are also available as named exports.
 
 ## Example
 
