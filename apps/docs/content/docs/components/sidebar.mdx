@@ -108,6 +108,8 @@ On mobile, the sidebar automatically renders as a `<Drawer>` regardless of the `
 
 Toggles the sidebar open and closed. Renders as a `<Button>`.
 
+Call `event.preventDefault()` in `onClick` to prevent the automatic toggle. Also available as the named export `SidebarTrigger`.
+
 | Prop      | Type                     | Default     |
 | --------- | ------------------------ | ----------- |
 | `variant` | `ButtonProps["variant"]` | `"ghost"`   |
@@ -130,6 +132,8 @@ Supports the `render` prop for custom element rendering (e.g. a `<Link>`).
 ### Sidebar Button Field
 
 Wraps a `<Sidebar.Button>` to position secondary content (such as a `<Badge>` or action button) on the right side of the item.
+
+Also supports `Sidebar.NavTrigger` and `Sidebar.NavBack` as the primary control, keeping them interactive and in the normal layout rather than treating them as secondary content.
 
 ### Sidebar Sub
 
@@ -164,9 +168,15 @@ Container for a stack-based, multi-page navigation flow. Renders the current pag
 | `path`          | `string[]`                 | -       |
 | `onPathChange`  | `(path: string[]) => void` | -       |
 
+Supports both uncontrolled navigation with `defaultPath` and controlled navigation with `path` and `onPathChange`. When a navigation action starts with focus inside the nav, focus moves to the rendered page after the path changes without scrolling it into view.
+
+Accepts standard `<div>` props, including `ref`. `SidebarNavProps` is exported for typing custom wrappers.
+
 ### Sidebar Nav Page
 
 Content shown when its `name` matches the current path.
+
+Omit `name` for the root page, shown when the path is empty. Pages are programmatically focusable (`tabIndex={-1}`), animate according to the navigation direction and LTR/RTL layout, and respect reduced-motion preferences.
 
 | Prop   | Type     | Default |
 | ------ | -------- | ------- |
@@ -175,6 +185,8 @@ Content shown when its `name` matches the current path.
 ### Sidebar Nav Trigger
 
 Pushes a new page onto the navigation stack.
+
+Expands a collapsed desktop sidebar before navigating. Call `event.preventDefault()` in `onClick` to prevent the automatic expansion and navigation. The decorative chevron follows LTR/RTL direction.
 
 | Prop      | Type                                        | Default     |
 | --------- | ------------------------------------------- | ----------- |
@@ -185,6 +197,8 @@ Pushes a new page onto the navigation stack.
 ### Sidebar Nav Back
 
 Pops the current page off the navigation stack.
+
+Disabled by default when the path is empty. Calling `pop()` at the root leaves the path unchanged. Call `event.preventDefault()` in `onClick` to prevent the automatic back action.
 
 | Prop      | Type                                        | Default     |
 | --------- | ------------------------------------------- | ----------- |
@@ -222,9 +236,13 @@ Hook that exposes the navigation context. Must be used inside `<Sidebar.Nav>`.
 
 ```tsx
 const {
+  path, // string[]
+  canGoBack, // boolean
   current, // string | null
   direction, // "forward" | "back"
   push, // (name: string) => void
   pop, // () => void
 } = useSidebarNav();
 ```
+
+`SidebarNavContextProps` is exported for typing consumers of this context.

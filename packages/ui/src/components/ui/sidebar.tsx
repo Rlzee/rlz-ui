@@ -56,7 +56,7 @@ const sidebarButtonVariants = cva(
       variant: "primary",
       size: "md",
     },
-  },
+  }
 );
 
 type SidebarContextProps = {
@@ -111,7 +111,7 @@ function SidebarProvider({
       // This sets the cookie to keep the sidebar state.
       document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
     },
-    [setOpenProp, open],
+    [setOpenProp, open]
   );
 
   // Helper to toggle the sidebar.
@@ -149,7 +149,7 @@ function SidebarProvider({
       setOpenMobile,
       toggleSidebar,
     }),
-    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar],
+    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
   );
 
   return (
@@ -165,7 +165,7 @@ function SidebarProvider({
         }
         className={cn(
           "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar-background",
-          className,
+          className
         )}
         {...props}
       >
@@ -196,7 +196,7 @@ function SidebarRoot({
         data-slot="sidebar"
         className={cn(
           "flex h-full w-(--sidebar-width) flex-col bg-sidebar-background text-foreground",
-          className,
+          className
         )}
         {...props}
       >
@@ -257,7 +257,7 @@ function SidebarRoot({
           "group-data-[side=right]:rotate-180",
           variant === "floating" || variant === "inset"
             ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
-            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
+            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
         )}
       />
       <div
@@ -268,7 +268,7 @@ function SidebarRoot({
           variant === "floating" || variant === "inset"
             ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l border-sidebar-border",
-          className,
+          className
         )}
         {...props}
       >
@@ -291,7 +291,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
       className={cn(
         "relative flex w-full flex-1 flex-col bg-background",
         "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
-        className,
+        className
       )}
       {...props}
     />
@@ -314,7 +314,7 @@ function SidebarTrigger({
       size={size}
       onClick={(event) => {
         onClick?.(event);
-        toggleSidebar();
+        if (!event.defaultPrevented) toggleSidebar();
       }}
       {...props}
     >
@@ -342,7 +342,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
         "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar-background",
         "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
         "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
-        className,
+        className
       )}
       {...props}
     />
@@ -357,7 +357,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         "flex flex-col gap-2 py-2 px-2",
         "*:data-[slot=separator]:-mx-1 *:data-[slot=separator]:w-auto",
-        className,
+        className
       )}
       {...props}
     />
@@ -372,7 +372,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         "flex flex-col gap-2 py-2 px-2",
         "*:data-[slot=separator]:-mx-1 *:data-[slot=separator]:w-auto",
-        className,
+        className
       )}
       {...props}
     />
@@ -391,7 +391,7 @@ function SidebarBody({ className, ...props }: React.ComponentProps<"div">) {
         className={cn(
           "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden px-2",
           "*:data-[slot=separator]:-mx-1 *:data-[slot=separator]:w-auto",
-          className,
+          className
         )}
         {...props}
       />
@@ -421,7 +421,7 @@ function SidebarGroupLabel({
     className: cn(
       "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-foreground outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2",
       "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 [&>svg]:size-4 [&>svg]:shrink-0",
-      className,
+      className
     ),
   };
 
@@ -453,15 +453,15 @@ function SidebarButtonField({
       data-sidebar="button-field"
       className={cn(
         "group/menu-item relative",
-        "[&>*:not([data-slot=sidebar-menu-button])]:pointer-events-none",
-        "[&>*:not([data-slot=sidebar-menu-button])]:absolute",
-        "[&>*:not([data-slot=sidebar-menu-button])]:right-2",
-        "[&>*:not([data-slot=sidebar-menu-button])]:inset-y-0",
-        "[&>*:not([data-slot=sidebar-menu-button])]:my-auto",
-        "[&>*:not([data-slot=sidebar-menu-button])]:h-fit",
+        "[&>*:not([data-slot=sidebar-menu-button],[data-slot=sidebar-nav-trigger],[data-slot=sidebar-nav-back])]:pointer-events-none",
+        "[&>*:not([data-slot=sidebar-menu-button],[data-slot=sidebar-nav-trigger],[data-slot=sidebar-nav-back])]:absolute",
+        "[&>*:not([data-slot=sidebar-menu-button],[data-slot=sidebar-nav-trigger],[data-slot=sidebar-nav-back])]:right-2",
+        "[&>*:not([data-slot=sidebar-menu-button],[data-slot=sidebar-nav-trigger],[data-slot=sidebar-nav-back])]:inset-y-0",
+        "[&>*:not([data-slot=sidebar-menu-button],[data-slot=sidebar-nav-trigger],[data-slot=sidebar-nav-back])]:my-auto",
+        "[&>*:not([data-slot=sidebar-menu-button],[data-slot=sidebar-nav-trigger],[data-slot=sidebar-nav-back])]:h-fit",
         "*:data-[slot=badge]:pt-0",
-        "group-data-[collapsible=icon]:[&>*:not([data-slot=sidebar-menu-button])]:hidden",
-        className,
+        "group-data-[collapsible=icon]:[&>*:not([data-slot=sidebar-menu-button],[data-slot=sidebar-nav-trigger],[data-slot=sidebar-nav-back])]:hidden",
+        className
       )}
       {...props}
     />
@@ -489,7 +489,7 @@ function SidebarButton({
       <span>{child}</span>
     ) : (
       child
-    ),
+    )
   );
 
   const defaultProps = {
@@ -604,7 +604,7 @@ function SidebarSubTrigger({
             className={cn(
               "ml-auto transition-transform duration-200",
               "in-data-panel-open:rotate-90",
-              "group-data-[collapsible=icon]:hidden",
+              "group-data-[collapsible=icon]:hidden"
             )}
           />
         </SidebarButton>
@@ -625,7 +625,7 @@ function SidebarSubList({
         "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-linear",
         "data-starting-style:h-0 data-ending-style:h-0",
         "group-data-[collapsible=icon]:hidden",
-        className,
+        className
       )}
       {...props}
     >
@@ -646,6 +646,8 @@ function SidebarSubButton({
 }
 
 type SidebarNavContextProps = {
+  path: string[];
+  canGoBack: boolean;
   current: string | null;
   direction: "forward" | "back";
   push: (name: string) => void;
@@ -653,7 +655,7 @@ type SidebarNavContextProps = {
 };
 
 const SidebarNavContext = React.createContext<SidebarNavContextProps | null>(
-  null,
+  null
 );
 
 function useSidebarNav() {
@@ -664,32 +666,68 @@ function useSidebarNav() {
   return ctx;
 }
 
+type SidebarNavProps = React.ComponentProps<"div"> & {
+  defaultPath?: string[];
+  path?: string[];
+  onPathChange?: (path: string[]) => void;
+};
+
 function SidebarNav({
   className,
   defaultPath = [],
   path: pathProp,
   onPathChange,
+  ref,
   ...props
-}: React.ComponentProps<"div"> & {
-  defaultPath?: string[];
-  path?: string[];
-  onPathChange?: (path: string[]) => void;
-}) {
+}: SidebarNavProps) {
   const [_path, _setPath] = React.useState<string[]>(defaultPath);
   const [direction, setDirection] =
     React.useState<SidebarNavContextProps["direction"]>("forward");
   const path = pathProp ?? _path;
+  const navRef = React.useRef<HTMLDivElement>(null);
+  const pendingFocus = React.useRef(false);
+  const mergedRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      navRef.current = node;
+      if (typeof ref === "function") {
+        const cleanup = ref(node);
+        if (typeof cleanup === "function") {
+          return () => {
+            navRef.current = null;
+            cleanup();
+          };
+        }
+      } else if (ref) {
+        ref.current = node;
+      }
+    },
+    [ref]
+  );
+  const pathKey = JSON.stringify(path);
+
+  React.useEffect(() => {
+    if (!pendingFocus.current) return;
+    pendingFocus.current = false;
+    navRef.current
+      ?.querySelector<HTMLElement>('[data-slot="sidebar-nav-page"]')
+      ?.focus({ preventScroll: true });
+  }, [pathKey]);
 
   const setPath = React.useCallback(
     (next: string[]) => {
+      pendingFocus.current = Boolean(
+        navRef.current?.contains(navRef.current.ownerDocument.activeElement)
+      );
       if (pathProp === undefined) _setPath(next);
       onPathChange?.(next);
     },
-    [pathProp, onPathChange],
+    [pathProp, onPathChange]
   );
 
   const value = React.useMemo<SidebarNavContextProps>(
     () => ({
+      path,
+      canGoBack: path.length > 0,
       current: path.at(-1) ?? null,
       direction,
       push: (name) => {
@@ -697,20 +735,22 @@ function SidebarNav({
         setPath([...path, name]);
       },
       pop: () => {
+        if (path.length === 0) return;
         setDirection("back");
         setPath(path.slice(0, -1));
       },
     }),
-    [path, direction, setPath],
+    [path, direction, setPath]
   );
 
   return (
     <SidebarNavContext.Provider value={value}>
       <div
+        ref={mergedRef}
         data-slot="sidebar-nav"
         className={cn(
           "flex min-h-0 flex-1 flex-col overflow-hidden",
-          className,
+          className
         )}
         {...props}
       />
@@ -731,11 +771,12 @@ function SidebarNavPage({
     <div
       data-slot="sidebar-nav-page"
       data-direction={direction}
+      tabIndex={-1}
       className={cn(
         "flex min-h-0 flex-1 flex-col",
-        "animate-in fade-in duration-200",
-        "data-[direction=forward]:slide-in-from-right-4 data-[direction=back]:slide-in-from-left-4",
-        className,
+        "animate-in fade-in duration-200 motion-reduce:animate-none",
+        "ltr:data-[direction=forward]:slide-in-from-right-4 ltr:data-[direction=back]:slide-in-from-left-4 rtl:data-[direction=forward]:slide-in-from-left-4 rtl:data-[direction=back]:slide-in-from-right-4",
+        className
       )}
       {...props}
     />
@@ -761,13 +802,17 @@ function SidebarNavTrigger({
       data-sidebar="nav-trigger"
       onClick={(event) => {
         onClick?.(event);
+        if (event.defaultPrevented) return;
         if (state === "collapsed" && !isMobile) setOpen(true);
         push(to);
       }}
       {...props}
     >
       {children}
-      <ChevronRight className="ml-auto group-data-[collapsible=icon]:hidden" />
+      <ChevronRight
+        aria-hidden="true"
+        className="ms-auto rtl:rotate-180 group-data-[collapsible=icon]:hidden"
+      />
     </SidebarButton>
   );
 }
@@ -780,7 +825,7 @@ function SidebarNavBack({
   onClick,
   ...props
 }: React.ComponentProps<typeof SidebarButton>) {
-  const { pop } = useSidebarNav();
+  const { pop, canGoBack } = useSidebarNav();
 
   return (
     <SidebarButton
@@ -789,13 +834,14 @@ function SidebarNavBack({
       data-slot="sidebar-nav-back"
       data-sidebar="nav-back"
       tooltip={tooltip}
+      disabled={!canGoBack}
       onClick={(event) => {
         onClick?.(event);
-        pop();
+        if (!event.defaultPrevented) pop();
       }}
       {...props}
     >
-      <ChevronLeft />
+      <ChevronLeft aria-hidden="true" className="rtl:rotate-180" />
       {children}
     </SidebarButton>
   );
@@ -827,6 +873,7 @@ const SidebarExports = Object.assign(SidebarRoot, {
 export {
   SidebarExports as Sidebar,
   SidebarProvider,
+  SidebarTrigger,
   SidebarInset,
   SidebarRail,
   SidebarHeader,
@@ -849,5 +896,6 @@ export {
   useSidebarNav,
   type SidebarContextProps,
   type SidebarNavContextProps,
+  type SidebarNavProps,
   type SidebarButtonSize,
 };
