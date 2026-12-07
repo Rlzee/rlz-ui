@@ -111,9 +111,40 @@ Use a single instance per manager to avoid rendering the same notifications twic
 | --- | --- | --- |
 | `variant` | `"stacked" \| "anchored"` | `"stacked"` |
 | `defaultPosition` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` |
+| `appearance` | `"default"` | - |
 | `children` | `React.ReactNode` | - |
 
 `defaultPosition` applies only to stacked notifications.
+
+Accepts Base UI Provider props, such as `timeout` and `limit`, except `toastManager`, which is selected internally by `variant`. `appearance` is reserved and has no visual effect.
+
+Stacked and anchored transitions, as well as the loading icon animation, respect the user's reduced-motion preference. Limited stacked notifications do not receive pointer events.
+
+### Toast Parts
+
+The styled parts are exposed on `Toaster` and as named exports:
+
+| Component | Named export |
+| --------- | ------------ |
+| `Toaster.Root` | `ToastRoot` |
+| `Toaster.Provider` | `ToastProvider` |
+| `Toaster.Portal` | `ToastPortal` |
+| `Toaster.Viewport` | `ToastViewport` |
+| `Toaster.Positioner` | `ToastPositioner` |
+| `Toaster.Content` | `ToastContent` |
+| `Toaster.Title` | `ToastTitle` |
+| `Toaster.Description` | `ToastDescription` |
+| `Toaster.Action` | `ToastAction` |
+| `Toaster.Close` | `ToastClose` |
+| `Toaster.Icon` | `ToastIcon` |
+
+Each primitive-based part accepts its corresponding Base UI props. `ToastRoot` also accepts `baseClassName`, merged before `className`. `ToastAction` uses extra-small Button styles.
+
+`ToastIcon` accepts standard `<div>` props and a `type` string. Recognized values are `"default"`, `"success"`, `"error"`, `"loading"`, `"warning"`, and `"info"`; missing or unknown types render no icon. Icons are decorative.
+
+### Exported Types
+
+`ToasterProps`, `ToastRootProps`, `ToastPosition`, `ToastType`, `ToastData`, `PositionedToastAddOptions`, and `PositionedToastManager` are exported for typed integrations.
 
 ### Toast managers
 
@@ -132,9 +163,11 @@ Common `add()` options:
 | `actionProps` | `Toast.Action.Props` | Action button props, including `children` and `onClick`. |
 | `position` | `ToastPosition` | Overrides the position of a stacked notification. |
 | `positionerProps` | `Toast.Positioner.Props` | Anchored positioning options; provide `anchor`. |
-| `data` | `object` | Custom data; `{ tooltipStyle: true }` enables a compact, title-only anchored notification. |
+| `data` | `ToastData` | `{ position }` selects a stacked position; `{ tooltipStyle: true }` enables a compact, title-only anchored notification. |
 
 `add()` returns an id that can be passed to `update()` or `close()`.
+
+For stacked notifications, `data.position` takes priority over the top-level `position` option, followed by the toaster's `defaultPosition`.
 
 ```tsx
 const id = toastManager.add({ title: "Saving…", type: "loading", timeout: 0 });
@@ -159,7 +192,7 @@ Set a default position on the toaster, or override it for an individual notifica
 toastManager.add({
   title: "Changes saved",
   type: "success",
-  position: "bottom-left",
+  data: { position: "bottom-left" },
 });
 ```
 

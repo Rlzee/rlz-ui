@@ -1,9 +1,9 @@
 "use client";
 
+import type * as React from "react";
 import { Toast } from "@base-ui/react/toast";
 import type { ToastManagerAddOptions } from "@base-ui/react/toast";
 import { cn } from "cn";
-import { cva, type VariantProps } from "class-variance-authority";
 import { buttonVariants } from "@rlz/ui/components/ui/button";
 import {
   CircleAlert,
@@ -13,9 +13,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 
-/* ------------------------------ Types ------------------------------ */
-
-type ToastVariantsType =
+type ToastType =
   | "default"
   | "success"
   | "error"
@@ -23,8 +21,8 @@ type ToastVariantsType =
   | "warning"
   | "info";
 
-const ToastVariants: Record<
-  ToastVariantsType,
+const toastIcons: Record<
+  ToastType,
   React.ComponentType<React.SVGProps<SVGSVGElement>>
 > = {
   default: Info,
@@ -43,7 +41,9 @@ type ToastPosition =
   | "bottom-center"
   | "bottom-right";
 
-type PositionedToastAddOptions = ToastManagerAddOptions<object> & {
+type ToastData = { position?: ToastPosition; tooltipStyle?: boolean };
+
+type PositionedToastAddOptions = ToastManagerAddOptions<ToastData> & {
   position?: ToastPosition;
 };
 
@@ -51,85 +51,187 @@ type PositionedToastManager = ReturnType<typeof Toast.createToastManager> & {
   add: (options: PositionedToastAddOptions) => string;
 };
 
-/* ------------------------------ Toast Managers ------------------------------ */
-
 const stackedToastManager =
   Toast.createToastManager() as PositionedToastManager;
 const anchoredToastManager = Toast.createToastManager();
 
-/* ------------------------------ Toast Provider ------------------------------ */
+type ToastRootProps = Toast.Root.Props & { baseClassName?: string };
 
-const toastVariants = cva("", {
-  variants: {
-    appearance: {
-      default: "",
-    },
-  },
-  defaultVariants: {
-    appearance: "default",
-  },
-});
-
-/** Shared styling for both layouts; layout selection stays on Toaster.variant. */
-function ToastRoot({
-  appearance,
-  baseClassName,
-  className,
-  ...props
-}: Toast.Root.Props &
-  VariantProps<typeof toastVariants> & {
-    baseClassName?: string;
-  }) {
+function ToastRoot({ baseClassName, className, ...props }: ToastRootProps) {
   return (
     <Toast.Root
       data-slot="toast"
-      className={cn(baseClassName, toastVariants({ appearance }), className)}
+      className={cn(baseClassName, className)}
       {...props}
     />
   );
 }
 
-type ToasterProps = VariantProps<typeof toastVariants> & {
+const ToastProvider = Toast.Provider;
+
+function ToastPortal(props: Toast.Portal.Props) {
+  return <Toast.Portal data-slot="toast-portal" {...props} />;
+}
+
+function ToastViewport(props: Toast.Viewport.Props) {
+  return <Toast.Viewport data-slot="toast-viewport" {...props} />;
+}
+
+function ToastPositioner(props: Toast.Positioner.Props) {
+  return <Toast.Positioner data-slot="toast-positioner" {...props} />;
+}
+
+function ToastContent({ className, ...props }: Toast.Content.Props) {
+  return (
+    <Toast.Content
+      data-slot="toast-content"
+      className={cn("pointer-events-auto", className)}
+      {...props}
+    />
+  );
+}
+
+function ToastTitle({ className, ...props }: Toast.Title.Props) {
+  return (
+    <Toast.Title
+      data-slot="toast-title"
+      className={cn("font-medium", className)}
+      {...props}
+    />
+  );
+}
+
+function ToastDescription({ className, ...props }: Toast.Description.Props) {
+  return (
+    <Toast.Description
+      data-slot="toast-description"
+      className={cn("text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function ToastAction({ className, ...props }: Toast.Action.Props) {
+  return (
+    <Toast.Action
+      data-slot="toast-action"
+      className={cn(buttonVariants({ size: "xs" }), className)}
+      {...props}
+    />
+  );
+}
+
+function ToastClose(props: Toast.Close.Props) {
+  return <Toast.Close data-slot="toast-close" {...props} />;
+}
+
+function ToastIcon({
+  type,
+  className,
+  ...props
+}: React.ComponentProps<"div"> & { type?: string }) {
+  const Icon =
+    type && Object.prototype.hasOwnProperty.call(toastIcons, type)
+      ? toastIcons[type as ToastType]
+      : null;
+  if (!Icon) return null;
+  return (
+    <div
+      data-slot="toast-icon"
+      aria-hidden="true"
+      className={cn(
+        "shrink-0 [&>svg]:size-4 [&_svg]:pointer-events-none",
+        className
+      )}
+      {...props}
+    >
+      <Icon className="in-data-[type=loading]:animate-spin motion-reduce:animate-none in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
+    </div>
+  );
+}
+
+function ToastMessage({
+  toast,
+  anchored = false,
+}: {
+  toast: Toast.Root.Props["toast"];
+  anchored?: boolean;
+}) {
+  return (
+    <ToastContent
+      className={cn(
+        "flex items-center justify-between overflow-hidden px-3.5 py-3 text-sm",
+        anchored
+          ? "gap-1.5"
+          : "gap-0.5 transition-opacity duration-250 data-behind:pointer-events-none data-behind:opacity-0 data-expanded:opacity-100 motion-reduce:transition-none"
+      )}
+    >
+      <div className="flex min-w-0 gap-2">
+        <ToastIcon
+          type={toast.type}
+          className={anchored ? "[&>svg]:h-lh" : undefined}
+        />
+        <div
+          className={cn(
+            "flex min-w-0 flex-col wrap-break-word",
+            anchored && "gap-0.5"
+          )}
+        >
+          <ToastTitle />
+          <ToastDescription />
+        </div>
+      </div>
+      {toast.actionProps && (
+        <ToastAction className="shrink-0">
+          {toast.actionProps.children}
+        </ToastAction>
+      )}
+    </ToastContent>
+  );
+}
+
+type ToasterProps = Omit<
+  React.ComponentProps<typeof ToastProvider>,
+  "toastManager"
+> & {
   variant?: "stacked" | "anchored";
   defaultPosition?: ToastPosition;
+  /** Reserved for future appearances. */
+  appearance?: "default";
 };
 
 function Toaster({
   variant = "stacked",
   defaultPosition = "bottom-right",
-  appearance,
+  appearance: _appearance,
   children,
+  ...providerProps
 }: React.PropsWithChildren<ToasterProps>) {
   const manager =
     variant === "anchored" ? anchoredToastManager : stackedToastManager;
 
   return (
-    <Toast.Provider toastManager={manager}>
+    <ToastProvider {...providerProps} toastManager={manager}>
       {children}
       {variant === "anchored" ? (
-        <AnchoredToasts appearance={appearance} />
+        <AnchoredToasts />
       ) : (
-        <StackedToasts
-          defaultPosition={defaultPosition}
-          appearance={appearance}
-        />
+        <StackedToasts defaultPosition={defaultPosition} />
       )}
-    </Toast.Provider>
+    </ToastProvider>
   );
 }
 
-/* ------------------------------ Stacked Toasts ------------------------------ */
-
 function StackedToasts({
   defaultPosition = "bottom-right",
-  appearance,
-}: VariantProps<typeof toastVariants> & {
+}: {
   defaultPosition?: ToastPosition;
 }) {
   const { toasts } = Toast.useToastManager();
   const groupedToasts = toasts.reduce<Map<ToastPosition, typeof toasts>>(
     (acc, toast) => {
-      const toastPosition = ((toast as { position?: ToastPosition }).position ??
+      const toastPosition = ((toast.data as ToastData | undefined)?.position ??
+        (toast as { position?: ToastPosition }).position ??
         defaultPosition ??
         "bottom-right") as ToastPosition;
       const group = acc.get(toastPosition) ?? [];
@@ -146,8 +248,8 @@ function StackedToasts({
           const isTop = toastPosition.startsWith("top");
 
           return (
-            <Toast.Portal data-slot="toast-portal" key={toastPosition}>
-              <Toast.Viewport
+            <ToastPortal data-slot="toast-portal" key={toastPosition}>
+              <ToastViewport
                 className={cn(
                   "fixed z-50 mx-auto flex w-[calc(100%-var(--toast-inset)*2)] max-w-90 [--toast-inset:--spacing(4)] sm:[--toast-inset:--spacing(8)]",
                   // Vertical positioning
@@ -162,13 +264,8 @@ function StackedToasts({
                 data-slot="toast-viewport"
               >
                 {groupedToastsForPosition.map((toast) => {
-                  const Icon = toast.type
-                    ? ToastVariants[toast.type as ToastVariantsType]
-                    : null;
-
                   return (
                     <ToastRoot
-                      appearance={appearance}
                       baseClassName={cn(
                         "absolute z-[calc(9999-var(--toast-index))] h-(--toast-calc-height) w-full select-none rounded-lg border bg-popover not-dark:bg-clip-padding text-popover-foreground shadow-xs [transition:transform_.5s_cubic-bezier(.22,1,.36,1),opacity_.5s,height_.15s] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] before:shadow-[0_1px_--theme(--color-black/6%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
                         // Base positioning using data-position
@@ -190,7 +287,7 @@ function StackedToasts({
                         "data-[position*=top]:transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+(var(--toast-index)*var(--toast-peek))+(var(--toast-shrink)*var(--toast-calc-height))))_scale(var(--toast-scale))]",
                         "data-[position*=bottom]:transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--toast-peek))-(var(--toast-shrink)*var(--toast-calc-height))))_scale(var(--toast-scale))]",
                         // Limited state
-                        "data-limited:opacity-0",
+                        "data-limited:opacity-0 data-limited:pointer-events-none motion-reduce:transition-none",
                         // Expanded state
                         "data-expanded:h-(--toast-height)",
                         "data-position:data-expanded:transform-[translateX(var(--toast-swipe-movement-x))_translateY(var(--toast-calc-offset-y))]",
@@ -199,7 +296,8 @@ function StackedToasts({
                         "data-[position*=bottom]:data-starting-style:transform-[translateY(calc(100%+var(--toast-inset)))]",
                         "data-ending-style:opacity-0",
                         // Ending animations (direction-aware)
-                        "data-ending-style:not-data-limited:not-data-swipe-direction:transform-[translateY(calc(100%+var(--toast-inset)))]",
+                        "data-[position*=top]:data-ending-style:not-data-limited:not-data-swipe-direction:transform-[translateY(calc(-100%-var(--toast-inset)))]",
+                        "data-[position*=bottom]:data-ending-style:not-data-limited:not-data-swipe-direction:transform-[translateY(calc(100%+var(--toast-inset)))]",
                         "data-ending-style:data-[swipe-direction=left]:transform-[translateX(calc(var(--toast-swipe-movement-x)-100%-var(--toast-inset)))_translateY(var(--toast-calc-offset-y))]",
                         "data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-movement-x)+100%+var(--toast-inset)))_translateY(var(--toast-calc-offset-y))]",
                         "data-ending-style:data-[swipe-direction=up]:transform-[translateY(calc(var(--toast-swipe-movement-y)-100%-var(--toast-inset)))]",
@@ -221,42 +319,12 @@ function StackedToasts({
                       }
                       toast={toast}
                     >
-                      <Toast.Content className="pointer-events-auto flex items-center justify-between gap-0.5 overflow-hidden px-3.5 py-3 text-sm transition-opacity duration-250 data-behind:pointer-events-none data-behind:opacity-0 data-expanded:opacity-100">
-                        <div className="flex gap-2">
-                          {Icon && (
-                            <div
-                              className="[&>svg]:h-4 [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
-                              data-slot="toast-icon"
-                            >
-                              <Icon className="in-data-[type=loading]:animate-spin in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
-                            </div>
-                          )}
-
-                          <div className="flex flex-col">
-                            <Toast.Title
-                              className="font-medium"
-                              data-slot="toast-title"
-                            />
-                            <Toast.Description
-                              className="text-muted-foreground"
-                              data-slot="toast-description"
-                            />
-                          </div>
-                        </div>
-                        {toast.actionProps && (
-                          <Toast.Action
-                            className={buttonVariants({ size: "xs" })}
-                            data-slot="toast-action"
-                          >
-                            {toast.actionProps.children}
-                          </Toast.Action>
-                        )}
-                      </Toast.Content>
+                      <ToastMessage toast={toast} />
                     </ToastRoot>
                   );
                 })}
-              </Toast.Viewport>
-            </Toast.Portal>
+              </ToastViewport>
+            </ToastPortal>
           );
         }
       )}
@@ -264,23 +332,18 @@ function StackedToasts({
   );
 }
 
-/* ------------------------------ Anchored Toasts ------------------------------ */
-
-function AnchoredToasts({ appearance }: VariantProps<typeof toastVariants>) {
+function AnchoredToasts() {
   const { toasts } = Toast.useToastManager();
 
   return (
-    <Toast.Portal data-slot="toast-portal-anchored">
-      <Toast.Viewport
+    <ToastPortal data-slot="toast-portal-anchored">
+      <ToastViewport
         className="outline-none"
         data-slot="toast-viewport-anchored"
       >
         {toasts.map((toast) => {
-          const Icon = toast.type
-            ? ToastVariants[toast.type as ToastVariantsType]
-            : null;
           const tooltipStyle =
-            (toast.data as { tooltipStyle?: boolean })?.tooltipStyle ?? false;
+            (toast.data as ToastData | undefined)?.tooltipStyle ?? false;
           const positionerProps = toast.positionerProps;
 
           if (!positionerProps?.anchor) {
@@ -288,7 +351,7 @@ function AnchoredToasts({ appearance }: VariantProps<typeof toastVariants>) {
           }
 
           return (
-            <Toast.Positioner
+            <ToastPositioner
               className="z-50 max-w-[min(--spacing(64),var(--available-width))]"
               data-slot="toast-positioner"
               key={toast.id}
@@ -296,9 +359,8 @@ function AnchoredToasts({ appearance }: VariantProps<typeof toastVariants>) {
               toast={toast}
             >
               <ToastRoot
-                appearance={appearance}
                 baseClassName={cn(
-                  "relative text-balance border bg-popover not-dark:bg-clip-padding text-popover-foreground text-xs transition-[scale,opacity] before:pointer-events-none before:absolute before:inset-0 before:shadow-[0_1px_--theme(--color-black/6%)] data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
+                  "relative text-balance border bg-popover not-dark:bg-clip-padding text-popover-foreground text-xs transition-[scale,opacity] motion-reduce:transition-none before:pointer-events-none before:absolute before:inset-0 before:shadow-[0_1px_--theme(--color-black/6%)] data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
                   tooltipStyle
                     ? "rounded-md shadow-md/5 before:rounded-[calc(var(--radius-md)-1px)]"
                     : "rounded-lg shadow-lg/5 before:rounded-[calc(var(--radius-lg)-1px)]"
@@ -307,58 +369,55 @@ function AnchoredToasts({ appearance }: VariantProps<typeof toastVariants>) {
                 toast={toast}
               >
                 {tooltipStyle ? (
-                  <Toast.Content className="pointer-events-auto px-2 py-1">
-                    <Toast.Title data-slot="toast-title" />
-                  </Toast.Content>
+                  <ToastContent className="px-2 py-1">
+                    <ToastTitle className="font-normal" />
+                  </ToastContent>
                 ) : (
-                  <Toast.Content className="pointer-events-auto flex items-center justify-between gap-1.5 overflow-hidden px-3.5 py-3 text-sm">
-                    <div className="flex gap-2">
-                      {Icon && (
-                        <div
-                          className="[&>svg]:h-lh [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
-                          data-slot="toast-icon"
-                        >
-                          <Icon className="in-data-[type=loading]:animate-spin in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
-                        </div>
-                      )}
-
-                      <div className="flex flex-col gap-0.5">
-                        <Toast.Title
-                          className="font-medium"
-                          data-slot="toast-title"
-                        />
-                        <Toast.Description
-                          className="text-muted-foreground"
-                          data-slot="toast-description"
-                        />
-                      </div>
-                    </div>
-                    {toast.actionProps && (
-                      <Toast.Action
-                        className={buttonVariants({ size: "xs" })}
-                        data-slot="toast-action"
-                      >
-                        {toast.actionProps.children}
-                      </Toast.Action>
-                    )}
-                  </Toast.Content>
+                  <ToastMessage toast={toast} anchored />
                 )}
               </ToastRoot>
-            </Toast.Positioner>
+            </ToastPositioner>
           );
         })}
-      </Toast.Viewport>
-    </Toast.Portal>
+      </ToastViewport>
+    </ToastPortal>
   );
 }
 
-/* ------------------------------ Exports ------------------------------ */
+const ToasterExport = Object.assign(Toaster, {
+  Root: ToastRoot,
+  Provider: ToastProvider,
+  Portal: ToastPortal,
+  Viewport: ToastViewport,
+  Positioner: ToastPositioner,
+  Content: ToastContent,
+  Title: ToastTitle,
+  Description: ToastDescription,
+  Action: ToastAction,
+  Close: ToastClose,
+  Icon: ToastIcon,
+});
 
-const ToasterExport = Object.assign(Toaster, { Root: ToastRoot });
-
-// eslint-disable-next-line react-refresh/only-export-components
 export {
   ToasterExport as Toaster,
   stackedToastManager as toastManager,
   anchoredToastManager,
+  ToastRoot,
+  ToastProvider,
+  ToastPortal,
+  ToastViewport,
+  ToastPositioner,
+  ToastContent,
+  ToastTitle,
+  ToastDescription,
+  ToastAction,
+  ToastClose,
+  ToastIcon,
+  type ToasterProps,
+  type ToastRootProps,
+  type ToastPosition,
+  type ToastType,
+  type ToastData,
+  type PositionedToastAddOptions,
+  type PositionedToastManager,
 };
