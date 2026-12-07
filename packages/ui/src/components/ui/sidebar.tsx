@@ -480,7 +480,7 @@ function SidebarButton({
 }: useRender.ComponentProps<"button"> &
   VariantProps<typeof sidebarButtonVariants> & {
     isActive?: boolean;
-    tooltip?: string | React.ComponentProps<typeof Tooltip.Popup>;
+    tooltip?: string | React.ComponentProps<typeof Tooltip.Content>;
   }): React.ReactElement {
   const { isMobile, state } = useSidebar();
 
@@ -519,7 +519,7 @@ function SidebarButton({
     <Tooltip.Provider delay={0} closeDelay={0}>
       <Tooltip.Root>
         <Tooltip.Trigger render={buttonElement} />
-        <Tooltip.Popup
+        <Tooltip.Content
           positionerProps={{
             align: "center",
             side: "right",

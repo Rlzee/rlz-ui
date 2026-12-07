@@ -124,7 +124,7 @@ The main interactive element inside a `<Sidebar.List>`. Use `<Sidebar.ButtonFiel
 | `variant`  | `"primary" \| "destructive"`  | `"primary"` |
 | `size`     | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`       | `"md"`      |
 | `isActive` | `boolean`                                    | `false`     |
-| `tooltip`  | `string \| Tooltip.Popup props`              | -           |
+| `tooltip`  | `string \| TooltipContentProps`              | -           |
 
 When `collapsible="icon"` and a `tooltip` is provided, the tooltip is shown automatically when the sidebar is collapsed.
 Supports the `render` prop for custom element rendering (e.g. a `<Link>`).
@@ -204,7 +204,7 @@ Disabled by default when the path is empty. Calling `pop()` at the root leaves t
 | --------- | ------------------------------------------- | ----------- |
 | `variant` | `"primary" \| "destructive"` | `"primary"` |
 | `size`    | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`      | `"md"`      |
-| `tooltip` | `string \| Tooltip.Popup props`             | `"back"`    |
+| `tooltip` | `string \| TooltipContentProps`             | `"back"`    |
 
 ### Sidebar Group Label
 

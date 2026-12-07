@@ -7,14 +7,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const tooltipPopupVariants = cva(
-  cn(
-    "group flex flex-col px-2 py-1 rounded-md text-sm shadow-md",
-    "transition-[transform,scale,opacity] data-ending-style:opacity-0 data-ending-style:scale-90 data-instant:transition-none data-starting-style:opacity-0 data-starting-style:scale-90"
-  ),
+  [
+    "group flex flex-col rounded-md px-2 py-1 text-sm shadow-md",
+    "origin-(--transform-origin)",
+    "transition-[transform,scale,opacity]",
+    "data-ending-style:opacity-0 data-ending-style:scale-90",
+    "data-starting-style:opacity-0 data-starting-style:scale-90",
+    "data-instant:transition-none motion-reduce:transition-none",
+  ],
   {
     variants: {
       variant: {
-        primary: "bg-foreground text-primary-foreground",
+        primary: "bg-foreground text-background",
         outline: "bg-popover outline-border outline text-popover-foreground",
       },
     },
@@ -67,37 +71,37 @@ function TooltipPositioner({
 }
 
 type TooltipPopupProps = TooltipPrimitive.Popup.Props &
-  VariantProps<typeof tooltipPopupVariants> & {
-    positionerProps?: React.ComponentProps<typeof TooltipPositioner>;
-  };
+  VariantProps<typeof tooltipPopupVariants>;
 
 function TooltipPopup({
   className,
-  variant,
-  positionerProps,
+  variant = "primary",
   ...props
 }: TooltipPopupProps) {
-  const {
-    sideOffset = 10,
-    className: positionerClassName,
-    ...restPositionerProps
-  } = positionerProps ?? {};
-
   return (
-    <TooltipPortal>
-      <TooltipPositioner
-        {...restPositionerProps}
-        sideOffset={sideOffset}
-        className={positionerClassName}
-      >
-        <TooltipPrimitive.Popup
-          data-slot="tooltip-popup"
-          data-variant={variant}
-          className={cn(tooltipPopupVariants({ variant }), className)}
-          {...props}
-        >
-          {props.children}
-        </TooltipPrimitive.Popup>
+    <TooltipPrimitive.Popup
+      data-slot="tooltip-popup"
+      data-variant={variant}
+      className={cn(tooltipPopupVariants({ variant }), className)}
+      {...props}
+    />
+  );
+}
+
+type TooltipContentProps = TooltipPopupProps & {
+  portalProps?: React.ComponentProps<typeof TooltipPortal>;
+  positionerProps?: React.ComponentProps<typeof TooltipPositioner>;
+};
+
+function TooltipContent({
+  portalProps,
+  positionerProps,
+  ...props
+}: TooltipContentProps) {
+  return (
+    <TooltipPortal {...portalProps}>
+      <TooltipPositioner sideOffset={10} {...positionerProps}>
+        <TooltipPopup {...props} />
       </TooltipPositioner>
     </TooltipPortal>
   );
@@ -124,8 +128,9 @@ type TooltipProps = TooltipPrimitive.Root.Props & {
   arrowProps?: React.ComponentProps<typeof TooltipArrow>;
   children?: React.ReactNode;
   popupContent: React.ReactNode;
-  popupProps?: React.ComponentProps<typeof TooltipPopup>;
+  popupProps?: TooltipContentProps;
   triggerRender?: TooltipPrimitive.Trigger.Props["render"];
+  triggerProps?: Omit<TooltipPrimitive.Trigger.Props, "render" | "children">;
   delay?: TooltipPrimitive.Trigger.Props["delay"];
   closeDelay?: TooltipPrimitive.Trigger.Props["closeDelay"];
 };
@@ -133,8 +138,9 @@ type TooltipProps = TooltipPrimitive.Root.Props & {
 function Tooltip({
   children: childrenTrigger,
   triggerRender,
-  delay = 0,
-  closeDelay = 0,
+  triggerProps,
+  delay,
+  closeDelay,
   popupContent,
   popupProps,
   arrow = true,
@@ -146,34 +152,44 @@ function Tooltip({
       <TooltipTrigger
         delay={delay}
         closeDelay={closeDelay}
+        {...triggerProps}
         render={triggerRender}
       >
         {childrenTrigger}
       </TooltipTrigger>
-      <TooltipPopup {...popupProps}>
+
+      <TooltipContent {...popupProps}>
         {arrow && <TooltipArrow {...arrowProps} />}
         {popupContent}
-      </TooltipPopup>
+      </TooltipContent>
     </TooltipRoot>
   );
 }
 
-const TooltipExport = Object.assign(Tooltip, {
+const TooltipExports = Object.assign(Tooltip, {
   Root: TooltipRoot,
   Provider: TooltipProvider,
   Trigger: TooltipTrigger,
   Portal: TooltipPortal,
+  Positioner: TooltipPositioner,
   Popup: TooltipPopup,
+  Content: TooltipContent,
   Arrow: TooltipArrow,
 });
 
 export {
+  TooltipExports as Tooltip,
   TooltipCreateHandle,
-  TooltipExport as Tooltip,
   TooltipProvider,
   TooltipRoot,
   TooltipTrigger,
   TooltipPortal,
+  TooltipPositioner,
   TooltipPopup,
+  TooltipContent,
   TooltipArrow,
+  tooltipPopupVariants,
+  type TooltipProps,
+  type TooltipPopupProps,
+  type TooltipContentProps,
 };

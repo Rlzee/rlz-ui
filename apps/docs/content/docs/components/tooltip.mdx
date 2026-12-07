@@ -65,10 +65,10 @@ import { Tooltip } from "@/components/ui/tooltip";
 ```tsx
 <Tooltip.Root>
   <Tooltip.Trigger>Hover Me</Tooltip.Trigger>
-  <Tooltip.Popup>
+  <Tooltip.Content>
     <Tooltip.Arrow />
     Hello !
-  </Tooltip.Popup>
+  </Tooltip.Content>
 </Tooltip.Root>
 ```
 
@@ -79,31 +79,59 @@ Only additions and modifications are listed here.
 
 ### Tooltip
 
-Shorthand that composes `<Tooltip.Root>`, `<Tooltip.Trigger>`, `<Tooltip.Popup>`, and `<Tooltip.Arrow>`.
+Shorthand that composes `<Tooltip.Root>`, `<Tooltip.Trigger>`, `<Tooltip.Content>`, and an optional `<Tooltip.Arrow>`.
 
 | Prop            | Type                                        | Default |
 | --------------- | ------------------------------------------- | ------- |
 | `popupContent`  | `React.ReactNode`                           | -       |
 | `triggerRender` | `TooltipPrimitive.Trigger.Props["render"]`  | -       |
+| `triggerProps` | `Omit<TooltipPrimitive.Trigger.Props, "render" \| "children">` | - |
 | `arrow`         | `boolean`                                   | `true`  |
 | `arrowProps`    | `React.ComponentProps<typeof TooltipArrow>` | -       |
-| `popupProps`    | `React.ComponentProps<typeof TooltipPopup>` | -       |
-| `delay`         | `number`                                    | `0`     |
-| `closeDelay`    | `number`                                    | `0`   |
+| `popupProps`    | `TooltipContentProps` | -       |
+| `delay`         | `number` | Inherited from Provider / Base UI |
+| `closeDelay`    | `number` | Inherited from Provider / Base UI |
 
-### Tooltip Popup
+`popupContent` is required. Other root props are forwarded to `Tooltip.Root`. `triggerProps` can supply handlers, attributes, and delay overrides; its delays take priority over the shorthand `delay` and `closeDelay`.
+
+### Tooltip Provider
+
+Shares timing settings across tooltips.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `delay` | `number` | `0` |
+| `closeDelay` | `number` | `500` |
+| `timeout` | `number` | `0` |
+
+Without a provider or explicit delay props, Base UI's trigger defaults apply.
+
+### Tooltip Content
 
 Includes `Portal` and `Positioner` internally.
 
 | Prop              | Type                                             | Default              |
 | ----------------- | ------------------------------------------------ | -------------------- |
 | `variant`         | `"primary" \| "outline"`                         | `"primary"`          |
+| `portalProps` | `React.ComponentProps<typeof TooltipPortal>` | - |
 | `positionerProps` | `React.ComponentProps<typeof TooltipPositioner>` | `{ sideOffset: 10 }` |
+
+Popup props, including `className`, are forwarded to `Tooltip.Popup`.
+
+### Tooltip Popup
+
+Renders only the popup panel. Use `Tooltip.Content` for the combined overlay. For manual composition, place `Tooltip.Popup` inside `Tooltip.Positioner` within `Tooltip.Portal`.
+
+Accepts `variant="primary"` or `"outline"`, defaulting to `"primary"`. The primary variant uses `bg-foreground` and `text-background`. Transitions respect the user's reduced-motion preference.
 
 ### Tooltip Arrow
 
 Extends Base Component [Popup Arrow](/docs/base-components#popup-arrow).
 Arrow colors adapt automatically to the `variant` set on `<Tooltip.Popup>`.
+
+### Exported Types and Styles
+
+`TooltipProps`, `TooltipPopupProps`, `TooltipContentProps`, and `tooltipPopupVariants` are exported for typed wrappers and shared styling. Parts are also available as named exports, including `TooltipContent` and `TooltipPositioner`.
 
 ## Example
 
