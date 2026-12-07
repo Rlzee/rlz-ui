@@ -4,15 +4,15 @@ import { RegistryPresetSchema } from "@rlz/registry";
 import { defaultPreset } from "@rlz/ui/styles/presets";
 import { SHOWCASE_PRESETS, findShowcasePreset, showcaseCreatorHref } from "../../../../lib/showcase-presets";
 import { presetVariables } from "../../../../lib/preset-variables";
-import { showcaseComponentStyles, showcasePartClass } from "../../../../lib/showcase-component-styles";
+import { showcaseComponentStyles, showcasePartClass } from "../../../../lib/presets/component-styles";
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import { readFileSync } from "node:fs";
 import { Project } from "ts-morph";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import { themeCss } from "../lib/preset-css";
 import { sourcePreviewComponents } from "../lib/source-preview/catalog";
-import { cossInputBase, cossInputChrome } from "../../../../lib/presets/coss-input";
-import { cossBadgeBase, cossBadgeSizes, cossBadgeVariants } from "../../../../lib/presets/coss-badge";
+import { cossInputBase, cossInputChrome } from "../../../../lib/presets/coss/components/input";
+import { cossBadgeBase, cossBadgeSizes, cossBadgeVariants } from "../../../../lib/presets/coss/components/badge";
 
 test("coss Badge uses the requested classes, sizes, variants and defaults", () => {
   const badge = findShowcasePreset("coss")!.preset.components!.badge!;

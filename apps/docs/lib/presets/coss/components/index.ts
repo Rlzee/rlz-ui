@@ -1,13 +1,13 @@
-import { showcaseComponentStyles } from "../showcase-component-styles";
-import { cossButton } from "./coss-button";
-import { cossInput } from "./coss-input";
-import { cossBadge } from "./coss-badge";
+import type { RegistryPreset } from "@rlz/registry";
+import { cossButton } from "./button";
+import { cossInput } from "./input";
+import { cossBadge } from "./badge";
 
 /**
- * Adapted from coss ui's MIT-licensed registry (see NOTICE.md).
+ * Adapted from coss ui's MIT-licensed registry (see ../NOTICE.md).
  * Styling only: no coss components, primitives or new parts are installed.
  */
-export const cossComponentStyles = {
+export const cossComponentStyles: NonNullable<RegistryPreset["components"]> = {
   button: cossButton,
   input: cossInput,
   badge: cossBadge,

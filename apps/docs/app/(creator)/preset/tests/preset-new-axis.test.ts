@@ -5,7 +5,7 @@ import { transformPresetComponent } from "@rlz/preset-transform";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { findShowcasePreset } from "../../../../lib/showcase-presets";
-import { cossBadgeSizes } from "../../../../lib/presets/coss-badge";
+import { cossBadgeSizes } from "../../../../lib/presets/coss/components/badge";
 import { compileSourcePreview } from "../lib/source-preview/compile.server";
 import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
 import { sourcePreviewExternals } from "../lib/source-preview/externals";

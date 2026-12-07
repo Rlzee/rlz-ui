@@ -16,7 +16,7 @@ import {
 } from "@rlz/ui/components/animations/border-flash";
 import { presetVariables } from "@/lib/preset-variables";
 import { SHOWCASE_PRESETS, showcaseCreatorHref } from "@/lib/showcase-presets";
-import { showcasePartClass } from "@/lib/showcase-component-styles";
+import { showcasePartClass } from "@/lib/presets/component-styles";
 import { cn } from "@rlz/ui/lib/cn";
 import styles from "./preset-showcase.module.css";
 

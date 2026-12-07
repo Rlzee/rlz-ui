@@ -12,7 +12,7 @@ const requireFromUi = createRequire(new URL("../../ui/package.json", import.meta
 const { cva } = requireFromUi("class-variance-authority");
 const { cn } = requireFromUi("cn");
 const { cossButton, cossButtonBase, cossButtonSizes, cossButtonVariants } =
-  createRequire(import.meta.url)("../../../apps/docs/lib/presets/coss-button.ts");
+  createRequire(import.meta.url)("../../../apps/docs/lib/presets/coss/components/button.ts");
 
 async function fixture(id: string) {
   const project = new Project({ useInMemoryFileSystem: true });

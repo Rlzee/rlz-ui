@@ -1,6 +1,6 @@
 import type { PresetComponentCustomization } from "@rlz/registry";
 
-/** coss ui Input (MIT; see NOTICE.md), adapted to a single native input. */
+/** coss ui Input (MIT; see ../NOTICE.md), adapted to a single native input. */
 export const cossInputBase = [
   // The original wrapper adds two border pixels around the 8.5 / 7.5 input.
   "inline-flex h-9 w-full min-w-0 items-center text-base text-foreground leading-8.5 outline-none sm:h-8 sm:text-sm sm:leading-7.5",
