@@ -67,9 +67,11 @@ export function SliderRow({
         min={min}
         max={max}
         step={step}
-        value={[value]}
+        value={value}
         aria-label={label}
-        onValueChange={(value) => onChange(value[0])}
+        onValueChange={(value) =>
+          onChange(Array.isArray(value) ? value[0] : value)
+        }
       />
 
       <InputGroup className="w-38 h-7">

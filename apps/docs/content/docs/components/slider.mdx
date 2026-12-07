@@ -83,6 +83,33 @@ Only additions and modifications are listed here.
 
 Shorthand that composes `<Slider.Root>`, `<Slider.Control>`, `<Slider.Track>`, `<Slider.Indicator>`, and `<Slider.Thumb>`.
 
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `controlProps` | `SliderPrimitive.Control.Props` | - |
+| `trackProps` | `SliderPrimitive.Track.Props` | - |
+| `indicatorProps` | `SliderPrimitive.Indicator.Props` | - |
+| `thumbProps` | `Omit<SliderPrimitive.Thumb.Props, "index">` | - |
+
+Other props are forwarded to the root. Children render before the control, and `thumbProps` applies to every generated thumb. Each thumb's index is assigned automatically.
+
+Use a number for a single thumb or an array for a range. The number of thumbs follows `value`, then `defaultValue`, and otherwise defaults to one thumb starting at `min` (`0` by default). `max` defaults to `100`.
+
+`value` controls the slider; `defaultValue` initializes an uncontrolled slider. `onValueChange` receives Base UI's value (`number` for a scalar value, `number[]` for an array) and event details.
+
+```tsx
+<Slider defaultValue={50} onValueChange={(value, details) => {
+  console.log(value, details.reason);
+}} />
+```
+
+`SliderProps` and the individual parts, including `SliderRoot`, are available as named exports.
+
+### Orientation and States
+
+Use `orientation="vertical"` inside a container with a defined height. The root, control, and track adapt to the selected orientation.
+
+The control applies shared disabled styling, and thumbs use the shared focus ring on keyboard focus.
+
 ## Example
 
 ### Disabled

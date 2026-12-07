@@ -213,7 +213,9 @@ export function AnimationPreview({
         max={100}
         step={1}
         value={Math.round(progress * 100)}
-        onValueChange={(values) => seek((values[0] ?? 0) / 100)}
+        onValueChange={(value) =>
+          seek((Array.isArray(value) ? (value[0] ?? 0) : value) / 100)
+        }
         aria-label="Preview position"
       />
     </div>

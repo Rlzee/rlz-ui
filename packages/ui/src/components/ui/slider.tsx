@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { cn } from "cn";
 
@@ -8,7 +7,11 @@ function SliderRoot({ className, ...props }: SliderPrimitive.Root.Props) {
   return (
     <SliderPrimitive.Root
       data-slot="slider"
-      className={cn("data-[orientation=horizontal]:w-full", className)}
+      className={cn(
+        "data-[orientation=horizontal]:w-full",
+        "data-[orientation=vertical]:h-full",
+        className
+      )}
       {...props}
     />
   );
@@ -23,8 +26,10 @@ function SliderControl({ className, ...props }: SliderPrimitive.Control.Props) {
     <SliderPrimitive.Control
       data-slot="slider-control"
       className={cn(
-        "flex w-full touch-none items-center py-1.5 select-none",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "flex touch-none items-center justify-center select-none",
+        "data-[orientation=horizontal]:w-full data-[orientation=horizontal]:py-1.5",
+        "data-[orientation=vertical]:h-full data-[orientation=vertical]:px-1.5",
+        "data-disabled:state-disabled",
         className
       )}
       {...props}
@@ -36,7 +41,12 @@ function SliderTrack({ className, ...props }: SliderPrimitive.Track.Props) {
   return (
     <SliderPrimitive.Track
       data-slot="slider-track"
-      className={cn("h-1 w-full rounded bg-accent select-none", className)}
+      className={cn(
+        "rounded bg-accent select-none",
+        "data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full",
+        "data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
+        className
+      )}
       {...props}
     />
   );
@@ -49,7 +59,7 @@ function SliderIndicator({
   return (
     <SliderPrimitive.Indicator
       data-slot="slider-indicator"
-      className={cn("bg-primary rounded select-none", className)}
+      className={cn("rounded bg-primary select-none", className)}
       {...props}
     />
   );
@@ -60,7 +70,8 @@ function SliderThumb({ className, ...props }: SliderPrimitive.Thumb.Props) {
     <SliderPrimitive.Thumb
       data-slot="slider-thumb"
       className={cn(
-        "size-4 rounded-full bg-primary outline-1 outline-ring select-none",
+        "size-4 shrink-0 rounded-full bg-primary outline-1 outline-ring select-none",
+        "focus-visible:state-focus-ring",
         className
       )}
       {...props}
@@ -68,49 +79,44 @@ function SliderThumb({ className, ...props }: SliderPrimitive.Thumb.Props) {
   );
 }
 
+type SliderProps = SliderPrimitive.Root.Props & {
+  controlProps?: SliderPrimitive.Control.Props;
+  trackProps?: SliderPrimitive.Track.Props;
+  indicatorProps?: SliderPrimitive.Indicator.Props;
+  thumbProps?: Omit<SliderPrimitive.Thumb.Props, "index">;
+};
+
 function Slider({
   value,
   defaultValue,
   min = 0,
   max = 100,
   children,
-  onValueChange,
+  controlProps,
+  trackProps,
+  indicatorProps,
+  thumbProps,
   ...props
-}: Omit<
-  SliderPrimitive.Root.Props,
-  "value" | "defaultValue" | "onValueChange"
-> & {
-  value?: number | number[];
-  defaultValue?: number | number[];
-  onValueChange?: (value: number[]) => void;
-}) {
-  const values = React.useMemo(() => {
-    if (value !== undefined) return Array.isArray(value) ? value : [value];
-    if (defaultValue !== undefined)
-      return Array.isArray(defaultValue) ? defaultValue : [defaultValue];
-
-    return [min];
-  }, [value, defaultValue, min]);
+}: SliderProps) {
+  const values = value ?? defaultValue ?? min;
+  const thumbCount = Array.isArray(values) ? values.length : 1;
 
   return (
     <SliderRoot
-      value={values}
-      defaultValue={defaultValue}
+      value={value}
+      defaultValue={defaultValue ?? (value === undefined ? min : undefined)}
       min={min}
       max={max}
-      onValueChange={(value) => {
-        onValueChange?.(Array.isArray(value) ? [...value] : [value]);
-      }}
       {...props}
     >
       {children}
 
-      <SliderControl>
-        <SliderTrack>
-          <SliderIndicator />
+      <SliderControl {...controlProps}>
+        <SliderTrack {...trackProps}>
+          <SliderIndicator {...indicatorProps} />
 
-          {values.map((_, index) => (
-            <SliderThumb key={index} index={index} />
+          {Array.from({ length: thumbCount }, (_, index) => (
+            <SliderThumb key={index} {...thumbProps} index={index} />
           ))}
         </SliderTrack>
       </SliderControl>
@@ -118,7 +124,7 @@ function Slider({
   );
 }
 
-const SliderExport = Object.assign(Slider, {
+const SliderExports = Object.assign(Slider, {
   Root: SliderRoot,
   Value: SliderValue,
   Control: SliderControl,
@@ -128,10 +134,12 @@ const SliderExport = Object.assign(Slider, {
 });
 
 export {
-  SliderExport as Slider,
+  SliderExports as Slider,
+  SliderRoot,
   SliderValue,
   SliderControl,
   SliderTrack,
   SliderIndicator,
   SliderThumb,
+  type SliderProps,
 };
