@@ -51,7 +51,7 @@ npm install @base-ui/react
 ## Usage
 
 ```tsx
-import { switch } from "@/components/ui/switch";
+import { Switch } from "@/components/ui/switch";
 ```
 
 ### Shorthand
@@ -64,11 +64,27 @@ import { switch } from "@/components/ui/switch";
 
 ```tsx
 <Switch.Root>
-  <Checkbox.Thumb />
-</Checkbox.Root>
+  <Switch.Thumb />
+</Switch.Root>
 ```
 
 ## API Reference
+
+### Switch
+
+Shorthand that combines `Switch.Root` and `Switch.Thumb`. Other props are forwarded to the root.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `thumbProps` | `SwitchPrimitive.Thumb.Props` | - |
+
+Use `thumbProps` to customize the built-in thumb. `SwitchProps` is exported for typing custom wrappers.
+
+### Switch Root and Thumb
+
+The root applies shared focus, invalid, and disabled styles. The thumb's checked movement follows LTR/RTL direction.
+
+Root and thumb transitions last 200 ms and are disabled when the user prefers reduced motion.
 
 See the [Base UI](https://base-ui.com/react/components/switch#api-reference) documentation for more information.
 
