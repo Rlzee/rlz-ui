@@ -60,4 +60,14 @@ import { Separator } from "@/components/ui/separator";
 
 ## API Reference
 
+### Separator
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+A horizontal separator spans the available width with a 1px height. A vertical separator has a 1px width and stretches along its parent's cross axis; use it in a row flex layout, or set an explicit height.
+
+The primitive exposes `data-orientation` and `aria-orientation`. Use `className` to customize its dimensions and color, and `self-center` when a fixed-height vertical separator should not stretch.
+
 See the [Base UI](https://base-ui.com/react/components/separator/#api-reference) documentation for more information.
