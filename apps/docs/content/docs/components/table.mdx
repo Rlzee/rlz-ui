@@ -1,0 +1,106 @@
+---
+title: Table
+description: A styled HTML table with a horizontal scrolling container.
+---
+
+<ComponentPreview name="table" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+  <TabsIndicator />
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx rlz@latest add table
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="table" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Table } from "@/components/ui/table";
+```
+
+```tsx
+<Table>
+  <Table.Caption>Recent invoices</Table.Caption>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head scope="col">Invoice</Table.Head>
+      <Table.Head scope="col">Amount</Table.Head>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>INV-001</Table.Cell>
+      <Table.Cell>$120.00</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
+## API Reference
+
+This is a custom component, not a Base UI wrapper. Each part accepts props for its native HTML element.
+
+### Table
+
+Combines `Table.Container` and `Table.Root` to provide a table inside a horizontal scrolling container.
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `containerProps` | `React.ComponentProps<typeof TableContainer>` | - |
+
+Other props, including `className`, are forwarded to the `<table>`. Use `containerProps` to customize the outer `<div>`.
+
+### Table Container
+
+Renders a `<div>` with `data-slot="table-container"` and horizontal overflow scrolling.
+
+### Table Root
+
+Renders only the `<table>`, without a scrolling container. Accepts standard table props.
+
+### Table Parts
+
+| Component | Element |
+| --------- | ------- |
+| `Table.Header` | `<thead>` |
+| `Table.Body` | `<tbody>` |
+| `Table.Footer` | `<tfoot>` |
+| `Table.Head` | `<th>` |
+| `Table.Row` | `<tr>` |
+| `Table.Cell` | `<td>` |
+| `Table.Caption` | `<caption>` |
+
+Header cells use logical text alignment and end padding to support LTR and RTL layouts. Header and body border rules target direct child rows without affecting rows in nested tables.
+
+Rows use accent styling on hover and when `data-state="selected"` is set. Their color transition is disabled when the user prefers reduced motion.
+
+### Exported Types and Parts
+
+`TableProps` is exported for typing custom wrappers. All parts are also available as named exports: `TableRoot`, `TableContainer`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, and `TableCaption`.
