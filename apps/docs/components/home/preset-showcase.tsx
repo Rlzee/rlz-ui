@@ -13,6 +13,7 @@ import { presetVariables } from "@/lib/preset-variables";
 import { SHOWCASE_PRESETS, showcaseCreatorHref } from "@/lib/showcase-presets";
 import { PresetExamples } from "./preset-examples";
 import styles from "./preset-showcase.module.css";
+import entrance from "./home-entrance.module.css";
 
 function GridIntersection({ className }: { className: string }) {
   return (
@@ -66,7 +67,7 @@ export function PresetShowcase() {
             dashed
             className="pointer-events-none absolute inset-0"
           />
-          <div className="container flex flex-wrap items-center justify-between gap-x-6">
+          <div className={`${entrance.reveal} container flex flex-wrap items-center justify-between gap-x-6`}>
             <span className="flex items-center gap-2 py-2 text-xs text-muted-foreground">
               <Palette className="size-3.5" aria-hidden="true" /> Real
               interfaces. Different design systems.
@@ -103,7 +104,7 @@ export function PresetShowcase() {
             <GridIntersection className="left-full top-0" />
             <GridIntersection className="left-0 top-full" />
             <GridIntersection className="left-full top-full" />
-            <div className="flex flex-wrap items-end justify-between gap-6 p-6 md:p-8">
+            <div className={`${entrance.reveal} ${entrance.intro} flex flex-wrap items-end justify-between gap-6 p-6 md:p-8`}>
               <div className="max-w-xl">
                 <p className="mb-3 text-xs text-muted-foreground">
                   MADE WITH THE CREATOR
@@ -178,7 +179,7 @@ export function PresetShowcase() {
             dashed
             className="pointer-events-none absolute inset-0"
           />
-          <p className="container py-4 text-xs text-muted-foreground">
+          <p className={`${entrance.reveal} container py-4 text-xs text-muted-foreground`}>
             Built with rlz-ui. Styled by one preset. All interactions are local
             demos — nothing is saved or sent.
           </p>

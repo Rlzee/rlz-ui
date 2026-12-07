@@ -1,5 +1,6 @@
 import { Button } from "@rlz/ui/components/ui/button";
 import { PresetShowcase } from "@/components/home/preset-showcase";
+import entrance from "@/components/home/home-entrance.module.css";
 import {
   BorderFlash,
   BorderFlashBox,
@@ -13,7 +14,7 @@ export default function IndexPage() {
           id="header"
           className="container flex flex-col items-center gap-2 max-w-4xl py-8 justify-center md:py-12 lg:py-16 xl:gap-4 text-center"
         >
-          <h1 className="text-4xl md:text-5xl xl:text-6xl font-bold">
+          <h1 className={`${entrance.reveal} text-4xl md:text-5xl xl:text-6xl font-bold`}>
             <span className="bg-gradient-to-b from-neutral-50 to-neutral-500 text-transparent bg-clip-text">
               A
             </span>{" "}
@@ -30,7 +31,7 @@ export default function IndexPage() {
             without starting from scratch.
           </p>*/}
 
-          <div className="flex gap-3 mt-2">
+          <div className={`${entrance.reveal} ${entrance.actions} flex gap-3 mt-2`}>
             <Button>Get Started</Button>
             <Button variant="outline">Explore</Button>
           </div>
