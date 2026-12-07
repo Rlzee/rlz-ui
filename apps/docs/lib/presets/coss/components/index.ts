@@ -100,14 +100,14 @@ export const cossComponentStyles: NonNullable<RegistryPreset["components"]> = {
     props: {},
     variants: {},
     partClasses: {
-      Root: "relative flex flex-col rounded-2xl border bg-card not-dark:bg-clip-padding text-card-foreground shadow-xs/5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
+      Root: "relative flex flex-col py-4 rounded-2xl border bg-card not-dark:bg-clip-padding text-card-foreground shadow-xs/5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
       Header:
-        "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 pt-6 in-[[data-slot=card]:has(>[data-slot=card-body])]:pb-4",
+        "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 in-[[data-slot=card]:has(>[data-slot=card-body])]:pb-4",
       Title:
         "text-lg text-card-foreground leading-none font-semibold font-heading",
-      Body: "flex-1 p-6 in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0 in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0",
+      Body: "flex-1 p-6 last:pb-0 in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0 in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0",
       Footer:
-        "flex items-center px-6 pb-6 in-[[data-slot=card]:has(>[data-slot=card-body])]:pt-4",
+        "flex items-center px-6 in-[[data-slot=card]:has(>[data-slot=card-body])]:pt-4",
     },
   },
   checkbox: {

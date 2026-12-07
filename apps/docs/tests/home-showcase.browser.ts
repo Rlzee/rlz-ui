@@ -135,7 +135,11 @@ test("the homepage changes real preset styles without losing interactions or sav
       const sectionWidth = await showcase.evaluate((element) => element.getBoundingClientRect().width);
       assert.ok(Math.abs(panelWidth - Math.min(sectionWidth, 1440)) < 1, "The demo uses the full grid width without side gutters");
     }
-    assert.ok(await showcase.locator('[data-slot="border-flash"]').count() >= 5);
+    assert.ok(await showcase.locator('[data-slot="border-flash"]').count() >= 3);
+    assert.equal(await showcase.getByRole("tabpanel").locator(':scope > [data-slot="border-flash"]').count(), 0, "The gallery reuses global side rails instead of drawing duplicate borders");
+    assert.ok(await page.locator('main > [data-slot="border-flash-frame"] [data-slot="border-flash"]').evaluateAll((elements) =>
+      elements.length > 0 && elements.every((element) => getComputedStyle(element).borderLeftStyle === "dashed")
+    ), "The global frame uses dashed borders");
     await presets.getByRole("tab", { name: "coss", exact: true }).focus();
     await page.keyboard.press("ArrowRight");
     await page.waitForFunction(() => document.querySelector('[data-preset-demo]')?.getAttribute("data-preset-demo") === "atelier");
