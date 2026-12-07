@@ -14,28 +14,33 @@ function Textarea({
   variant = "primary",
   className,
   ref,
+  value,
+  defaultValue,
+  disabled,
+  id,
+  name,
+  required,
   ...props
 }: TextareaProps) {
   return (
     <FieldPrimitive.Control
       ref={ref}
-      value={props.value}
-      defaultValue={props.defaultValue}
-      disabled={props.disabled}
-      id={props.id}
-      name={props.name}
-      render={(defaultProps: React.ComponentProps<"textarea">) => (
+      value={value}
+      defaultValue={defaultValue}
+      disabled={disabled}
+      id={id}
+      name={name}
+      required={required}
+      render={(controlProps: React.ComponentProps<"textarea">) => (
         <textarea
-          {...mergeProps(defaultProps, props)}
+          {...mergeProps(controlProps, props)}
           data-slot="textarea"
           data-variant={variant}
           className={cn(
             inputVariants({ variant }),
-
             "min-h-20.5 max-sm:min-h-23.5",
             "py-2 text-base md:text-sm",
-
-            defaultProps.className,
+            controlProps.className,
             className
           )}
         />

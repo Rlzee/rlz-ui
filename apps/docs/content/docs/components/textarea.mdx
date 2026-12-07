@@ -59,6 +59,10 @@ import { Textarea } from "@/components/ui/textarea";
 
 ### Textarea
 
+Accepts native `<textarea>` props and renders through Base UI's `Field.Control` for field integration. `value`, `defaultValue`, `disabled`, `id`, `name`, `required`, and `ref` are passed through the control to the textarea.
+
+Use `required` for required-field validation, `name` for form submission, and `id` to associate an external label. `TextareaProps` is exported for typing custom wrappers.
+
 | Prop       | Type                       | Default     |
 | ---------- | -------------------------- | ----------- |
 | `variant`  | `"primary" \| "secondary" \| "ghost"` | `"primary"` |
