@@ -64,6 +64,7 @@ export const componentCapabilitiesOverrides: Record<
 
   "alert-dialog": {
     exclude: {
+      parts: ["Content"],
       editableProperties: ["blur", "backdropBlur"],
     },
   },
@@ -77,23 +78,43 @@ export const componentCapabilitiesOverrides: Record<
   dialog: {
     exclude: {
       // The viewport's spacing and layout are editable; Close stays behavioral.
-      parts: ["Close"],
+      parts: ["Close", "Content"],
       editableProperties: ["blur", "scrollFade"],
     },
   },
 
   drawer: {
     exclude: {
-      parts: ["Viewport", "Close", "SwipeArea", "Indent", "IndentBackground"],
+      parts: ["Viewport", "Close", "SwipeArea", "Indent", "IndentBackground", "Panel"],
       editableProperties: ["blur", "scrollFade", "indent"],
     },
   },
 
-  // Overlay props that only ever mute or position the popup.
-  command: { exclude: { editableProperties: ["blur", "keepHighlight"] } },
-  menu: { exclude: { parts: ["Viewport", "Close"] } },
-  select: { exclude: { editableProperties: ["alignItemWithTrigger"] } },
-  tooltip: { exclude: { editableProperties: ["arrow"] } },
+  // Combined overlay wrappers forward styles to their visual Popup part.
+  // Exclude them per component: Toast.Content and Drawer.Content are real parts.
+  autocomplete: { exclude: { parts: ["Content"] } },
+  combobox: { exclude: { parts: ["Content"] } },
+  popover: { exclude: { parts: ["Content"] } },
+  "preview-card": { exclude: { parts: ["Content"] } },
+  command: {
+    exclude: {
+      parts: ["Content"],
+      editableProperties: ["blur", "keepHighlight"],
+    },
+  },
+  menu: { exclude: { parts: ["Viewport", "Close", "Content"] } },
+  select: {
+    exclude: {
+      parts: ["Content"],
+      editableProperties: ["alignItemWithTrigger"],
+    },
+  },
+  tooltip: {
+    exclude: {
+      parts: ["Content"],
+      editableProperties: ["arrow"],
+    },
+  },
 
   sidebar: {
     exclude: {

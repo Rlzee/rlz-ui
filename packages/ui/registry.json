@@ -8,7 +8,8 @@
       "path": "components/base/backdrop.tsx",
       "description": "A component that provides a backdrop effect.",
       "dependencies": [
-        "cn"
+        "cn",
+        "class-variance-authority"
       ],
       "type": "component",
       "destPath": "base",
@@ -96,10 +97,11 @@
       "capabilities": {
         "parts": [
           "Item",
+          "Header",
           "Trigger",
+          "Heading",
           "Icon",
-          "Panel",
-          "Header"
+          "Panel"
         ]
       }
     },
@@ -119,6 +121,7 @@
       "capabilities": {
         "parts": [
           "Viewport",
+          "Backdrop",
           "Trigger",
           "Popup",
           "Title",
@@ -187,6 +190,7 @@
           "Value",
           "Clear",
           "Icon",
+          "Backdrop",
           "Popup",
           "Arrow",
           "Status",
@@ -201,7 +205,8 @@
         ],
         "editableProperties": [
           "clearable",
-          "backdrop"
+          "backdrop",
+          "scrollArea"
         ]
       }
     },
@@ -451,6 +456,7 @@
           "Trigger",
           "Field",
           "Icon",
+          "Backdrop",
           "Popup",
           "Arrow",
           "Empty",
@@ -471,7 +477,8 @@
         ],
         "editableProperties": [
           "clearable",
-          "backdrop"
+          "backdrop",
+          "scrollArea"
         ]
       }
     },
@@ -496,6 +503,8 @@
           "Backdrop",
           "Viewport",
           "Popup",
+          "Title",
+          "Description",
           "Input",
           "List",
           "Empty",
@@ -508,8 +517,7 @@
           "Footer"
         ],
         "editableProperties": [
-          "backdrop",
-          "backdropBlur"
+          "backdrop"
         ]
       }
     },
@@ -567,6 +575,7 @@
           "Title",
           "Description",
           "Footer",
+          "CloseButton",
           "Header",
           "Body",
           "Viewport",
@@ -575,7 +584,7 @@
         "editableProperties": [
           "backdrop",
           "showCloseButton",
-          "backdropBlur"
+          "scrollArea"
         ]
       }
     },
@@ -586,7 +595,8 @@
       "path": "components/ui/drawer.tsx",
       "description": "A slide-over drawer component",
       "dependencies": [
-        "cn"
+        "cn",
+        "class-variance-authority"
       ],
       "type": "component",
       "registryDependencies": [
@@ -620,13 +630,14 @@
           "Body",
           "Footer",
           "Popup",
+          "CloseButton",
           "Backdrop",
           "Content"
         ],
         "editableProperties": [
           "backdrop",
           "showCloseButton",
-          "backdropBlur"
+          "scrollArea"
         ]
       }
     },
@@ -682,7 +693,9 @@
         "class-variance-authority"
       ],
       "type": "component",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "label"
+      ],
       "capabilities": {
         "parts": [
           "Group",
@@ -701,12 +714,13 @@
       "version": "1.0.0",
       "path": "components/ui/fieldset.tsx",
       "description": "A fieldset grouping component for forms",
-      "dependencies": [],
+      "dependencies": [
+        "cn"
+      ],
       "type": "component",
       "registryDependencies": [],
       "capabilities": {
         "parts": [
-          "Header",
           "Legend",
           "Description"
         ]
@@ -868,13 +882,15 @@
       "path": "components/ui/menu.tsx",
       "description": "A dropdown or contextual menu component",
       "dependencies": [
-        "cn"
+        "cn",
+        "class-variance-authority"
       ],
       "type": "component",
       "registryDependencies": [
         "popup-arrow",
         "shortcut",
-        "input"
+        "input",
+        "scroll-area"
       ],
       "capabilities": {
         "variants": [
@@ -895,6 +911,7 @@
         ],
         "parts": [
           "Trigger",
+          "Backdrop",
           "Popup",
           "Arrow",
           "Input",
@@ -916,7 +933,8 @@
         ],
         "editableProperties": [
           "backdrop",
-          "clearable"
+          "clearable",
+          "scrollArea"
         ]
       }
     },
@@ -976,6 +994,7 @@
         "parts": [
           "ScrubArea",
           "ScrubAreaCursor",
+          "ScrubLabel",
           "Group",
           "Separator",
           "Decrement",
@@ -983,7 +1002,8 @@
           "Input"
         ],
         "editableProperties": [
-          "scrubAreaCursor"
+          "scrubAreaCursor",
+          "attached"
         ]
       }
     },
@@ -994,7 +1014,8 @@
       "path": "components/ui/otp-field.tsx",
       "description": "A otp input field component",
       "dependencies": [
-        "cn"
+        "cn",
+        "class-variance-authority"
       ],
       "type": "component",
       "registryDependencies": [
@@ -1033,6 +1054,7 @@
       "capabilities": {
         "parts": [
           "Trigger",
+          "Backdrop",
           "Popup",
           "Arrow",
           "Viewport",
@@ -1061,8 +1083,8 @@
       ],
       "capabilities": {
         "parts": [
-          "Root",
           "Trigger",
+          "Backdrop",
           "Popup",
           "Arrow"
         ],
@@ -1127,6 +1149,7 @@
           "Root",
           "Viewport",
           "Scrollbar",
+          "Thumb",
           "Corner"
         ],
         "editableProperties": [
@@ -1168,8 +1191,7 @@
         ],
         "editableProperties": [
           "backdrop",
-          "scrollUp",
-          "scrollDown"
+          "scrollArea"
         ]
       }
     },
@@ -1260,6 +1282,8 @@
       "registryDependencies": [],
       "capabilities": {
         "parts": [
+          "Root",
+          "Container",
           "Header",
           "Body",
           "Footer",
@@ -1334,20 +1358,19 @@
         "button"
       ],
       "capabilities": {
-        "variants": [
-          {
-            "name": "appearance",
-            "values": [
-              "default"
-            ],
-            "default": "default"
-          }
-        ],
         "parts": [
-          "Root"
+          "Root",
+          "Viewport",
+          "Content",
+          "Title",
+          "Description",
+          "Action",
+          "Close",
+          "Icon"
         ],
         "editableProperties": [
-          "tooltipStyle"
+          "tooltipStyle",
+          "anchored"
         ]
       }
     },
@@ -1394,6 +1417,9 @@
         ],
         "parts": [
           "Group"
+        ],
+        "editableProperties": [
+          "attached"
         ]
       }
     },
@@ -1407,7 +1433,9 @@
         "cn"
       ],
       "type": "component",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "separator"
+      ],
       "capabilities": {
         "parts": [
           "Group",
@@ -1514,6 +1542,9 @@
           "NavPage",
           "NavTrigger",
           "NavBack"
+        ],
+        "editableProperties": [
+          "canGoBack"
         ]
       }
     },

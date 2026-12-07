@@ -134,7 +134,7 @@ test("component aliases exported as compound roots are runtime references too", 
   ]);
 });
 
-test("real registry detects Input consumers and the Select sizing helper without inheriting its palette", () => {
+test("real registry detects Input consumers and Select's Button size and outline variant dependency", () => {
   assert.deepEqual(dependenciesOf("constructor"), []);
   assert.ok(
     dependenciesOf("autocomplete").some(
@@ -149,5 +149,5 @@ test("real registry detects Input consumers and the Select sizing helper without
   const helper = dependenciesOf("select")
     .find(({ component }) => component === "button")!
     .uses.find(({ kind }) => kind === "variants")!;
-  assert.deepEqual(helper.props, ["size"]);
+  assert.deepEqual(helper.props, ["size", "variant"]);
 });

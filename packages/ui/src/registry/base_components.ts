@@ -7,7 +7,7 @@ export const registryBaseComponents = defineRegistryItems("component", {
     path: "components/base/backdrop.tsx",
     destPath: "base",
     version: "1.0.0",
-    dependencies: ["cn"],
+    dependencies: ["cn", "class-variance-authority"],
     registryDependencies: [],
     allowManualInstall: false,
   },

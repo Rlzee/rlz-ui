@@ -135,7 +135,7 @@ export const registryComponents = defineRegistryItems("component", {
     description: "A slide-over drawer component",
     path: "components/ui/drawer.tsx",
     version: "1.0.0",
-    dependencies: ["cn"],
+    dependencies: ["cn", "class-variance-authority"],
     registryDependencies: ["backdrop", "scroll-area", "x-close"],
   },
   empty: {
@@ -152,14 +152,14 @@ export const registryComponents = defineRegistryItems("component", {
     path: "components/ui/field.tsx",
     version: "1.0.0",
     dependencies: ["cn", "class-variance-authority"],
-    registryDependencies: [],
+    registryDependencies: ["label"],
   },
   fieldset: {
     name: "fieldset",
     description: "A fieldset grouping component for forms",
     path: "components/ui/fieldset.tsx",
     version: "1.0.0",
-    dependencies: [],
+    dependencies: ["cn"],
     registryDependencies: [],
   },
   form: {
@@ -215,8 +215,8 @@ export const registryComponents = defineRegistryItems("component", {
     description: "A dropdown or contextual menu component",
     path: "components/ui/menu.tsx",
     version: "1.0.0",
-    dependencies: ["cn"],
-    registryDependencies: ["popup-arrow", "shortcut", "input"],
+    dependencies: ["cn", "class-variance-authority"],
+    registryDependencies: ["popup-arrow", "shortcut", "input", "scroll-area"],
   },
   menubar: {
     name: "menubar",
@@ -247,7 +247,7 @@ export const registryComponents = defineRegistryItems("component", {
     description: "A otp input field component",
     path: "components/ui/otp-field.tsx",
     version: "1.0.0",
-    dependencies: ["cn"],
+    dependencies: ["cn", "class-variance-authority"],
     registryDependencies: ["separator"],
   },
   popover: {
@@ -376,7 +376,7 @@ export const registryComponents = defineRegistryItems("component", {
     path: "components/ui/toolbar.tsx",
     version: "1.0.0",
     dependencies: ["cn"],
-    registryDependencies: [],
+    registryDependencies: ["separator"],
   },
   tooltip: {
     name: "tooltip",

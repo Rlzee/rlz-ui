@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { resolveComponentCapabilities } from "@rlz/registry";
 
 import { REGISTRY } from "../index";
+import { detectedCapabilities } from "../capabilities.detected";
+import { dependenciesOf } from "../component-dependencies";
 import { capabilitiesOf, partsOf, variantClassesOf } from "../resolve-capabilities";
 
 test("a full exclusion wins over detected capabilities and later overrides", () => {
@@ -113,4 +115,54 @@ test("Input exposes its variant colors without the removed styling flags", () =>
   assert.deepEqual(capabilities?.variants?.map(({ name }) => name), ["variant"]);
   assert.ok(!capabilities?.editableProperties?.includes("unstyled"));
   assert.ok(!capabilities?.editableProperties?.includes("nativeInput"));
+});
+
+test("combined overlay Content wrappers are not customization targets", () => {
+  for (const id of [
+    "alert-dialog",
+    "autocomplete",
+    "combobox",
+    "command",
+    "dialog",
+    "menu",
+    "popover",
+    "preview-card",
+    "select",
+    "tooltip",
+  ]) {
+    assert.ok(detectedCapabilities[id]?.parts?.includes("Content"), id);
+    assert.ok(!capabilitiesOf(id)?.parts?.includes("Content"), id);
+    assert.ok(!REGISTRY.items[id].capabilities?.parts?.includes("Content"), id);
+    assert.ok(!partsOf(id).some(({ name }) => name === "Content"), id);
+    assert.ok(partsOf(id).some(({ name }) => name === "Popup"), id);
+  }
+});
+
+test("Drawer hides its combined Panel while preserving native Content", () => {
+  assert.ok(detectedCapabilities.drawer?.parts?.includes("Panel"));
+  assert.ok(!capabilitiesOf("drawer")?.parts?.includes("Panel"));
+  assert.ok(!REGISTRY.items.drawer.capabilities?.parts?.includes("Panel"));
+  assert.ok(!partsOf("drawer").some(({ name }) => name === "Panel"));
+  assert.ok(partsOf("drawer").some(({ name }) => name === "Popup"));
+  assert.ok(capabilitiesOf("drawer")?.parts?.includes("Content"));
+  assert.ok(partsOf("drawer").some(({ name }) => name === "Content"));
+});
+
+test("Toast Content remains a visual customization target", () => {
+  assert.ok(capabilitiesOf("toast")?.parts?.includes("Content"));
+  assert.ok(REGISTRY.items.toast.capabilities?.parts?.includes("Content"));
+  assert.ok(partsOf("toast").some(({ name }) => name === "Content"));
+});
+
+test("registered installation dependencies cover source-derived runtime references", () => {
+  for (const [id, item] of Object.entries(REGISTRY.items)) {
+    if (item.type !== "component") continue;
+    for (const dependency of dependenciesOf(id)) {
+      if (!dependency.uses.some(({ kind }) => kind !== "types")) continue;
+      assert.ok(
+        item.registryDependencies?.includes(dependency.component),
+        `${id} must install ${dependency.component}`
+      );
+    }
+  }
 });
