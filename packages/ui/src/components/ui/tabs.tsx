@@ -8,7 +8,12 @@ function TabsRoot({ className, ...props }: TabsPrimitive.Root.Props) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      className={cn("flex flex-col gap-2", className)}
+      className={cn(
+        "flex min-h-0 min-w-0 gap-2",
+        "data-[orientation=horizontal]:flex-col",
+        "data-[orientation=vertical]:flex-row",
+        className
+      )}
       {...props}
     />
   );
@@ -18,7 +23,11 @@ function TabsList({ className, ...props }: TabsPrimitive.List.Props) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={cn("relative z-0 flex gap-1", className)}
+      className={cn(
+        "relative z-0 flex shrink-0 gap-1",
+        "data-[orientation=vertical]:flex-col",
+        className
+      )}
       {...props}
     />
   );
@@ -29,7 +38,11 @@ function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-tab"
       className={cn(
-        "relative flex h-9 items-center justify-center border-0 px-3 text-sm font-medium break-keep whitespace-nowrap text-muted-foreground outline-none select-none before:pointer-events-none before:absolute before:inset-x-0 before:inset-y-1 before:rounded-sm before:-outline-offset-1 hover:text-foreground focus-visible:before:outline-2 data-active:text-foreground",
+        "relative flex h-9 items-center justify-center border-0 px-3 text-sm font-medium break-keep whitespace-nowrap text-muted-foreground outline-none select-none",
+        "before:pointer-events-none before:absolute before:inset-x-0 before:inset-y-1 before:rounded-sm before:-outline-offset-1",
+        "hover:text-foreground focus-visible:before:outline-2 data-active:text-foreground",
+        "data-disabled:state-disabled",
+        "data-[orientation=vertical]:justify-start",
         className
       )}
       {...props}
@@ -37,13 +50,37 @@ function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props) {
   );
 }
 
-const TabsIndicatorVariants = cva(
-  "absolute left-0 z-[-1] w-(--active-tab-width) translate-x-(--active-tab-left) transition-all duration-200 ease-in-out",
+const tabsIndicatorVariants = cva(
+  [
+    "pointer-events-none absolute z-[-1]",
+    "transition-[width,height,translate] duration-200 ease-in-out",
+    "motion-reduce:transition-none",
+    "data-[orientation=horizontal]:left-0",
+    "data-[orientation=horizontal]:w-(--active-tab-width)",
+    "data-[orientation=horizontal]:translate-x-(--active-tab-left)",
+    "data-[orientation=vertical]:top-0",
+    "data-[orientation=vertical]:h-(--active-tab-height)",
+    "data-[orientation=vertical]:translate-y-(--active-tab-top)",
+  ],
   {
     variants: {
       variant: {
-        default: "top-1/2 -translate-y-1/2 h-9 rounded-md bg-accent",
-        underline: "bottom-0 h-0.5 bg-primary",
+        default: [
+          "rounded-md bg-accent",
+          "data-[orientation=horizontal]:top-1/2",
+          "data-[orientation=horizontal]:h-(--active-tab-height)",
+          "data-[orientation=horizontal]:-translate-y-1/2",
+          "data-[orientation=vertical]:left-1/2",
+          "data-[orientation=vertical]:w-(--active-tab-width)",
+          "data-[orientation=vertical]:-translate-x-1/2",
+        ],
+        underline: [
+          "bg-primary",
+          "data-[orientation=horizontal]:bottom-0",
+          "data-[orientation=horizontal]:h-0.5",
+          "data-[orientation=vertical]:end-0",
+          "data-[orientation=vertical]:w-0.5",
+        ],
       },
     },
     defaultVariants: {
@@ -52,16 +89,19 @@ const TabsIndicatorVariants = cva(
   }
 );
 
+type TabsIndicatorProps = TabsPrimitive.Indicator.Props &
+  VariantProps<typeof tabsIndicatorVariants>;
+
 function TabsIndicator({
   className,
   variant = "default",
   ...props
-}: TabsPrimitive.Indicator.Props & VariantProps<typeof TabsIndicatorVariants>) {
+}: TabsIndicatorProps) {
   return (
     <TabsPrimitive.Indicator
       data-slot="tabs-indicator"
       data-variant={variant}
-      className={cn(TabsIndicatorVariants({ variant }), className)}
+      className={cn(tabsIndicatorVariants({ variant }), className)}
       {...props}
     />
   );
@@ -71,7 +111,11 @@ function TabsPanel({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-panel"
-      className={cn("flex-1 outline-none", className)}
+      className={cn(
+        "min-h-0 min-w-0 flex-1 outline-none",
+        "focus-visible:state-focus-ring",
+        className
+      )}
       {...props}
     />
   );
@@ -91,4 +135,6 @@ export {
   TabsTab,
   TabsIndicator,
   TabsPanel,
+  tabsIndicatorVariants,
+  type TabsIndicatorProps,
 };

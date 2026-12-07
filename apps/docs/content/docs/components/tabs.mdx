@@ -71,11 +71,27 @@ import { Tabs } from "@/components/ui/tabs";
 Each component extends its [Base UI](https://base-ui.com/react/components/tabs#api-reference) counterpart.
 Only additions and modifications are listed here.
 
+### Tabs
+
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+`orientation` controls keyboard navigation and layout. Horizontal tabs place the list above the panels; vertical tabs place a column of tabs beside the active panel. List direction, tab alignment, and indicator positioning adapt automatically.
+
 ### Tabs Indicator
 
 | Prop      | Type                          | Default     |
 | --------- | ----------------------------- | ----------- |
 | `variant` | `"default" \| "underline"`    | `"default"` |
+
+Both variants support horizontal and vertical layouts. In vertical mode, `underline` draws a line on the list's inline end edge.
+
+Indicator size and position transitions respect the user's reduced-motion preference. `TabsIndicatorProps` and `tabsIndicatorVariants` are exported for typed wrappers and shared styling.
+
+### Tabs Tab and Panel
+
+Tabs apply shared disabled styling when `disabled` is set. Panels have a focus-visible ring and can shrink inside flex and grid layouts.
 
 ## Examples
 
@@ -87,8 +103,12 @@ Use `variant="underline"` on `<Tabs.Indicator>` for a minimal underline style.
 
 ### Vertical
 
-Set `orientation="vertical"` on `<Tabs>` for vertical keyboard navigation.
-Use a row layout on the root, a column layout on the list, and position the
-indicator with `--active-tab-top` and `--active-tab-height`, as shown in the example.
+Set `orientation="vertical"` on `<Tabs>` for a vertical tab list beside the panel, with matching keyboard navigation and indicator positioning.
 
 <ComponentPreview name="tabs-vertical" />
+
+### Vertical Underline
+
+Combine `orientation="vertical"` with `variant="underline"` on `<Tabs.Indicator>`.
+
+<ComponentPreview name="tabs-vertical-underline" />

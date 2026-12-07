@@ -184,6 +184,7 @@ export const demoPaths: Record<string, string> = {
   tabs: "tabs/default",
   "tabs-underline": "tabs/underline",
   "tabs-vertical": "tabs/vertical",
+  "tabs-vertical-underline": "tabs/vertical-underline",
   // Table
   table: "table/default",
   // Toast

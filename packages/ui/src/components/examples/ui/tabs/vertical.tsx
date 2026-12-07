@@ -5,19 +5,19 @@ export default function Example() {
     <Tabs
       defaultValue="profile"
       orientation="vertical"
-      className="w-full max-w-md flex-row! gap-4"
+      className="w-full max-w-md gap-4"
     >
-      <Tabs.List className="shrink-0 flex-col! self-start">
-        <Tabs.Tab value="profile" className="justify-start">
+      <Tabs.List className="self-start" aria-label="Account settings">
+        <Tabs.Tab value="profile">
           Profile
         </Tabs.Tab>
-        <Tabs.Tab value="billing" className="justify-start">
+        <Tabs.Tab value="billing">
           Billing
         </Tabs.Tab>
-        <Tabs.Tab value="team" className="justify-start">
+        <Tabs.Tab value="team">
           Team
         </Tabs.Tab>
-        <Tabs.Indicator className="top-(--active-tab-top)! h-(--active-tab-height)! translate-x-0! translate-y-0!" />
+        <Tabs.Indicator />
       </Tabs.List>
       <Tabs.Panel value="profile" className="min-w-0 rounded-lg border p-4">
         <h3 className="text-sm font-medium">Your profile</h3>
