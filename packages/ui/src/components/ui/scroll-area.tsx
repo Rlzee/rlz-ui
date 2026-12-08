@@ -25,6 +25,7 @@ function ScrollAreaViewport({
   scrollFade = true,
   scrollbarGutter = true,
   className,
+  style,
   ...props
 }: ScrollAreaViewportProps) {
   return (
@@ -39,6 +40,14 @@ function ScrollAreaViewport({
           "data-has-overflow-y:pe-2.5 data-has-overflow-x:pb-2.5",
         className
       )}
+      style={(state) => ({
+        // Clear Base UI's shorthand before composing with axis-specific styles
+        // (for example, Select.List's conditional alignment styles).
+        overflow: undefined,
+        overflowX: "scroll",
+        overflowY: "scroll",
+        ...(typeof style === "function" ? style(state) : style),
+      })}
       {...props}
     />
   );
