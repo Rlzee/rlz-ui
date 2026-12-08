@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
 
-test("variants remain distinct in the coss preview and editing rows never applies a variant", { timeout: 120_000 }, async () => {
+test("variants remain distinct in the Grey preview and editing rows never applies a variant", { timeout: 120_000 }, async () => {
   const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
   const browser = await chromium.launch({
     headless: true,
@@ -15,12 +15,12 @@ test("variants remain distinct in the coss preview and editing rows never applie
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   try {
     await skipCreatorTour(page);
-    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create?preset=coss`, {
+    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create?preset=grey`, {
       waitUntil: "domcontentloaded", timeout: 60_000,
     });
     await page.waitForFunction((key) => {
       const raw = localStorage.getItem(key);
-      return raw && JSON.parse(raw).preset.name === "coss-inspired";
+      return raw && JSON.parse(raw).preset.name === "Grey";
     }, CREATOR_DRAFT_KEY);
     await page.getByRole("button", { name: "Button", exact: true }).click();
     const frame = page.frameLocator('iframe[title="Preset playground"]');

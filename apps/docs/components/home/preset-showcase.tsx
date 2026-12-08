@@ -123,17 +123,6 @@ export function PresetShowcase() {
                   <p className="mt-1 text-xs text-muted-foreground">
                     {selected.caption}
                   </p>
-                  {"reference" in selected && (
-                    <a
-                      href={selected.reference.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground underline underline-offset-4"
-                    >
-                      Inspired by {selected.reference.label}{" "}
-                      <ArrowUpRight className="size-3" aria-hidden="true" />
-                    </a>
-                  )}
                 </div>
                 <Button
                   size="sm"

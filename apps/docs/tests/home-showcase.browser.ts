@@ -64,11 +64,11 @@ test("the homepage changes real preset styles without losing interactions or sav
     await showcase.getByRole("status").getByText("Studio selected: $144, billed yearly. No charge was made.", { exact: true }).waitFor();
     await showcase.getByRole("button", { name: "View all transactions" }).click();
     await showcase.getByText("Font licensing", { exact: true }).waitFor();
-    assert.equal(await presets.getByRole("tab").count(), 3);
+    assert.equal(await presets.getByRole("tab").count(), 6);
     assert.equal(await presets.getByRole("tab", { name: "Default", exact: true }).getAttribute("aria-selected"), "true");
     assert.equal(await showcase.locator("style").first().textContent(), "", "Default does not inject a theme");
     assert.equal(await showcase.getByRole("link", { name: "Open Creator", exact: true }).getAttribute("href"), "/preset/create");
-    for (const name of ["coss", "Atelier"]) {
+    for (const name of ["Grey", "Bloom", "Atelier", "Terminal", "Neuro"]) {
       await presets.getByRole("tab", { name, exact: true }).click();
       assert.equal(await presets.getByRole("tab", { name, exact: true }).getAttribute("aria-selected"), "true");
       assert.equal(await showcase.getByRole("tabpanel", { name, exact: true }).count(), 1);
@@ -95,10 +95,10 @@ test("the homepage changes real preset styles without losing interactions or sav
       radius: getComputedStyle(element).getPropertyValue("--radius"),
       primary: getComputedStyle(element).getPropertyValue("--primary"),
     })), original);
-    await presets.getByRole("tab", { name: "coss", exact: true }).click();
+    await presets.getByRole("tab", { name: "Grey", exact: true }).click();
     await page.waitForFunction(() => {
-      const button = document.querySelector('[data-preset-demo="coss"] [data-slot="button"]');
-      return button && getComputedStyle(button).boxShadow.includes("inset");
+      const button = document.querySelector('[data-preset-demo="grey"] [data-slot="button"]');
+      return button && getComputedStyle(button).borderRadius === "0px";
     });
     const componentStyles = await canvas.evaluate((element) => {
       const button = element.querySelector('[data-slot="button"]')!;
@@ -107,19 +107,19 @@ test("the homepage changes real preset styles without losing interactions or sav
       const input = element.querySelector('[data-slot="input"]')!;
       const thumb = element.querySelector('[data-slot="switch-thumb"]')!;
       return {
-        button: getComputedStyle(button).boxShadow,
-        cardHighlight: getComputedStyle(card, "::before").boxShadow,
+        button: getComputedStyle(button).borderRadius,
+        card: getComputedStyle(card).borderRadius,
         footerPadding: getComputedStyle(footer).paddingLeft,
         footerBottomPadding: getComputedStyle(footer).paddingBottom,
-        input: getComputedStyle(input).boxShadow,
+        input: getComputedStyle(input).borderRadius,
         thumb: getComputedStyle(thumb).width,
       };
     });
-    assert.match(componentStyles.button, /inset/);
-    assert.notEqual(componentStyles.cardHighlight, "none");
+    assert.equal(componentStyles.button, "0px");
+    assert.equal(componentStyles.card, "0px");
     assert.equal(componentStyles.footerPadding, "24px");
-    assert.equal(componentStyles.footerBottomPadding, "0px");
-    assert.notEqual(componentStyles.input, "none");
+    assert.equal(componentStyles.footerBottomPadding, "16px");
+    assert.equal(componentStyles.input, "0px");
     assert.equal(componentStyles.thumb, "16px");
     assert.equal(await canvas.locator('[data-slot="card-frame"]').count(), 0);
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), CREATOR_DRAFT_KEY), null);
@@ -142,7 +142,7 @@ test("the homepage changes real preset styles without losing interactions or sav
     assert.ok(await page.locator('main > [data-slot="border-flash-frame"] [data-slot="border-flash"]').evaluateAll((elements) =>
       elements.length > 0 && elements.every((element) => getComputedStyle(element).borderLeftStyle === "solid")
     ), "The global frame preserves its solid borders");
-    await presets.getByRole("tab", { name: "coss", exact: true }).focus();
+    await presets.getByRole("tab", { name: "Bloom", exact: true }).focus();
     await page.keyboard.press("ArrowRight");
     await page.waitForFunction(() => document.querySelector('[data-preset-demo]')?.getAttribute("data-preset-demo") === "atelier");
     assert.equal(await presets.getByRole("tab", { name: "Atelier", exact: true }).getAttribute("aria-selected"), "true");
@@ -189,28 +189,28 @@ test("customizing an example never silently replaces an existing Creator draft",
   }
 });
 
-test("the coss preset reaches the Creator with its component styles, not just its colors", { timeout: 120_000 }, async () => {
+test("the Grey preset reaches the Creator with its component styles, not just its colors", { timeout: 120_000 }, async () => {
   const browser = await launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   try {
     await page.addInitScript((key) => localStorage.setItem(key, "seen"), CREATOR_TOUR_KEY);
     await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.getByRole("tab", { name: "coss", exact: true }).click();
-    await page.locator('[data-preset-demo="coss"]').waitFor();
+    await page.getByRole("tab", { name: "Grey", exact: true }).click();
+    await page.locator('[data-preset-demo="grey"]').waitFor();
     await page.getByRole("link", { name: "Customize this preset", exact: true }).click();
     await page.waitForFunction((key) => {
       const raw = localStorage.getItem(key);
-      return raw && JSON.parse(raw).preset.name === "coss-inspired";
+      return raw && JSON.parse(raw).preset.name === "Grey";
     }, CREATOR_DRAFT_KEY);
     const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), CREATOR_DRAFT_KEY);
-    const expected = findShowcasePreset("coss")!.preset;
+    const expected = findShowcasePreset("grey")!.preset;
     assert.deepEqual(saved.edits, expected.components);
     assert.deepEqual(saved.preset.colors, expected.colors);
     assert.notEqual(saved.preset.id, expected.id, "The Creator keeps its own draft identity");
     await page.getByRole("button", { name: "Card", exact: true }).click();
     await page.waitForFunction(() => {
       const iframe = document.querySelector<HTMLIFrameElement>('iframe[title="Preset playground"]');
-      return iframe?.contentDocument?.querySelector('[data-slot="card"]')?.classList.contains("rounded-2xl");
+      return iframe?.contentDocument?.querySelector('[data-slot="card"]')?.classList.contains("rounded-none");
     }, undefined, { timeout: 60_000 });
     assert.equal(await page.frameLocator('iframe[title="Preset playground"]').locator('[data-slot="card-frame"]').count(), 0);
   } finally {
@@ -218,38 +218,30 @@ test("the coss preset reaches the Creator with its component styles, not just it
   }
 });
 
-test("coss colors resolve like the reference CSS in light and dark modes", { timeout: 120_000 }, async () => {
+test("Grey colors resolve like the reference CSS in light and dark modes", { timeout: 120_000 }, async () => {
   const browser = await launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   try {
     await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.getByRole("tab", { name: "coss", exact: true }).click();
-    const canvas = page.locator('[data-preset-demo="coss"]');
+    await page.getByRole("tab", { name: "Grey", exact: true }).click();
+    const canvas = page.locator('[data-preset-demo="grey"]');
     await canvas.waitFor();
     for (const dark of [false, true]) {
       if (await page.evaluate(() => document.documentElement.classList.contains("dark")) !== dark)
         await page.getByRole("button", { name: "Toggle theme", exact: true }).click();
       await page.waitForFunction((dark) => document.documentElement.classList.contains("dark") === dark, dark);
       const reference = {
-        "--background": dark ? "color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white))" : "var(--color-neutral-50)",
-        "--foreground": dark ? "var(--color-neutral-100)" : "var(--color-neutral-800)",
-        "--primary-foreground": dark ? "var(--color-neutral-800)" : "var(--color-neutral-50)",
-        "--card": dark ? "color-mix(in srgb, var(--background) 98%, var(--color-white))" : "var(--color-white)",
-        "--muted": dark ? "color-mix(in srgb, var(--color-white) 4%, transparent)" : "color-mix(in srgb, var(--color-black) 4%, transparent)",
-        "--muted-foreground": dark ? "color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white))" : "color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black))",
-        "--border": dark ? "color-mix(in srgb, var(--color-white) 6%, transparent)" : "color-mix(in srgb, var(--color-black) 8%, transparent)",
-        "--input": dark ? "color-mix(in srgb, var(--color-white) 8%, transparent)" : "color-mix(in srgb, var(--color-black) 10%, transparent)",
-        "--destructive": dark ? "color-mix(in srgb, var(--color-red-500) 90%, var(--color-white))" : "var(--color-red-500)",
-        "--destructive-foreground": dark ? "var(--color-red-400)" : "var(--color-red-700)",
-        "--info": "var(--color-blue-500)",
-        "--info-foreground": dark ? "var(--color-blue-400)" : "var(--color-blue-700)",
-        "--success": "var(--color-emerald-500)",
-        "--success-foreground": dark ? "var(--color-emerald-400)" : "var(--color-emerald-700)",
-        "--warning": "var(--color-amber-500)",
-        "--warning-foreground": dark ? "var(--color-amber-400)" : "var(--color-amber-700)",
-        "--sidebar": dark ? "color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white))" : "var(--color-neutral-50)",
-        "--sidebar-border": dark ? "color-mix(in srgb, var(--color-white) 5%, transparent)" : "color-mix(in srgb, var(--color-black) 6%, transparent)",
-        "--sidebar-ring": "var(--color-neutral-400)",
+        "--background": dark ? "#111111" : "#fafafa",
+        "--foreground": dark ? "#ededed" : "#171717",
+        "--primary": dark ? "#fafafa" : "#171717",
+        "--primary-foreground": dark ? "#111111" : "#fafafa",
+        "--card": dark ? "#151515" : "#ffffff",
+        "--muted": dark ? "#1b1b1b" : "#f0f0f0",
+        "--muted-foreground": dark ? "#a3a3a3" : "#666666",
+        "--border": dark ? "#282828" : "#dedede",
+        "--input": dark ? "#151515" : "#ffffff",
+        "--sidebar-background": dark ? "#111111" : "#fafafa",
+        "--sidebar-border": dark ? "#222222" : "#e5e5e5",
       };
       const differences = await canvas.evaluate((element, expected) => {
         const reference = document.createElement("div");

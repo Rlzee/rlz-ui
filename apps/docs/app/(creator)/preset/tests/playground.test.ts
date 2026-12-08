@@ -8,7 +8,7 @@ import {
   playgroundCandidates,
 } from "../lib/playground-tailwind";
 import { GET } from "../preview/styles/route";
-import { findShowcasePreset } from "../../../../lib/showcase-presets";
+import { greyPreset } from "../../../../lib/presets/grey";
 
 test("the canvas compiles draft Tailwind classes, Base utilities and animations from the export", async () => {
   const preset = structuredClone(defaultPreset);
@@ -52,8 +52,8 @@ test("the canvas compiles draft Tailwind classes, Base utilities and animations 
   );
 });
 
-test("coss heading utilities compile against the live recommended font variable", async () => {
-  const preset = findShowcasePreset("coss")!.preset;
+test("Grey heading utilities compile against the live recommended font variable", async () => {
+  const preset = greyPreset;
   const sources = await (await GET()).json();
   const css = await compilePlaygroundCss(
     sources,

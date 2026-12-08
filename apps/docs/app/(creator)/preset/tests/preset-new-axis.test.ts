@@ -4,8 +4,6 @@ import { Project } from "ts-morph";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { findShowcasePreset } from "../../../../lib/showcase-presets";
-import { cossBadgeSizes } from "../../../../lib/presets/coss/components/badge";
 import { compileSourcePreview } from "../lib/source-preview/compile.server";
 import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
@@ -100,15 +98,21 @@ test("invalid new axes and values leave the source untouched", () => {
   }
 });
 
-test("coss Badge renders every imported size as a live scenario without leaking size to the DOM", async () => {
-  const preset = findShowcasePreset("coss")!.preset;
-  const bundle = await compileSourcePreview("badge", preset.components!);
+test("Badge renders every added size as a live scenario without leaking size to the DOM", async () => {
+  const sizes = { compact: "h-5 px-1", roomy: "h-8 px-4" };
+  const badge = {
+    variants: {
+      size: Object.entries(sizes).map(([value, classes]) => ({ value, classes })),
+    },
+    defaultVariants: { size: "compact" },
+  };
+  const bundle = await compileSourcePreview("badge", { badge });
   assert.deepEqual(bundle.warnings, []);
   assert.equal(bundle.previewWarning, undefined);
   const runtime = new SourcePreviewRuntime();
   const loaded = runtime.load(bundle, sourcePreviewExternals(bundle));
-  runtime.setSelection(previewSelection("badge", preset.components!.badge));
-  for (const [size, classes] of Object.entries(cossBadgeSizes)) {
+  runtime.setSelection(previewSelection("badge", badge));
+  for (const [size, classes] of Object.entries(sizes)) {
     const scenario = loaded.scenarios.find(
       ({ id }) => id === `variant-size-${size}`
     );

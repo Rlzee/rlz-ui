@@ -11,8 +11,20 @@ import { UpdateComponent } from "../src/utils/update-component";
 const requireFromUi = createRequire(new URL("../../ui/package.json", import.meta.url));
 const { cva } = requireFromUi("class-variance-authority");
 const { cn } = requireFromUi("cn");
-const { cossButton, cossButtonBase, cossButtonSizes, cossButtonVariants } =
-  createRequire(import.meta.url)("../../../apps/docs/lib/presets/coss/components/button.ts");
+const buttonBase = "inline-flex items-center rounded-none";
+const buttonSizes = { default: "h-8 px-3", compact: "h-6 px-2" };
+const buttonVariants = {
+  default: "bg-primary text-primary-foreground",
+  outline: "border bg-background text-foreground",
+};
+const buttonCustomization = {
+  partClasses: { Root: buttonBase },
+  defaultVariants: { variant: "default", size: "default" },
+  variants: {
+    size: Object.entries(buttonSizes).map(([value, classes]) => ({ value, classes })),
+    variant: Object.entries(buttonVariants).map(([value, classes]) => ({ value, classes })),
+  },
+};
 
 async function fixture(id: string) {
   const project = new Project({ useInMemoryFileSystem: true });
@@ -21,12 +33,12 @@ async function fixture(id: string) {
   ));
 }
 
-test("the CLI installs the exact coss Button CVA rather than a part-class approximation", async () => {
+test("the CLI installs the exact exported Button CVA rather than a part-class approximation", async () => {
   const exported = RegistryPresetSchema.parse({
-    id: "coss", name: "coss", type: "preset", version: "1.0.0", path: "preset.json",
+    id: "fixture", name: "Fixture", type: "preset", version: "1.0.0", path: "preset.json",
     base: { typography: { letterSpacing: 0 }, layout: { spacing: 0.25, radius: 0.625 } },
     colors: [],
-    components: { button: JSON.parse(JSON.stringify(cossButton)) },
+    components: { button: JSON.parse(JSON.stringify(buttonCustomization)) },
   });
   const source = await fixture("button");
   await UpdateComponent({
@@ -46,25 +58,25 @@ test("the CLI installs the exact coss Button CVA rather than a part-class approx
     defaultClass,
     cva: (base: unknown, options: unknown) => { actualBase = base; actualOptions = JSON.parse(JSON.stringify(options)); },
   });
-  assert.equal(actualBase, cossButtonBase);
+  assert.equal(actualBase, buttonBase);
   assert.deepEqual(actualOptions, {
     defaultVariants: { variant: "default", size: "default" },
-    variants: { variant: cossButtonVariants, size: cossButtonSizes },
+    variants: { variant: buttonVariants, size: buttonSizes },
   });
   const installed = runInNewContext(expression, { cva, defaultClass });
-  const expected = cva(cossButtonBase, {
+  const expected = cva(buttonBase, {
     defaultVariants: { variant: "default", size: "default" },
-    variants: { variant: cossButtonVariants, size: cossButtonSizes },
+    variants: { variant: buttonVariants, size: buttonSizes },
   });
-  for (const variant of Object.keys(cossButtonVariants)) {
-    for (const size of Object.keys(cossButtonSizes)) {
+  for (const variant of Object.keys(buttonVariants)) {
+    for (const size of Object.keys(buttonSizes)) {
       // Check the generated CVA itself, not just Tailwind-merged approximations.
       assert.deepEqual(new Set(installed({ variant, size }).split(/\s+/)), new Set(expected({ variant, size }).split(/\s+/)));
     }
   }
   assert.equal(cn(installed({})), cn(expected({})));
   assert.match(source.getFullText(), /data-slot="button-loading-indicator"/);
-  assert.ok(source.getProject().getFileSystem().readFileSync("/button.tsx").includes(cossButtonBase));
+  assert.ok(source.getProject().getFileSystem().readFileSync("/button.tsx").includes(buttonBase));
 });
 
 test("the CLI installs exported defaults even without any variant class edits", async () => {

@@ -1,6 +1,9 @@
 import { defaultPreset } from "@rlz/ui/styles/presets";
 import { atelierPreset } from "./presets/atelier";
-import { cossPreset } from "./presets/coss";
+import { greyPreset } from "./presets/grey";
+import { bloomPreset } from "./presets/bloom";
+import { terminalPreset } from "./presets/terminal";
+import { neuroPreset } from "./presets/neuro";
 
 export const SHOWCASE_PRESETS = [
   {
@@ -11,12 +14,18 @@ export const SHOWCASE_PRESETS = [
     preset: structuredClone(defaultPreset),
   },
   {
-    id: "coss",
-    label: "coss",
-    caption: "Layered surfaces. Precise controls.",
-    swatch: "#a3a3a3",
-    preset: cossPreset,
-    reference: { label: "coss ui", href: "https://coss.com/ui" },
+    id: "grey",
+    label: "Grey",
+    caption: "Quiet greys. Sharp edges. Nothing extra.",
+    swatch: "#737373",
+    preset: greyPreset,
+  },
+  {
+    id: "bloom",
+    label: "Bloom",
+    caption: "Squishy controls. Bold curves. A playful touch.",
+    swatch: "#a780d9",
+    preset: bloomPreset,
   },
   {
     id: "atelier",
@@ -24,6 +33,20 @@ export const SHOWCASE_PRESETS = [
     caption: "Warm tones. An editorial feel.",
     swatch: "#b65836",
     preset: atelierPreset,
+  },
+  {
+    id: "terminal",
+    label: "Terminal",
+    caption: "Phosphor green. System online.",
+    swatch: "#66ff00",
+    preset: terminalPreset,
+  },
+  {
+    id: "neuro",
+    label: "Neuro",
+    caption: "Bold ink. Bright colors. Hard shadows.",
+    swatch: "#ff5555",
+    preset: neuroPreset,
   },
 ] as const;
 

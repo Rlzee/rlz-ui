@@ -118,7 +118,7 @@ test("removing Input's public axis keeps its dependency graph typed and its shar
     const group = <InputGroup><Input /></InputGroup>;
     const textarea = <Textarea />;
     const field = <Combobox.Field />;
-    // @ts-expect-error coss removes the public variant prop
+    // @ts-expect-error the preset removes the public variant prop
     const invalid = <Input variant="primary" />;
   `);
   assert.deepEqual(diagnostics(project), []);

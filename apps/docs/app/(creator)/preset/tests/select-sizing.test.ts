@@ -8,7 +8,7 @@ import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 
 test("Select borrows the active Button's default sizing and outline styles", async () => {
-  for (const id of ["default", "coss"]) {
+  for (const id of ["default", "grey"]) {
     const preset = findShowcasePreset(id)!.preset;
     const bundle = await compileSourcePreview(
       "select",
@@ -25,10 +25,10 @@ test("Select borrows the active Button's default sizing and outline styles", asy
     )?.[0];
     assert.ok(trigger, id);
     assert.ok(
-      trigger.includes(id === "coss" ? "sm:h-8" : "h-9"),
+      trigger.includes("h-9"),
       `${id}: trigger keeps its default height`
     );
-    assert.ok(trigger.includes(id === "coss" ? "border-input" : "bg-secondary"), id);
+    assert.ok(trigger.includes("bg-secondary"), id);
     assert.ok(
       !trigger.includes("border-primary"),
       `${id}: the primary Button palette does not replace outline styles`
