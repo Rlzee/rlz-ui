@@ -5,7 +5,7 @@ export const greyComponentStyles = showcaseComponentStyles({
     Root: "rounded-none px-3 font-normal shadow-none transition-colors",
   },
   card: {
-    Root: "gap-5 rounded-none border border-border bg-card shadow-none",
+    Root: "gap-5 rounded-none border border-border bg-card shadow-none has-[>[data-slot=card-footer]]:pb-0",
     Title: "text-base font-semibold tracking-normal",
     Footer: "border-t border-border bg-muted px-6 py-4",
   },

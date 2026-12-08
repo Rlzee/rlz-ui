@@ -5,7 +5,7 @@ export const atelierComponentStyles = showcaseComponentStyles({
     Root: "rounded-none border border-foreground px-5 text-xs uppercase tracking-[0.12em] shadow-[3px_3px_0_var(--border)] active:translate-y-px active:shadow-none",
   },
   card: {
-    Root: "gap-5 rounded-none border-2 border-foreground bg-card shadow-[5px_5px_0_var(--border)]",
+    Root: "gap-5 rounded-none border-2 border-foreground bg-card shadow-[5px_5px_0_var(--border)] has-[>[data-slot=card-footer]]:pb-0",
     Title: "text-base font-normal uppercase tracking-[0.08em]",
     Footer: "border-t-2 border-foreground bg-accent px-6 py-4",
   },
