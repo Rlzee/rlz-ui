@@ -246,7 +246,7 @@ function CommandItem({
 }: React.ComponentProps<typeof Autocomplete.Item>) {
   return (
     <Autocomplete.Item
-      className={cn("group/command-item", className)}
+      className={cn("group/command-item pl-3 py-2.5", className)}
       data-slot="command-item"
       {...props}
     />
