@@ -113,7 +113,7 @@ test("detached previews are isolated between Creator tabs", { timeout: 120_000 }
   const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
   try {
     const first = await context.newPage();
-    await first.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded" });
+    await first.goto(`${baseUrl}/preset/create?preset=default`, { waitUntil: "domcontentloaded" });
     await first.getByRole("button", { name: "Base", exact: true }).click();
     const firstPopup = context.waitForEvent("page");
     await first.getByRole("link", { name: "Open preview", exact: true }).click();
@@ -156,7 +156,7 @@ test("without BroadcastChannel the iframe still works and detached preview fails
   const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
   try {
     const page = await context.newPage();
-    await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${baseUrl}/preset/create?preset=default`, { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Colors", exact: true }).click();
     assert.equal(await page.getByRole("button", { name: "Open preview", exact: true }).isDisabled(), true);
     await page.frameLocator('iframe[title="Preset playground"]')

@@ -17,7 +17,7 @@ test("restore requires confirmation, is undoable, persists and works from action
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   await skipCreatorTour(page);
   try {
-    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create`, {
+    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create?preset=default`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });

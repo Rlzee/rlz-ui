@@ -21,7 +21,7 @@ test("typing defers history serialization; hidden review panels freeze and refre
   page.on("worker", () => workers++);
   await skipCreatorTour(page);
   try {
-    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create`, {
+    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create?preset=default`, {
       waitUntil: "domcontentloaded", timeout: 90_000,
     });
     const name = page.getByRole("textbox", { name: "Preset name", exact: true });

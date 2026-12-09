@@ -1,6 +1,7 @@
 "use client";
 
 import { CreatorTour } from "./creator-tour";
+import { CreatorHome } from "./creator-home";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useStore } from "jotai";
@@ -23,7 +24,11 @@ import {
   draftSaveStatusAtom,
   restoreCreatorDraftAtom,
 } from "../../state/creator-draft";
-import { importCreatorPresetAtom, presetBuilderAtom, resetPresetAtom } from "../../state/preset-builder";
+import {
+  importCreatorPresetAtom,
+  presetBuilderAtom,
+  resetPresetAtom,
+} from "../../state/preset-builder";
 import { useCreatorDraftAutosave } from "../../hooks/use-creator-draft-autosave";
 import { useCreatorHistory } from "../../hooks/use-creator-history";
 
@@ -36,10 +41,17 @@ type Session = {
 function consumeShowcaseRequest() {
   const url = new URL(window.location.href);
   url.searchParams.delete("preset");
-  window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  window.history.replaceState(
+    window.history.state,
+    "",
+    `${url.pathname}${url.search}${url.hash}`
+  );
 }
 
-function applyShowcasePreset(store: ReturnType<typeof useStore>, showcase: NonNullable<ReturnType<typeof findShowcasePreset>>) {
+function applyShowcasePreset(
+  store: ReturnType<typeof useStore>,
+  showcase: NonNullable<ReturnType<typeof findShowcasePreset>>
+) {
   const current = store.get(presetBuilderAtom);
   store.set(importCreatorPresetAtom, {
     ...structuredClone(showcase.preset),
@@ -50,7 +62,7 @@ function applyShowcasePreset(store: ReturnType<typeof useStore>, showcase: NonNu
   consumeShowcaseRequest();
 }
 
-/** The editor stays visible but inert; persistence waits for the user's choice. */
+/** Persistence starts only after opening a draft or choosing a starting point. */
 export function CreatorDraftSession({ children }: { children: ReactNode }) {
   const store = useStore();
   const [session, setSession] = useState<Session>();
@@ -58,12 +70,18 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
   const initialized = useRef(false);
-  const [showcase, setShowcase] = useState<ReturnType<typeof findShowcasePreset>>();
+  const [showcase, setShowcase] =
+    useState<ReturnType<typeof findShowcasePreset>>();
+  const [replacement, setReplacement] = useState<{
+    preset?: NonNullable<ReturnType<typeof findShowcasePreset>>;
+  }>();
 
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
-    const requested = findShowcasePreset(new URL(window.location.href).searchParams.get("preset"));
+    const requested = findShowcasePreset(
+      new URL(window.location.href).searchParams.get("preset")
+    );
     setShowcase(requested);
     store.set(resetPresetAtom);
     store.set(draftSaveStatusAtom, { state: "empty" });
@@ -78,7 +96,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
       if (initial.draft) setCandidate(initial.draft);
       else {
         if (requested) applyShowcasePreset(store, requested);
-        setReady(true);
+        if (requested) setReady(true);
       }
     } catch (error) {
       setSession({
@@ -94,7 +112,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
           message:
             "Local storage is unavailable. Export your preset before leaving to keep your changes.",
         });
-        setReady(true);
+        if (requested) setReady(true);
       }
     }
   }, [store]);
@@ -109,14 +127,16 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
     });
     setReady(true);
   };
-  const startFresh = () => {
-    if (!session?.storage) return;
+  const startFresh = (preset = replacement?.preset) => {
+    if (!session) return;
     try {
-      clearLocalDraft(session.storage, session.initial.raw);
+      if (session.storage)
+        clearLocalDraft(session.storage, session.initial.raw);
       store.set(resetPresetAtom);
-      if (showcase) applyShowcasePreset(store, showcase);
+      if (preset) applyShowcasePreset(store, preset);
+      else if (showcase) consumeShowcaseRequest();
       store.set(selectedComponentAtom, null);
-      store.set(draftSaveStatusAtom, { state: "empty" });
+      if (session.storage) store.set(draftSaveStatusAtom, { state: "empty" });
       setSession({ ...session, initial: { raw: null } });
       setReady(true);
     } catch {
@@ -128,65 +148,111 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div inert={!ready} aria-hidden={!ready || undefined}>
+      <div hidden={!ready} inert={!ready} aria-hidden={!ready || undefined}>
         {children}
       </div>
       {ready && session && <ActiveSession session={session} />}
       {!ready &&
-        (candidate ? (
-          <Dialog open onOpenChange={() => {}}>
-            <Dialog.Content showCloseButton={false}>
-              <Dialog.Header>
-                <Dialog.Title>
-                  {candidate === "invalid"
-                    ? "Unable to read your draft"
-                    : "Resume your draft?"}
-                </Dialog.Title>
-                <Dialog.Description>
-                  {candidate === "invalid"
-                    ? "The saved data is invalid or comes from an unsupported version. Starting fresh will remove it."
-                    : showcase
+        (session ? (
+          <>
+            <div
+              inert={!!replacement || !!(showcase && candidate)}
+              aria-hidden={
+                !!replacement || !!(showcase && candidate) || undefined
+              }
+            >
+              <CreatorHome
+                draft={candidate}
+                error={error}
+                onResume={resume}
+                onStart={(preset) => {
+                  if (candidate) setReplacement({ preset });
+                  else startFresh(preset);
+                }}
+              />
+            </div>
+            <Dialog
+              open={!!replacement || !!(showcase && candidate)}
+              onOpenChange={(open) => {
+                if (!open) {
+                  setReplacement(undefined);
+                  if (showcase) {
+                    consumeShowcaseRequest();
+                    setShowcase(undefined);
+                  }
+                }
+              }}
+            >
+              <Dialog.Content showCloseButton={false}>
+                <Dialog.Header>
+                  <Dialog.Title>
+                    {candidate === "invalid"
+                      ? "Unable to read your draft"
+                      : "Replace your draft?"}
+                  </Dialog.Title>
+                  <Dialog.Description>
+                    {candidate === "invalid"
+                      ? "The saved data is invalid or comes from an unsupported version. Starting fresh will remove it."
+                      : showcase
                       ? `You have an unfinished preset saved in this browser. Resume it, or replace it with ${showcase.label}. Your saved draft will not be replaced without your confirmation.`
-                      : "You have an unfinished preset saved in this browser. Pick up where you left off, or start fresh."}
-                </Dialog.Description>
-              </Dialog.Header>
-              <Dialog.Body>
-                {candidate !== "invalid" && (
-                  <div className="rounded-lg bg-muted/20 p-4">
-                    <p className="text-sm font-medium text-foreground">
-                      {candidate.preset.name.trim() || "Untitled preset"}
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {candidate.updatedAt
-                        ? `Last saved ${new Date(
-                            candidate.updatedAt
-                          ).toLocaleString()}`
-                        : "Saved by an earlier version of the Creator"}
-                    </p>
-                  </div>
-                )}
-                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                  Only one draft is kept on this device. Starting fresh deletes
-                  the previous draft. Nothing is uploaded or shared.
-                </p>
-                {error && (
-                  <p role="alert" className="mt-3 text-xs text-destructive">
-                    {error}
+                      : "Starting a new preset will replace the draft saved in this browser. You can resume it instead, or cancel to keep browsing."}
+                  </Dialog.Description>
+                </Dialog.Header>
+                <Dialog.Body>
+                  {candidate && candidate !== "invalid" && (
+                    <div className="rounded-lg bg-muted/20 p-4">
+                      <p className="text-sm font-medium text-foreground">
+                        {candidate.preset.name.trim() || "Untitled preset"}
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {candidate.updatedAt
+                          ? `Last saved ${new Date(
+                              candidate.updatedAt
+                            ).toLocaleString()}`
+                          : "Saved by an earlier version of the Creator"}
+                      </p>
+                    </div>
+                  )}
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                    Only one draft is kept on this device. Starting fresh
+                    deletes the previous draft. Nothing is uploaded or shared.
                   </p>
-                )}
-              </Dialog.Body>
-              <Dialog.Footer>
-                <Button variant="outline" onClick={startFresh}>
-                  {showcase ? `Start with ${showcase.label}` : "Start fresh"}
-                </Button>
-                {candidate !== "invalid" && (
-                  <Button onClick={resume} autoFocus>
-                    Resume draft
+                  {error && (
+                    <p role="alert" className="mt-3 text-xs text-destructive">
+                      {error}
+                    </p>
+                  )}
+                </Dialog.Body>
+                <Dialog.Footer>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setReplacement(undefined);
+                      if (showcase) {
+                        consumeShowcaseRequest();
+                        setShowcase(undefined);
+                      }
+                    }}
+                  >
+                    Cancel
                   </Button>
-                )}
-              </Dialog.Footer>
-            </Dialog.Content>
-          </Dialog>
+                  <Button
+                    variant="outline"
+                    onClick={() => startFresh(replacement?.preset ?? showcase)}
+                  >
+                    {replacement?.preset || showcase
+                      ? `Start with ${(replacement?.preset ?? showcase)!.label}`
+                      : "Start fresh"}
+                  </Button>
+                  {candidate && candidate !== "invalid" && (
+                    <Button onClick={resume} autoFocus>
+                      Resume draft
+                    </Button>
+                  )}
+                </Dialog.Footer>
+              </Dialog.Content>
+            </Dialog>
+          </>
         ) : (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/60 backdrop-blur-sm">
             <p

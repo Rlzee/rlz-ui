@@ -15,7 +15,7 @@ test("Input conditional colors are editable and every variant axis can be remove
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   try {
     await skipCreatorTour(page);
-    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create`, {
+    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create?preset=default`, {
       waitUntil: "domcontentloaded", timeout: 60_000,
     });
     await page.getByRole("button", { name: "Input", exact: true }).click();

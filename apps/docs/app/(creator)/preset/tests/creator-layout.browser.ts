@@ -144,6 +144,7 @@ test("desktop columns adapt without page overflow and export actions stay availa
   try {
     await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     const name = page.getByRole("textbox", { name: "Preset name", exact: true });
+    await page.getByRole("button", { name: "New preset", exact: true }).click();
     await name.waitFor();
     for (const { width, height } of [
       { width: 1024, height: 768 },
@@ -203,6 +204,7 @@ test("a large touch screen is not rejected by user agent, and preview pages stay
     const tablet = await context.newPage();
     await skipCreatorTour(tablet);
     await tablet.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await tablet.getByRole("button", { name: "New preset", exact: true }).click();
     await tablet.getByRole("textbox", { name: "Preset name", exact: true }).waitFor();
     const preview = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await preview.goto(`${baseUrl}/preset/preview`, { waitUntil: "domcontentloaded" });

@@ -20,7 +20,7 @@ test("custom CSS colors can be applied, cancelled and edited inline", { timeout:
   });
   try {
     await skipCreatorTour(page);
-    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create`, {
+    await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create?preset=default`, {
       waitUntil: "domcontentloaded", timeout: 60_000,
     });
     await page.getByRole("button", { name: "Colors", exact: true }).click();

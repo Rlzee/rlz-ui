@@ -168,6 +168,7 @@ test("customizing an example never silently replaces an existing Creator draft",
   try {
     await page.addInitScript((key) => localStorage.setItem(key, "seen"), CREATOR_TOUR_KEY);
     await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.getByRole("button", { name: "New preset", exact: true }).click();
     const name = page.getByRole("textbox", { name: "Preset name", exact: true });
     await name.fill("My existing work");
     await page.waitForFunction((key) => {

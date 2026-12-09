@@ -23,6 +23,7 @@ test("the first-visit tour is skippable, replayable and leaves the preset unchan
       waitUntil: "domcontentloaded", timeout: 60_000,
     });
     const dialog = page.getByRole("dialog");
+    await page.getByRole("button", { name: "New preset", exact: true }).click();
     await dialog.getByRole("heading", { name: CREATOR_TOUR_STEPS[0].title, exact: true }).waitFor();
     const highlight = page.locator("[data-creator-tour-highlight]");
     await highlight.waitFor();
@@ -88,6 +89,7 @@ test("the first-visit tour is skippable, replayable and leaves the preset unchan
     await page.reload();
     const resume = page.getByRole("button", { name: "Resume draft", exact: true });
     if (await resume.isVisible()) await resume.click();
+    else await page.getByRole("button", { name: "New preset", exact: true }).click();
     await page.getByRole("button", { name: "Help", exact: true }).waitFor();
     assert.equal(await page.locator("[data-creator-tour-highlight]").count(), 0);
     await page.getByRole("button", { name: "Help", exact: true }).click();
@@ -119,7 +121,7 @@ test("the tour waits for the draft decision and remembers a skipped visit", { ti
     await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create`, {
       waitUntil: "domcontentloaded", timeout: 60_000,
     });
-    await page.getByRole("heading", { name: "Resume your draft?", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Recently edited", exact: true }).waitFor();
     assert.equal(await page.locator("[data-creator-tour-highlight]").count(), 0);
     await page.getByRole("button", { name: "Resume draft", exact: true }).click();
     await page.getByRole("heading", { name: CREATOR_TOUR_STEPS[0].title, exact: true }).waitFor();

@@ -35,7 +35,7 @@ test("reload preserves Diff, history, timestamps and undone steps, even when the
   const page = await instance.newPage({ viewport: { width: 1600, height: 1000 } });
   await skipCreatorTour(page);
   try {
-    await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.goto(`${baseUrl}/preset/create?preset=default`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await nameInput(page).waitFor();
     const originalName = await nameInput(page).inputValue();
     await nameInput(page).fill("Persistent theme");
@@ -91,7 +91,7 @@ test("older drafts keep their design and explicitly compare to defaults without 
   const page = await instance.newPage({ viewport: { width: 1600, height: 1000 } });
   await skipCreatorTour(page);
   try {
-    await page.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.goto(`${baseUrl}/preset/create?preset=default`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await nameInput(page).waitFor();
     const content = structuredClone(createStore().get(creatorDraftContentAtom));
     content.preset.name = "Older draft";

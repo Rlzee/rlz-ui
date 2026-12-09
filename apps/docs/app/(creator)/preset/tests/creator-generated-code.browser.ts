@@ -17,7 +17,7 @@ test("Add Code shows live transformed source, follows selection and downloads ex
   const base = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
   try {
     await skipCreatorTour(page);
-    await page.goto(`${base}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.goto(`${base}/preset/create?preset=default`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await page.getByRole("button", { name: "Button", exact: true }).click();
     await page.getByRole("button", { name: "Add", exact: true }).click();
     await page.getByRole("menuitem", { name: "Code", exact: true }).click();

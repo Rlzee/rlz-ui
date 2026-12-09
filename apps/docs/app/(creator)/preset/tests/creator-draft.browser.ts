@@ -29,6 +29,7 @@ async function open(page: Page) {
     waitUntil: "domcontentloaded",
     timeout: 120_000,
   });
+  await page.getByRole("button", { name: "New preset", exact: true }).click();
 }
 const nameInput = (page: Page) =>
   page.getByRole("textbox", { name: "Preset name", exact: true });
@@ -52,6 +53,67 @@ async function seed(page: Page, raw: string) {
 }
 
 test(
+  "the home lists starters, preserves drafts while browsing, and confirms replacement",
+  { timeout: 120_000 },
+  async () => {
+    const page = await browser.newPage();
+    try {
+      await skipCreatorTour(page);
+      await page.goto(`${baseUrl}/preset/create`, {
+        waitUntil: "domcontentloaded",
+      });
+      await page.getByRole("heading", { name: "Recently edited" }).waitFor();
+      assert.equal(await page.getByRole("dialog").count(), 0);
+      assert.equal(
+        await page.evaluate(
+          (key) => localStorage.getItem(key),
+          CREATOR_DRAFT_KEY
+        ),
+        null
+      );
+      await page
+        .getByRole("button", { name: "Start with Bloom", exact: true })
+        .click();
+      await nameInput(page).fill("Keep this draft");
+      await saved(page, "Keep this draft");
+      await page.reload();
+      await page
+        .getByRole("button", { name: "Resume draft", exact: true })
+        .waitFor();
+      const raw = await page.evaluate(
+        (key) => localStorage.getItem(key),
+        CREATOR_DRAFT_KEY
+      );
+      await page
+        .getByRole("button", { name: "Start with Terminal", exact: true })
+        .click();
+      const dialog = page.getByRole("dialog");
+      await dialog
+        .getByRole("heading", { name: "Replace your draft?", exact: true })
+        .waitFor();
+      await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+      assert.equal(
+        await page.evaluate(
+          (key) => localStorage.getItem(key),
+          CREATOR_DRAFT_KEY
+        ),
+        raw
+      );
+      await page
+        .getByRole("button", { name: "Start with Terminal", exact: true })
+        .click();
+      await dialog
+        .getByRole("button", { name: "Start with Terminal", exact: true })
+        .click();
+      await nameInput(page).waitFor();
+      assert.equal(await nameInput(page).inputValue(), "Terminal");
+    } finally {
+      await page.close();
+    }
+  }
+);
+
+test(
   "an untouched visit creates no draft and asks no resume question",
   { timeout: 120_000 },
   async () => {
@@ -67,6 +129,9 @@ test(
         null
       );
       await page.reload();
+      await page
+        .getByRole("button", { name: "New preset", exact: true })
+        .click();
       await nameInput(page).waitFor();
       assert.equal(
         await page
@@ -108,14 +173,12 @@ test(
       const background = page.locator('input[aria-label="Preset name"]');
       assert.ok(
         await background.evaluate((element) => {
-          const rect = element.getBoundingClientRect();
           return (
             element.closest("[inert]") !== null &&
-            rect.width > 0 &&
-            rect.height > 0
+            element.closest("[hidden]") !== null
           );
         }),
-        "The editor remains rendered but non-interactive behind the dialog"
+        "The editor remains hidden and non-interactive behind the workspace"
       );
       assert.equal(
         await page.evaluate(
@@ -132,6 +195,9 @@ test(
       // pagehide must flush even before the debounce finishes.
       await page.reload();
       await page.getByText("Last keystroke", { exact: true }).waitFor();
+      await page
+        .getByRole("button", { name: "New preset", exact: true })
+        .click();
       await page
         .getByRole("button", { name: "Start fresh", exact: true })
         .click();
@@ -162,6 +228,9 @@ test(
         timeout: 120_000,
       });
       await page.getByRole("link", { name: "Presets", exact: true }).click();
+      await page
+        .getByRole("button", { name: "New preset", exact: true })
+        .click();
       await nameInput(page).fill("Previous selection");
       await page
         .getByRole("button", { name: "Alert Dialog", exact: true })
@@ -170,6 +239,9 @@ test(
       await page.getByRole("button", { name: "Back", exact: true }).click();
       await page.waitForURL(`${baseUrl}/`);
       await page.getByRole("link", { name: "Presets", exact: true }).click();
+      await page
+        .getByRole("button", { name: "New preset", exact: true })
+        .click();
       await page
         .getByRole("button", { name: "Start fresh", exact: true })
         .click();
@@ -239,10 +311,7 @@ test(
     try {
       await seed(page, "{invalid");
       await page
-        .getByRole("heading", {
-          name: "Unable to read your draft",
-          exact: true,
-        })
+        .getByText("Unable to read your draft", { exact: true })
         .waitFor();
       assert.equal(
         await page.evaluate(
@@ -251,6 +320,9 @@ test(
         ),
         "{invalid"
       );
+      await page
+        .getByRole("button", { name: "New preset", exact: true })
+        .click();
       await page
         .getByRole("button", { name: "Start fresh", exact: true })
         .click();

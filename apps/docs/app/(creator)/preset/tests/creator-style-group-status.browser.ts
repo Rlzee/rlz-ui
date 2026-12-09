@@ -26,7 +26,7 @@ test(
       await page.goto(
         `${
           process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"
-        }/preset/create`,
+        }/preset/create?preset=default`,
         {
           waitUntil: "domcontentloaded",
           timeout: 60_000,
