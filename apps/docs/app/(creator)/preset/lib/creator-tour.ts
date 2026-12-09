@@ -14,7 +14,7 @@ export const CREATOR_TOUR_STEPS = [
   {
     target: "preview",
     title: "See your changes live",
-    description: "Preview shows the selected foundation or component. Changes appear automatically. You can switch themes with D, open a separate preview, or use full screen.",
+    description: "Preview shows the selected foundation or component. Changes appear automatically. You can switch themes with D or open a separate preview.",
   },
   {
     target: "history",

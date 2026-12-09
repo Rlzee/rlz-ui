@@ -13,13 +13,10 @@ import {
   FileDiff,
   FileCode,
   History,
-  Maximize,
-  Minimize,
   Plus,
   // SquareMousePointer,
   X,
 } from "lucide-react";
-import { usePlaygroundFullscreen } from "../hooks/use-playground-fullscreen";
 import { usePresetWorkspace } from "../hooks/use-preset-workspace";
 import { PlaygroundFrame } from "./preview/playground-frame";
 import { OpenDocsButton } from "./preview/open-docs-button";
@@ -35,7 +32,6 @@ const HistoryPreview = dynamic(() => import("./preview/history-preview").then((m
 const GeneratedCodePreview = dynamic(() => import("./preview/generated-code-preview").then((m) => m.GeneratedCodePreview));
 
 export function PresetWorkspace() {
-  const { isFullscreen, toggleFullscreen } = usePlaygroundFullscreen();
   const {
     activeTab,
     changeTab,
@@ -227,22 +223,6 @@ export function PresetWorkspace() {
             </>
           )}
           <OpenPreviewButton visible={activeTab === "preview"} />
-          <Tooltip.Provider delay={0} closeDelay={0}>
-            <Tooltip
-              triggerRender={
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={toggleFullscreen}
-                  aria-label="Toggle full screen"
-                >
-                  {isFullscreen ? <Minimize /> : <Maximize />}
-                </Button>
-              }
-              popupContent={isFullscreen ? "Exit full screen" : "Full screen"}
-              popupProps={{ positionerProps: { side: "bottom" } }}
-            />
-          </Tooltip.Provider>
         </div>
       </header>
       <WorkspacePanel value="preview" keepMounted scroll="managed">

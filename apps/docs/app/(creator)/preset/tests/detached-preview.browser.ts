@@ -29,8 +29,10 @@ test("Open preview uses the dedicated page, stays live after reload and never wr
   const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
   try {
     await creator.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await creator.getByRole("button", { name: "New preset", exact: true }).click();
     const name = creator.getByRole("textbox", { name: "Preset name", exact: true });
     await name.waitFor();
+    assert.equal(await creator.getByRole("button", { name: "Toggle full screen", exact: true }).count(), 0);
     await creator.getByRole("button", { name: "Colors", exact: true }).click();
     const initialRaw = await creator.evaluate((key) => localStorage.getItem(key), CREATOR_DRAFT_KEY);
     const popup = context.waitForEvent("page");
@@ -113,7 +115,8 @@ test("detached previews are isolated between Creator tabs", { timeout: 120_000 }
   const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
   try {
     const first = await context.newPage();
-    await first.goto(`${baseUrl}/preset/create?preset=default`, { waitUntil: "domcontentloaded" });
+    await first.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded" });
+    await first.getByRole("button", { name: "New preset", exact: true }).click();
     await first.getByRole("button", { name: "Base", exact: true }).click();
     const firstPopup = context.waitForEvent("page");
     await first.getByRole("link", { name: "Open preview", exact: true }).click();
@@ -122,6 +125,7 @@ test("detached previews are isolated between Creator tabs", { timeout: 120_000 }
 
     const second = await context.newPage();
     await second.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded" });
+    await second.getByRole("button", { name: "New preset", exact: true }).click();
     await second.getByRole("button", { name: "Colors", exact: true }).click();
     const secondPopup = context.waitForEvent("page");
     await second.getByRole("link", { name: "Open preview", exact: true }).click();

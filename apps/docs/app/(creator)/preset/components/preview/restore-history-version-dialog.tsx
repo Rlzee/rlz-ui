@@ -22,7 +22,6 @@ export function RestoreHistoryVersionDialog() {
   const cancelRef = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState("");
   const entry = entries.find((item) => item.id === id);
-  const fullscreenElement = typeof document === "undefined" ? null : document.fullscreenElement;
 
   return (
     <AlertDialog
@@ -34,9 +33,6 @@ export function RestoreHistoryVersionDialog() {
     >
       <AlertDialog.Content
         initialFocus={cancelRef}
-        portalProps={{
-          container: fullscreenElement && fullscreenElement instanceof HTMLElement ? fullscreenElement : undefined,
-        }}
       >
         <AlertDialog.Title>Restore this version?</AlertDialog.Title>
         <AlertDialog.Description>

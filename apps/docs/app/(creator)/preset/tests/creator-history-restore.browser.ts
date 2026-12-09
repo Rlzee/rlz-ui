@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { chromium } from "playwright";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
 
-test("restore requires confirmation, is undoable, persists and works from action Diff and fullscreen", {
+test("restore requires confirmation, is undoable, persists and works from action Diff and History", {
   timeout: 120_000,
 }, async () => {
   const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
@@ -84,14 +84,10 @@ test("restore requires confirmation, is undoable, persists and works from action
     assert.equal(await name.inputValue(), "Latest version");
     await page.getByRole("button", { name: "Add", exact: true }).click();
     await page.getByRole("menuitem", { name: "History", exact: true }).click();
-    await page.getByRole("button", { name: "Toggle full screen", exact: true }).click();
-    await page.waitForFunction(() => Boolean(document.fullscreenElement));
     await openRestore.click();
     await dialog.waitFor();
-    assert.equal(await dialog.evaluate((element) => document.fullscreenElement?.contains(element)), true);
     await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
     assert.equal(await name.inputValue(), "Latest version");
-    await page.evaluate(() => document.exitFullscreen());
   } finally {
     await browser.close();
   }
