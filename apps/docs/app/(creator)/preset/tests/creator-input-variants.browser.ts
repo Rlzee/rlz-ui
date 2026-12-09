@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
 
 test("Input conditional colors are editable and every variant axis can be removed and restored", { timeout: 180_000 }, async () => {
@@ -18,7 +19,7 @@ test("Input conditional colors are editable and every variant axis can be remove
     await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create?preset=default`, {
       waitUntil: "domcontentloaded", timeout: 60_000,
     });
-    await page.getByRole("button", { name: "Input", exact: true }).click();
+    await selectCreatorComponent(page, "Input");
     await page.getByRole("button", { name: "Classes of primary", exact: true }).click();
     await page.getByRole("button", { name: "Edit classes of primary", exact: true }).click();
     await page.getByRole("tab", { name: "Raw", exact: true }).click();
@@ -46,13 +47,13 @@ test("Input conditional colors are editable and every variant axis can be remove
     assert.equal(saved.edits.input.defaultVariants?.unstyled, undefined);
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Resume draft", exact: true }).click();
-    await page.getByRole("button", { name: "Input", exact: true }).click();
+    await selectCreatorComponent(page, "Input");
     assert.equal(await page.getByRole("button", { name: "Remove primary", exact: true }).count(), 0);
     const field = page.getByRole("textbox", { name: "New value for Variant", exact: true });
     await field.fill("brand");
     await page.locator("form").filter({ has: field }).getByRole("button", { name: "Add value", exact: true }).click();
     await frame.locator('[data-preview-scenario="variant-variant-brand"]').waitFor({ timeout: 60_000 });
-    await page.getByRole("button", { name: "Dialog", exact: true }).click();
+    await selectCreatorComponent(page, "Dialog");
     for (const name of ["default", "bare", "bare-bottom", "bare-top"]) {
       await page.getByRole("button", { name: `Remove ${name}`, exact: true }).click();
     }

@@ -29,14 +29,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <BorderFlashFrame />
             </div>
             <Explorer sections={sections} />
-            <PropertiesPanel sections={sections} />
             <SidebarInset
               id="playground"
               data-creator-tour="preview"
-              className="min-h-0 min-w-0 flex-1 overflow-hidden rounded-r-md [&:fullscreen]:m-0 [&:fullscreen]:h-full [&:fullscreen]:w-full [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen]:bg-background"
+              className="min-h-0 min-w-0 flex-1 overflow-hidden [&:fullscreen]:m-0 [&:fullscreen]:h-full [&:fullscreen]:w-full [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen]:bg-background"
             >
               {children}
             </SidebarInset>
+            <PropertiesPanel sections={sections} />
           </div>
         </SidebarProvider>
       </CreatorDraftSession>

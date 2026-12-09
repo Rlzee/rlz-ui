@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 import { existsSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium, type Browser, type Page } from "playwright";
@@ -232,9 +233,7 @@ test(
         .getByRole("button", { name: "New preset", exact: true })
         .click();
       await nameInput(page).fill("Previous selection");
-      await page
-        .getByRole("button", { name: "Alert Dialog", exact: true })
-        .click();
+      await selectCreatorComponent(page, "Alert Dialog");
       await saved(page, "Previous selection");
       await page.getByRole("button", { name: "Back", exact: true }).click();
       await page.waitForURL(`${baseUrl}/`);

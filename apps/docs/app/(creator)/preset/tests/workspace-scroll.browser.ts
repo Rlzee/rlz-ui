@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { createStore } from "jotai";
@@ -135,7 +136,7 @@ test("workspace panels provide shared custom scrolling, sticky headers and horiz
     assert.ok(await previewViewport.evaluate((element) => element.scrollHeight > element.clientHeight));
     await previewViewport.evaluate((element) => { element.scrollTop = element.scrollHeight; });
     assert.ok(await previewViewport.evaluate((element) => element.scrollTop > 0));
-    await page.getByRole("button", { name: "Button", exact: true }).click();
+    await selectCreatorComponent(page, "Button");
     const source = frame.locator('[data-source-preview="button"]');
     await source.locator('section[aria-label="Preset preview"]').waitFor({ timeout: 90_000 });
     const sourceHeader = source.locator("header");

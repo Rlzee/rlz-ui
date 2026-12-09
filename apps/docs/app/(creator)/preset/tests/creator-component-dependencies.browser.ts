@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 
 test(
   "Creator shows dependencies, navigates to consumers and warns in the class editor",
@@ -29,9 +30,7 @@ test(
           timeout: 60_000,
         }
       );
-      await page
-        .getByRole("button", { name: "Autocomplete", exact: true })
-        .click();
+      await selectCreatorComponent(page, "Autocomplete");
       const dependencies = page.getByRole("region", {
         name: "Component dependencies",
         exact: true,
@@ -65,7 +64,7 @@ test(
       assert.ok((await impact.innerText()).includes("Autocomplete"));
       assert.ok((await impact.innerText()).includes("not style groups"));
       await page.getByRole("button", { name: "Cancel", exact: true }).click();
-      await page.getByRole("button", { name: "Select", exact: true }).click();
+      await selectCreatorComponent(page, "Select");
       assert.ok(
         (await dependencies.innerText()).includes(
           "Trigger: variant styles · buttonVariants (size)"

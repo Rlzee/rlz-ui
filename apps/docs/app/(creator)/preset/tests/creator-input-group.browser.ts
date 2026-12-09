@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 
 test("InputGroup styles native and composed inputs without unstyled", { timeout: 180_000 }, async () => {
   const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
@@ -19,7 +20,7 @@ test("InputGroup styles native and composed inputs without unstyled", { timeout:
     });
     const frame = page.frameLocator('iframe[title="Preset playground"]');
     for (const component of ["Input Group", "Autocomplete", "Combobox", "Command"]) {
-      await page.getByRole("button", { name: component, exact: true }).click();
+      await selectCreatorComponent(page, component);
       const input = frame.locator('[data-slot="input-group"] > input').first();
       await input.waitFor({ timeout: 60_000 });
       await input.focus();

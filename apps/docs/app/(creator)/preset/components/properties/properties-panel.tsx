@@ -75,12 +75,13 @@ export function PropertiesPanel({ sections }: { sections: DocsNavSection[] }) {
   return (
     <aside
       data-creator-tour="properties"
-      className="relative flex h-full min-h-0 min-w-0 w-(--creator-properties-width) shrink-0 flex-col rounded-l-md border-r border-transparent bg-background md:rounded-none"
+      aria-label="Properties"
+      className="relative flex h-full min-h-0 min-w-0 w-(--creator-properties-width) shrink-0 flex-col rounded-r-md border-l border-transparent bg-background"
     >
       <BorderFlash
-        border="right"
+        border="left"
         animation="top"
-        className="pointer-events-none absolute inset-y-0 -right-px z-10"
+        className="pointer-events-none absolute inset-y-0 -left-px z-10"
       />
       <header className="p-2 border-b border-border/60 shrink-0">
         <div className="flex items-start justify-between gap-2">

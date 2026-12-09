@@ -160,6 +160,7 @@ test("desktop columns adapt without page overflow and export actions stay availa
         return Math.abs(width - target) <= 1;
       });
       const layout = await page.evaluate(() => {
+        const explorer = document.querySelector('[data-slot="sidebar-gap"]')!.getBoundingClientRect();
         const properties = document.querySelector("aside")!.getBoundingClientRect();
         const preview = document.getElementById("playground")!.getBoundingClientRect();
         return {
@@ -168,6 +169,11 @@ test("desktop columns adapt without page overflow and export actions stay availa
           propertiesWidth: properties.width,
           previewWidth: preview.width,
           bottom: preview.bottom,
+          explorerRight: explorer.right,
+          previewLeft: preview.left,
+          previewRight: preview.right,
+          propertiesLeft: properties.left,
+          propertiesRight: properties.right,
         };
       });
       assert.ok(layout.overflowX <= 1, `No horizontal page overflow at ${width}px: ${JSON.stringify(layout)}`);
@@ -175,6 +181,9 @@ test("desktop columns adapt without page overflow and export actions stay availa
       assert.ok(layout.propertiesWidth >= 320 && layout.propertiesWidth <= 400);
       assert.ok(layout.previewWidth >= 500);
       assert.ok(layout.bottom <= height);
+      assert.ok(layout.explorerRight <= layout.previewLeft + 1, "Explorer stays to the left of the canvas");
+      assert.ok(layout.previewRight <= layout.propertiesLeft + 1, "Properties stay to the right of the canvas");
+      assert.ok(layout.propertiesRight <= width, "Properties fit inside the viewport");
       for (const action of ["Preset", "CSS", "Install"])
         assert.equal(await page.getByRole("button", { name: action, exact: true }).isVisible(), true);
     }

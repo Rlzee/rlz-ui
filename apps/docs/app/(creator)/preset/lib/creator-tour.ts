@@ -4,7 +4,7 @@ export const CREATOR_TOUR_STEPS = [
   {
     target: "explorer",
     title: "Choose what to customize",
-    description: "Start with a foundation such as Colors or Base, or select a component in the explorer. Search helps you find a component quickly.",
+    description: "Start with a foundation such as Colors or Base. The explorer shows components you have added or modified. Use Add component to browse and search the full catalogue.",
   },
   {
     target: "properties",

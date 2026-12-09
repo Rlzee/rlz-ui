@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
 
 test(
@@ -32,7 +33,7 @@ test(
           timeout: 60_000,
         }
       );
-      await page.getByRole("button", { name: "Select", exact: true }).click();
+      await selectCreatorComponent(page, "Select");
       await page.getByRole("button", { name: "Classes", exact: true }).click();
       const item = page.locator(
         '#editor-component button[title="select-item"]'

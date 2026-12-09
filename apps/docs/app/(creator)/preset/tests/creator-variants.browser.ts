@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
 
 test("variants remain distinct in the Grey preview and editing rows never applies a variant", { timeout: 120_000 }, async () => {
@@ -22,7 +23,7 @@ test("variants remain distinct in the Grey preview and editing rows never applie
       const raw = localStorage.getItem(key);
       return raw && JSON.parse(raw).preset.name === "Grey";
     }, CREATOR_DRAFT_KEY);
-    await page.getByRole("button", { name: "Button", exact: true }).click();
+    await selectCreatorComponent(page, "Button");
     const frame = page.frameLocator('iframe[title="Preset playground"]');
     const variantScenario = (value: string) => frame.locator(`[data-preview-scenario="variant-variant-${value}"]`);
     await variantScenario("outline").getByRole("button").waitFor({ timeout: 60_000 });
@@ -112,11 +113,11 @@ test("variants remain distinct in the Grey preview and editing rows never applie
     assert.equal(saved.edits.button.defaultVariants.variant, "outline");
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Resume draft", exact: true }).click();
-    await page.getByRole("button", { name: "Button", exact: true }).click();
+    await selectCreatorComponent(page, "Button");
     assert.equal(await outlineDefault.isChecked(), true);
     await variantScenario("brand").getByRole("heading", { name: "brand", exact: true }).waitFor({ timeout: 60_000 });
     await variantScenario("renamed").getByRole("button").waitFor();
-    await page.getByRole("button", { name: "Dialog", exact: true }).click();
+    await selectCreatorComponent(page, "Dialog");
     const updated = page.waitForResponse((response) =>
       response.url().endsWith("/preset/preview/source/compile") &&
       response.request().postDataJSON()?.edits?.dialog?.defaultVariants?.variant === "bare"

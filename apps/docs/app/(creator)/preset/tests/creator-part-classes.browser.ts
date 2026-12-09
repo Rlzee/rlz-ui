@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
 
 test("Creator edits a part directly while CVA variants retain priority", { timeout: 120_000 }, async () => {
@@ -18,7 +19,7 @@ test("Creator edits a part directly while CVA variants retain priority", { timeo
     await page.goto(`${process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"}/preset/create?preset=default`, {
       waitUntil: "domcontentloaded", timeout: 60_000,
     });
-    await page.getByRole("button", { name: "Button", exact: true }).click();
+    await selectCreatorComponent(page, "Button");
     assert.equal(await page.getByRole("combobox", { name: /class layer/ }).count(), 0);
     await page.getByRole("button", { name: "Classes", exact: true }).click();
     await page.locator('#editor-component button[title="button"]').click();
@@ -66,7 +67,7 @@ test("Creator edits a part directly while CVA variants retain priority", { timeo
     await page.keyboard.press("Escape");
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Resume draft", exact: true }).click();
-    await page.getByRole("button", { name: "Button", exact: true }).click();
+    await selectCreatorComponent(page, "Button");
     await page.getByRole("button", { name: "Classes", exact: true }).click();
     await page.locator('#editor-component button[title="button"]').click();
     await page.getByRole("button", { name: "Edit classes of Button", exact: true }).click();

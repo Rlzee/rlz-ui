@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
 
 test("Add Code shows live transformed source, follows selection and downloads exactly the generated file", { timeout: 180_000 }, async () => {
@@ -18,7 +19,7 @@ test("Add Code shows live transformed source, follows selection and downloads ex
   try {
     await skipCreatorTour(page);
     await page.goto(`${base}/preset/create?preset=default`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.getByRole("button", { name: "Button", exact: true }).click();
+    await selectCreatorComponent(page, "Button");
     await page.getByRole("button", { name: "Add", exact: true }).click();
     await page.getByRole("menuitem", { name: "Code", exact: true }).click();
     assert.equal(await page.getByRole("tab", { name: "Code", exact: true }).getAttribute("aria-selected"), "true");
@@ -32,7 +33,7 @@ test("Add Code shows live transformed source, follows selection and downloads ex
       document.querySelector('[data-generated-component="button"]')?.textContent?.includes('variant: "outline"'),
       undefined, { timeout: 60_000 });
 
-    await page.getByRole("button", { name: "Input", exact: true }).click();
+    await selectCreatorComponent(page, "Input");
     await region.locator('[data-generated-component="input"]').waitFor({ timeout: 60_000 });
     assert.equal(await region.locator('[data-generated-component="button"]').count(), 0);
     await page.getByRole("button", { name: "Classes of primary", exact: true }).click();
