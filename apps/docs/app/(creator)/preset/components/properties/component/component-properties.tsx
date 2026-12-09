@@ -57,9 +57,6 @@ export function ComponentProperties() {
 
   return (
     <section id="editor-component" className="flex flex-col gap-2 px-2 py-3">
-      <CollapsibleProperties name="Dependencies" defaultOpen>
-        <ComponentDependencies component={slug} />
-      </CollapsibleProperties>
       {currentVariantAxes(capabilities, edit).map((axis) => (
         <CollapsibleProperties
           key={axis.name}
@@ -69,6 +66,23 @@ export function ComponentProperties() {
           <VariantList slug={slug} axis={axis} edit={edit} onUpdate={update} />
         </CollapsibleProperties>
       ))}
+      {capabilities.editableProperties &&
+        capabilities.editableProperties.length > 0 && (
+          <CollapsibleProperties name="Properties" defaultOpen>
+            <div className="flex flex-col">
+              {capabilities.editableProperties.map((key) => (
+                <BoolRow
+                  key={key}
+                  label={titleCase(key)}
+                  checked={currentBool(key, edit)}
+                  onChange={(checked) =>
+                    update({ props: { [key]: checked ? "true" : "false" } })
+                  }
+                />
+              ))}
+            </div>
+          </CollapsibleProperties>
+        )}
       {appearanceBoxes.length > 0 && (
         <CollapsibleProperties name="Appearance" defaultOpen>
           <div className="flex flex-col gap-3 px-2 py-2">
@@ -149,7 +163,7 @@ export function ComponentProperties() {
           </div>
         </CollapsibleProperties>
       )}
-      <CollapsibleProperties name="Animations" defaultOpen>
+      <CollapsibleProperties name="Animations">
         <AnimationProperties />
       </CollapsibleProperties>
       {parts.length > 0 && (
@@ -178,23 +192,9 @@ export function ComponentProperties() {
           </div>
         </CollapsibleProperties>
       )}
-      {capabilities.editableProperties &&
-        capabilities.editableProperties.length > 0 && (
-          <CollapsibleProperties name="Properties" defaultOpen>
-            <div className="flex flex-col">
-              {capabilities.editableProperties.map((key) => (
-                <BoolRow
-                  key={key}
-                  label={titleCase(key)}
-                  checked={currentBool(key, edit)}
-                  onChange={(checked) =>
-                    update({ props: { [key]: checked ? "true" : "false" } })
-                  }
-                />
-              ))}
-            </div>
-          </CollapsibleProperties>
-        )}
+      <CollapsibleProperties name="Dependencies">
+        <ComponentDependencies component={slug} />
+      </CollapsibleProperties>
     </section>
   );
 }

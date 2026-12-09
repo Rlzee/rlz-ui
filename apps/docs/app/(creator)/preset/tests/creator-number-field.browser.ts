@@ -71,6 +71,7 @@ test(
         }
       );
       await selectCreatorComponent(page, "Dialog");
+      await page.getByRole("button", { name: "Animations", exact: true }).click();
       await page
         .getByRole("button", { name: "Create", exact: true })
         .first()

@@ -31,6 +31,7 @@ test(
         }
       );
       await selectCreatorComponent(page, "Autocomplete");
+      await page.getByRole("button", { name: "Dependencies", exact: true }).click();
       const dependencies = page.getByRole("region", {
         name: "Component dependencies",
         exact: true,

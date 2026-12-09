@@ -72,6 +72,21 @@ test(
       await page
         .getByRole("heading", { name: "Button", exact: true })
         .waitFor();
+      const propertySections = await page.locator(
+        '#editor-component > [data-slot="collapsible"] > [data-slot="collapsible-trigger"]'
+      ).evaluateAll((triggers) => triggers.map((trigger) => ({
+        name: trigger.textContent?.trim(),
+        open: trigger.getAttribute("aria-expanded") === "true",
+      })));
+      assert.deepEqual(propertySections, [
+        { name: "Variant", open: true },
+        { name: "Size", open: true },
+        { name: "Properties", open: true },
+        { name: "Appearance", open: true },
+        { name: "Animations", open: false },
+        { name: "Classes", open: false },
+        { name: "Dependencies", open: false },
+      ]);
       await explorer.getByRole("button", { name: "Info", exact: true }).click();
       assert.equal(
         await explorer
