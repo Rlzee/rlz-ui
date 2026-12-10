@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { Checkbox } from "@rlz/ui/components/ui/checkbox";
 import { Tabs } from "@rlz/ui/components/ui/tabs";
 import { Button } from "@rlz/ui/components/ui/button";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
@@ -36,6 +35,7 @@ import { VisualChoices, EditorHelp } from "../shared/visual-choices";
 import { SimplePaletteProperties } from "./simple-palette-properties";
 import { SimpleDesignProperties } from "./simple-design-properties";
 import { InfoProperties } from "./info-properties";
+import { ComponentCatalogue } from "./component-catalogue";
 
 const controls = ["button", "input", "textarea", "select"];
 
@@ -60,7 +60,6 @@ export function SimpleProperties() {
     setTargets(next);
     setPart(undefined);
   };
-  const families = [...new Set(SIMPLE_TARGETS.map((target) => target.family))];
   const canRecipe =
     members.length > 0 &&
     selected.every((target) => ["control", "surface"].includes(target.kind));
@@ -164,40 +163,7 @@ export function SimpleProperties() {
                   </Button>
                 ))}
               </div>
-              <ScrollArea className="h-56">
-                {families.map((family) => (
-                  <CollapsibleProperties
-                    key={family}
-                    name={family}
-                    defaultOpen={family === "Controls" || family === "Surfaces"}
-                  >
-                    <div className="grid grid-cols-2 gap-1.5 py-2">
-                      {SIMPLE_TARGETS.filter(
-                        (target) => target.family === family
-                      ).map((target) => (
-                        <label
-                          key={target.component}
-                          className="flex cursor-pointer items-center gap-2 rounded-md border p-2 text-xs has-data-checked:border-primary/50 has-data-checked:bg-primary/5"
-                        >
-                          <Checkbox
-                            checked={targets.includes(target.component)}
-                            onCheckedChange={(checked) =>
-                              choose(
-                                checked
-                                  ? [...targets, target.component]
-                                  : targets.filter(
-                                      (item) => item !== target.component
-                                    )
-                              )
-                            }
-                          />
-                          {target.label}
-                        </label>
-                      ))}
-                    </div>
-                  </CollapsibleProperties>
-                ))}
-              </ScrollArea>
+              <ComponentCatalogue selected={targets} onChange={choose} />
               <p role="status" className="text-xs text-muted-foreground">
                 {members.length
                   ? `${members.length} ${

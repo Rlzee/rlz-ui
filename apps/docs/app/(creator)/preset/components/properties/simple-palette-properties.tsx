@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { Tabs } from "@rlz/ui/components/ui/tabs";
 import { Button } from "@rlz/ui/components/ui/button";
-import { Badge } from "@rlz/ui/components/ui/badge";
 import { Popover } from "@rlz/ui/components/ui/popover";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 import { presetColorsAtom } from "../../state/editor-selectors";
@@ -12,7 +11,6 @@ import {
   applyPaletteRoleAtom,
   generateSimplePaletteAtom,
 } from "../../state/simple-creator";
-import { contrastRatio } from "../../lib/simple-palette";
 import { ColorField } from "../shared/color-field";
 import { SimpleSelect } from "../shared/simple-select";
 import { VisualChoices, EditorHelp } from "../shared/visual-choices";
@@ -82,11 +80,20 @@ export function SimplePaletteProperties() {
 
   return (
     <Tabs defaultValue="palette" className="min-h-0 flex-1 gap-0">
-      <Tabs.List className="mx-4 mb-3 shrink-0">
-        <Tabs.Tab value="palette">Palette</Tabs.Tab>
-        <Tabs.Tab value="tokens">Tokens</Tabs.Tab>
-        <Tabs.Indicator />
-      </Tabs.List>
+      <div className="mb-3 flex shrink-0 items-center justify-between gap-3 border-y border-border/50 px-4 py-2">
+        <span className="text-xs font-medium text-muted-foreground">
+          Color settings
+        </span>
+        <Tabs.List aria-label="Color editor view" className="gap-4">
+          <Tabs.Tab value="palette" className="h-7 px-0 text-xs">
+            Palette
+          </Tabs.Tab>
+          <Tabs.Tab value="tokens" className="h-7 px-0 text-xs">
+            Tokens
+          </Tabs.Tab>
+          <Tabs.Indicator variant="underline" />
+        </Tabs.List>
+      </div>
       <Tabs.Panel value="tokens" className="min-h-0 flex-1 overflow-hidden">
         <ColorProperties />
       </Tabs.Panel>
@@ -195,82 +202,6 @@ export function SimplePaletteProperties() {
                 </p>
               )}
             </section>
-            <section
-              aria-label="Palette contrast"
-              className="space-y-2 border-t pt-4"
-            >
-              <h3 className="text-xs font-medium">Contrast · normal text</h3>
-              {[
-                ["Body", "--foreground", "--background"],
-                ["Surfaces", "--card-foreground", "--card"],
-                ["Accent", "--primary-foreground", "--primary"],
-              ].map(([label, foreground, background]) => {
-                const ratio = contrastRatio(
-                  resolved[foreground!] ?? "",
-                  resolved[background!] ?? ""
-                );
-                return (
-                  <div
-                    key={label}
-                    className="flex items-center justify-between text-xs"
-                  >
-                    <span>{label}</span>
-                    <Badge
-                      variant={
-                        ratio === undefined || ratio >= 4.5
-                          ? "secondary"
-                          : "error"
-                      }
-                    >
-                      {ratio === undefined
-                        ? "Not evaluated"
-                        : `${ratio.toFixed(1)}:1 · ${
-                            ratio >= 4.5 ? "AA" : "Low"
-                          }`}
-                    </Badge>
-                  </div>
-                );
-              })}
-              <p className="text-[11px] text-muted-foreground">
-                Target 4.5:1. Transparent colors and CSS expressions are not
-                evaluated.
-              </p>
-            </section>
-            <div
-              aria-label="Palette example"
-              className="space-y-3 rounded-lg border p-4"
-              style={{
-                background: values["--card"],
-                color: values["--card-foreground"],
-                borderColor: values["--border"],
-              }}
-            >
-              <p className="font-semibold">Your workspace</p>
-              <p
-                className="text-xs"
-                style={{ color: values["--muted-foreground"] }}
-              >
-                Manage your personal preferences.
-              </p>
-              <div
-                className="rounded-md border px-3 py-2 text-xs"
-                style={{
-                  background: values["--input"],
-                  borderColor: values["--border"],
-                }}
-              >
-                name@company.com
-              </div>
-              <div
-                className="rounded-md px-3 py-2 text-center text-xs font-medium"
-                style={{
-                  background: values["--primary"],
-                  color: values["--primary-foreground"],
-                }}
-              >
-                Save settings
-              </div>
-            </div>
           </div>
         </ScrollArea>
       </Tabs.Panel>

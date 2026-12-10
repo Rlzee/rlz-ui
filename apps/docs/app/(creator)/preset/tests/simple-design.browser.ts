@@ -154,6 +154,7 @@ test(
         CREATOR_DRAFT_KEY
       );
       await simple.getByRole("tab", { name: "Colors", exact: true }).click();
+      await page.setViewportSize({ width: 1440, height: 720 });
       await assertWheelScroll(
         page,
         simple
@@ -181,9 +182,12 @@ test(
       assert.equal(
         await simple
           .getByRole("region", { name: "Palette contrast", exact: true })
-          .getByText(/AA/)
           .count(),
-        3
+        0
+      );
+      assert.equal(
+        await simple.locator('[aria-label="Palette example"]').count(),
+        0
       );
       await page.getByRole("button", { name: "Undo", exact: true }).click();
       await page.waitForFunction(
@@ -212,9 +216,55 @@ test(
       await simple
         .getByRole("textbox", { name: "light value of --primary", exact: true })
         .waitFor();
+      await page.setViewportSize({ width: 1440, height: 1000 });
       await simple
         .getByRole("tab", { name: "Components", exact: true })
         .click();
+      const catalogue = simple.getByRole("region", {
+        name: "Component catalogue",
+        exact: true,
+      });
+      const catalogueViewport = catalogue.locator(
+        '[data-slot="scroll-area-viewport"]'
+      );
+      assert.ok(
+        (await catalogueViewport.boundingBox())!.height >= 288,
+        "The component catalogue should not feel like a tiny clipped list"
+      );
+      await catalogue
+        .getByText("Scroll for more components", { exact: true })
+        .waitFor();
+      const scrollbar = catalogue.getByLabel("Component catalogue scrollbar", {
+        exact: true,
+      });
+      await scrollbar.waitFor();
+      assert.equal(
+        await scrollbar.evaluate(
+          (element) => getComputedStyle(element).opacity
+        ),
+        "1"
+      );
+      await assertWheelScroll(page, catalogueViewport);
+      const search = catalogue.getByRole("textbox", {
+        name: "Search components",
+        exact: true,
+      });
+      await search.fill("switch");
+      await catalogue
+        .getByRole("checkbox", { name: "Switches", exact: true })
+        .waitFor();
+      await search.fill("does-not-exist");
+      await catalogue
+        .getByText("No matching components.", { exact: true })
+        .waitFor();
+      await search.fill("");
+      assert.equal(
+        await catalogue
+          .getByRole("checkbox", { name: "Buttons", exact: true })
+          .isChecked(),
+        true,
+        "Filtering the catalogue must preserve selection"
+      );
       await simple
         .getByRole("group", {
           name: "Component selection shortcuts",

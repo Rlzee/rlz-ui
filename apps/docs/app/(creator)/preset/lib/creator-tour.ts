@@ -65,7 +65,7 @@ export const CREATOR_SIMPLE_TOUR_STEPS = [
     simpleTab: "colors",
     title: "Build your palette",
     description:
-      "Palette groups the main colors for light and dark appearances. Generate a palette from an accent and check text contrast. Tokens opens the complete color editor for precise changes.",
+      "Palette groups the main colors for light and dark appearances. Generate a palette from an accent and see the result in the main preview. Tokens opens the complete color editor for precise changes.",
   },
   {
     target: "simple-components",
