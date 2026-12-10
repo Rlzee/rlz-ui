@@ -9,16 +9,42 @@ import {
   type GroupMember,
 } from "./style-groups";
 
-export const SIMPLE_TARGETS = [
-  { component: "button", part: "Root", label: "Buttons" },
-  { component: "input", part: "Root", label: "Inputs" },
-  { component: "textarea", part: "Root", label: "Text areas" },
-  { component: "select", part: "Trigger", label: "Selects" },
-  { component: "card", part: "Root", label: "Cards" },
-  { component: "dialog", part: "Popup", label: "Dialogs" },
-  { component: "popover", part: "Popup", label: "Popovers" },
-  { component: "menu", part: "Popup", label: "Menus" },
+const targetDefinitions = [
+  ["button", "Root", "Buttons", "Controls", "control"],
+  ["input", "Root", "Inputs", "Controls", "control"],
+  ["textarea", "Root", "Text areas", "Controls", "control"],
+  ["select", "Trigger", "Selects", "Controls", "control"],
+  ["card", "Root", "Cards", "Surfaces", "surface"],
+  ["dialog", "Popup", "Dialogs", "Surfaces", "surface"],
+  ["popover", "Popup", "Popovers", "Surfaces", "surface"],
+  ["menu", "Popup", "Menus", "Surfaces", "surface"],
+  ["toggle", "Root", "Toggles", "Controls", "control"],
+  ["combobox", "Input", "Comboboxes", "Controls", "control"],
+  ["autocomplete", "Input", "Autocomplete", "Controls", "control"],
+  ["alert-dialog", "Popup", "Alert dialogs", "Surfaces", "surface"],
+  ["command", "Popup", "Commands", "Surfaces", "surface"],
+  ["tooltip", "Popup", "Tooltips", "Surfaces", "surface"],
+  ["checkbox", "Root", "Checkboxes", "Selection", "selection"],
+  ["radio-group", "Root", "Radio buttons", "Selection", "selection"],
+  ["switch", "Root", "Switches", "Selection", "selection"],
+  ["progress", "Track", "Progress", "Indicators", "indicator"],
+  ["badge", "Root", "Badges", "Indicators", "inline"],
+  ["slider", "Track", "Sliders", "Indicators", "indicator"],
+  ["tabs", "Tab", "Tabs", "Navigation", "control"],
+  ["breadcrumb", "Link", "Breadcrumbs", "Navigation", "inline"],
+  ["pagination", "Link", "Pagination", "Navigation", "control"],
+  ["accordion", "Trigger", "Accordions", "Disclosure", "control"],
+  ["collapsible", "Trigger", "Collapsibles", "Disclosure", "control"],
 ] as const;
+
+// Resolve actual parts from the registry; never expose fictional editable parts.
+export const SIMPLE_TARGETS = targetDefinitions.flatMap(
+  ([component, preferred, label, family, kind]) => {
+    const parts = partsOf(component);
+    const part = parts.find(({ name }) => name === preferred);
+    return part ? [{ component, part: part.name, label, family, kind }] : [];
+  }
+);
 
 export type SimpleProperty = {
   prefix: string;
@@ -30,6 +56,60 @@ export type SimpleProperty = {
 
 const pixels = { unit: "px", min: 0, max: 512, step: 1 } as const;
 export const SIMPLE_PROPERTIES: SimpleProperty[] = [
+  {
+    prefix: "family",
+    label: "Font family",
+    group: "Typography",
+    options: [
+      ["sans", "Body"],
+      ["heading", "Headings"],
+      ["mono", "Code"],
+    ],
+  },
+  {
+    prefix: "min-w",
+    label: "Minimum width",
+    group: "Layout",
+    precise: pixels,
+    options: [
+      ["0", "None"],
+      ["full", "Fill available space"],
+    ],
+  },
+  {
+    prefix: "max-w",
+    label: "Maximum width",
+    group: "Layout",
+    precise: { ...pixels, max: 1600 },
+    options: [
+      ["none", "Unlimited"],
+      ["full", "Available space"],
+      ["sm", "Small"],
+      ["lg", "Large"],
+    ],
+  },
+  {
+    prefix: "items",
+    label: "Item alignment",
+    group: "Layout",
+    options: [
+      ["start", "Start"],
+      ["center", "Center"],
+      ["end", "End"],
+      ["stretch", "Stretch"],
+    ],
+  },
+  {
+    prefix: "justify",
+    label: "Content alignment",
+    group: "Layout",
+    options: [
+      ["start", "Start"],
+      ["center", "Center"],
+      ["end", "End"],
+      ["between", "Spread"],
+    ],
+  },
   {
     prefix: "rounded",
     label: "Corners",
@@ -211,7 +291,34 @@ export const SIMPLE_PROPERTIES: SimpleProperty[] = [
       ["justify", "Justified"],
     ],
   },
+  {
+    prefix: "case",
+    label: "Capitalization",
+    group: "Typography",
+    options: [
+      ["normal-case", "Original"],
+      ["uppercase", "UPPERCASE"],
+      ["lowercase", "lowercase"],
+      ["capitalize", "Title Case"],
+    ],
+  },
 ];
+
+export function simplePropertyCompatible(
+  property: SimpleProperty,
+  members: GroupMember[]
+) {
+  if (!["w", "h", "min-w", "max-w"].includes(property.prefix)) return true;
+  const kinds = members.map(
+    ({ component }) =>
+      SIMPLE_TARGETS.find((target) => target.component === component)?.kind
+  );
+  return (
+    kinds.length > 0 &&
+    !kinds.some((kind) => !kind || kind === "inline" || kind === "selection") &&
+    new Set(kinds).size === 1
+  );
+}
 
 export function simplePreciseValue(property: SimpleProperty, value?: string) {
   if (!property.precise || value === undefined) return null;
@@ -246,6 +353,21 @@ export function simplePropertyValue(
       edits[component]?.partClasses?.[part] ??
       edits[component]?.baseClasses?.[part] ??
       partsOf(component).find((item) => item.name === part)!.classes;
+    if (prefix === "case")
+      return classes
+        .split(/\s+/)
+        .findLast((token) =>
+          ["uppercase", "lowercase", "capitalize", "normal-case"].includes(
+            token
+          )
+        );
+    if (prefix === "family")
+      return classes
+        .split(/\s+/)
+        .findLast((token) =>
+          ["font-sans", "font-heading", "font-mono"].includes(token)
+        )
+        ?.slice(5);
     return appearanceFields(classes).find((field) => field.prefix === prefix)
       ?.value;
   });
@@ -262,6 +384,7 @@ export function applySimpleProperty(
 ) {
   const property = SIMPLE_PROPERTIES.find((item) => item.prefix === prefix);
   if (!property) return edits;
+  if (!simplePropertyCompatible(property, members)) return edits;
   const precise = simplePreciseValue(property, value);
   if (
     !property.options.some((option) => option[0] === value) &&
@@ -269,7 +392,11 @@ export function applySimpleProperty(
   )
     return edits;
   return editGroupParts(edits, members, (classes) =>
-    cn(setAppearanceValue(classes, prefix, value))
+    prefix === "case"
+      ? cn(classes, value)
+      : prefix === "family"
+      ? cn(classes, `font-${value}`)
+      : cn(setAppearanceValue(classes, prefix, value))
   );
 }
 
@@ -280,7 +407,38 @@ export function resetSimpleProperty(
 ) {
   if (!SIMPLE_PROPERTIES.some((property) => property.prefix === prefix))
     return edits;
+  if (prefix === "family") {
+    const belongs = (token: string) =>
+      ["font-sans", "font-heading", "font-mono"].includes(token);
+    return editGroupParts(edits, members, (current, original) =>
+      [
+        ...current.split(/\s+/).filter((token) => !belongs(token)),
+        ...original.split(/\s+/).filter(belongs),
+      ].join(" ")
+    );
+  }
   return editGroupParts(edits, members, (current, original) =>
-    restoreGroupProperty(current, original, prefix)
+    prefix === "case"
+      ? [
+          ...current
+            .split(/\s+/)
+            .filter(
+              (token) =>
+                ![
+                  "uppercase",
+                  "lowercase",
+                  "capitalize",
+                  "normal-case",
+                ].includes(token)
+            ),
+          ...original
+            .split(/\s+/)
+            .filter((token) =>
+              ["uppercase", "lowercase", "capitalize", "normal-case"].includes(
+                token
+              )
+            ),
+        ].join(" ")
+      : restoreGroupProperty(current, original, prefix)
   );
 }

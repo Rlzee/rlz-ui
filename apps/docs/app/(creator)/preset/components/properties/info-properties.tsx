@@ -9,6 +9,7 @@ import { Input } from "@rlz/ui/components/ui/input";
 import { Textarea } from "@rlz/ui/components/ui/textarea";
 
 import { presetBuilderAtom } from "../../state/preset-builder";
+import { CollapsibleProperties } from "../shared/collapsible-properties";
 
 /**
  * What the preset says about itself. `name` and `description` are the draft's own
@@ -61,39 +62,43 @@ export function InfoProperties() {
           />
         </Field>
 
-        <Field>
-          <Field.Label htmlFor="preset-id" className="text-xs">
-            Id
-          </Field.Label>
+        <CollapsibleProperties name="Technical details">
+          <div className="space-y-4 py-2">
+            <Field>
+              <Field.Label htmlFor="preset-id" className="text-xs">
+                Id
+              </Field.Label>
 
-          <Input
-            id="preset-id"
-            value={preset.id}
-            disabled
-            className="font-mono text-xs"
-          />
+              <Input
+                id="preset-id"
+                value={preset.id}
+                disabled
+                className="font-mono text-xs"
+              />
 
-          <Field.Description>
-            The registry key this preset is served under.
-          </Field.Description>
-        </Field>
+              <Field.Description>
+                The registry key this preset is served under.
+              </Field.Description>
+            </Field>
 
-        <Field>
-          <Field.Label htmlFor="preset-version" className="text-xs">
-            Version
-          </Field.Label>
+            <Field>
+              <Field.Label htmlFor="preset-version" className="text-xs">
+                Version
+              </Field.Label>
 
-          <Input
-            id="preset-version"
-            value={preset.version}
-            disabled
-            className="font-mono text-xs"
-          />
+              <Input
+                id="preset-version"
+                value={preset.version}
+                disabled
+                className="font-mono text-xs"
+              />
 
-          <Field.Description>
-            The revision the preset was published at.
-          </Field.Description>
-        </Field>
+              <Field.Description>
+                The revision the preset was published at.
+              </Field.Description>
+            </Field>
+          </div>
+        </CollapsibleProperties>
       </Fieldset>
     </section>
   );

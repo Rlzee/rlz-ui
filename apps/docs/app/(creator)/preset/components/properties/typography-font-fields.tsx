@@ -8,6 +8,7 @@ import { RotateCcw } from "lucide-react";
 import { FontSelect } from "@/components/font-select";
 import { presetBuilderAtom } from "../../state/preset-builder";
 import { writeCssValue } from "../../lib/preset-css";
+import { EditorHelp } from "../shared/visual-choices";
 
 const fontFields = [
   {
@@ -28,7 +29,11 @@ const fontFields = [
 ] as const;
 
 /** Both editing modes write the same exported typography recommendations. */
-export function TypographyFontFields() {
+export function TypographyFontFields({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const [preset, setPreset] = useAtom(presetBuilderAtom);
   const id = useId();
   return (
@@ -39,6 +44,7 @@ export function TypographyFontFields() {
             <Field.Label htmlFor={`${id}-${key}`} className="text-xs">
               {label}
             </Field.Label>
+            {compact && <EditorHelp text={description} />}
             <Button
               size="icon-sm"
               variant="ghost"
@@ -64,13 +70,15 @@ export function TypographyFontFields() {
               )
             }
           />
-          <Field.Description>{description}</Field.Description>
+          {!compact && <Field.Description>{description}</Field.Description>}
         </Field>
       ))}
-      <p className="text-xs text-muted-foreground">
-        Font choices are included in your export. Preview rendering depends on
-        fonts available in this browser.
-      </p>
+      {!compact && (
+        <p className="text-xs text-muted-foreground">
+          Font choices are included in your export. Preview rendering depends on
+          fonts available in this browser.
+        </p>
+      )}
     </div>
   );
 }

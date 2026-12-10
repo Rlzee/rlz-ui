@@ -14,7 +14,14 @@ import { PresetDialog } from "../export/preset-dialog";
 import { CssPreviewDialog } from "../export/css-preview-dialog";
 import { InstallDialog } from "../export/install-dialog";
 import { Button } from "@rlz/ui/components/ui/button";
-import { RefreshCw, ArrowLeft, Undo2, Redo2, CircleHelp } from "lucide-react";
+import {
+  RefreshCw,
+  ArrowLeft,
+  Undo2,
+  Redo2,
+  CircleHelp,
+  Sparkles,
+} from "lucide-react";
 import { creatorTourStepAtom } from "../../state/creator-tour";
 import { creatorModeAtom } from "../../state/creator-mode";
 import {
@@ -43,7 +50,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full shrink-0 bg-transparent px-4 sm:px-6">
-      <div className="relative flex h-(--header-height) w-full items-center justify-between gap-2">
+      <div className="grid min-h-(--header-height) w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-2 xl:h-(--header-height) xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:py-0">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <Button
             size="icon-sm"
@@ -63,15 +70,47 @@ export function Navbar() {
             }
           />
         </div>
-        <nav className="flex shrink-0 items-center gap-1.5">
-          <div role="group" aria-label="Creator mode" className="mr-2 flex gap-1 rounded-lg bg-secondary p-1">
-            {(["simple", "advanced"] as const).map((value) => (
-              <Button key={value} size="sm" variant={mode === value ? "primary" : "ghost"} aria-pressed={mode === value} onClick={() => { setTourStep(null); setMode(value); }}>
-                {value === "simple" ? "Simple" : "Advanced"}
-              </Button>
-            ))}
-          </div>
-          <Button variant="ghost" size="icon-sm" aria-label="Help" title="Replay Creator tour" onClick={() => { setMode("advanced"); setTourStep(0); }}>
+        <div
+          role="group"
+          aria-label="Creator mode"
+          className="col-span-2 row-start-2 flex justify-self-center gap-1 rounded-lg bg-secondary p-1 xl:col-span-1 xl:col-start-2 xl:row-start-1"
+        >
+          {(["simple", "advanced"] as const).map((value) => (
+            <Button
+              key={value}
+              size="sm"
+              variant={mode === value ? "primary" : "ghost"}
+              aria-pressed={mode === value}
+              onClick={() => {
+                setTourStep(null);
+                setMode(value);
+              }}
+            >
+              {value === "simple" ? "Simple" : "Advanced"}
+            </Button>
+          ))}
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled
+            aria-label="AI editor (coming soon)"
+            title="AI editing is coming soon"
+          >
+            <Sparkles className="size-3.5" /> AI
+            <span className="text-[10px] font-normal">Soon</span>
+          </Button>
+        </div>
+        <nav className="col-start-2 row-start-1 flex shrink-0 items-center justify-self-end gap-1.5 xl:col-start-3">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Help"
+            title="Replay Creator tour"
+            onClick={() => {
+              setMode("advanced");
+              setTourStep(0);
+            }}
+          >
             <CircleHelp />
           </Button>
           <Button

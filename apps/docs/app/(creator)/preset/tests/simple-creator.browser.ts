@@ -118,8 +118,10 @@ test(
       await simple
         .getByRole("tab", { name: "Components", exact: true })
         .click();
-      await simple.getByLabel("Shared corners", { exact: true }).click();
-      await page.getByRole("option", { name: "Pill", exact: true }).click();
+      await simple
+        .getByRole("group", { name: "Shared corners", exact: true })
+        .getByRole("button", { name: "Pill", exact: true })
+        .click();
       await page.waitForFunction((key) => {
         const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
         return ["button", "input", "textarea", "select"].every((slug) =>
@@ -136,15 +138,28 @@ test(
       await simple
         .getByRole("tab", { name: "Components", exact: true })
         .click();
-      assert.match(
-        await simple.getByLabel("Shared corners", { exact: true }).innerText(),
-        /Pill/
+      assert.equal(
+        await simple
+          .getByRole("group", { name: "Shared corners", exact: true })
+          .getByRole("button", { name: "Pill", exact: true })
+          .getAttribute("aria-pressed"),
+        "true"
       );
       await page.getByRole("button", { name: "Undo", exact: true }).click();
       await page.waitForFunction(() => {
-        const select = document.querySelector('[aria-label="Shared corners"]');
-        return select?.textContent?.includes("Current / mixed styles");
+        const group = document.querySelector('[aria-label="Shared corners"]');
+        return group?.querySelector('[aria-pressed="true"]') === null;
       });
+      assert.equal(
+        await simple
+          .getByLabel("Exact horizontal padding", { exact: true })
+          .count(),
+        0
+      );
+      await simple
+        .getByRole("group", { name: "Shared horizontal padding", exact: true })
+        .getByRole("button", { name: "Custom", exact: true })
+        .click();
       const padding = simple.getByLabel("Exact horizontal padding", {
         exact: true,
       });
@@ -173,19 +188,29 @@ test(
           ?.querySelector("#demo-invite-email")
           ?.classList.contains("px-[13px]");
       });
-      assert.match(
+      assert.equal(
         await simple
-          .getByLabel("Shared horizontal padding", { exact: true })
-          .innerText(),
-        /Custom · 13px/
+          .getByLabel("Exact horizontal padding", { exact: true })
+          .inputValue(),
+        "13"
       );
       // Narrowing the selection exposes real component parts without class names.
-      await simple.getByRole("button", { name: "None", exact: true }).click();
+      await simple
+        .getByRole("group", {
+          name: "Component selection shortcuts",
+          exact: true,
+        })
+        .getByRole("button", { name: "None", exact: true })
+        .click();
       await simple
         .getByRole("checkbox", { name: "Cards", exact: true })
         .check();
       await simple.getByLabel("Component part", { exact: true }).click();
       await page.getByRole("option", { name: "Body", exact: true }).click();
+      await simple
+        .getByRole("group", { name: "Shared horizontal padding", exact: true })
+        .getByRole("button", { name: "Custom", exact: true })
+        .click();
       const bodyPadding = simple.getByLabel("Exact horizontal padding", {
         exact: true,
       });
@@ -209,6 +234,7 @@ test(
         );
       }, CREATOR_DRAFT_KEY);
       await simple.getByRole("tab", { name: "Colors", exact: true }).click();
+      await simple.getByRole("tab", { name: "Tokens", exact: true }).click();
       await simple
         .getByRole("button", {
           name: "Edit custom CSS color: light value of --primary",
@@ -274,6 +300,9 @@ test(
       await simple
         .getByRole("textbox", { name: "Description", exact: true })
         .fill("Colors, fonts and info from simple mode.");
+      await simple
+        .getByRole("button", { name: "Technical details", exact: true })
+        .click();
       assert.equal(
         await simple
           .getByRole("textbox", { name: "Id", exact: true })
