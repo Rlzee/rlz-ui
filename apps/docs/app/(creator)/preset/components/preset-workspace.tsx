@@ -24,6 +24,8 @@ import { OpenPreviewButton } from "./preview/open-preview-button";
 import { RestoreHistoryVersionDialog } from "./preview/restore-history-version-dialog";
 import { WorkspacePanel } from "./layout/workspace-panel";
 import { creatorHistoryDiffAtom } from "../state/creator-history";
+import { useAtomValue } from "jotai";
+import { creatorModeAtom } from "../state/creator-mode";
 
 const AnimationStudio = dynamic(() => import("./editors/animation-studio/animation-studio").then((m) => m.AnimationStudio));
 const ClassEditorPanel = dynamic(() => import("./editors/class-editor/class-editor-panel").then((m) => m.ClassEditorPanel));
@@ -32,6 +34,7 @@ const HistoryPreview = dynamic(() => import("./preview/history-preview").then((m
 const GeneratedCodePreview = dynamic(() => import("./preview/generated-code-preview").then((m) => m.GeneratedCodePreview));
 
 export function PresetWorkspace() {
+  const simple = useAtomValue(creatorModeAtom) === "simple";
   const {
     activeTab,
     changeTab,
@@ -89,12 +92,12 @@ export function PresetWorkspace() {
             >
               <Eye aria-hidden="true" className="size-3.5" /> Preview
             </Tabs.Tab>
-            {studioOpen && (
+            {studioOpen && !simple && (
               <Tabs.Tab value="animation" className="gap-1.5 mr-0.5">
                 Animation Studio
               </Tabs.Tab>
             )}
-            {classRequest && (
+            {classRequest && !simple && (
               <Tabs.Tab value="classes" className="gap-1.5 mr-0.5">
                 Class Editor
               </Tabs.Tab>

@@ -8,12 +8,16 @@ type FontSelectProps = {
   value?: string;
   defaultValue?: string;
   onValueChange?: (font: string) => void;
+  inputId?: string;
+  ariaLabel?: string;
 };
 
 export function FontSelect({
   value,
   defaultValue,
   onValueChange,
+  inputId,
+  ariaLabel,
   ...props
 }: FontSelectProps) {
   const [query, setQuery] = React.useState("");
@@ -46,6 +50,8 @@ export function FontSelect({
       {...props}
     >
       <Combobox.Field
+        id={inputId}
+        aria-label={ariaLabel}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           setQuery(e.target.value)
         }

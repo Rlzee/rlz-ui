@@ -16,6 +16,7 @@ import { InstallDialog } from "../export/install-dialog";
 import { Button } from "@rlz/ui/components/ui/button";
 import { RefreshCw, ArrowLeft, Undo2, Redo2, CircleHelp } from "lucide-react";
 import { creatorTourStepAtom } from "../../state/creator-tour";
+import { creatorModeAtom } from "../../state/creator-mode";
 import {
   canUndoCreatorAtom,
   canRedoCreatorAtom,
@@ -33,6 +34,7 @@ export function Navbar() {
   const undo = useSetAtom(undoCreatorAtom);
   const redo = useSetAtom(redoCreatorAtom);
   const setTourStep = useSetAtom(creatorTourStepAtom);
+  const [mode, setMode] = useAtom(creatorModeAtom);
 
   // Landing on the creator always gives the draft its own registry key.
   React.useEffect(() => {
@@ -62,7 +64,14 @@ export function Navbar() {
           />
         </div>
         <nav className="flex shrink-0 items-center gap-1.5">
-          <Button variant="ghost" size="icon-sm" aria-label="Help" title="Replay Creator tour" onClick={() => setTourStep(0)}>
+          <div role="group" aria-label="Creator mode" className="mr-2 flex gap-1 rounded-lg bg-secondary p-1">
+            {(["simple", "advanced"] as const).map((value) => (
+              <Button key={value} size="sm" variant={mode === value ? "primary" : "ghost"} aria-pressed={mode === value} onClick={() => { setTourStep(null); setMode(value); }}>
+                {value === "simple" ? "Simple" : "Advanced"}
+              </Button>
+            ))}
+          </div>
+          <Button variant="ghost" size="icon-sm" aria-label="Help" title="Replay Creator tour" onClick={() => { setMode("advanced"); setTourStep(0); }}>
             <CircleHelp />
           </Button>
           <Button

@@ -6,6 +6,7 @@ import { Explorer } from "../components/layout/explorer";
 import { PropertiesPanel } from "../components/properties/properties-panel";
 import { CreatorDraftSession } from "../components/layout/creator-draft-session";
 import { CreatorViewportGate } from "../components/layout/creator-viewport-gate";
+import { CreatorExplorer, CreatorProperties } from "../components/layout/creator-mode-panels";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const sections = getDocsExplorerSections();
@@ -28,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             >
               <BorderFlashFrame />
             </div>
-            <Explorer sections={sections} />
+            <CreatorExplorer><Explorer sections={sections} /></CreatorExplorer>
             <SidebarInset
               id="playground"
               data-creator-tour="preview"
@@ -36,7 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             >
               {children}
             </SidebarInset>
-            <PropertiesPanel sections={sections} />
+            <CreatorProperties><PropertiesPanel sections={sections} /></CreatorProperties>
           </div>
         </SidebarProvider>
       </CreatorDraftSession>

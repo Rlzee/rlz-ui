@@ -1,18 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Dialog } from "@rlz/ui/components/ui/dialog";
 import { CREATOR_TOUR_KEY, CREATOR_TOUR_STEPS } from "../../lib/creator-tour";
 import { creatorTourStepAtom } from "../../state/creator-tour";
+import { creatorModeAtom } from "../../state/creator-mode";
 
 // Only left/top are animated here; the shared Dialog owns its entry/exit effects.
 const TourPopup = motion.create(Dialog.Content);
 
 /** Mounted only once the draft choice has been resolved. */
 export function CreatorTour() {
+  const mode = useAtomValue(creatorModeAtom);
+  return mode === "simple" ? null : <AdvancedCreatorTour />;
+}
+
+function AdvancedCreatorTour() {
   const [step, setStep] = useAtom(creatorTourStepAtom);
   const [lastStep, setLastStep] = useState(0);
   const [bounds, setBounds] = useState<{ top: number; left: number; width: number; height: number }>();

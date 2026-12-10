@@ -9,6 +9,7 @@ import { BasePreview } from "./base-preview";
 import { RecommendationsPreview } from "./recommendations-preview";
 import { ComponentExamplesPreview } from "./component-examples-preview";
 import { GroupsPreview } from "./groups-preview";
+import { SimplePreview } from "./simple-preview";
 
 /**
  * Live preview of the playground: reflects whatever is selected in the
@@ -27,6 +28,8 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
   }
 
   switch (selected.id) {
+    case "simple-overview":
+      return <SimplePreview edits={edits} />;
     case "info":
       return (
         <EmptyState>

@@ -3,7 +3,7 @@
 import { useAtom } from "jotai";
 
 import { CollapsibleProperties } from "../shared/collapsible-properties";
-import { FontSelect } from "@/components/font-select";
+import { TypographyFontFields } from "./typography-font-fields";
 import { IconLibSelect } from "@/components/icon-lib-select";
 
 import { Label } from "@rlz/ui/components/ui/label";
@@ -19,30 +19,8 @@ export function RecommendationsProperties() {
     <section id="editor-recommendations" className="h-full">
       <div className="px-2 py-3 flex flex-col gap-2">
         <CollapsibleProperties name="TYPOGRAPHY" defaultOpen>
-          <div className="flex items-center gap-3 px-2 py-1.5">
-            <Label className="text-xs w-16 flex shrink-0 text-muted-foreground">
-              Heading
-            </Label>
-
-            <FontSelect
-              defaultValue={recommendations.typography?.fontHeading}
-            />
-          </div>
-
-          <div className="flex items-center gap-3 px-2 py-1.5">
-            <Label className="text-xs w-16 flex shrink-0 text-muted-foreground">
-              Sans
-            </Label>
-
-            <FontSelect defaultValue={recommendations.typography?.fontSans} />
-          </div>
-
-        <div className="flex items-center gap-3 px-2 py-1.5">
-            <Label className="text-xs w-16 flex shrink-0 text-muted-foreground">
-              Mono
-            </Label>
-
-            <FontSelect defaultValue={recommendations.typography?.fontMono} />
+          <div className="px-2 py-1.5">
+            <TypographyFontFields />
           </div>
         </CollapsibleProperties>
 

@@ -13,8 +13,10 @@ import { animationStudioOpenAtom } from "../state/animation-panel-state";
 import { classEditorRequestAtom } from "../state/class-editor-state";
 import { creatorHistoryDiffEntryIdAtom } from "../state/creator-history";
 import { useAnimationPart } from "./use-animation-part";
+import { creatorModeAtom } from "../state/creator-mode";
 
 export function usePresetWorkspace() {
+  const mode = useAtomValue(creatorModeAtom);
   const { slug, partName, selectedPart } = useAnimationPart();
   const [studioOpen, setStudioOpen] = useAtom(animationStudioOpenAtom);
   const [classRequest, setClassRequest] = useAtom(classEditorRequestAtom);
@@ -35,7 +37,9 @@ export function usePresetWorkspace() {
   const closeClasses = () => setClassRequest(null);
 
   // Class editing takes priority when opened from a properties field.
-  const activeTab = classRequest
+  const activeTab = mode === "simple"
+    ? reviewTab ?? "preview"
+    : classRequest
     ? "classes"
     : studioOpen
     ? "animation"

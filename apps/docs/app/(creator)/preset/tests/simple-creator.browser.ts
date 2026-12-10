@@ -1,0 +1,286 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { test } from "node:test";
+import { chromium } from "playwright";
+import { createStore } from "jotai";
+import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
+import { creatorDraftContentAtom } from "../state/creator-draft";
+import { skipCreatorTour } from "./helpers/creator-tour";
+
+test(
+  "simple mode edits several components, survives mode changes, and supports undo",
+  {
+    timeout: 180_000,
+  },
+  async () => {
+    const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+    const browser = await chromium.launch({
+      headless: true,
+      executablePath:
+        process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ??
+        (process.platform === "win32" && existsSync(edge) ? edge : undefined),
+    });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 1440, height: 1000 },
+      });
+      await skipCreatorTour(page);
+      const content = structuredClone(
+        createStore().get(creatorDraftContentAtom)
+      );
+      content.preset.name = "Simple mode test";
+      await page.addInitScript(
+        ({ key, content }) => {
+          if (window.top !== window) return;
+          if (!sessionStorage.getItem("simple-test-seeded")) {
+            localStorage.setItem(
+              key,
+              JSON.stringify({
+                ...content,
+                version: 1,
+                createdAt: 1000,
+                updatedAt: 2000,
+              })
+            );
+            localStorage.setItem(
+              "rlz-creator-mode",
+              JSON.stringify("advanced")
+            );
+            sessionStorage.setItem("simple-test-seeded", "true");
+          }
+        },
+        { key: CREATOR_DRAFT_KEY, content }
+      );
+      await page.goto(
+        `${
+          process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000"
+        }/preset/create`,
+        { waitUntil: "domcontentloaded" }
+      );
+      await page
+        .getByRole("button", { name: "Resume draft", exact: true })
+        .click();
+      await page.getByRole("button", { name: "Simple", exact: true }).click();
+      const simple = page.getByRole("complementary", {
+        name: "Simple editor",
+        exact: true,
+      });
+      await simple.waitFor();
+      assert.equal(
+        await page
+          .getByRole("complementary", { name: "Properties", exact: true })
+          .count(),
+        0
+      );
+      const preview = page.frameLocator('iframe[title="Preset playground"]');
+      await preview
+        .getByRole("heading", { name: "Your interface, together." })
+        .waitFor();
+      await simple
+        .getByRole("tab", { name: "Components", exact: true })
+        .click();
+      await simple.getByLabel("Shared corners", { exact: true }).click();
+      await page.getByRole("option", { name: "Pill", exact: true }).click();
+      await page.waitForFunction((key) => {
+        const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
+        return ["button", "input", "textarea", "select"].every((slug) =>
+          Object.values(draft.edits?.[slug]?.partClasses ?? {}).some(
+            (classes) => String(classes).includes("rounded-full")
+          )
+        );
+      }, CREATOR_DRAFT_KEY);
+      await page.getByRole("button", { name: "Advanced", exact: true }).click();
+      await page
+        .getByRole("complementary", { name: "Properties", exact: true })
+        .waitFor();
+      await page.getByRole("button", { name: "Simple", exact: true }).click();
+      await simple
+        .getByRole("tab", { name: "Components", exact: true })
+        .click();
+      assert.match(
+        await simple.getByLabel("Shared corners", { exact: true }).innerText(),
+        /Pill/
+      );
+      await page.getByRole("button", { name: "Undo", exact: true }).click();
+      await page.waitForFunction(() => {
+        const select = document.querySelector('[aria-label="Shared corners"]');
+        return select?.textContent?.includes("Current / mixed styles");
+      });
+      const padding = simple.getByLabel("Exact horizontal padding", {
+        exact: true,
+      });
+      await padding.fill("13");
+      await padding.press("Tab");
+      await page.waitForFunction((key) => {
+        const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
+        return ["button", "input", "textarea", "select"].every((slug) =>
+          Object.values(draft.edits?.[slug]?.partClasses ?? {}).some(
+            (classes) => String(classes).includes("px-[13px]")
+          )
+        );
+      }, CREATOR_DRAFT_KEY);
+      assert.match(
+        await simple
+          .getByLabel("Shared horizontal padding", { exact: true })
+          .innerText(),
+        /Custom · 13px/
+      );
+      // Narrowing the selection exposes real component parts without class names.
+      await simple.getByRole("button", { name: "None", exact: true }).click();
+      await simple
+        .getByRole("checkbox", { name: "Cards", exact: true })
+        .check();
+      await simple.getByLabel("Component part", { exact: true }).click();
+      await page.getByRole("option", { name: "Body", exact: true }).click();
+      const bodyPadding = simple.getByLabel("Exact horizontal padding", {
+        exact: true,
+      });
+      await bodyPadding.fill("21");
+      await bodyPadding.press("Tab");
+      await page.waitForFunction((key) => {
+        const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
+        return draft.edits?.card?.partClasses?.Body?.includes("px-[21px]");
+      }, CREATOR_DRAFT_KEY);
+      await simple
+        .getByRole("button", {
+          name: "Restore horizontal padding",
+          exact: true,
+        })
+        .click();
+      await page.waitForFunction((key) => {
+        const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
+        return (
+          !draft.edits?.card?.partClasses?.Body?.includes("px-[21px]") &&
+          draft.edits?.button?.partClasses?.Root?.includes("px-[13px]")
+        );
+      }, CREATOR_DRAFT_KEY);
+      await simple.getByRole("tab", { name: "Colors", exact: true }).click();
+      await simple
+        .getByRole("button", {
+          name: "Edit custom CSS color: light value of --primary",
+          exact: true,
+        })
+        .click();
+      await page
+        .getByRole("textbox", { name: "Custom CSS color value", exact: true })
+        .fill("#3b82f6");
+      await page.getByRole("button", { name: "Apply", exact: true }).click();
+      await page.waitForFunction((key) => {
+        const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
+        return draft.preset.colors
+          .flatMap((section: { tokens: unknown[] }) => section.tokens)
+          .some(
+            (token: { cssVar: string; light: { value: string } }) =>
+              token.cssVar === "--primary" && token.light.value === "#3b82f6"
+          );
+      }, CREATOR_DRAFT_KEY);
+      // The exact advanced editor is reused, including grouped colors and search.
+      await simple
+        .getByPlaceholder("Search colors...", { exact: true })
+        .fill("destructive");
+      const feedback = content.preset.colors.find((section) =>
+        section.tokens.some((row) => row.cssVar === "--destructive")
+      )!;
+      await simple
+        .getByRole("button", { name: feedback.name, exact: true })
+        .click();
+      await simple
+        .getByRole("textbox", {
+          name: "dark value of --destructive",
+          exact: true,
+        })
+        .fill("#aabbcc");
+      await simple.getByRole("tab", { name: "Design", exact: true }).click();
+      for (const [label, font] of [
+        ["Headings font", "Lora"],
+        ["Body font", "Roboto"],
+        ["Code font", "Roboto Mono"],
+      ]) {
+        await simple
+          .getByRole("combobox", { name: label, exact: true })
+          .fill(font!);
+        await page
+          .getByRole("option")
+          .filter({ has: page.getByText(font!, { exact: true }) })
+          .click();
+      }
+      await page.waitForFunction((key) => {
+        const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
+        const typography = draft.preset.recommendations?.typography;
+        return (
+          typography?.fontHeading === "Lora" &&
+          typography.fontSans === "Roboto" &&
+          typography.fontMono === "Roboto Mono"
+        );
+      }, CREATOR_DRAFT_KEY);
+      await simple.getByRole("tab", { name: "Info", exact: true }).click();
+      await simple
+        .getByRole("textbox", { name: "Name", exact: true })
+        .fill("Complete visual preset");
+      await simple
+        .getByRole("textbox", { name: "Description", exact: true })
+        .fill("Colors, fonts and info from simple mode.");
+      assert.equal(
+        await simple
+          .getByRole("textbox", { name: "Id", exact: true })
+          .isDisabled(),
+        true
+      );
+      assert.equal(
+        await simple
+          .getByRole("textbox", { name: "Version", exact: true })
+          .isDisabled(),
+        true
+      );
+      await page.waitForFunction((key) => {
+        const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
+        return (
+          draft.preset.name === "Complete visual preset" &&
+          draft.preset.description ===
+            "Colors, fonts and info from simple mode." &&
+          draft.preset.colors
+            .flatMap((section: { tokens: unknown[] }) => section.tokens)
+            .some(
+              (token: { cssVar: string; dark: { value: string } }) =>
+                token.cssVar === "--destructive" &&
+                token.dark.value === "#aabbcc"
+            )
+        );
+      }, CREATOR_DRAFT_KEY);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page
+        .getByRole("button", { name: "Resume draft", exact: true })
+        .click();
+      await page
+        .getByRole("complementary", { name: "Simple editor", exact: true })
+        .waitFor();
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Simple", exact: true })
+          .getAttribute("aria-pressed"),
+        "true"
+      );
+      assert.equal(
+        await page
+          .getByRole("textbox", { name: "Preset name", exact: true })
+          .inputValue(),
+        "Complete visual preset"
+      );
+      assert.equal(
+        await simple
+          .getByRole("combobox", { name: "Body font", exact: true })
+          .inputValue(),
+        "Roboto"
+      );
+      await simple.getByRole("tab", { name: "Info", exact: true }).click();
+      assert.equal(
+        await simple
+          .getByRole("textbox", { name: "Description", exact: true })
+          .inputValue(),
+        "Colors, fonts and info from simple mode."
+      );
+    } finally {
+      await browser.close();
+    }
+  }
+);

@@ -7,6 +7,7 @@ import { useSelectedComponent } from "@/hooks/use-selected-component";
 import { componentEditsAtom, presetBuilderAtom } from "../state/preset-builder";
 import { selectedStyleGroupAtom, styleGroupsAtom } from "../state/style-group-state";
 import type { PlaygroundState } from "../lib/playground-state";
+import { creatorModeAtom } from "../state/creator-mode";
 
 /** The iframe and detached preview always receive the same live design state. */
 export function usePlaygroundState(): PlaygroundState {
@@ -15,8 +16,9 @@ export function usePlaygroundState(): PlaygroundState {
   const groups = useAtomValue(styleGroupsAtom);
   const selectedGroup = useAtomValue(selectedStyleGroupAtom);
   const [selected] = useSelectedComponent();
+  const mode = useAtomValue(creatorModeAtom);
   const { resolvedTheme } = useTheme();
-  const selectedId = selected?.id ?? null;
+  const selectedId = mode === "simple" ? "simple-overview" : selected?.id ?? null;
   return useMemo(() => ({
     preset,
     edits,
