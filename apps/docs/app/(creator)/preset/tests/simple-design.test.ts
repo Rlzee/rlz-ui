@@ -114,7 +114,25 @@ test("palette generation produces readable colors and preserves unrelated tokens
   ]) {
     for (const mode of ["light", "dark"] as const) {
       const palette = generatePalette(accent, mode)!;
+      assert.equal(
+        palette["--secondary"],
+        palette["--card"],
+        "Outline buttons should share the surface background"
+      );
+      assert.notEqual(palette["--secondary"], palette["--muted"]);
+      assert.ok(
+        contrastRatio(palette["--border"], palette["--secondary"])! >
+          contrastRatio(palette["--border"], palette["--muted"])!,
+        "Outline borders should stand out more than on a filled muted background"
+      );
       const ring = hexRgb(palette["--ring"])!;
+      const border = hexRgb(palette["--border"])!;
+      assert.equal(
+        border[0],
+        border[1],
+        "Borders should stay gray, not accent-colored"
+      );
+      assert.equal(border[1], border[2]);
       assert.equal(
         ring[0],
         ring[1],
@@ -147,6 +165,58 @@ test("palette generation produces readable colors and preserves unrelated tokens
     }
   }
   assert.equal(generatePalette("var(--primary)", "dark"), undefined);
+});
+
+test("neutral outlines adapt subtly to accent brightness without becoming tinted", () => {
+  for (const mode of ["light", "dark"] as const) {
+    const blue = generatePalette("#2563eb", mode)!;
+    const yellow = generatePalette("#facc15", mode)!;
+    for (const token of ["--border", "--ring"] as const) {
+      const blueGray = hexRgb(blue[token])!;
+      const yellowGray = hexRgb(yellow[token])!;
+      assert.equal(blueGray[0], blueGray[1]);
+      assert.equal(blueGray[1], blueGray[2]);
+      assert.equal(yellowGray[0], yellowGray[1]);
+      assert.equal(yellowGray[1], yellowGray[2]);
+      assert.notEqual(
+        blue[token],
+        yellow[token],
+        "Different accent brightness should produce different grays"
+      );
+      assert.ok(
+        mode === "light"
+          ? blueGray[0]! < yellowGray[0]!
+          : blueGray[0]! > yellowGray[0]!,
+        "Darker accents should get more defined outlines in both appearances"
+      );
+    }
+    for (const accent of [
+      "#000000",
+      "#ffffff",
+      "#2563eb",
+      "#facc15",
+      "#8b5cf6",
+    ]) {
+      const palette = generatePalette(accent, mode)!;
+      const border = hexRgb(palette["--border"])![0]!;
+      const ring = hexRgb(palette["--ring"])![0]!;
+      assert.ok(
+        mode === "light"
+          ? border >= 204 && border <= 225
+          : border >= 56 && border <= 77
+      );
+      assert.ok(
+        mode === "light"
+          ? ring >= 148 && ring <= 174
+          : ring >= 102 && ring <= 128
+      );
+      assert.ok(
+        contrastRatio(palette["--ring"], palette["--card"])! >
+          contrastRatio(palette["--border"], palette["--card"])!,
+        "Focus rings should remain more defined than surface borders"
+      );
+    }
+  }
 });
 
 test("recipes and palette generation are each one undoable transaction", () => {

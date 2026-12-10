@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { defaultPreset } from "@rlz/ui/styles/presets";
+import { applyPalette, generatePalette } from "../lib/simple-palette";
 import {
   PLAYGROUND_READY,
   PLAYGROUND_STATE,
@@ -137,6 +138,51 @@ test(
           getComputedStyle(document.body).color === "rgb(239, 68, 68)"
         );
       });
+      for (const dark of [true, false]) {
+        const mode = dark ? "dark" : "light";
+        state.preset = applyPalette(
+          structuredClone(defaultPreset),
+          generatePalette("#ff5b61", mode)!,
+          mode
+        );
+        state.dark = dark;
+        await send();
+        await page.waitForFunction((dark) => {
+          const root =
+            window.document.querySelector("iframe")!.contentDocument!
+              .documentElement;
+          return (
+            root.classList.contains("dark") === dark &&
+            getComputedStyle(root).getPropertyValue("--primary").trim() ===
+              "#ff5b61"
+          );
+        }, dark);
+        const outline = await frame
+          .getByRole("button", { name: "View this week", exact: true })
+          .evaluate((element) => {
+            const style = getComputedStyle(element);
+            return {
+              background: style.backgroundColor,
+              surface: getComputedStyle(element.closest('[data-slot="card"]')!)
+                .backgroundColor,
+              border: style.borderTopColor,
+              width: style.borderTopWidth,
+            };
+          });
+        assert.equal(
+          outline.background,
+          outline.surface,
+          "Outline buttons should not look like muted filled buttons"
+        );
+        assert.equal(outline.width, "1px");
+        const channels = outline.border.match(/\d+/g)!;
+        assert.equal(
+          channels[0],
+          channels[1],
+          "Outline borders remain neutral"
+        );
+        assert.equal(channels[1], channels[2]);
+      }
     } finally {
       await browser.close();
     }

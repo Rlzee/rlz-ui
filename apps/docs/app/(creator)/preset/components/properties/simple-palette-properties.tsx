@@ -18,8 +18,11 @@ import { ColorProperties } from "./colors";
 
 const roles = [
   { label: "Background", vars: ["--background"] },
-  { label: "Surfaces", vars: ["--card", "--popover", "--input"] },
-  { label: "Muted", vars: ["--muted", "--secondary", "--accent"] },
+  {
+    label: "Surfaces",
+    vars: ["--card", "--popover", "--input", "--secondary"],
+  },
+  { label: "Muted", vars: ["--muted", "--accent"] },
   {
     label: "Text",
     vars: ["--foreground", "--card-foreground", "--popover-foreground"],
