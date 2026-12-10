@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import { Checkbox } from "@rlz/ui/components/ui/checkbox";
 import { Tabs } from "@rlz/ui/components/ui/tabs";
@@ -10,6 +10,7 @@ import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 import { RotateCcw } from "lucide-react";
 import { componentEditsAtom } from "../../state/preset-builder";
 import { creatorModeAtom } from "../../state/creator-mode";
+import { simpleEditorTabAtom } from "../../state/creator-tour";
 import {
   applySimplePropertyAtom,
   resetSimplePropertyAtom,
@@ -39,6 +40,7 @@ import { InfoProperties } from "./info-properties";
 const controls = ["button", "input", "textarea", "select"];
 
 export function SimpleProperties() {
+  const [activeTab, setActiveTab] = useAtom(simpleEditorTabAtom);
   const setMode = useSetAtom(creatorModeAtom);
   const applyStyle = useSetAtom(applyVisualStyleAtom);
   const [targets, setTargets] = useState<string[]>(controls);
@@ -65,13 +67,26 @@ export function SimpleProperties() {
   return (
     <aside
       aria-label="Simple editor"
+      data-creator-tour="simple-properties"
       className="flex h-full min-h-0 w-(--creator-properties-width) shrink-0 flex-col border-l bg-background"
     >
       <header className="flex h-11 shrink-0 items-center justify-between border-b px-4">
         <h2 className="text-sm font-medium">Design editor</h2>
         <EditorHelp text="Visual choices write ordinary preset edits. Switch to Advanced any time. Undo restores changes, including recipes and generated palettes." />
       </header>
-      <Tabs defaultValue="design" className="min-h-0 flex-1 gap-0">
+      <Tabs
+        value={activeTab}
+        onValueChange={(value) => {
+          if (
+            value === "design" ||
+            value === "colors" ||
+            value === "components" ||
+            value === "info"
+          )
+            setActiveTab(value);
+        }}
+        className="min-h-0 flex-1 gap-0"
+      >
         <Tabs.List className="mx-3 my-2 shrink-0">
           <Tabs.Tab value="design">Design</Tabs.Tab>
           <Tabs.Tab value="colors">Colors</Tabs.Tab>
@@ -79,24 +94,34 @@ export function SimpleProperties() {
           <Tabs.Tab value="info">Info</Tabs.Tab>
           <Tabs.Indicator />
         </Tabs.List>
-        <Tabs.Panel value="design" className="min-h-0 flex-1 overflow-hidden">
+        <Tabs.Panel
+          value="design"
+          data-creator-tour="simple-design"
+          className="min-h-0 flex-1 overflow-hidden"
+        >
           <ScrollArea className="h-full">
             <SimpleDesignProperties />
           </ScrollArea>
         </Tabs.Panel>
         <Tabs.Panel
           value="colors"
+          data-creator-tour="simple-colors"
           className="flex min-h-0 flex-1 flex-col overflow-hidden"
         >
           <SimplePaletteProperties />
         </Tabs.Panel>
-        <Tabs.Panel value="info" className="min-h-0 flex-1 overflow-hidden">
+        <Tabs.Panel
+          value="info"
+          data-creator-tour="simple-info"
+          className="min-h-0 flex-1 overflow-hidden"
+        >
           <ScrollArea className="h-full">
             <InfoProperties />
           </ScrollArea>
         </Tabs.Panel>
         <Tabs.Panel
           value="components"
+          data-creator-tour="simple-components"
           className="min-h-0 flex-1 overflow-hidden"
         >
           <ScrollArea className="h-full">

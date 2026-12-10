@@ -1,13 +1,13 @@
 import type { BrowserContext, Page } from "playwright";
-import { CREATOR_TOUR_KEY } from "../../lib/creator-tour";
+import { CREATOR_TOUR_KEYS } from "../../lib/creator-tour";
 
 /** Non-onboarding tests exercise the editor as a returning visitor. */
 export async function skipCreatorTour(target: Page | BrowserContext) {
-  await target.addInitScript((key) => {
+  await target.addInitScript((keys) => {
     try {
-      localStorage.setItem(key, "seen");
+      for (const key of keys) localStorage.setItem(key, "seen");
     } catch {
       // Some tests intentionally make browser storage unavailable.
     }
-  }, CREATOR_TOUR_KEY);
+  }, Object.values(CREATOR_TOUR_KEYS));
 }

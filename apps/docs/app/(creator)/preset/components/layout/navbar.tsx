@@ -108,11 +108,10 @@ export function Navbar() {
             variant="ghost"
             size="icon-sm"
             aria-label="Help"
-            title="Replay Creator tour"
-            onClick={() => {
-              setMode("advanced");
-              setTourStep(0);
-            }}
+            title={`Replay ${
+              mode === "simple" ? "Simple" : "Advanced"
+            } Creator tour`}
+            onClick={() => setTourStep(0)}
           >
             <CircleHelp />
           </Button>
