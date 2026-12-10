@@ -161,6 +161,45 @@ test(
           .getByRole("tabpanel", { name: "Palette", exact: true })
           .locator('[data-slot="scroll-area-viewport"]')
       );
+      const originalRing = content.preset.colors
+        .flatMap((section) => section.tokens)
+        .find((token) => token.cssVar === "--ring")!;
+      await simple
+        .getByRole("button", { name: "Edit palette accent", exact: true })
+        .click();
+      await page
+        .getByRole("textbox", { name: "Palette accent value", exact: true })
+        .fill("#2563eb");
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(
+        ({ key, ring }) => {
+          const tokens = JSON.parse(
+            localStorage.getItem(key)!
+          ).preset.colors.flatMap(
+            (section: { tokens: unknown[] }) => section.tokens
+          );
+          const primary = tokens.find(
+            (token: { cssVar: string }) => token.cssVar === "--primary"
+          );
+          const currentRing = tokens.find(
+            (token: { cssVar: string }) => token.cssVar === "--ring"
+          );
+          return (
+            primary.light.value === "#2563eb" &&
+            currentRing.light.value === ring.light.value &&
+            currentRing.dark.value === ring.dark.value
+          );
+        },
+        { key: CREATOR_DRAFT_KEY, ring: originalRing }
+      );
+      await page.getByRole("button", { name: "Undo", exact: true }).click();
+      await page.waitForFunction(
+        ({ key, colors }) =>
+          JSON.stringify(
+            JSON.parse(localStorage.getItem(key)!).preset.colors
+          ) === JSON.stringify(colors),
+        { key: CREATOR_DRAFT_KEY, colors: oldColors }
+      );
       await simple
         .getByRole("button", { name: "Generate palette", exact: true })
         .click();

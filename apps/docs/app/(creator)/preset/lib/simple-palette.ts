@@ -88,7 +88,9 @@ export function generatePalette(accent: string, mode: "light" | "dark") {
     "--border": tone(dark ? 26 : 84),
     "--primary": accent,
     "--primary-foreground": accessibleForeground(accent),
-    "--ring": accent,
+    // Surface outlines and focus rings stay neutral, like the default theme.
+    // More defined than borders, without picking up the primary accent.
+    "--ring": tone(dark ? 45 : 63, 0),
   } satisfies Record<string, string>;
 }
 

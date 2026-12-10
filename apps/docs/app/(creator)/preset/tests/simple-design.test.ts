@@ -14,6 +14,7 @@ import {
   generatePalette,
   applyPalette,
   contrastRatio,
+  hexRgb,
 } from "../lib/simple-palette";
 import {
   applyVisualStyleAtom,
@@ -109,9 +110,18 @@ test("palette generation produces readable colors and preserves unrelated tokens
     "#ffffff",
     "#000000",
     "#00ff00",
+    "#2563eb",
   ]) {
     for (const mode of ["light", "dark"] as const) {
       const palette = generatePalette(accent, mode)!;
+      const ring = hexRgb(palette["--ring"])!;
+      assert.equal(
+        ring[0],
+        ring[1],
+        "Rings should remain neutral, not accent-colored"
+      );
+      assert.equal(ring[1], ring[2]);
+      assert.notEqual(palette["--ring"], palette["--primary"]);
       assert.ok(
         contrastRatio(palette["--foreground"], palette["--background"])! >= 4.5
       );

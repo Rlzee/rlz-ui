@@ -25,7 +25,7 @@ const roles = [
     vars: ["--foreground", "--card-foreground", "--popover-foreground"],
   },
   { label: "Secondary text", vars: ["--muted-foreground"] },
-  { label: "Accent", vars: ["--primary", "--ring"] },
+  { label: "Accent", vars: ["--primary"] },
   { label: "Text on accent", vars: ["--primary-foreground"] },
   { label: "Borders", vars: ["--border"] },
 ] as const;
