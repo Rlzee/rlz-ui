@@ -76,6 +76,45 @@ test(
       await preview
         .getByRole("heading", { name: "Your interface, together." })
         .waitFor();
+      await preview.locator("[data-preset-examples]").waitFor();
+      assert.equal(await preview.locator("[data-preview-surface]").count(), 8);
+      const designBefore = await page.evaluate((key) => {
+        const { preset, edits } = JSON.parse(localStorage.getItem(key)!);
+        return JSON.stringify({ preset, edits });
+      }, CREATOR_DRAFT_KEY);
+      await preview.getByLabel("Preview example", { exact: true }).click();
+      await preview
+        .getByRole("option", { name: "Team invitation", exact: true })
+        .click();
+      await preview
+        .getByRole("heading", { name: "Better together", exact: true })
+        .waitFor();
+      assert.equal(await preview.locator("[data-preview-surface]").count(), 1);
+      await preview
+        .getByRole("textbox", { name: "Invite a teammate", exact: true })
+        .fill("preview@example.com");
+      await preview.getByLabel("Preview type", { exact: true }).click();
+      await preview
+        .getByRole("option", { name: "Components", exact: true })
+        .click();
+      await preview
+        .getByLabel("Simple preview component", { exact: true })
+        .waitFor();
+      await preview.getByLabel("Preview type", { exact: true }).click();
+      await preview
+        .getByRole("option", { name: "Homepage examples", exact: true })
+        .click();
+      await preview
+        .getByRole("heading", { name: "Better together", exact: true })
+        .waitFor();
+      assert.equal(
+        await page.evaluate((key) => {
+          const { preset, edits } = JSON.parse(localStorage.getItem(key)!);
+          return JSON.stringify({ preset, edits });
+        }, CREATOR_DRAFT_KEY),
+        designBefore,
+        "Preview selection must not modify the current design"
+      );
       await simple
         .getByRole("tab", { name: "Components", exact: true })
         .click();
@@ -119,6 +158,21 @@ test(
           )
         );
       }, CREATOR_DRAFT_KEY);
+      // The same homepage examples receive the live Creator edits, not a starter preset.
+      const invitation = preview.getByRole("textbox", {
+        name: "Invite a teammate",
+        exact: true,
+      });
+      await invitation.waitFor();
+      await invitation.fill("keep-this@example.com");
+      await page.waitForFunction(() => {
+        const frame = document.querySelector<HTMLIFrameElement>(
+          'iframe[title="Preset playground"]'
+        );
+        return frame?.contentDocument
+          ?.querySelector("#demo-invite-email")
+          ?.classList.contains("px-[13px]");
+      });
       assert.match(
         await simple
           .getByLabel("Shared horizontal padding", { exact: true })

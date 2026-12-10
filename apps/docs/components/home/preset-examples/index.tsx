@@ -11,19 +11,45 @@ import { Subscription } from "./subscription";
 import { TeamInvitation } from "./team-invitation";
 import { Transactions } from "./transactions";
 import entrance from "../home-entrance.module.css";
+import {
+  HOMEPAGE_EXAMPLES,
+  type HomepageExampleId,
+} from "@/lib/homepage-examples";
 
-export function PresetExamples({ preset }: { preset: RegistryPreset }) {
+const examples = {
+  "contribution-history": ContributionHistory,
+  "team-invitation": TeamInvitation,
+  "payout-settings": PayoutSettings,
+  "new-conversation": NewConversation,
+  "savings-goals": SavingsGoals,
+  transactions: Transactions,
+  notifications: Notifications,
+  subscription: Subscription,
+} satisfies Record<HomepageExampleId, React.ComponentType>;
+
+export function PresetExamples({
+  preset,
+  example,
+}: {
+  preset: RegistryPreset;
+  example?: HomepageExampleId;
+}) {
   return (
     <PresetExamplesProvider preset={preset}>
-      <div data-preset-examples className={`${entrance.gallery} columns-1 gap-5 md:columns-2 xl:columns-4 [&>div]:mb-5 [&>div]:break-inside-avoid`}>
-        <ContributionHistory />
-        <TeamInvitation />
-        <PayoutSettings />
-        <NewConversation />
-        <SavingsGoals />
-        <Transactions />
-        <Notifications />
-        <Subscription />
+      <div
+        data-preset-examples
+        className={
+          example
+            ? "mx-auto w-full max-w-md"
+            : `${entrance.gallery} columns-1 gap-5 md:columns-2 xl:columns-4 [&>div]:mb-5 [&>div]:break-inside-avoid`
+        }
+      >
+        {HOMEPAGE_EXAMPLES.filter(
+          (item) => !example || item.id === example
+        ).map(({ id }) => {
+          const Component = examples[id];
+          return <Component key={id} />;
+        })}
       </div>
     </PresetExamplesProvider>
   );

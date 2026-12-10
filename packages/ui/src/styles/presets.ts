@@ -110,7 +110,7 @@ export const defaultPreset: RegistryPreset = {
         {
           label: "Card FG",
           cssVar: "--card-foreground",
-          dark: { value: "oklch(0.145 0 0)", swatch: "#1a1a1a" },
+          dark: { value: "oklch(1 0 0)", swatch: "#ffffff" },
           light: { value: "oklch(0.145 0 0)", swatch: "#1a1a1a" },
         },
         {

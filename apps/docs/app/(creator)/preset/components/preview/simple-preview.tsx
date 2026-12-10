@@ -1,13 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { HOMEPAGE_EXAMPLES } from "@/lib/homepage-examples";
 import { SIMPLE_TARGETS } from "../../lib/simple-creator";
 import type { PlaygroundState } from "../../lib/playground-state";
 import { ComponentExamplesPreview } from "./component-examples-preview";
 import { SimpleSelect } from "../shared/simple-select";
 
-export function SimplePreview({ edits }: Pick<PlaygroundState, "edits">) {
+const PresetExamples = dynamic(() =>
+  import("@/components/home/preset-examples").then(
+    (module) => module.PresetExamples
+  )
+);
+
+export function SimplePreview({
+  preset,
+  edits,
+}: Pick<PlaygroundState, "preset" | "edits">) {
+  const [mode, setMode] = useState("examples");
+  const [example, setExample] = useState("all");
   const [component, setComponent] = useState("overview");
+  const livePreset = useMemo(
+    () => ({
+      ...preset,
+      components: { ...preset.components, ...edits },
+    }),
+    [preset, edits]
+  );
+  const selectedExample = HOMEPAGE_EXAMPLES.find((item) => item.id === example);
   const components =
     component === "overview"
       ? ["button", "input", "card", "select"]
@@ -18,36 +39,85 @@ export function SimplePreview({ edits }: Pick<PlaygroundState, "edits">) {
         <div>
           <h1 className="text-xl font-semibold">Your interface, together.</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Real components. One shared design. Changes appear here as you edit.
+            Try your design on real interfaces from the homepage, or inspect
+            individual components.
           </p>
         </div>
-        <div className="flex w-44 flex-col gap-2 text-xs">
-          <span>Preview</span>
-          <SimpleSelect
-            label="Simple preview component"
-            value={component}
-            options={[
-              ["overview", "Overview"],
-              ...SIMPLE_TARGETS.map(
-                (target) => [target.component, target.label] as const
-              ),
-            ]}
-            onChange={setComponent}
-          />
+        <div className="flex flex-wrap gap-3">
+          <div className="flex w-44 flex-col gap-2 text-xs">
+            <span>Preview</span>
+            <SimpleSelect
+              label="Preview type"
+              value={mode}
+              options={[
+                ["examples", "Homepage examples"],
+                ["components", "Components"],
+              ]}
+              onChange={setMode}
+            />
+          </div>
+          <div className="flex w-48 flex-col gap-2 text-xs">
+            <span>{mode === "examples" ? "Example" : "Component"}</span>
+            {mode === "examples" ? (
+              <SimpleSelect
+                label="Preview example"
+                value={example}
+                options={[
+                  ["all", "All homepage examples"],
+                  ...HOMEPAGE_EXAMPLES.map(
+                    (item) => [item.id, item.label] as const
+                  ),
+                ]}
+                onChange={setExample}
+              />
+            ) : (
+              <SimpleSelect
+                label="Simple preview component"
+                value={component}
+                options={[
+                  ["overview", "Overview"],
+                  ...SIMPLE_TARGETS.map(
+                    (target) => [target.component, target.label] as const
+                  ),
+                ]}
+                onChange={setComponent}
+              />
+            )}
+          </div>
         </div>
       </header>
-      {components.map((slug) => (
+      <p className="text-xs text-muted-foreground">
+        Preview only · Switching examples never replaces your preset. Demo
+        interactions are local.
+      </p>
+      {mode === "examples" ? (
         <section
-          key={slug}
-          aria-label={`${slug} preview`}
-          className="overflow-hidden rounded-lg border"
+          aria-label={
+            selectedExample
+              ? `${selectedExample.label} example`
+              : "Homepage examples"
+          }
+          className="min-w-0"
         >
-          <h2 className="border-b px-4 py-3 text-sm font-medium">
-            {SIMPLE_TARGETS.find((target) => target.component === slug)?.label}
-          </h2>
-          <ComponentExamplesPreview slug={slug} edits={edits} />
+          <PresetExamples preset={livePreset} example={selectedExample?.id} />
         </section>
-      ))}
+      ) : (
+        components.map((slug) => (
+          <section
+            key={slug}
+            aria-label={`${slug} preview`}
+            className="overflow-hidden rounded-lg border"
+          >
+            <h2 className="border-b px-4 py-3 text-sm font-medium">
+              {
+                SIMPLE_TARGETS.find((target) => target.component === slug)
+                  ?.label
+              }
+            </h2>
+            <ComponentExamplesPreview slug={slug} edits={edits} />
+          </section>
+        ))
+      )}
     </div>
   );
 }

@@ -29,7 +29,7 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
 
   switch (selected.id) {
     case "simple-overview":
-      return <SimplePreview edits={edits} />;
+      return <SimplePreview preset={preset} edits={edits} />;
     case "info":
       return (
         <EmptyState>

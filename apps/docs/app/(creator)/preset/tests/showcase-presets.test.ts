@@ -18,6 +18,16 @@ import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 import { bloomButtonSizes, bloomButtonVariants } from "../../../../lib/presets/bloom/button";
 
+test("default dark text colors match the library's global CSS", () => {
+  const css = readFileSync(new URL("../../../../../../packages/ui/src/styles/globals.css", import.meta.url), "utf8");
+  const dark = css.match(/\.dark\s*\{([\s\S]*?)\}/)![1]!;
+  const tokens = defaultPreset.colors.flatMap((section) => section.tokens);
+  for (const cssVar of ["--foreground", "--card-foreground", "--popover-foreground"]) {
+    const expected = dark.match(new RegExp(`${cssVar}:\\s*([^;]+);`))![1]!.trim();
+    assert.equal(tokens.find((token) => token.cssVar === cssVar)!.dark.value, expected, cssVar);
+  }
+});
+
 test("homepage examples are complete, valid registry presets without mutating the default", () => {
   const original = JSON.stringify(defaultPreset);
   assert.deepEqual(SHOWCASE_PRESETS.map((item) => item.id), ["default", "grey", "bloom", "atelier", "terminal", "neuro"]);
