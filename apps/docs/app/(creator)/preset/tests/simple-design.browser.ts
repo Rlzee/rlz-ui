@@ -1,11 +1,35 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { chromium } from "playwright";
+import { chromium, type Locator, type Page } from "playwright";
 import { createStore } from "jotai";
 import { creatorDraftContentAtom } from "../state/creator-draft";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
 import { skipCreatorTour } from "./helpers/creator-tour";
+
+async function assertWheelScroll(page: Page, viewport: Locator) {
+  const size = await viewport.evaluate((element) => ({
+    height: element.clientHeight,
+    contentHeight: element.scrollHeight,
+  }));
+  assert.ok(
+    size.height > 100,
+    "Color viewport should have a constrained, usable height"
+  );
+  assert.ok(
+    size.contentHeight > size.height,
+    "Overflowing colors should be scrollable"
+  );
+  await viewport.evaluate((element) => {
+    element.scrollTop = 0;
+  });
+  await viewport.hover({ position: { x: 8, y: 30 } });
+  await page.mouse.wheel(0, 600);
+  await page.waitForFunction(
+    (element) => element !== null && element.scrollTop > 0,
+    await viewport.elementHandle()
+  );
+}
 
 test(
   "visual design recipes, palette generation and compatible selections work together",
@@ -130,6 +154,12 @@ test(
         CREATOR_DRAFT_KEY
       );
       await simple.getByRole("tab", { name: "Colors", exact: true }).click();
+      await assertWheelScroll(
+        page,
+        simple
+          .getByRole("tabpanel", { name: "Palette", exact: true })
+          .locator('[data-slot="scroll-area-viewport"]')
+      );
       await simple
         .getByRole("button", { name: "Generate palette", exact: true })
         .click();
@@ -165,6 +195,20 @@ test(
       );
       await page.getByRole("button", { name: "Redo", exact: true }).click();
       await simple.getByRole("tab", { name: "Tokens", exact: true }).click();
+      for (const section of content.preset.colors) {
+        const group = simple.getByRole("button", {
+          name: section.name,
+          exact: true,
+        });
+        if ((await group.getAttribute("aria-expanded")) === "false")
+          await group.click();
+      }
+      await assertWheelScroll(
+        page,
+        simple
+          .getByRole("tabpanel", { name: "Tokens", exact: true })
+          .locator('[data-slot="scroll-area-viewport"]')
+      );
       await simple
         .getByRole("textbox", { name: "light value of --primary", exact: true })
         .waitFor();

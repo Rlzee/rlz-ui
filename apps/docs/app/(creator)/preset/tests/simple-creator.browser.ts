@@ -60,7 +60,7 @@ test(
       await page
         .getByRole("button", { name: "Resume draft", exact: true })
         .click();
-      await page.getByRole("button", { name: "Simple", exact: true }).click();
+      await page.getByRole("tab", { name: "Simple", exact: true }).click();
       const simple = page.getByRole("complementary", {
         name: "Simple editor",
         exact: true,
@@ -130,11 +130,11 @@ test(
           )
         );
       }, CREATOR_DRAFT_KEY);
-      await page.getByRole("button", { name: "Advanced", exact: true }).click();
+      await page.getByRole("tab", { name: "Advanced", exact: true }).click();
       await page
         .getByRole("complementary", { name: "Properties", exact: true })
         .waitFor();
-      await page.getByRole("button", { name: "Simple", exact: true }).click();
+      await page.getByRole("tab", { name: "Simple", exact: true }).click();
       await simple
         .getByRole("tab", { name: "Components", exact: true })
         .click();
@@ -339,8 +339,8 @@ test(
         .waitFor();
       assert.equal(
         await page
-          .getByRole("button", { name: "Simple", exact: true })
-          .getAttribute("aria-pressed"),
+          .getByRole("tab", { name: "Simple", exact: true })
+          .getAttribute("aria-selected"),
         "true"
       );
       assert.equal(

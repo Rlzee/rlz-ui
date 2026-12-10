@@ -184,9 +184,9 @@ test("desktop columns adapt without page overflow and export actions stay availa
       assert.ok(layout.explorerRight <= layout.previewLeft + 1, "Explorer stays to the left of the canvas");
       assert.ok(layout.previewRight <= layout.propertiesLeft + 1, "Properties stay to the right of the canvas");
       assert.ok(layout.propertiesRight <= width, "Properties fit inside the viewport");
-      const modes = await page.getByRole("group", { name: "Creator mode", exact: true }).boundingBox();
+      const modes = await page.getByRole("tablist", { name: "Creator mode", exact: true }).boundingBox();
       assert.ok(Math.abs(modes!.x + modes!.width / 2 - width / 2) <= 1, `Editing modes stay centered at ${width}px`);
-      assert.equal(await page.getByRole("button", { name: "AI editor (coming soon)", exact: true }).isDisabled(), true);
+      assert.equal(await page.getByRole("tab", { name: "AI editor (coming soon)", exact: true }).isDisabled(), true);
       if (width >= 1280) {
         const actions = await page.getByRole("button", { name: "Help", exact: true }).boundingBox();
         assert.ok(modes!.x + modes!.width <= actions!.x, "Mode selector does not overlap actions");

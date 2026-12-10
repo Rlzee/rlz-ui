@@ -14,6 +14,7 @@ import { PresetDialog } from "../export/preset-dialog";
 import { CssPreviewDialog } from "../export/css-preview-dialog";
 import { InstallDialog } from "../export/install-dialog";
 import { Button } from "@rlz/ui/components/ui/button";
+import { Tabs } from "@rlz/ui/components/ui/tabs";
 import {
   RefreshCw,
   ArrowLeft,
@@ -70,36 +71,38 @@ export function Navbar() {
             }
           />
         </div>
-        <div
-          role="group"
-          aria-label="Creator mode"
-          className="col-span-2 row-start-2 flex justify-self-center gap-1 rounded-lg bg-secondary p-1 xl:col-span-1 xl:col-start-2 xl:row-start-1"
+        <Tabs
+          value={mode}
+          onValueChange={(value) => {
+            if (value !== "simple" && value !== "advanced") return;
+            setTourStep(null);
+            setMode(value);
+          }}
+          className="col-span-2 row-start-2 justify-self-center gap-0 xl:col-span-1 xl:col-start-2 xl:row-start-1"
         >
-          {(["simple", "advanced"] as const).map((value) => (
-            <Button
-              key={value}
-              size="sm"
-              variant={mode === value ? "primary" : "ghost"}
-              aria-pressed={mode === value}
-              onClick={() => {
-                setTourStep(null);
-                setMode(value);
-              }}
-            >
-              {value === "simple" ? "Simple" : "Advanced"}
-            </Button>
-          ))}
-          <Button
-            size="sm"
-            variant="ghost"
-            disabled
-            aria-label="AI editor (coming soon)"
-            title="AI editing is coming soon"
+          <Tabs.List
+            aria-label="Creator mode"
+            activateOnFocus
+            className="gap-1 rounded-lg bg-secondary py-3"
           >
-            <Sparkles className="size-3.5" /> AI
-            <span className="text-[10px] font-normal">Soon</span>
-          </Button>
-        </div>
+            {(["simple", "advanced"] as const).map((value) => (
+              <Tabs.Tab key={value} value={value} className="h-8 px-3">
+                {value === "simple" ? "Simple" : "Advanced"}
+              </Tabs.Tab>
+            ))}
+            <Tabs.Tab
+              value="ai"
+              disabled
+              className="h-8 gap-1.5 px-3"
+              aria-label="AI editor (coming soon)"
+              title="AI editing is coming soon"
+            >
+              <Sparkles className="size-3.5" /> AI
+              <span className="text-[10px] font-normal">Soon</span>
+            </Tabs.Tab>
+            <Tabs.Indicator variant="underline" />
+          </Tabs.List>
+        </Tabs>
         <nav className="col-start-2 row-start-1 flex shrink-0 items-center justify-self-end gap-1.5 xl:col-start-3">
           <Button
             variant="ghost"

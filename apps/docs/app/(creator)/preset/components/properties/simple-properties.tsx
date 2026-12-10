@@ -84,7 +84,10 @@ export function SimpleProperties() {
             <SimpleDesignProperties />
           </ScrollArea>
         </Tabs.Panel>
-        <Tabs.Panel value="colors" className="min-h-0 flex-1 overflow-hidden">
+        <Tabs.Panel
+          value="colors"
+          className="flex min-h-0 flex-1 flex-col overflow-hidden"
+        >
           <SimplePaletteProperties />
         </Tabs.Panel>
         <Tabs.Panel value="info" className="min-h-0 flex-1 overflow-hidden">
