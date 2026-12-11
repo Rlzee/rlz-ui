@@ -75,8 +75,8 @@ export function TypographyFontFields({
       ))}
       {!compact && (
         <p className="text-xs text-muted-foreground">
-          Font choices are included in your export. Preview rendering depends on
-          fonts available in this browser.
+          Font choices are included in your export. The preview loads selected
+          Google Fonts and requires an internet connection.
         </p>
       )}
     </div>

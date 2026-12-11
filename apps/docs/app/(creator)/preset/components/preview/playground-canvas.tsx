@@ -12,6 +12,8 @@ import { playgroundCandidates } from "../../lib/playground-tailwind";
 import type { PlaygroundState } from "../../lib/playground-state";
 import { LivePreview } from "./live-preview";
 import { SourcePreviewAppliedContext } from "../../lib/source-preview/applied-context";
+import { previewFontUrls } from "../../lib/preview-fonts";
+import { usePreviewFonts } from "../../hooks/use-preview-fonts";
 
 export function PlaygroundCanvas() {
   const connection = usePlaygroundConnection();
@@ -61,30 +63,43 @@ export function PlaygroundCanvas() {
   );
 }
 
-function CanvasContent({ state, detached, status, onReconnect }: {
+function CanvasContent({
+  state,
+  detached,
+  status,
+  onReconnect,
+}: {
   state: PlaygroundState;
   detached: boolean;
   status: "waiting" | "connected" | "disconnected" | "unsupported";
   onReconnect: () => void;
 }) {
   const { preset, edits, dark } = state;
+  const fontLoadFailed = usePreviewFonts(
+    previewFontUrls(preset.recommendations?.typography)
+  );
   const [appliedSourceEdits, setAppliedSourceEdits] = useState<
     PlaygroundState["edits"]
   >({});
   // A rejected source update must not strip the classes still used by the last
   // committed components from the next Tailwind compilation.
   const theme = useMemo(() => themeUtilitiesCss(preset), [preset.base]);
-  const foundation = useMemo(() => foundationCss(preset), [
-    preset.base, preset.colors, preset.recommendations,
-  ]);
-  const candidateKey = useMemo(() => [
-      ...new Set([
-        ...playgroundCandidates(edits),
-        ...playgroundCandidates(appliedSourceEdits),
-      ]),
-    ]
-      .sort()
-      .join("\n"), [edits, appliedSourceEdits]);
+  const foundation = useMemo(
+    () => foundationCss(preset),
+    [preset.base, preset.colors, preset.recommendations]
+  );
+  const candidateKey = useMemo(
+    () =>
+      [
+        ...new Set([
+          ...playgroundCandidates(edits),
+          ...playgroundCandidates(appliedSourceEdits),
+        ]),
+      ]
+        .sort()
+        .join("\n"),
+    [edits, appliedSourceEdits]
+  );
   const { css, error } = usePlaygroundCss(theme, candidateKey);
 
   useEffect(() => {
@@ -94,7 +109,8 @@ function CanvasContent({ state, detached, status, onReconnect }: {
   }, [dark]);
 
   useEffect(() => {
-    if (detached) document.title = `${preset.name || "Untitled preset"} · Live preview`;
+    if (detached)
+      document.title = `${preset.name || "Untitled preset"} · Live preview`;
   }, [detached, preset.name]);
 
   return (
@@ -103,6 +119,15 @@ function CanvasContent({ state, detached, status, onReconnect }: {
         html { font-family: var(--font-sans); }
         html, body { height: 100%; overflow: hidden; }
         body { background-color: var(--background); color: var(--foreground); }
+        ${
+          preset.recommendations?.typography?.fontHeading
+            ? `
+          :where(h1, h2, h3, h4, h5, h6, legend, [data-slot$="-title"], [data-slot$="-heading"]) {
+            font-family: var(--font-heading, var(--font-sans));
+          }
+        `
+            : ""
+        }
       `}</style>
       <style>{css}</style>
       <div className="flex h-dvh min-h-0 flex-col">
@@ -133,6 +158,12 @@ function CanvasContent({ state, detached, status, onReconnect }: {
           </WorkspacePanelHeader>
         )}
         <WorkspaceScrollArea>
+          {fontLoadFailed && (
+            <p role="status" className="border-b p-3 text-xs">
+              Selected fonts could not be loaded from Google Fonts. Showing
+              fallback fonts; check your connection or browser restrictions.
+            </p>
+          )}
           {error && (
             <p role="status" className="border-b p-3 text-xs">
               Preview CSS could not be rebuilt. Keeping the last valid styles:{" "}

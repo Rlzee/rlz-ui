@@ -155,6 +155,11 @@ export function globalStyleMembers() {
   );
 }
 
+/** Borders on decorative surfaces never implicitly restyle form fields. */
+export function borderStyleMembers() {
+  return SIMPLE_TARGETS.filter((target) => target.kind === "surface");
+}
+
 export function typographyMembers(role: "heading" | "body"): GroupMember[] {
   if (role === "body") return globalStyleMembers();
   return SIMPLE_TARGETS.flatMap(({ component }) =>

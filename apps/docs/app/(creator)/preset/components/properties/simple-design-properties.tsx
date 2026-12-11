@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { Slider } from "@rlz/ui/components/ui/slider";
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
@@ -15,10 +14,9 @@ import {
 } from "../../state/simple-creator";
 import {
   BORDER_STYLES,
-  ELEVATION_STYLES,
   MOTION_STYLES,
   globalStyleMembers,
-  elevationClasses,
+  borderStyleMembers,
   typographyMembers,
 } from "../../lib/style-recipes";
 import { simplePropertyValue } from "../../lib/simple-creator";
@@ -33,34 +31,28 @@ export function SimpleDesignProperties() {
   const applyStyle = useSetAtom(applyVisualStyleAtom);
   const apply = useSetAtom(applySimplePropertyAtom);
   const scale = useSetAtom(applyTypographyScaleAtom);
-  const [intensity, setIntensity] = useState(1);
   const members = globalStyleMembers();
   const headings = typographyMembers("heading");
   const bodies = typographyMembers("body");
-  const classes = members.map(
-    ({ component, part }) =>
-      new Set(
-        splitClasses(
-          edits[component]?.partClasses?.[part] ??
-            edits[component]?.baseClasses?.[part] ??
-            partsOf(component).find(({ name }) => name === part)!.classes
+  const classesFor = (targets: typeof members) =>
+    targets.map(
+      ({ component, part }) =>
+        new Set(
+          splitClasses(
+            edits[component]?.partClasses?.[part] ??
+              edits[component]?.baseClasses?.[part] ??
+              partsOf(component).find(({ name }) => name === part)!.classes
+          )
         )
-      )
-  );
+    );
+  const classes = classesFor(members);
+  const borderMembers = borderStyleMembers();
+  const borderClasses = classesFor(borderMembers);
   const matches = (value: string) =>
     classes.length > 0 &&
     classes.every((tokens) =>
       splitClasses(value).every((token) => tokens.has(token))
     );
-  const elevation = ELEVATION_STYLES.flatMap(({ id }) =>
-    [0, 1, 2].map((level) => ({
-      id,
-      intensity: level,
-      classes: elevationClasses(id, level)!,
-    }))
-  ).find((entry) => matches(entry.classes));
-  const activeIntensity =
-    elevation && elevation.id !== "flat" ? elevation.intensity : intensity;
   const updateLayout = (key: "radius" | "spacing", value: number) =>
     setPreset((current) => ({
       ...current,
@@ -155,12 +147,22 @@ export function SimpleDesignProperties() {
       <section className="space-y-3 border-t pt-4">
         <SectionTitle
           label="Borders"
-          help="Applies a border recipe to all compatible main controls and surfaces. Focus states and unselected parts are preserved."
+          help="Styles decorative borders on cards and popup panels. Inputs, outline buttons and other controls keep their own borders and focus states."
         />
         <VisualChoices
           label="Global borders"
           columns={4}
-          value={BORDER_STYLES.find((style) => matches(style.classes))?.id}
+          value={
+            BORDER_STYLES.find(
+              (style) =>
+                borderClasses.length > 0 &&
+                borderClasses.every((tokens) =>
+                  splitClasses(style.classes).every((token) =>
+                    tokens.has(token)
+                  )
+                )
+            )?.id
+          }
           options={BORDER_STYLES.map((style, index) => ({
             value: style.id,
             label: style.label,
@@ -177,47 +179,7 @@ export function SimpleDesignProperties() {
               />
             ),
           }))}
-          onChange={(id) => applyStyle(members, { kind: "border", id })}
-        />
-      </section>
-      <section className="space-y-3 border-t pt-4">
-        <SectionTitle
-          label="Elevation"
-          help="These recipes replace base shadows on compatible controls and surfaces. Hover and focus behavior remain independent."
-        />
-        <VisualChoices
-          label="Global elevation"
-          value={elevation?.id}
-          options={ELEVATION_STYLES.map(({ id, label }) => ({
-            value: id,
-            label,
-            preview: <ElevationSample id={id} />,
-          }))}
-          onChange={(id) =>
-            applyStyle(members, {
-              kind: "elevation",
-              id,
-              intensity: activeIntensity,
-            })
-          }
-        />
-        <VisualChoices
-          label="Elevation intensity"
-          value={String(activeIntensity)}
-          options={[
-            { value: "0", label: "Low" },
-            { value: "1", label: "Medium" },
-            { value: "2", label: "High" },
-          ]}
-          onChange={(value) => {
-            setIntensity(Number(value));
-            if (elevation && elevation.id !== "flat")
-              applyStyle(members, {
-                kind: "elevation",
-                id: elevation.id,
-                intensity: Number(value),
-              });
-          }}
+          onChange={(id) => applyStyle(borderMembers, { kind: "border", id })}
         />
       </section>
       <section className="space-y-4 border-t pt-4">
@@ -347,22 +309,5 @@ function TypographyChoice({
         onChange={onChange}
       />
     </div>
-  );
-}
-
-export function ElevationSample({ id }: { id: string }) {
-  const shadows: Record<string, string> = {
-    flat: "none",
-    soft: "0 3px 8px #0003",
-    hard: "3px 3px 0 currentColor",
-    glow: "0 0 10px var(--primary)",
-    inset: "inset 0 2px 4px #0005",
-    beveled: "inset 0 1px 0 #fff8, 0 2px 3px #0004",
-  };
-  return (
-    <span
-      className="h-5 w-9 rounded-sm border bg-background"
-      style={{ boxShadow: shadows[id] }}
-    />
   );
 }

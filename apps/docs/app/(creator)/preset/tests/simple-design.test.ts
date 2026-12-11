@@ -8,6 +8,7 @@ import {
   ELEVATION_STYLES,
   applyVisualStyle,
   globalStyleMembers,
+  borderStyleMembers,
 } from "../lib/style-recipes";
 import { SIMPLE_TARGETS, applySimpleProperty } from "../lib/simple-creator";
 import {
@@ -86,6 +87,41 @@ test("recipes apply to selected parts, retain layout, variants and interaction s
     applyVisualStyle(edits, members, { kind: "recipe", id: "unknown" }),
     edits
   );
+});
+
+test("global borders preserve inputs, outline buttons and all other controls", () => {
+  const initial = applyVisualStyle({}, globalStyleMembers(), {
+    kind: "border",
+    id: "subtle",
+  });
+  const surfaces = applyVisualStyle(initial, borderStyleMembers(), {
+    kind: "border",
+    id: "none",
+  });
+  for (const { component } of SIMPLE_TARGETS.filter(
+    ({ kind }) => kind !== "surface"
+  ))
+    assert.deepEqual(surfaces[component], initial[component]);
+  assert.deepEqual(surfaces.button, initial.button);
+  assert.match(surfaces.card!.partClasses!.Root!, /border-0/);
+  const restored = applyVisualStyle(surfaces, borderStyleMembers(), {
+    kind: "border",
+    id: "defined",
+  });
+  assert.match(restored.card!.partClasses!.Root!, /border-2/);
+  assert.deepEqual(restored.input, initial.input);
+  const focused = {
+    input: {
+      partClasses: { Root: "border focus-visible:ring-4 hover:border-primary" },
+    },
+  };
+  const next = applyVisualStyle(focused, borderStyleMembers(), {
+    kind: "border",
+    id: "none",
+  });
+  assert.match(next.input!.partClasses!.Root!, /focus-visible:ring-4/);
+  assert.match(next.input!.partClasses!.Root!, /hover:border-primary/);
+  assert.deepEqual(next.input, focused.input);
 });
 
 test("dimensions reject incompatible selections and expanded families use registry parts", () => {

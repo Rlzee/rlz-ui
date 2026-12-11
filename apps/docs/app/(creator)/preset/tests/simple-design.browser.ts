@@ -111,14 +111,18 @@ test(
         .getByRole("group", { name: "Global borders", exact: true })
         .getByRole("button", { name: "Bold", exact: true })
         .click();
-      await simple
-        .getByRole("group", { name: "Global elevation", exact: true })
-        .getByRole("button", { name: "Hard", exact: true })
-        .click();
-      await simple
-        .getByRole("group", { name: "Elevation intensity", exact: true })
-        .getByRole("button", { name: "High", exact: true })
-        .click();
+      assert.equal(
+        await simple
+          .getByRole("group", { name: "Global elevation", exact: true })
+          .count(),
+        0
+      );
+      assert.equal(
+        await simple
+          .getByRole("group", { name: "Elevation intensity", exact: true })
+          .count(),
+        0
+      );
       await simple
         .getByRole("group", { name: "Heading capitalization", exact: true })
         .getByRole("button", { name: "UPPERCASE", exact: true })
@@ -127,9 +131,7 @@ test(
         const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
         return (
           draft.preset.base.layout.radius === 0.375 &&
-          draft.edits?.input?.partClasses?.Root?.includes(
-            "shadow-[8px_8px_0_var(--foreground)]"
-          ) &&
+          draft.edits?.card?.partClasses?.Root?.includes("border-2") &&
           draft.edits?.card?.partClasses?.Title?.includes("uppercase")
         );
       }, CREATOR_DRAFT_KEY);
@@ -141,12 +143,12 @@ test(
         const document =
           window.document.querySelector("iframe")!.contentDocument!;
         const title = document.querySelector('[data-slot="card-title"]');
-        const input = document.querySelector("#demo-invite-email");
+        const card = document.querySelector('[data-slot="card"]');
         return (
           title &&
-          input &&
+          card &&
           getComputedStyle(title).textTransform === "uppercase" &&
-          getComputedStyle(input).boxShadow.includes("8px 8px")
+          getComputedStyle(card).borderTopWidth === "2px"
         );
       });
       const oldColors = await page.evaluate(
@@ -353,7 +355,7 @@ test(
         (key) =>
           !JSON.parse(
             localStorage.getItem(key)!
-          ).edits.button.partClasses.Root.includes("font-mono"),
+          ).edits?.button?.partClasses?.Root?.includes("font-mono"),
         CREATOR_DRAFT_KEY
       );
       await simple.getByRole("tab", { name: "Info", exact: true }).click();
