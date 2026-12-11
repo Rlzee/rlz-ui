@@ -50,7 +50,7 @@ export function Navbar() {
   }, [ensurePresetId]);
 
   return (
-    <header className="sticky top-0 z-40 w-full shrink-0 bg-transparent px-4 sm:px-6">
+    <header className="sticky top-0 z-40 w-full shrink-0 bg-secondary px-4 sm:px-6">
       <div className="grid min-h-(--header-height) w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-2 xl:h-(--header-height) xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:py-0">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <Button
