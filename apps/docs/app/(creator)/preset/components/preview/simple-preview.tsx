@@ -17,7 +17,10 @@ const PresetExamples = dynamic(() =>
 export function SimplePreview({
   preset,
   edits,
-}: Pick<PlaygroundState, "preset" | "edits">) {
+  layout = "homepage",
+}: Pick<PlaygroundState, "preset" | "edits"> & {
+  layout?: "homepage" | "creator";
+}) {
   const [mode, setMode] = useState("examples");
   const [example, setExample] = useState("all");
   const [component, setComponent] = useState("overview");
@@ -99,7 +102,11 @@ export function SimplePreview({
           }
           className="min-w-0"
         >
-          <PresetExamples preset={livePreset} example={selectedExample?.id} />
+          <PresetExamples
+            preset={livePreset}
+            example={selectedExample?.id}
+            layout={layout}
+          />
         </section>
       ) : (
         components.map((slug) => (

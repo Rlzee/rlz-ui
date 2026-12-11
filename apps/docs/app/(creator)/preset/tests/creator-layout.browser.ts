@@ -93,7 +93,7 @@ test("widening starts the session, and later resizing preserves the draft, ifram
     assert.equal(await name.inputValue(), "Saved responsive draft");
     await name.fill("Resized draft");
     await page.frameLocator('iframe[title="Preset playground"]').getByText(
-      "Choose a component or a foundation to preview your preset.", { exact: true }
+      "Your interface, together.", { exact: true }
     ).waitFor();
     await page.locator('iframe[title="Preset playground"]').evaluate((iframe) =>
       Reflect.set((iframe as HTMLIFrameElement).contentWindow!, "__creatorLayoutMarker", "same-session")

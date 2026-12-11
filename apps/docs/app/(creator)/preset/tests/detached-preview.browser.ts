@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { selectCreatorComponent } from "./helpers/creator-explorer";
 
 test("Open preview uses the dedicated page, stays live after reload and never writes the draft", {
   timeout: 120_000,
@@ -50,8 +50,8 @@ test("Open preview uses the dedicated page, stays live after reload and never wr
     await preview.getByText("Detached theme", { exact: true }).waitFor();
     await creator.getByRole("button", { name: "Base", exact: true }).click();
     const embedded = creator.frameLocator('iframe[title="Preset playground"]');
-    await embedded.getByRole("heading", { name: "Radius", exact: true }).waitFor();
-    await preview.getByRole("heading", { name: "Radius", exact: true }).waitFor();
+    await embedded.getByRole("heading", { name: "Your interface, together.", exact: true }).waitFor();
+    await preview.getByRole("heading", { name: "Your interface, together.", exact: true }).waitFor();
     await creator.getByRole("button", { name: "Preset", exact: true }).click();
     const dialog = creator.getByRole("dialog");
     await dialog.getByRole("button", { name: "Edit JSON", exact: true }).click();
@@ -121,7 +121,7 @@ test("detached previews are isolated between Creator tabs", { timeout: 120_000 }
     const firstPopup = context.waitForEvent("page");
     await first.getByRole("link", { name: "Open preview", exact: true }).click();
     const firstPreview = await firstPopup;
-    await firstPreview.getByRole("heading", { name: "Radius", exact: true }).waitFor();
+    await firstPreview.getByRole("heading", { name: "Your interface, together.", exact: true }).waitFor();
 
     const second = await context.newPage();
     await second.goto(`${baseUrl}/preset/create`, { waitUntil: "domcontentloaded" });
@@ -130,15 +130,16 @@ test("detached previews are isolated between Creator tabs", { timeout: 120_000 }
     const secondPopup = context.waitForEvent("page");
     await second.getByRole("link", { name: "Open preview", exact: true }).click();
     const secondPreview = await secondPopup;
-    const colorHeading = defaultPreset.colors[0]!.name;
+    const colorHeading = "Your interface, together.";
     await secondPreview.getByRole("heading", { name: colorHeading, exact: true }).waitFor();
     assert.notEqual(new URL(firstPreview.url()).hash, new URL(secondPreview.url()).hash);
-    assert.equal(await firstPreview.getByRole("heading", { name: "Radius", exact: true }).count(), 1);
+    assert.equal(await firstPreview.getByRole("heading", { name: colorHeading, exact: true }).count(), 1);
     await second.getByRole("button", { name: "Base", exact: true }).click();
-    await secondPreview.getByRole("heading", { name: "Radius", exact: true }).waitFor();
-    await first.getByRole("button", { name: "Colors", exact: true }).click();
-    await firstPreview.getByRole("heading", { name: colorHeading, exact: true }).waitFor();
-    assert.equal(await secondPreview.getByRole("heading", { name: "Radius", exact: true }).count(), 1);
+    await secondPreview.getByRole("heading", { name: colorHeading, exact: true }).waitFor();
+    await selectCreatorComponent(first, "Button");
+    await firstPreview.locator('[data-source-preview="button"]').waitFor();
+    assert.equal(await secondPreview.locator('[data-source-preview="button"]').count(), 0);
+    assert.equal(await secondPreview.getByRole("heading", { name: colorHeading, exact: true }).count(), 1);
     assert.equal(await first.evaluate((key) => localStorage.getItem(key), CREATOR_DRAFT_KEY), null);
   } finally {
     await browser.close();
@@ -164,7 +165,7 @@ test("without BroadcastChannel the iframe still works and detached preview fails
     await page.getByRole("button", { name: "Colors", exact: true }).click();
     assert.equal(await page.getByRole("button", { name: "Open preview", exact: true }).isDisabled(), true);
     await page.frameLocator('iframe[title="Preset playground"]')
-      .getByRole("heading", { name: defaultPreset.colors[0]!.name, exact: true }).waitFor();
+      .getByRole("heading", { name: "Your interface, together.", exact: true }).waitFor();
     const preview = await context.newPage();
     await preview.goto(`${baseUrl}/preset/preview#creator=0bf3eed1-7770-43da-9277-ddc63c618741`, { waitUntil: "domcontentloaded" });
     await preview.getByRole("heading", { name: "Live preview is unavailable", exact: true }).waitFor();

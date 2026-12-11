@@ -4,21 +4,17 @@ import { slugFromId } from "../../lib/slug";
 import type { PlaygroundState } from "../../lib/playground-state";
 
 import { EmptyState } from "./preview-shell";
-import { ColorsPreview } from "./colors-preview";
-import { BasePreview } from "./base-preview";
-import { RecommendationsPreview } from "./recommendations-preview";
 import { ComponentExamplesPreview } from "./component-examples-preview";
 import { GroupsPreview } from "./groups-preview";
 import { SimplePreview } from "./simple-preview";
 
 /**
  * Live preview of the playground: reflects whatever is selected in the
- * explorer. Foundation entries (Colors, Base, Recommendations) get a bespoke
- * live preview driven by the draft preset, while a selected component renders
- * every one of its examples listed in `demoPaths`.
+ * explorer. Global settings share the interactive examples available in Simple
+ * mode, while components and groups keep their dedicated previews.
  */
 export function LivePreview({ state }: { state: PlaygroundState }) {
-  const { selected, preset, dark, edits, groups, selectedGroup } = state;
+  const { selected, preset, edits, groups, selectedGroup } = state;
   if (!selected) {
     return (
       <EmptyState>
@@ -29,12 +25,16 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
 
   switch (selected.id) {
     case "simple-overview":
-      return <SimplePreview preset={preset} edits={edits} />;
     case "info":
+    case "colors":
+    case "base":
+    case "recommendations":
       return (
-        <EmptyState>
-          Choose a component or a foundation to preview your preset.
-        </EmptyState>
+        <SimplePreview
+          preset={preset}
+          edits={edits}
+          layout={selected.id === "simple-overview" ? "homepage" : "creator"}
+        />
       );
     case "groups":
       return (
@@ -44,12 +44,6 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
           edits={edits}
         />
       );
-    case "colors":
-      return <ColorsPreview preset={preset} isDark={dark} />;
-    case "base":
-      return <BasePreview preset={preset} />;
-    case "recommendations":
-      return <RecommendationsPreview preset={preset} />;
     default:
       return (
         <ComponentExamplesPreview

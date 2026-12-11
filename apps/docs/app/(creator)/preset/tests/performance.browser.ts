@@ -54,7 +54,7 @@ test("typing defers history serialization; hidden review panels freeze and refre
     await page.getByRole("list", { name: "Draft actions" }).getByText("Performance baseline edited", { exact: false }).first().waitFor();
     await page.getByRole("tab", { name: "Preview", exact: true }).click();
     await page.frameLocator('iframe[title="Preset playground"]').getByText(
-      "Choose a component or a foundation to preview your preset.", { exact: true }
+      "Your interface, together.", { exact: true }
     ).waitFor();
     assert.ok(workers >= 1, "The canvas creates a background CSS worker");
     const compileURL = "/preset/preview/source/compile";

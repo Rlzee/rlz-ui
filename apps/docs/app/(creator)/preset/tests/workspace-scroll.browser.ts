@@ -132,7 +132,8 @@ test("workspace panels provide shared custom scrolling, sticky headers and horiz
     const previewViewport = previewScroll.locator('[data-slot="scroll-area-viewport"]');
     assert.equal(await previewViewport.evaluate((element) => getComputedStyle(element).scrollbarWidth), "none");
     await page.getByRole("button", { name: "Colors", exact: true }).click();
-    await frame.getByRole("heading", { name: draft.preset.colors[0]!.name, exact: true }).waitFor();
+    await frame.getByRole("heading", { name: "Your interface, together.", exact: true }).waitFor();
+    await frame.locator("[data-preset-examples]").waitFor();
     assert.ok(await previewViewport.evaluate((element) => element.scrollHeight > element.clientHeight));
     await previewViewport.evaluate((element) => { element.scrollTop = element.scrollHeight; });
     assert.ok(await previewViewport.evaluate((element) => element.scrollTop > 0));

@@ -30,9 +30,11 @@ const examples = {
 export function PresetExamples({
   preset,
   example,
+  layout = "homepage",
 }: {
   preset: RegistryPreset;
   example?: HomepageExampleId;
+  layout?: "homepage" | "creator";
 }) {
   return (
     <PresetExamplesProvider preset={preset}>
@@ -41,7 +43,9 @@ export function PresetExamples({
         className={
           example
             ? "mx-auto w-full max-w-md"
-            : `${entrance.gallery} columns-1 gap-5 md:columns-2 xl:columns-4 [&>div]:mb-5 [&>div]:break-inside-avoid`
+            : `${entrance.gallery} columns-1 gap-5 md:columns-2 ${
+                layout === "creator" ? "lg:columns-3" : "xl:columns-4"
+              } [&>div]:mb-5 [&>div]:break-inside-avoid`
         }
       >
         {HOMEPAGE_EXAMPLES.filter(
