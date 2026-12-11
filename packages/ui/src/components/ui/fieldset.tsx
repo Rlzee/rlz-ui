@@ -22,7 +22,7 @@ function FieldsetLegend({
     <FieldsetPrimitive.Legend
       data-slot="fieldset-legend"
       className={cn(
-        "text-lg text-foreground leading-none font-semibold",
+        "font-heading text-lg text-foreground leading-none font-semibold",
         className
       )}
       {...props}

@@ -1148,7 +1148,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Title": {
       "slot": "alert-title",
-      "classes": "col-start-2 font-medium leading-none"
+      "classes": "col-start-2 font-heading font-medium leading-none"
     },
     "Description": {
       "slot": "alert-description",
@@ -1348,7 +1348,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Title": {
       "slot": "card-title",
-      "classes": "text-lg text-card-foreground leading-none font-semibold"
+      "classes": "font-heading text-lg text-card-foreground leading-none font-semibold"
     },
     "Description": {
       "slot": "card-description",
@@ -1562,7 +1562,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Item": {
       "slot": "command-item",
-      "classes": "group/command-item"
+      "classes": "group/command-item pl-3 py-2.5"
     },
     "Separator": {
       "slot": "command-separator",
@@ -1766,7 +1766,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Legend": {
       "slot": "fieldset-legend",
-      "classes": "text-lg text-foreground leading-none font-semibold"
+      "classes": "font-heading text-lg text-foreground leading-none font-semibold"
     },
     "Description": {
       "slot": "fieldset-description",
@@ -1810,7 +1810,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Text": {
       "slot": "input-group-text",
-      "classes": "inline-flex items-center text-sm"
+      "classes": "inline-flex items-center text-sm text-foreground/80"
     }
   },
   "kbd": {
@@ -2404,7 +2404,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Title": {
       "slot": "toast-title",
-      "classes": "font-medium"
+      "classes": "font-heading font-medium"
     },
     "Description": {
       "slot": "toast-description",

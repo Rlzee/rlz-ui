@@ -95,7 +95,7 @@ function ToastTitle({ className, ...props }: Toast.Title.Props) {
   return (
     <Toast.Title
       data-slot="toast-title"
-      className={cn("font-medium", className)}
+      className={cn("font-heading font-medium", className)}
       {...props}
     />
   );

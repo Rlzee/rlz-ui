@@ -16,6 +16,16 @@
     font-family: var(--font-sans);
   }
 
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  legend {
+    font-family: var(--font-heading, var(--font-sans));
+  }
+
   body {
     @apply bg-background text-foreground relative tracking-normal;
   }
@@ -155,6 +165,9 @@
 }
 
 @theme inline {
+  /* The application supplies this variable (for example via next/font). */
+  --font-heading: var(--font-heading, var(--font-sans));
+
   /* Radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -311,6 +324,7 @@
 
 @layer utilities {
   .ui-title {
+    font-family: var(--font-heading, var(--font-sans));
     @apply text-lg text-foreground leading-none font-semibold;
   }
 

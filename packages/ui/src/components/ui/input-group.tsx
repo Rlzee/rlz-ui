@@ -147,7 +147,10 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="input-group-text"
-      className={cn("inline-flex items-center text-sm", className)}
+      className={cn(
+        "inline-flex items-center text-sm text-foreground/80",
+        className
+      )}
       {...props}
     />
   );

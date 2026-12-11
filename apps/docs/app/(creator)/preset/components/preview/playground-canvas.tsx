@@ -119,15 +119,6 @@ function CanvasContent({
         html { font-family: var(--font-sans); }
         html, body { height: 100%; overflow: hidden; }
         body { background-color: var(--background); color: var(--foreground); }
-        ${
-          preset.recommendations?.typography?.fontHeading
-            ? `
-          :where(h1, h2, h3, h4, h5, h6, legend, [data-slot$="-title"], [data-slot$="-heading"]) {
-            font-family: var(--font-heading, var(--font-sans));
-          }
-        `
-            : ""
-        }
       `}</style>
       <style>{css}</style>
       <div className="flex h-dvh min-h-0 flex-col">
