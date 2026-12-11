@@ -283,6 +283,32 @@ test(
           .getByRole("option")
           .filter({ has: page.getByText(font!, { exact: true }) })
           .click();
+        await simple
+          .getByRole("combobox", { name: label, exact: true })
+          .press("ArrowDown");
+        const selectedOption = page.getByRole("option").filter({
+          has: page.getByText(font!, { exact: true }),
+        });
+        const indicator = selectedOption.locator(
+          '[data-slot="combobox-item-indicator"]'
+        );
+        await indicator.waitFor({ state: "visible" });
+        const indicatorBox = await indicator.boundingBox();
+        const textBox = await selectedOption
+          .locator('[data-slot="combobox-item-text"]')
+          .boundingBox();
+        assert.ok(indicatorBox && textBox);
+        assert.ok(
+          indicatorBox.x + indicatorBox.width <= textBox.x,
+          "Font check belongs in the leading column"
+        );
+        assert.ok(
+          indicatorBox.y >= textBox.y &&
+            indicatorBox.y + indicatorBox.height <=
+              textBox.y + textBox.height + 1,
+          "Font check must stay beside the text, not on a second row"
+        );
+        await page.keyboard.press("Escape");
       }
       await page.waitForFunction((key) => {
         const draft = JSON.parse(localStorage.getItem(key) ?? "{}");

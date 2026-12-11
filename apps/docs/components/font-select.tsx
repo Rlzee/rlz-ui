@@ -68,18 +68,13 @@ export function FontSelect({
         <Combobox.List>
           <Combobox.Group>
             {filteredFonts.map((font) => (
-              <Combobox.Item
-                key={font.family}
-                value={font.family}
-                className="justify-between"
-              >
-                <Combobox.ItemText className="grid gap-0.5">
+              <Combobox.Item key={font.family} value={font.family}>
+                <Combobox.ItemIndicator />
+                <Combobox.ItemText className="grid min-w-0 gap-0.5 pr-3">
                   <span>{font.family}</span>
 
                   <span className="text-muted-foreground">{font.category}</span>
                 </Combobox.ItemText>
-
-                <Combobox.ItemIndicator className="order-last pr-3" />
               </Combobox.Item>
             ))}
           </Combobox.Group>

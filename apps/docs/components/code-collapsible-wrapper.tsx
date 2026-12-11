@@ -15,7 +15,10 @@ export function CodeCollapsibleWrapper({
 
   return (
     <Collapsible
-      className={cn("group/collapsible relative md:-mx-1", className)}
+      className={cn(
+        "group/collapsible relative overflow-hidden rounded-md border",
+        className
+      )}
       onOpenChange={setIsOpened}
       open={isOpened}
       {...props}
@@ -28,16 +31,19 @@ export function CodeCollapsibleWrapper({
             </Button>
           }
         />
-        <Separator className="mx-2 h-4" orientation="vertical" />
+        <Separator
+          className="mx-2 h-4 data-[orientation=vertical]:self-center"
+          orientation="vertical"
+        />
       </div>
       <Collapsible.Panel
-        className="[&>figure]:md:!mx-0 relative h-full overflow-hidden data-closed:max-h-64 [&>figure]:mt-0"
+        className="relative h-full overflow-hidden data-closed:max-h-64 [&>figure]:mt-0"
         hidden={false}
         keepMounted
       >
         {children}
       </Collapsible.Panel>
-      <Collapsible.Trigger className="bg-gradient-to-b from-secondary/70 to-secondary/90 dark:from-secondary/90 dark:to-secondary/90 absolute inset-x-0 -bottom-2 flex h-20 cursor-pointer items-center justify-center rounded-b-md font-medium text-muted-foreground text-sm transition-colors hover:text-foreground group-data-open/collapsible:hidden border border-t-0">
+      <Collapsible.Trigger className="bg-linear-to-b from-transparent via-card/90 to-card absolute inset-x-0 bottom-0 flex h-20 cursor-pointer items-center justify-center font-medium text-muted-foreground text-sm transition-colors hover:text-foreground group-data-open/collapsible:hidden">
         {isOpened ? "Collapse" : "Expand"}
       </Collapsible.Trigger>
     </Collapsible>

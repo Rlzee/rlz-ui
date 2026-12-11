@@ -18,7 +18,13 @@ export function ComponentSourceView({
   collapsible?: boolean;
 }) {
   const componentBase = (
-    <CodeBlock>
+    <CodeBlock
+      className={
+        collapsible
+          ? "rounded-none border-0 dark:border-0 shadow-none"
+          : undefined
+      }
+    >
       <Card.Header className="border-b p-3.5 bg-background rounded-t-md">
         <Card.Title className="flex items-center gap-2 [&_svg]:h-4 text-sm font-normal text-muted-foreground">
           {getIconForLanguageExtension("tsx")}

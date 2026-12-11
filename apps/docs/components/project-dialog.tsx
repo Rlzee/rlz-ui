@@ -94,11 +94,11 @@ export function ProjectDialog() {
                 value={[template]}
                 onValueChange={(values) => setTemplate(values[0] ?? "next")}
                 aria-label="Select framework"
-                className="gap-1.5"
+                className="grid w-full min-w-0 grid-cols-3 gap-1.5"
               >
                 <Toggle
                   value="next"
-                  className="w-full rounded-lg border p-3 bg-card justify-start"
+                  className="min-w-0 rounded-lg border bg-card justify-start"
                 >
                   <FrameworkIcon.NextJs />
                   Next.js
@@ -106,7 +106,7 @@ export function ProjectDialog() {
 
                 <Toggle
                   value="vite"
-                  className="w-full rounded-lg border p-3 bg-card justify-start"
+                  className="min-w-0 rounded-lg border bg-card justify-start"
                 >
                   <FrameworkIcon.Vite />
                   Vite
@@ -114,7 +114,7 @@ export function ProjectDialog() {
 
                 <Toggle
                   value="react"
-                  className="w-full rounded-lg border p-3 bg-card justify-start"
+                  className="min-w-0 rounded-lg border bg-card justify-start"
                 >
                   <FrameworkIcon.React />
                   React

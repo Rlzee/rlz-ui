@@ -15,7 +15,13 @@ export function CodeBlock({
   rawCode?: string;
 }) {
   return (
-    <Card className={cn("p-0 relative rounded-md gap-0", className)}>
+    <Card
+      data-docs-code-block=""
+      className={cn(
+        "p-0 relative min-w-0 rounded-md gap-0 border dark:border dark:ring-0",
+        className
+      )}
+    >
       <CopyButton className="absolute right-2 top-2 z-2" code={rawCode ?? ""} />
       {children}
     </Card>

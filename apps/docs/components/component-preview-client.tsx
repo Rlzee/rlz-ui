@@ -15,9 +15,12 @@ const demos = new Map<string, ComponentType>();
 function getDemo(entry: string) {
   let component = demos.get(entry);
   if (!component) {
-    component = dynamic(() => import(`@rlz/ui/components/examples/ui/${entry}`), {
-      ssr: false,
-    });
+    component = dynamic(
+      () => import(`@rlz/ui/components/examples/ui/${entry}`),
+      {
+        ssr: false,
+      }
+    );
     demos.set(entry, component);
   }
   return component;
@@ -56,7 +59,7 @@ export function ComponentPreviewClient({
       <CodeTriggerWrapper>
         <CodeBlock
           rawCode={rawCode}
-          className="mt-0 rounded-t-none border-t-0 h-80"
+          className="mt-0 rounded-t-none border-t-0 dark:border-t-0 h-80"
         >
           <Pre dangerouslySetInnerHTML={{ __html: highlighted }} />
         </CodeBlock>
