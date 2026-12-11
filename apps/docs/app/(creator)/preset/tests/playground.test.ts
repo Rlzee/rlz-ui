@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { defaultPreset } from "@rlz/ui/styles/presets";
-import { foundationCss, themeCss, themeUtilitiesCss } from "../lib/preset-css";
+import { foundationCss, themeCss, themeUtilitiesCss } from "@creator/core/lib/preset-css";
 import {
   compilePlaygroundCss,
   createPlaygroundCompiler,
   playgroundCandidates,
-} from "../lib/playground-tailwind";
+} from "@creator/features/live-preview/lib/playground-tailwind";
 import { GET } from "../preview/styles/route";
 import { greyPreset } from "../../../../lib/presets/grey";
 

@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
-import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 
 test("typing defers history serialization; hidden review panels freeze and refresh on return", {
   timeout: 120_000,

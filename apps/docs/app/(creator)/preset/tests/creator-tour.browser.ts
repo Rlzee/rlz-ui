@@ -7,10 +7,10 @@ import {
   CREATOR_TOUR_KEYS,
   CREATOR_TOUR_STEPS,
   CREATOR_SIMPLE_TOUR_STEPS,
-} from "../lib/creator-tour";
-import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
+} from "@creator/features/tour/lib/creator-tour";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 import { createStore } from "jotai";
-import { creatorDraftContentAtom } from "../state/creator-draft";
+import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
 
 test(
   "the first-visit tour is skippable, replayable and leaves the preset unchanged",

@@ -11,13 +11,13 @@ import {
   DraftFormatError,
   type CreatorDraft,
   type DraftStorage,
-} from "../lib/creator-draft";
+} from "@creator/features/draft/lib/creator-draft";
 import {
   creatorDraftContentAtom,
   restoreCreatorDraftAtom,
-} from "../state/creator-draft";
-import { resetPresetAtom } from "../state/preset-builder";
-import { DEFAULT_ANIMATION } from "../lib/animation-model";
+} from "@creator/features/draft/state/creator-draft";
+import { resetPresetAtom } from "@creator/core/state/preset-builder";
+import { DEFAULT_ANIMATION } from "@creator/features/animation/lib/animation-model";
 
 function fixture() {
   const store = createStore();

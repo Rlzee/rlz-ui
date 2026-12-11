@@ -8,11 +8,11 @@ import {
   writeLocalDraft,
   type CreatorDraft,
   type DraftStorage,
-} from "../lib/creator-draft";
-import { creatorDiffSections } from "../lib/creator-diff";
-import { creatorDraftContentAtom, restoreCreatorDraftAtom } from "../state/creator-draft";
-import { creatorDraftSnapshotAtom } from "../state/creator-draft-snapshot";
-import { creatorDiffBaselineAtom, creatorDiffBaselineOriginAtom } from "../state/creator-diff";
+} from "@creator/features/draft/lib/creator-draft";
+import { creatorDiffSections } from "@creator/features/history/lib/creator-diff";
+import { creatorDraftContentAtom, restoreCreatorDraftAtom } from "@creator/features/draft/state/creator-draft";
+import { creatorDraftSnapshotAtom } from "@creator/features/draft/state/creator-draft-snapshot";
+import { creatorDiffBaselineAtom, creatorDiffBaselineOriginAtom } from "@creator/features/history/state/creator-diff";
 import {
   HISTORY_LIMIT,
   canRedoCreatorAtom,
@@ -24,8 +24,8 @@ import {
   undoCreatorAtom,
   redoCreatorAtom,
   restoreCreatorHistoryEntryAtom,
-} from "../state/creator-history";
-import { presetBuilderAtom, resetPresetAtom } from "../state/preset-builder";
+} from "@creator/features/history/state/creator-history";
+import { presetBuilderAtom, resetPresetAtom } from "@creator/core/state/preset-builder";
 
 function fixture() {
   const store = createStore();

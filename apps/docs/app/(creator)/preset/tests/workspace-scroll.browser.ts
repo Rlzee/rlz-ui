@@ -5,11 +5,11 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { createStore } from "jotai";
 import { chromium, type Locator } from "playwright";
-import { CREATOR_DRAFT_KEY, type CreatorDraft } from "../lib/creator-draft";
-import { creatorDraftContentAtom } from "../state/creator-draft";
-import { creatorDraftSnapshotAtom } from "../state/creator-draft-snapshot";
-import { startCreatorHistoryAtom, recordCreatorHistoryAtom } from "../state/creator-history";
-import { presetBuilderAtom, resetPresetAtom } from "../state/preset-builder";
+import { CREATOR_DRAFT_KEY, type CreatorDraft } from "@creator/features/draft/lib/creator-draft";
+import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
+import { creatorDraftSnapshotAtom } from "@creator/features/draft/state/creator-draft-snapshot";
+import { startCreatorHistoryAtom, recordCreatorHistoryAtom } from "@creator/features/history/state/creator-history";
+import { presetBuilderAtom, resetPresetAtom } from "@creator/core/state/preset-builder";
 
 async function sharedViewport(panel: Locator) {
   const root = panel.locator("[data-workspace-scroll]");

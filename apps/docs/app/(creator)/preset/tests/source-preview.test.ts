@@ -4,21 +4,21 @@ import * as React from "react";
 import { Project, ts } from "ts-morph";
 import { renderToStaticMarkup } from "react-dom/server";
 import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
-import { compileSourcePreview } from "../lib/source-preview/compile.server";
-import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
-import { type SourcePreviewBundle } from "../lib/source-preview/types";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
+import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
+import { type SourcePreviewBundle } from "@creator/features/live-preview/lib/source-preview/types";
 import {
   sourcePreviewComponentIds,
   sourcePreviewComponents,
   isSourcePreviewComponent,
-} from "../lib/source-preview/catalog";
+} from "@creator/features/live-preview/lib/source-preview/catalog";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
-import { sourcePreviewExternals as loadDependencies } from "../lib/source-preview/load-externals";
-import { playgroundExamples } from "../lib/playground-examples";
-import { injectScenarioConsumers } from "../lib/source-preview/consumers.server";
-import { instrumentPreviewSource } from "../lib/source-preview/instrument.server";
-import type { SourcePreviewSelectionDefinition } from "../lib/source-preview/types";
-import { previewSelection } from "../lib/source-preview/selection";
+import { sourcePreviewExternals as loadDependencies } from "@creator/features/live-preview/lib/source-preview/load-externals";
+import { playgroundExamples } from "@creator/features/live-preview/lib/playground-examples";
+import { injectScenarioConsumers } from "@creator/features/live-preview/lib/source-preview/consumers.server";
+import { instrumentPreviewSource } from "@creator/features/live-preview/lib/source-preview/instrument.server";
+import type { SourcePreviewSelectionDefinition } from "@creator/features/live-preview/lib/source-preview/types";
+import { previewSelection } from "@creator/features/live-preview/lib/source-preview/selection";
 
 const dependencies = sourcePreviewExternals;
 

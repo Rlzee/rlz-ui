@@ -4,15 +4,15 @@ import { Project } from "ts-morph";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { compileSourcePreview } from "../lib/source-preview/compile.server";
-import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
+import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
-import { previewSelection } from "../lib/source-preview/selection";
-import { currentVariantAxes } from "../lib/component-edits";
+import { previewSelection } from "@creator/features/live-preview/lib/source-preview/selection";
+import { currentVariantAxes } from "@creator/core/lib/component-edits";
 import { capabilitiesOf, partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { sourcePreviewComponents } from "../lib/source-preview/catalog";
+import { sourcePreviewComponents } from "@creator/features/live-preview/lib/source-preview/catalog";
 import { readFileSync } from "node:fs";
-import { generateComponentSource } from "../lib/generated-source.server";
+import { generateComponentSource } from "@creator/features/export/lib/generated-source.server";
 
 function fixture(type = "VariantProps<typeof badgeVariants>", extra = "") {
   return new Project({ useInMemoryFileSystem: true }).createSourceFile(

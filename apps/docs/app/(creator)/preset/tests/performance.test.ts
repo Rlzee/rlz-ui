@@ -5,11 +5,11 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { createStore } from "jotai";
 import { selectedComponentAtom } from "@/hooks/use-selected-component";
-import { componentEditsAtom, presetBuilderAtom } from "../state/preset-builder";
-import { presetColorsAtom, selectedComponentEditAtom, updatePresetColorAtom } from "../state/editor-selectors";
-import { createSourceCache } from "../lib/source-cache.server";
-import { sourcePreviewExternals } from "../lib/source-preview/load-externals";
-import { sourcePreviewCompileEdits } from "../lib/source-preview/compile-edits";
+import { componentEditsAtom, presetBuilderAtom } from "@creator/core/state/preset-builder";
+import { presetColorsAtom, selectedComponentEditAtom, updatePresetColorAtom } from "@creator/core/state/editor-selectors";
+import { createSourceCache } from "@creator/features/live-preview/lib/source-cache.server";
+import { sourcePreviewExternals } from "@creator/features/live-preview/lib/source-preview/load-externals";
+import { sourcePreviewCompileEdits } from "@creator/features/live-preview/lib/source-preview/compile-edits";
 import { GET as getWorker } from "../preview/worker/route";
 
 test("source cache coalesces requests, isolates callers and evicts old results", async () => {

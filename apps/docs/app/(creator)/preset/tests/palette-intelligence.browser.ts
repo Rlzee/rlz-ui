@@ -4,9 +4,9 @@ import { test } from "node:test";
 import { chromium, type Page } from "playwright";
 import { createStore } from "jotai";
 import type { RegistryPreset } from "@rlz/registry";
-import { creatorDraftContentAtom } from "../state/creator-draft";
-import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
-import { contrastRatio } from "../lib/simple-palette";
+import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
+import { contrastRatio } from "@creator/features/colors/lib/palette";
 import { skipCreatorTour } from "./helpers/creator-tour";
 
 async function savedPreset(page: Page) {

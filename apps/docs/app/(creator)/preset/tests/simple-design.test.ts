@@ -9,32 +9,32 @@ import {
   applyVisualStyle,
   globalStyleMembers,
   borderStyleMembers,
-} from "../lib/style-recipes";
-import { SIMPLE_TARGETS, applySimpleProperty } from "../lib/simple-creator";
+} from "@creator/features/foundations/lib/style-recipes";
+import { SIMPLE_TARGETS, applySimpleProperty } from "@creator/features/components/lib/simple-properties";
 import {
   generatePalette,
   applyPalette,
   contrastRatio,
   hexRgb,
-} from "../lib/simple-palette";
+} from "@creator/features/colors/lib/palette";
 import {
   applyVisualStyleAtom,
-  generateSimplePaletteAtom,
-} from "../state/simple-creator";
-import { resetPresetAtom } from "../state/preset-builder";
-import { creatorDraftContentAtom } from "../state/creator-draft";
+} from "@creator/features/foundations/state/design-actions";
+import { generateSimplePaletteAtom } from "@creator/features/colors/state/palette-actions";
+import { resetPresetAtom } from "@creator/core/state/preset-builder";
+import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
 import {
   startCreatorHistoryAtom,
   recordCreatorHistoryAtom,
   creatorHistoryEntriesAtom,
   undoCreatorAtom,
   redoCreatorAtom,
-} from "../state/creator-history";
+} from "@creator/features/history/state/creator-history";
 import {
   compilePlaygroundCss,
   playgroundCandidates,
-} from "../lib/playground-tailwind";
-import { themeUtilitiesCss } from "../lib/preset-css";
+} from "@creator/features/live-preview/lib/playground-tailwind";
+import { themeUtilitiesCss } from "@creator/core/lib/preset-css";
 import { GET } from "../preview/styles/route";
 
 test("recipes apply to selected parts, retain layout, variants and interaction states", () => {

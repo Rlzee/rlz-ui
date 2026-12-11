@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
 import { selectCreatorComponent } from "./helpers/creator-explorer";
-import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 
 test(
   "individual part edits identify shared styles before applying and in the group member list",

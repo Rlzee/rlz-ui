@@ -11,7 +11,7 @@ export const runtime = "nodejs";
  */
 export async function GET() {
   const result = await build({
-    entryPoints: [join(process.cwd(), "app/(creator)/preset/lib/playground-css.worker.ts")],
+    entryPoints: [join(process.cwd(), "app/(creator)/preset/features/live-preview/lib/playground-css.worker.ts")],
     absWorkingDir: process.cwd(),
     bundle: true,
     platform: "browser",

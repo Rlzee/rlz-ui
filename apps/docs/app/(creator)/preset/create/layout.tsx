@@ -1,12 +1,12 @@
 import { SidebarProvider, SidebarInset } from "@rlz/ui/components/ui/sidebar";
 import { BorderFlashFrame } from "@/components/border-flash";
 import { getDocsExplorerSections } from "@/lib/docs.server";
-import { Navbar } from "../components/layout/navbar";
-import { Explorer } from "../components/layout/explorer";
-import { PropertiesPanel } from "../components/properties/properties-panel";
-import { CreatorDraftSession } from "../components/layout/creator-draft-session";
-import { CreatorViewportGate } from "../components/layout/creator-viewport-gate";
-import { CreatorExplorer, CreatorProperties } from "../components/layout/creator-mode-panels";
+import { Navbar } from "@creator/workspace/components/navbar";
+import { Explorer } from "@creator/workspace/components/explorer";
+import { PropertiesPanel } from "@creator/workspace/components/properties-panel";
+import { CreatorDraftSession } from "@creator/features/draft/components/creator-draft-session";
+import { CreatorViewportGate } from "@creator/workspace/components/creator-viewport-gate";
+import { CreatorExplorer, CreatorProperties } from "@creator/workspace/components/creator-mode-panels";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const sections = getDocsExplorerSections();

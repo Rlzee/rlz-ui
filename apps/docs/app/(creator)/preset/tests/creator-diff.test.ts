@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createStore } from "jotai";
-import { creatorDiffSections, diffBlocks, diffJson, diffLines } from "../lib/creator-diff";
-import { creatorDraftContentAtom, restoreCreatorDraftAtom } from "../state/creator-draft";
-import { creatorDiffBaselineAtom } from "../state/creator-diff";
-import { HISTORY_LIMIT, recordCreatorHistoryAtom, startCreatorHistoryAtom, undoCreatorAtom, redoCreatorAtom } from "../state/creator-history";
-import { componentEditsAtom, importCreatorPresetAtom, presetBuilderAtom, resetPresetAtom } from "../state/preset-builder";
-import { styleGroupsAtom } from "../state/style-group-state";
-import { animationSettingsAtom } from "../state/animation-state";
-import { DEFAULT_ANIMATION } from "../lib/animation-model";
+import { creatorDiffSections, diffBlocks, diffJson, diffLines } from "@creator/features/history/lib/creator-diff";
+import { creatorDraftContentAtom, restoreCreatorDraftAtom } from "@creator/features/draft/state/creator-draft";
+import { creatorDiffBaselineAtom } from "@creator/features/history/state/creator-diff";
+import { HISTORY_LIMIT, recordCreatorHistoryAtom, startCreatorHistoryAtom, undoCreatorAtom, redoCreatorAtom } from "@creator/features/history/state/creator-history";
+import { componentEditsAtom, importCreatorPresetAtom, presetBuilderAtom, resetPresetAtom } from "@creator/core/state/preset-builder";
+import { styleGroupsAtom } from "@creator/features/style-groups/state/style-group-state";
+import { animationSettingsAtom } from "@creator/features/animation/state/animation-state";
+import { DEFAULT_ANIMATION } from "@creator/features/animation/lib/animation-model";
 
 function fixture() {
   const store = createStore();

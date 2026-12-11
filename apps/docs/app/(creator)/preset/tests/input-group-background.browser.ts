@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { chromium } from "playwright";
-import { compilePlaygroundCss } from "../lib/playground-tailwind";
+import { compilePlaygroundCss } from "@creator/features/live-preview/lib/playground-tailwind";
 import { GET } from "../preview/styles/route";
 
 test("InputGroup keeps an open autocomplete input transparent", async () => {

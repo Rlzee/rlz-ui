@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createStore } from "jotai";
-import { componentEditsAtom, setComponentEditAtom } from "../state/preset-builder";
+import { componentEditsAtom, setComponentEditAtom } from "@creator/core/state/preset-builder";
 
 test("editing a component materializes legacy base classes without losing existing part edits", () => {
   const store = createStore();

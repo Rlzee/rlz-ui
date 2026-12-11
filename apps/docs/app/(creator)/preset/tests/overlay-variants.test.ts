@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { capabilitiesOf, partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { generateComponentSource } from "../lib/generated-source.server";
-import { compileSourcePreview } from "../lib/source-preview/compile.server";
+import { generateComponentSource } from "@creator/features/export/lib/generated-source.server";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
 
 test("Preview Card detects the styled popup instead of its invisible portal", async () => {
   const popup = partsOf("preview-card").find(({ name }) => name === "Popup");

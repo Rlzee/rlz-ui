@@ -3,11 +3,11 @@ import { test } from "node:test";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
-import { currentVariantOptions } from "../lib/component-edits";
-import { builtinVariantClasses } from "../lib/variant-classes";
-import { previewSelection, previewSelectionDefinition } from "../lib/source-preview/selection";
-import { compileSourcePreview } from "../lib/source-preview/compile.server";
-import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
+import { currentVariantOptions } from "@creator/core/lib/component-edits";
+import { builtinVariantClasses } from "@creator/core/lib/variant-classes";
+import { previewSelection, previewSelectionDefinition } from "@creator/features/live-preview/lib/source-preview/selection";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
+import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 
 test("Input colors from compound rules appear as the value's built-in classes", () => {

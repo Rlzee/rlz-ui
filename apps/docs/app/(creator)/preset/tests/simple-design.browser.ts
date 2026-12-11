@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium, type Locator, type Page } from "playwright";
 import { createStore } from "jotai";
-import { creatorDraftContentAtom } from "../state/creator-draft";
-import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
+import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 import { skipCreatorTour } from "./helpers/creator-tour";
 
 async function assertWheelScroll(page: Page, viewport: Locator) {

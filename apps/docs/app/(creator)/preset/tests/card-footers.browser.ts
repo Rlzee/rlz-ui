@@ -5,9 +5,9 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
 import { findShowcasePreset } from "../../../../lib/showcase-presets";
-import { themeCss } from "../lib/preset-css";
-import { compileSourcePreview } from "../lib/source-preview/compile.server";
-import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
+import { themeCss } from "@creator/core/lib/preset-css";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
+import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 import { GET } from "../preview/styles/route";
 

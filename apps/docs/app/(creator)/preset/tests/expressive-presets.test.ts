@@ -7,11 +7,11 @@ import { Project } from "ts-morph";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import { findShowcasePreset, showcaseCreatorHref } from "../../../../lib/showcase-presets";
 import { presetVariables } from "../../../../lib/preset-variables";
-import { themeCss, themeUtilitiesCss } from "../lib/preset-css";
-import { compilePlaygroundCss, playgroundCandidates } from "../lib/playground-tailwind";
-import { sourcePreviewComponents } from "../lib/source-preview/catalog";
-import { compileSourcePreview } from "../lib/source-preview/compile.server";
-import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
+import { themeCss, themeUtilitiesCss } from "@creator/core/lib/preset-css";
+import { compilePlaygroundCss, playgroundCandidates } from "@creator/features/live-preview/lib/playground-tailwind";
+import { sourcePreviewComponents } from "@creator/features/live-preview/lib/source-preview/catalog";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
+import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 import { GET } from "../preview/styles/route";
 

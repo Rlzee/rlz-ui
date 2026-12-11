@@ -17,6 +17,7 @@
     "incremental": true,
     "paths": {
       "@/*": ["./*"],
+      "@creator/*": ["./app/(creator)/preset/*"],
       "@rlz/ui/*": ["../../packages/ui/src/*"],
       "@rlz/registry": ["../../packages/registry/src/index.ts"],
       "collections/*": ["./.source/*"]

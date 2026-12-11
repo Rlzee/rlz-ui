@@ -6,8 +6,8 @@ import {
   isPlaygroundState,
   previewChannelName,
   previewSessionFromHash,
-} from "../lib/detached-preview";
-import type { PlaygroundState } from "../lib/playground-state";
+} from "@creator/features/live-preview/lib/detached-preview";
+import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
 
 const session = "0bf3eed1-7770-43da-9277-ddc63c618741";
 const otherSession = "af09bfb7-11aa-4311-a562-d18a55c44219";

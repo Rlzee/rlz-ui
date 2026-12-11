@@ -5,10 +5,10 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
 import { defaultPreset } from "@rlz/ui/styles/presets";
-import { compileSourcePreview } from "../lib/source-preview/compile.server";
-import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
+import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
-import { themeCss } from "../lib/preset-css";
+import { themeCss } from "@creator/core/lib/preset-css";
 import { GET } from "../preview/styles/route";
 
 test("field styles remain consistent across variants, groups and popup states", { timeout: 120_000 }, async () => {

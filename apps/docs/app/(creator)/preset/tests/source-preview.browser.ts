@@ -3,11 +3,11 @@ import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium, type Browser, type Frame, type Page } from "playwright";
-import { sourcePreviewComponents } from "../lib/source-preview/catalog";
-import { playgroundExamples } from "../lib/playground-examples";
+import { sourcePreviewComponents } from "@creator/features/live-preview/lib/source-preview/catalog";
+import { playgroundExamples } from "@creator/features/live-preview/lib/playground-examples";
 import { defaultPreset } from "@rlz/ui/styles/presets";
 import type { PresetComponentCustomization } from "@rlz/registry";
-import type { PlaygroundState } from "../lib/playground-state";
+import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
 
 declare global {
   interface Window {

@@ -10,22 +10,22 @@ import {
   removeProperty,
   setSegmentEasing,
   valueAt,
-} from "../lib/animation-model";
+} from "@creator/features/animation/lib/animation-model";
 import {
   insertInterpolatedKeyframe,
   nextKeyframeOffset,
-} from "../lib/animation-keyframes";
+} from "@creator/features/animation/lib/animation-keyframes";
 import {
   hasNativeAnimation,
   resolveAnimationPart,
-} from "../lib/animation-parts";
-import { setPartAnimation } from "../lib/animation-apply";
-import { updatePartAnimationAtom } from "../state/animation-actions";
-import { componentEditsAtom, presetBuilderAtom } from "../state/preset-builder";
+} from "@creator/features/animation/lib/animation-parts";
+import { setPartAnimation } from "@creator/features/animation/lib/animation-apply";
+import { updatePartAnimationAtom } from "@creator/features/animation/state/animation-actions";
+import { componentEditsAtom, presetBuilderAtom } from "@creator/core/state/preset-builder";
 import {
   animationSettingKey,
   animationSettingsAtom,
-} from "../state/animation-state";
+} from "@creator/features/animation/state/animation-state";
 
 describe("keyframe editing", () => {
   it("inserts halfway into an empty timeline", () => {

@@ -27,7 +27,7 @@ test("Creator Code matches actual CLI installation with registry imports retaine
     try {
       process.chdir(fileURLToPath(new URL("../../../apps/docs", import.meta.url)));
       const { generateComponentSource } = createRequire(import.meta.url)(
-        "../../../apps/docs/app/(creator)/preset/lib/generated-source.server.ts"
+        "../../../apps/docs/app/(creator)/preset/features/export/lib/generated-source.server.ts"
       );
       generated = await generateComponentSource(slug, edit);
     } finally {

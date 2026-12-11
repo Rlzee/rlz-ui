@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
-import { CREATOR_DRAFT_KEY } from "../app/(creator)/preset/lib/creator-draft";
-import { CREATOR_TOUR_KEY } from "../app/(creator)/preset/lib/creator-tour";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
+import { CREATOR_TOUR_KEY } from "@creator/features/tour/lib/creator-tour";
 import { findShowcasePreset } from "../lib/showcase-presets";
 
 const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";

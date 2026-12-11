@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createStore } from "jotai";
-import { creatorDraftContentAtom, restoreCreatorDraftAtom } from "../state/creator-draft";
+import { creatorDraftContentAtom, restoreCreatorDraftAtom } from "@creator/features/draft/state/creator-draft";
 import {
   presetBuilderAtom,
   componentEditsAtom,
@@ -9,10 +9,10 @@ import {
   importCreatorPresetAtom,
   resetComponentEditsAtom,
   resetSectionAtom,
-} from "../state/preset-builder";
-import { selectedStyleGroupAtom, styleGroupsAtom } from "../state/style-group-state";
-import { animationSettingsAtom } from "../state/animation-state";
-import { DEFAULT_ANIMATION } from "../lib/animation-model";
+} from "@creator/core/state/preset-builder";
+import { selectedStyleGroupAtom, styleGroupsAtom } from "@creator/features/style-groups/state/style-group-state";
+import { animationSettingsAtom } from "@creator/features/animation/state/animation-state";
+import { DEFAULT_ANIMATION } from "@creator/features/animation/lib/animation-model";
 import {
   HISTORY_LIMIT,
   creatorHistoryEntriesAtom,
@@ -25,8 +25,8 @@ import {
   undoCreatorAtom,
   redoCreatorAtom,
   restoreCreatorHistoryEntryAtom,
-} from "../state/creator-history";
-import { creatorDiffBaselineAtom } from "../state/creator-diff";
+} from "@creator/features/history/state/creator-history";
+import { creatorDiffBaselineAtom } from "@creator/features/history/state/creator-diff";
 
 function fixture() {
   const store = createStore();

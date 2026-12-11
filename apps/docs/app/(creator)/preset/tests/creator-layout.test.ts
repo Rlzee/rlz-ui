@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { CreatorViewportGate } from "../components/layout/creator-viewport-gate";
-import { CREATOR_MIN_WIDTH, CREATOR_VIEWPORT_QUERY } from "../lib/creator-viewport";
+import { CreatorViewportGate } from "@creator/workspace/components/creator-viewport-gate";
+import { CREATOR_MIN_WIDTH, CREATOR_VIEWPORT_QUERY } from "@creator/workspace/lib/creator-viewport";
 
 test("Creator access uses a viewport width rather than device or user-agent detection", () => {
   assert.equal(CREATOR_MIN_WIDTH, 1024);

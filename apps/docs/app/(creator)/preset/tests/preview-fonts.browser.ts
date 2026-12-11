@@ -7,7 +7,7 @@ import {
   PLAYGROUND_READY,
   PLAYGROUND_STATE,
   type PlaygroundState,
-} from "../lib/playground-state";
+} from "@creator/features/live-preview/lib/playground-state";
 
 test(
   "preview loads fonts in its own document, applies heading/body families, and cleans up on clear",

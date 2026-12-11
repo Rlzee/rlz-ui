@@ -1,5 +1,5 @@
-import { generateComponentSource } from "../../../lib/generated-source.server";
-import { readSourcePreviewRequest } from "../../../lib/source-preview/request.server";
+import { generateComponentSource } from "@creator/features/export/lib/generated-source.server";
+import { readSourcePreviewRequest } from "@creator/features/live-preview/lib/source-preview/request.server";
 
 export const runtime = "nodejs";
 

@@ -3,7 +3,7 @@ import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
-import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 
 test("restore requires confirmation, is undoable, persists and works from action Diff and History", {
   timeout: 120_000,

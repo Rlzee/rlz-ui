@@ -3,7 +3,7 @@ import { skipCreatorTour } from "./helpers/creator-tour";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
-import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 import { selectCreatorComponent } from "./helpers/creator-explorer";
 
 test("Open preview uses the dedicated page, stays live after reload and never writes the draft", {

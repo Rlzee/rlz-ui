@@ -8,17 +8,17 @@ import {
   appearanceFields,
   setAppearanceValue,
   splitClasses,
-} from "../lib/appearance";
+} from "@creator/core/lib/appearance";
 import {
   defaultStyleGroups,
   validGroupMembers,
   sharedPartStyles,
   type StyleGroup,
-} from "../lib/style-groups";
+} from "@creator/features/style-groups/lib/style-groups";
 import {
   materializeLegacyGroupDraft,
   refreshLegacyGroupSuggestions,
-} from "../lib/style-group-migration";
+} from "@creator/features/style-groups/lib/style-group-migration";
 import {
   componentEditsAtom,
   setComponentEditAtom,
@@ -26,21 +26,21 @@ import {
   resetPresetAtom,
   importCreatorPresetAtom,
   presetBuilderAtom,
-} from "../state/preset-builder";
-import { styleGroupsAtom } from "../state/style-group-state";
+} from "@creator/core/state/preset-builder";
+import { styleGroupsAtom } from "@creator/features/style-groups/state/style-group-state";
 import {
   applyGroupAppearanceAtom,
   applyGroupClassesAtom,
   applyGroupAnimationAtom,
   updateStyleGroupAtom,
   reapplyStyleGroupAtom,
-} from "../state/style-group-actions";
+} from "@creator/features/style-groups/state/style-group-actions";
 import {
   animationLibraryAtom,
   animationSettingsAtom,
   animationSettingKey,
-} from "../state/animation-state";
-import { DEFAULT_ANIMATION } from "../lib/animation-model";
+} from "@creator/features/animation/state/animation-state";
+import { DEFAULT_ANIMATION } from "@creator/features/animation/lib/animation-model";
 
 const valueOf = (classes: string, prefix: string) =>
   appearanceFields(classes).find((field) => field.prefix === prefix)?.value;

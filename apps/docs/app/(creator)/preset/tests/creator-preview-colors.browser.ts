@@ -3,12 +3,12 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { defaultPreset } from "@rlz/ui/styles/presets";
-import { applyPalette, generatePalette } from "../lib/simple-palette";
+import { applyPalette, generatePalette } from "@creator/features/colors/lib/palette";
 import {
   PLAYGROUND_READY,
   PLAYGROUND_STATE,
   type PlaygroundState,
-} from "../lib/playground-state";
+} from "@creator/features/live-preview/lib/playground-state";
 
 test(
   "preview inherits body and surface text colors without adding foreground classes",

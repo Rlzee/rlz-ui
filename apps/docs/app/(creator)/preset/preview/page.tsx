@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PlaygroundCanvas } from "../components/preview/playground-canvas";
+import { PlaygroundCanvas } from "@creator/features/live-preview/components/playground-canvas";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 

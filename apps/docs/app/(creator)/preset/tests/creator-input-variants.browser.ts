@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
 import { selectCreatorComponent } from "./helpers/creator-explorer";
-import { CREATOR_DRAFT_KEY } from "../lib/creator-draft";
+import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 
 test("Input conditional colors are editable and every variant axis can be removed and restored", { timeout: 180_000 }, async () => {
   const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";

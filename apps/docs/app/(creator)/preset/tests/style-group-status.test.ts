@@ -6,13 +6,13 @@ import {
   defaultStyleGroups,
   applySavedGroupStyles,
   type StyleGroup,
-} from "../lib/style-groups";
+} from "@creator/features/style-groups/lib/style-groups";
 import {
   partGroupStatuses,
   sharedClassAnnotations,
   sharedAppearanceAnnotations,
-} from "../lib/style-group-status";
-import { DEFAULT_ANIMATION } from "../lib/animation-model";
+} from "@creator/features/style-groups/lib/style-group-status";
+import { DEFAULT_ANIMATION } from "@creator/features/animation/lib/animation-model";
 
 const member = { component: "select", part: "Popup" };
 const group: StyleGroup = {

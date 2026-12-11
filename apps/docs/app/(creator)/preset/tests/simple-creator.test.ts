@@ -10,13 +10,13 @@ import {
   simplePreciseToken,
   simplePreciseValue,
   resetSimpleProperty,
-} from "../lib/simple-creator";
+} from "@creator/features/components/lib/simple-properties";
 import {
   componentEditsAtom,
   setComponentEditAtom,
-} from "../state/preset-builder";
-import { applySimplePropertyAtom } from "../state/simple-creator";
-import { creatorModeAtom } from "../state/creator-mode";
+} from "@creator/core/state/preset-builder";
+import { applySimplePropertyAtom } from "@creator/features/components/state/simple-component-actions";
+import { creatorModeAtom } from "@creator/workspace/state/creator-mode";
 
 test("all simple targets correspond to editable component parts", () => {
   for (const target of SIMPLE_TARGETS) {

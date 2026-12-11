@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { generateComponentSource } from "../lib/generated-source.server";
+import { generateComponentSource } from "@creator/features/export/lib/generated-source.server";
 import { POST } from "../preview/source/code/route";
 
 test("generated code is the transformed registry source without canvas instrumentation", async () => {

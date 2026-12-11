@@ -9,12 +9,12 @@ import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import { readFileSync } from "node:fs";
 import { Project } from "ts-morph";
 import { transformPresetComponent } from "@rlz/preset-transform";
-import { themeCss } from "../lib/preset-css";
-import { sourcePreviewComponents } from "../lib/source-preview/catalog";
+import { themeCss } from "@creator/core/lib/preset-css";
+import { sourcePreviewComponents } from "@creator/features/live-preview/lib/source-preview/catalog";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { compileSourcePreview } from "../lib/source-preview/compile.server";
-import { SourcePreviewRuntime } from "../lib/source-preview/runtime";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
+import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 import { bloomButtonSizes, bloomButtonVariants } from "../../../../lib/presets/bloom/button";
 

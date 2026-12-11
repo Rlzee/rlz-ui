@@ -4,8 +4,8 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium, type Page } from "playwright";
 import { createStore } from "jotai";
-import { CREATOR_DRAFT_KEY, type CreatorDraft } from "../lib/creator-draft";
-import { creatorDraftContentAtom } from "../state/creator-draft";
+import { CREATOR_DRAFT_KEY, type CreatorDraft } from "@creator/features/draft/lib/creator-draft";
+import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
 
 const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
 const nameInput = (page: Page) => page.getByRole("textbox", { name: "Preset name", exact: true });

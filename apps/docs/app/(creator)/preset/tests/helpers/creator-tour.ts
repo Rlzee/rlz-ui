@@ -1,5 +1,5 @@
 import type { BrowserContext, Page } from "playwright";
-import { CREATOR_TOUR_KEYS } from "../../lib/creator-tour";
+import { CREATOR_TOUR_KEYS } from "@creator/features/tour/lib/creator-tour";
 
 /** Non-onboarding tests exercise the editor as a returning visitor. */
 export async function skipCreatorTour(target: Page | BrowserContext) {

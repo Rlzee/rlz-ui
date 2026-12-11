@@ -1,5 +1,5 @@
 import type { RegistryPreset } from "@rlz/registry";
-import { shadowPrimitives } from "../app/(creator)/preset/lib/preset-shadows";
+import { shadowPrimitives } from "@creator/core/lib/preset-shadows";
 
 export function safe(value: string) {
   return value.replace(/[{}<>;]/g, "");

@@ -1,5 +1,5 @@
-import { compileSourcePreview } from "../../../lib/source-preview/compile.server";
-import { readSourcePreviewRequest } from "../../../lib/source-preview/request.server";
+import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
+import { readSourcePreviewRequest } from "@creator/features/live-preview/lib/source-preview/request.server";
 
 export const runtime = "nodejs";
 

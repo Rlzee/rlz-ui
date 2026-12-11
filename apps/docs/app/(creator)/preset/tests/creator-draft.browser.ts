@@ -5,9 +5,9 @@ import { existsSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium, type Browser, type Page } from "playwright";
 import { createStore } from "jotai";
-import { creatorDraftContentAtom } from "../state/creator-draft";
-import { CREATOR_DRAFT_KEY, type CreatorDraft } from "../lib/creator-draft";
-import { DEFAULT_ANIMATION } from "../lib/animation-model";
+import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
+import { CREATOR_DRAFT_KEY, type CreatorDraft } from "@creator/features/draft/lib/creator-draft";
+import { DEFAULT_ANIMATION } from "@creator/features/animation/lib/animation-model";
 
 let browser: Browser;
 const baseUrl = process.env.RLZ_PREVIEW_URL ?? "http://localhost:3000";
