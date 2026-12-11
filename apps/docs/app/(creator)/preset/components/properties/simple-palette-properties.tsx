@@ -1,85 +1,107 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useCallback, useEffect, useState } from "react";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { useTheme } from "next-themes";
 import { Tabs } from "@rlz/ui/components/ui/tabs";
 import { Button } from "@rlz/ui/components/ui/button";
-import { Popover } from "@rlz/ui/components/ui/popover";
+import { Switch } from "@rlz/ui/components/ui/switch";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 import { presetColorsAtom } from "../../state/editor-selectors";
 import {
   applyPaletteRoleAtom,
   generateSimplePaletteAtom,
 } from "../../state/simple-creator";
+import {
+  paletteEditModeAtom,
+  paletteHarmonyAtom,
+  paletteLocksAtom,
+  paletteSeedAtom,
+  paletteSyncPreviewAtom,
+  setPaletteLockAtom,
+} from "../../state/palette-controls";
+import {
+  generatePalette,
+  PALETTE_HARMONIES,
+  PALETTE_ROLES,
+  SEMANTIC_PALETTE_ROLES,
+  PALETTE_CONTRAST_PAIRS,
+  paletteContrastIssues,
+  type PaletteMode,
+  type ResolvedPaletteColors,
+} from "../../lib/simple-palette";
+import {
+  resolveOpaquePaletteColor,
+  resolvePaletteColors,
+} from "../../lib/resolve-palette-color";
 import { ColorField } from "../shared/color-field";
 import { SimpleSelect } from "../shared/simple-select";
 import { VisualChoices, EditorHelp } from "../shared/visual-choices";
+import { CollapsibleProperties } from "../shared/collapsible-properties";
 import { ColorProperties } from "./colors";
-
-const roles = [
-  { label: "Background", vars: ["--background"] },
-  {
-    label: "Surfaces",
-    vars: ["--card", "--popover", "--input", "--secondary"],
-  },
-  { label: "Muted", vars: ["--muted", "--accent"] },
-  {
-    label: "Text",
-    vars: ["--foreground", "--card-foreground", "--popover-foreground"],
-  },
-  { label: "Secondary text", vars: ["--muted-foreground"] },
-  { label: "Accent", vars: ["--primary"] },
-  { label: "Text on accent", vars: ["--primary-foreground"] },
-  { label: "Borders", vars: ["--border"] },
-] as const;
-
-/** Canvas resolves standard CSS colors, not theme-dependent expressions or alpha. */
-function opaqueHex(value?: string) {
-  if (
-    !value ||
-    /var\(|color-mix\(|currentcolor|inherit|initial|unset/i.test(value) ||
-    !CSS.supports("color", value)
-  )
-    return undefined;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 1;
-  const context = canvas.getContext("2d");
-  if (!context) return undefined;
-  context.fillStyle = value;
-  context.fillRect(0, 0, 1, 1);
-  const pixel = context.getImageData(0, 0, 1, 1).data;
-  return pixel[3] === 255
-    ? `#${Array.from(pixel.slice(0, 3))
-        .map((channel) => channel.toString(16).padStart(2, "0"))
-        .join("")}`
-    : undefined;
-}
+import { PaletteColorRow } from "./palette-color-row";
 
 export function SimplePaletteProperties() {
   const colors = useAtomValue(presetColorsAtom);
   const applyRole = useSetAtom(applyPaletteRoleAtom);
   const generate = useSetAtom(generateSimplePaletteAtom);
-  const [mode, setMode] = useState<"light" | "dark">("light");
-  const [seed, setSeed] = useState("#8b5cf6");
+  const locks = useAtomValue(paletteLocksAtom);
+  const setLock = useSetAtom(setPaletteLockAtom);
+  const [harmony, setHarmony] = useAtom(paletteHarmonyAtom);
+  const [seed, setSeed] = useAtom(paletteSeedAtom);
+  const [localMode, setLocalMode] = useAtom(paletteEditModeAtom);
+  const [sync, setSync] = useAtom(paletteSyncPreviewAtom);
+  const { resolvedTheme, setTheme } = useTheme();
+  const previewMode: PaletteMode = resolvedTheme === "dark" ? "dark" : "light";
+  const mode = sync ? previewMode : localMode;
+  const followEditingMode = useCallback(
+    (next: PaletteMode) => {
+      setLocalMode(next);
+      if (sync && previewMode !== next) setTheme(next);
+    },
+    [setLocalMode, sync, previewMode, setTheme]
+  );
   const [generationMode, setGenerationMode] = useState("both");
   const [error, setError] = useState("");
-  const [resolved, setResolved] = useState<Record<string, string>>({});
+  const [resolved, setResolved] = useState<ResolvedPaletteColors>({});
+  const [resolvedSeed, setResolvedSeed] = useState<string>();
   const tokens = colors.flatMap((section) => section.tokens);
   const values = Object.fromEntries(
     tokens.map((token) => [token.cssVar, token[mode].value])
   );
-  const valueKey = JSON.stringify(values);
+  const valueKey = JSON.stringify(
+    Object.fromEntries(
+      (["light", "dark"] as const).map((scheme) => [
+        scheme,
+        Object.fromEntries(
+          tokens.map((token) => [token.cssVar, token[scheme].value])
+        ),
+      ])
+    )
+  );
   useEffect(() => {
-    const raw = JSON.parse(valueKey) as Record<string, string>;
-    setResolved(
-      Object.fromEntries(
-        Object.entries(raw).flatMap(([key, value]) => {
-          const hex = opaqueHex(value);
-          return hex ? [[key, hex]] : [];
-        })
-      )
-    );
+    setResolved(resolvePaletteColors(JSON.parse(valueKey)));
   }, [valueKey]);
+  useEffect(() => setResolvedSeed(resolveOpaquePaletteColor(seed)), [seed]);
+  const currentResolved = resolved[mode] ?? {};
+  const issues = paletteContrastIssues(currentResolved);
+  const unresolved = PALETTE_CONTRAST_PAIRS.some(
+    (pair) =>
+      values[pair.foreground] &&
+      values[pair.background] &&
+      (!currentResolved[pair.foreground] || !currentResolved[pair.background])
+  );
+  const lockedCount = (scheme: PaletteMode) =>
+    PALETTE_ROLES.filter(({ vars }) => {
+      const present = vars.filter((key) => Object.hasOwn(values, key));
+      return (
+        present.length > 0 &&
+        present.every((key) => locks[scheme].includes(key))
+      );
+    }).length;
+  const semantics = SEMANTIC_PALETTE_ROLES.filter(({ vars }) =>
+    Object.hasOwn(values, vars[0])
+  );
 
   return (
     <Tabs defaultValue="palette" className="min-h-0 flex-1 gap-0">
@@ -98,73 +120,113 @@ export function SimplePaletteProperties() {
         </Tabs.List>
       </div>
       <Tabs.Panel value="tokens" className="min-h-0 flex-1 overflow-hidden">
-        <ColorProperties />
+        <ColorProperties onModeFocus={followEditingMode} />
       </Tabs.Panel>
       <Tabs.Panel value="palette" className="min-h-0 flex-1 overflow-hidden">
         <ScrollArea className="h-full">
           <div className="space-y-5 px-4 pb-4">
-            <VisualChoices
-              label="Palette appearance"
-              value={mode}
-              options={[
-                { value: "light", label: "Light" },
-                { value: "dark", label: "Dark" },
-              ]}
-              columns={2}
-              onChange={(value) => setMode(value as "light" | "dark")}
-            />
-            <div className="space-y-2">
-              {roles
-                .filter(({ vars }) => values[vars[0]])
-                .map(({ label, vars }) => (
-                  <Popover key={label}>
-                    <Popover.Trigger
-                      render={
-                        <Button
-                          variant="outline"
-                          aria-label={`Edit palette ${label.toLowerCase()}`}
-                          className="h-auto w-full justify-start gap-3 px-3 py-2"
-                        />
-                      }
-                    >
-                      <span
-                        className="size-8 shrink-0 rounded-md border"
-                        style={{ background: values[vars[0]] }}
-                      />
-                      <span className="min-w-0 flex-1 text-left text-xs">
-                        {label}
-                      </span>
-                      <span className="text-[11px] text-muted-foreground">
-                        {resolved[vars[0]] ?? "Custom"}
-                      </span>
-                    </Popover.Trigger>
-                    <Popover.Content
-                      className="w-80 space-y-3 p-3"
-                      positionerProps={{ align: "end" }}
-                    >
-                      <Popover.Title>
-                        {label} · {mode}
-                      </Popover.Title>
-                      <ColorField
-                        value={values[vars[0]]!}
-                        ariaLabel={`Palette ${label.toLowerCase()} value`}
-                        onChange={(value) => applyRole(vars, mode, value)}
-                      />
-                      <p className="text-xs text-muted-foreground">
-                        Shared semantic color. Use Tokens to style each surface
-                        independently.
-                      </p>
-                    </Popover.Content>
-                  </Popover>
-                ))}
+            <div className="space-y-3">
+              <VisualChoices
+                label="Palette appearance"
+                value={mode}
+                options={[
+                  { value: "light", label: "Light" },
+                  { value: "dark", label: "Dark" },
+                ]}
+                columns={2}
+                onChange={(value) => {
+                  setLocalMode(value as PaletteMode);
+                  if (sync) setTheme(value);
+                }}
+              />
+              <label className="flex cursor-pointer items-center justify-between gap-3 text-xs">
+                Sync with preview
+                <Switch
+                  aria-label="Sync palette with preview"
+                  checked={sync}
+                  onCheckedChange={(checked) => {
+                    if (checked) setTheme(localMode);
+                    else setLocalMode(previewMode);
+                    setSync(checked);
+                  }}
+                />
+              </label>
+              {!sync && mode !== previewMode && (
+                <p className="text-[11px] text-muted-foreground">
+                  Editing {mode} · Preview is {previewMode}.
+                </p>
+              )}
             </div>
+            <div className="space-y-2">
+              {PALETTE_ROLES.filter(({ vars }) =>
+                vars.some((key) => Object.hasOwn(values, key))
+              ).map(({ label, vars }) => {
+                const present = vars.filter((key) =>
+                  Object.hasOwn(values, key)
+                );
+                const first = present[0]!;
+                return (
+                  <PaletteColorRow
+                    key={label}
+                    label={label}
+                    value={values[first]!}
+                    hex={currentResolved[first]}
+                    mode={mode}
+                    locked={present.every((key) => locks[mode].includes(key))}
+                    onLockChange={(locked) => setLock(mode, present, locked)}
+                    onChange={(value) => applyRole(present, mode, value)}
+                    issues={issues.filter((issue) => issue.role === label)}
+                  />
+                );
+              })}
+              {!!(lockedCount("light") || lockedCount("dark")) && (
+                <p role="status" className="text-[11px] text-muted-foreground">
+                  {lockedCount("light")} locked in Light · {lockedCount("dark")}{" "}
+                  in Dark. These colors are kept during generation.
+                </p>
+              )}
+              {unresolved && (
+                <p className="text-[11px] text-muted-foreground">
+                  Contrast cannot be checked for some custom expressions or
+                  transparent colors.
+                </p>
+              )}
+            </div>
+            {!!semantics.length && (
+              <CollapsibleProperties name="Semantic colors">
+                <div className="space-y-2 py-2">
+                  {semantics.map(({ label, vars }) => {
+                    const foreground = `${vars[0]}-foreground`;
+                    return (
+                      <PaletteColorRow
+                        key={label}
+                        label={label}
+                        value={values[vars[0]]!}
+                        hex={currentResolved[vars[0]]}
+                        mode={mode}
+                        onChange={(value) => applyRole(vars, mode, value)}
+                        foreground={
+                          values[foreground]
+                            ? {
+                                value: values[foreground]!,
+                                onChange: (value) =>
+                                  applyRole([foreground], mode, value),
+                              }
+                            : undefined
+                        }
+                      />
+                    );
+                  })}
+                </div>
+              </CollapsibleProperties>
+            )}
             <section
               aria-label="Color harmony"
               className="space-y-3 border-t pt-4"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-medium">Color harmony</h3>
-                <EditorHelp text="Generate related neutral surfaces and readable text from one accent. This replaces the palette roles only, not status or chart colors. Undo restores the previous palette." />
+                <EditorHelp text="Choose a direction, then generate. Locks protect each appearance separately. Status and chart colors stay unchanged. Unlocked text colors adapt to preserved backgrounds when they can be evaluated. Undo restores the palette." />
               </div>
               <ColorField
                 label="Accent"
@@ -172,6 +234,49 @@ export function SimplePaletteProperties() {
                 ariaLabel="Palette seed color"
                 onChange={setSeed}
               />
+              <VisualChoices
+                label="Color harmony"
+                value={harmony}
+                options={PALETTE_HARMONIES.map(({ id, label }) => {
+                  const palette = resolvedSeed
+                    ? generatePalette(resolvedSeed, mode, id)
+                    : undefined;
+                  return {
+                    value: id,
+                    label,
+                    preview: (
+                      <span className="flex gap-0.5">
+                        {(
+                          [
+                            "--background",
+                            "--card",
+                            "--accent",
+                            "--primary",
+                          ] as const
+                        ).map((key) => (
+                          <span
+                            key={key}
+                            className="size-3 rounded-sm border"
+                            style={{ background: palette?.[key] }}
+                          />
+                        ))}
+                      </span>
+                    ),
+                  };
+                })}
+                onChange={(value) => {
+                  const option = PALETTE_HARMONIES.find(
+                    ({ id }) => id === value
+                  );
+                  if (option) setHarmony(option.id);
+                }}
+              />
+              <p className="text-[11px] text-muted-foreground">
+                {
+                  PALETTE_HARMONIES.find(({ id }) => id === harmony)
+                    ?.description
+                }
+              </p>
               <SimpleSelect
                 label="Generate palette for"
                 value={generationMode}
@@ -186,7 +291,7 @@ export function SimplePaletteProperties() {
                 size="sm"
                 className="w-full"
                 onClick={() => {
-                  const hex = opaqueHex(seed);
+                  const hex = resolveOpaquePaletteColor(seed);
                   if (!hex) {
                     setError(
                       "Choose an opaque color before generating a palette."
@@ -194,7 +299,10 @@ export function SimplePaletteProperties() {
                     return;
                   }
                   setError("");
-                  generate(hex, generationMode as "light" | "dark" | "both");
+                  generate(hex, generationMode as PaletteMode | "both", {
+                    harmony,
+                    resolved: resolvePaletteColors(JSON.parse(valueKey)),
+                  });
                 }}
               >
                 Generate palette

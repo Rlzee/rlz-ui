@@ -28,6 +28,7 @@ export function ColorField({
   labelClassName,
   ariaLabel,
   className,
+  onFocus,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -38,6 +39,7 @@ export function ColorField({
   ariaLabel?: string;
   /** extra classes on the row, e.g. the padding a section adds */
   className?: string;
+  onFocus?: () => void;
 }) {
   const [open, setOpen] = React.useState(false);
   const [draft, setDraft] = React.useState(value);
@@ -56,7 +58,10 @@ export function ColorField({
   }
 
   return (
-    <div className={cn("flex items-center gap-2", className)}>
+    <div
+      className={cn("flex items-center gap-2", className)}
+      onFocusCapture={onFocus}
+    >
       {label !== undefined && (
         <span
           className={cn(
@@ -76,7 +81,9 @@ export function ColorField({
         }}
       >
         <Popover.Trigger
-          aria-label={`Edit custom CSS color${ariaLabel ? `: ${ariaLabel}` : ""}`}
+          aria-label={`Edit custom CSS color${
+            ariaLabel ? `: ${ariaLabel}` : ""
+          }`}
           title="Edit custom CSS color"
           className="size-5 shrink-0 cursor-pointer rounded-sm border outline-none focus-visible:state-focus-ring"
           style={{ background: stripColorTerminator(value) }}
@@ -113,7 +120,9 @@ export function ColorField({
             size="sm"
             className="h-auto w-full justify-start whitespace-normal text-left font-mono text-xs"
             onClick={() =>
-              setDraft("color-mix(in srgb, var(--background) 98%, var(--color-white))")
+              setDraft(
+                "color-mix(in srgb, var(--background) 98%, var(--color-white))"
+              )
             }
           >
             Use color-mix example

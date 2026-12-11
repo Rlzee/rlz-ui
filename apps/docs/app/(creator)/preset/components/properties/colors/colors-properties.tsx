@@ -8,7 +8,10 @@ import { Input } from "@rlz/ui/components/ui/input";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 
 import { CollapsibleProperties } from "../../shared/collapsible-properties";
-import { presetColorsAtom, updatePresetColorAtom } from "../../../state/editor-selectors";
+import {
+  presetColorsAtom,
+  updatePresetColorAtom,
+} from "../../../state/editor-selectors";
 
 import { Search } from "lucide-react";
 
@@ -16,7 +19,9 @@ import { ColorRowItem } from "./color-row-item";
 
 const DEFAULT_OPEN = new Set(["primary", "secondary-accent"]);
 
-export function ColorProperties() {
+export function ColorProperties({
+  onModeFocus,
+}: { onModeFocus?: (mode: "light" | "dark") => void } = {}) {
   const colors = useAtomValue(presetColorsAtom);
   const updateColor = useSetAtom(updatePresetColorAtom);
 
@@ -57,9 +62,10 @@ export function ColorProperties() {
                 {section.tokens.map((row) => (
                   <ColorRowItem
                     key={row.cssVar}
-                     row={row}
+                    row={row}
                     sectionId={section.id}
                     onChange={updateColor}
+                    onModeFocus={onModeFocus}
                   />
                 ))}
               </div>

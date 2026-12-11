@@ -16,10 +16,17 @@ export const ColorRowItem = memo(function ColorRowItem({
   row,
   sectionId,
   onChange,
+  onModeFocus,
 }: {
   row: ColorRow;
   sectionId: string;
-  onChange: (sectionId: string, cssVar: string, mode: "light" | "dark", value: string) => void;
+  onChange: (
+    sectionId: string,
+    cssVar: string,
+    mode: "light" | "dark",
+    value: string
+  ) => void;
+  onModeFocus?: (mode: "light" | "dark") => void;
 }) {
   return (
     <div className="flex flex-col gap-1 rounded px-2 py-1.5">
@@ -30,7 +37,11 @@ export const ColorRowItem = memo(function ColorRowItem({
         label="light"
         labelClassName="w-9 text-[11px] capitalize"
         ariaLabel={`light value of ${row.cssVar}`}
-        onChange={(value) => onChange(sectionId, row.cssVar, "light", value)}
+        onFocus={() => onModeFocus?.("light")}
+        onChange={(value) => {
+          onModeFocus?.("light");
+          onChange(sectionId, row.cssVar, "light", value);
+        }}
       />
 
       <ColorField
@@ -38,7 +49,11 @@ export const ColorRowItem = memo(function ColorRowItem({
         label="dark"
         labelClassName="w-9 text-[11px] capitalize"
         ariaLabel={`dark value of ${row.cssVar}`}
-        onChange={(value) => onChange(sectionId, row.cssVar, "dark", value)}
+        onFocus={() => onModeFocus?.("dark")}
+        onChange={(value) => {
+          onModeFocus?.("dark");
+          onChange(sectionId, row.cssVar, "dark", value);
+        }}
       />
     </div>
   );
