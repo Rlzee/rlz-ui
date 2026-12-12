@@ -375,6 +375,7 @@ test(
           .inputValue(),
         "Complete visual preset"
       );
+      await simple.getByRole("tab", { name: "Design", exact: true }).click();
       assert.equal(
         await simple
           .getByRole("combobox", { name: "Body font", exact: true })

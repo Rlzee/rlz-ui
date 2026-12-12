@@ -13,8 +13,6 @@ import { simpleEditorTabAtom } from "@creator/features/tour/state/creator-tour";
 import {
   applySimplePropertyAtom,
   resetSimplePropertyAtom,
-  applyComponentColorAtom,
-  COMPONENT_COLOR_CHOICES,
 } from "@creator/features/components/state/simple-component-actions";
 import { applyVisualStyleAtom } from "@creator/features/foundations/state/design-actions";
 import {
@@ -37,8 +35,9 @@ import { DesignProperties } from "@creator/features/foundations/components/desig
 import { InfoProperties } from "@creator/features/foundations/components/info-properties";
 import { ComponentCatalogue } from "@creator/features/components/components/component-catalogue";
 import { CategoryResetButton } from "./category-reset-button";
+import { COMPONENT_CHOICES, selectedComponentMembers } from "@creator/features/components/lib/component-families";
 
-const controls = ["button", "input", "textarea", "select"];
+const controls = ["button", "input"];
 
 export function SimpleProperties() {
   const [activeTab, setActiveTab] = useAtom(simpleEditorTabAtom);
@@ -46,17 +45,20 @@ export function SimpleProperties() {
   const applyStyle = useSetAtom(applyVisualStyleAtom);
   const [targets, setTargets] = useState<string[]>(controls);
   const [part, setPart] = useState<string>();
-  const selected = SIMPLE_TARGETS.filter((item) =>
-    targets.includes(item.component)
+  const selected = COMPONENT_CHOICES.filter((item) =>
+    targets.includes(item.id)
   );
-  const single = selected.length === 1 ? selected[0] : undefined;
+  const selection = selectedComponentMembers(targets);
+  const single = selected.length === 1 && selection.length === 1
+    ? SIMPLE_TARGETS.find(({ component, part }) => component === selection[0]!.component && part === selection[0]!.part)
+    : undefined;
   const parts = single ? partsOf(single.component) : [];
   const activePart = parts.some((item) => item.name === part)
     ? part!
     : single?.part;
   const members: GroupMember[] = single
     ? [{ component: single.component, part: activePart! }]
-    : selected;
+    : selection;
   const choose = (next: string[]) => {
     setTargets(next);
     setPart(undefined);
@@ -131,7 +133,7 @@ export function SimpleProperties() {
             <div className="space-y-4 px-4 pb-5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-medium">Component selection</h3>
-                <EditorHelp text="Choose one component to edit its parts, or several to share a visual style. Dimensions are hidden when the selected kinds are incompatible." />
+                <EditorHelp text="Buttons styles Buttons and Selects together. Fields styles Inputs, Text areas, Comboboxes and Autocomplete together. Individual exceptions are available in Advanced. Other components built from these families may also inherit their styles." />
               </div>
               <div
                 role="group"
@@ -141,19 +143,19 @@ export function SimpleProperties() {
                 {[
                   {
                     label: "Controls",
-                    values: SIMPLE_TARGETS.filter(
+                    values: COMPONENT_CHOICES.filter(
                       (target) => target.family === "Controls"
-                    ).map((target) => target.component),
+                    ).map((target) => target.id),
                   },
                   {
                     label: "Surfaces",
-                    values: SIMPLE_TARGETS.filter(
+                    values: COMPONENT_CHOICES.filter(
                       (target) => target.family === "Surfaces"
-                    ).map((target) => target.component),
+                    ).map((target) => target.id),
                   },
                   {
                     label: "All",
-                    values: SIMPLE_TARGETS.map((target) => target.component),
+                    values: COMPONENT_CHOICES.map((target) => target.id),
                   },
                   { label: "None", values: [] },
                 ].map(({ label, values }) => (
@@ -170,11 +172,14 @@ export function SimpleProperties() {
               <ComponentCatalogue selected={targets} onChange={choose} />
               <p role="status" className="text-xs text-muted-foreground">
                 {members.length
-                  ? `${members.length} ${
-                      single ? "component" : "components"
-                    } selected`
+                  ? `${selected.length} ${selected.length === 1 ? "selection" : "selections"} · ${new Set(members.map(({ component }) => component)).size} components affected`
                   : "Select at least one component to start."}
               </p>
+              {selected.some(({ members }) => members.length > 1) && (
+                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                  Family changes apply to every included control. Use Advanced for individual exceptions. Other components built from these controls may inherit changes.
+                </p>
+              )}
               {single && (
                 <SimpleSelect
                   label="Component part"
@@ -228,9 +233,6 @@ export function SimpleProperties() {
                   </CollapsibleProperties>
                 )
               )}
-              <CollapsibleProperties name="Colors">
-                <ComponentColors members={members} />
-              </CollapsibleProperties>
               <CollapsibleProperties name="Motion">
                 <div className="py-2">
                   <VisualChoices
@@ -334,37 +336,6 @@ function PropertyControl({
           />
         </div>
       )}
-    </div>
-  );
-}
-
-function ComponentColors({ members }: { members: GroupMember[] }) {
-  const apply = useSetAtom(applyComponentColorAtom);
-  const labels = { bg: "Background", text: "Foreground", border: "Border" };
-  return (
-    <div className="space-y-3 py-2">
-      {(
-        Object.keys(
-          COMPONENT_COLOR_CHOICES
-        ) as (keyof typeof COMPONENT_COLOR_CHOICES)[]
-      ).map((channel) => (
-        <div key={channel} className="space-y-2">
-          <span className="text-xs">{labels[channel]}</span>
-          <VisualChoices
-            label={`Component ${labels[channel].toLowerCase()} color`}
-            action
-            disabled={!members.length}
-            options={COMPONENT_COLOR_CHOICES[channel].map(([value, label]) => ({
-              value,
-              label,
-            }))}
-            onChange={(value) => apply(members, channel, value)}
-          />
-        </div>
-      ))}
-      <p className="text-[11px] text-muted-foreground">
-        Uses your palette. Tokens can be customized in Colors.
-      </p>
     </div>
   );
 }
