@@ -31,10 +31,7 @@ export function CodeCollapsibleWrapper({
             </Button>
           }
         />
-        <Separator
-          className="mx-2 h-4 data-[orientation=vertical]:self-center"
-          orientation="vertical"
-        />
+        <Separator className="mx-2 h-4" orientation="vertical" />
       </div>
       <Collapsible.Panel
         className="relative h-full overflow-hidden data-closed:max-h-64 [&>figure]:mt-0"
