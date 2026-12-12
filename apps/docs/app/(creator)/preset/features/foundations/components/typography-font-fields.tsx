@@ -3,12 +3,13 @@
 import { useId } from "react";
 import { useAtom } from "jotai";
 import { Field } from "@rlz/ui/components/ui/field";
-import { Button } from "@rlz/ui/components/ui/button";
-import { RotateCcw } from "lucide-react";
 import { FontSelect } from "@/components/font-select";
 import { presetBuilderAtom } from "@creator/core/state/preset-builder";
 import { writeCssValue } from "@creator/core/lib/preset-css";
-import { EditorHelp } from "@creator/shared/components/visual-choices";
+import {
+  EditorHelp,
+  EditorReset,
+} from "@creator/shared/components/visual-choices";
 
 const fontFields = [
   {
@@ -44,21 +45,19 @@ export function TypographyFontFields({
             <Field.Label htmlFor={`${id}-${key}`} className="text-xs">
               {label}
             </Field.Label>
-            {compact && <EditorHelp text={description} />}
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label={`Clear ${label.toLowerCase()}`}
-              title="Use the design system default"
-              disabled={!preset.recommendations?.typography?.[key]}
-              onClick={() =>
-                setPreset((current) =>
-                  writeCssValue(current, { kind: "font", key }, "")
-                )
-              }
-            >
-              <RotateCcw className="size-3" />
-            </Button>
+            <div className="flex shrink-0 items-center gap-1">
+              {compact && <EditorHelp text={description} />}
+              <EditorReset
+                label={`Clear ${label.toLowerCase()}`}
+                title="Use the design system default"
+                disabled={!preset.recommendations?.typography?.[key]}
+                onClick={() =>
+                  setPreset((current) =>
+                    writeCssValue(current, { kind: "font", key }, "")
+                  )
+                }
+              />
+            </div>
           </div>
           <FontSelect
             inputId={`${id}-${key}`}

@@ -6,6 +6,7 @@ import {
   type GroupMember,
 } from "@creator/features/style-groups/lib/style-groups";
 import { SIMPLE_TARGETS } from "@creator/features/components/lib/simple-properties";
+import { splitClasses } from "@creator/core/lib/appearance";
 
 // Trusted, exportable class recipes, not a second styling layer.
 export const STYLE_RECIPES = [
@@ -160,11 +161,61 @@ export function borderStyleMembers() {
   return SIMPLE_TARGETS.filter((target) => target.kind === "surface");
 }
 
+/** Only the base/dark border frame and the dark ring width changed by border recipes. */
+function isSurfaceBorderToken(token: string) {
+  const dark = token.startsWith("dark:");
+  const base = (dark ? token.slice(5) : token).replace(/^!|!$/g, "");
+  return (
+    base === "border" ||
+    base.startsWith("border-") ||
+    (dark &&
+      /^(?:ring|ring-(?:\d+(?:\.\d+)?|\[(?:length:)?[\d.]+(?:px|rem|em)\]))$/.test(
+        base
+      ))
+  );
+}
+
+const tokenKey = (tokens: string[]) => [...new Set(tokens)].sort().join(" ");
+const borderKey = (classes: string) =>
+  tokenKey(splitClasses(classes).filter(isSurfaceBorderToken));
+
+export function surfaceBordersAreOriginal(edits: ComponentEdits) {
+  return borderStyleMembers().every(({ component, part }) => {
+    const original = partsOf(component).find(
+      ({ name }) => name === part
+    )!.classes;
+    const current =
+      edits[component]?.partClasses?.[part] ??
+      edits[component]?.baseClasses?.[part] ??
+      original;
+    return borderKey(current) === borderKey(original);
+  });
+}
+
+export function resetSurfaceBorders(edits: ComponentEdits) {
+  return editGroupParts(edits, borderStyleMembers(), (current, original) => {
+    if (borderKey(current) === borderKey(original)) return current;
+    const next = cn(
+      splitClasses(current)
+        .filter((token) => !isSurfaceBorderToken(token))
+        .join(" "),
+      splitClasses(original).filter(isSurfaceBorderToken).join(" ")
+    );
+    return tokenKey(splitClasses(next)) === tokenKey(splitClasses(original))
+      ? original
+      : next;
+  });
+}
+
 export function typographyMembers(role: "heading" | "body"): GroupMember[] {
   if (role === "body") return globalStyleMembers();
   return SIMPLE_TARGETS.flatMap(({ component }) =>
     partsOf(component)
-      .filter(({ name }) => /^(Title|Heading|Legend)$/.test(name))
+      .filter(
+        ({ name, classes }) =>
+          /^(Title|Heading|Legend)$/.test(name) &&
+          !classes.split(/\s+/).includes("sr-only")
+      )
       .map(({ name }) => ({ component, part: name }))
   );
 }

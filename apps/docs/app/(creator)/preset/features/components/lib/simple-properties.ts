@@ -1,5 +1,8 @@
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { appearanceFields, setAppearanceValue } from "@creator/core/lib/appearance";
+import {
+  appearanceFields,
+  setAppearanceValue,
+} from "@creator/core/lib/appearance";
 import { cn } from "@rlz/ui/lib/cn";
 import {
   editGroupParts,
@@ -373,6 +376,23 @@ export function simplePropertyValue(
   });
   if (!values.length) return undefined;
   return values.every((value) => value === values[0]) ? values[0] : undefined;
+}
+
+/** Native values can differ between parts; Original is not a shared preset value. */
+export function simplePropertyIsOriginal(
+  edits: ComponentEdits,
+  members: GroupMember[],
+  prefix: string
+) {
+  const targets = validGroupMembers(members);
+  return (
+    targets.length > 0 &&
+    targets.every(
+      (member) =>
+        simplePropertyValue(edits, [member], prefix) ===
+        simplePropertyValue({}, [member], prefix)
+    )
+  );
 }
 
 /** Reuse the advanced editor's ordinary edits; there is no second design state. */

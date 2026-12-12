@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Tooltip } from "@rlz/ui/components/ui/tooltip";
-import { CircleHelp } from "lucide-react";
+import { CircleHelp, RotateCcw } from "lucide-react";
 
 export function VisualChoices({
   label,
@@ -74,7 +74,7 @@ export function EditorHelp({ text }: { text: string }) {
             variant="ghost"
             size="icon-sm"
             aria-label={text}
-            className="size-6 text-muted-foreground"
+            className="size-6 shrink-0 text-muted-foreground"
           >
             <CircleHelp className="size-3.5" />
           </Button>
@@ -94,5 +94,32 @@ export function EditorHelp({ text }: { text: string }) {
         }}
       />
     </Tooltip.Provider>
+  );
+}
+
+/** Match EditorHelp's footprint so paired field actions stay aligned. */
+export function EditorReset({
+  label,
+  title,
+  disabled,
+  onClick,
+}: {
+  label: string;
+  title?: string;
+  disabled?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      className="size-6 shrink-0 text-muted-foreground"
+      aria-label={label}
+      title={title}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <RotateCcw className="size-3.5" />
+    </Button>
   );
 }

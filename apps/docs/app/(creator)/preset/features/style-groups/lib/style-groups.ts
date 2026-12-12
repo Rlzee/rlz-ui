@@ -174,10 +174,14 @@ export function restoreGroupProperty(
 ) {
   const belongs = (token: string) =>
     appearanceFields(token).some((field) => field.prefix === prefix);
-  return [
-    ...splitClasses(classes).filter((token) => !belongs(token)),
-    ...splitClasses(original).filter(belongs),
-  ].join(" ");
+  const kept = splitClasses(classes).filter((token) => !belongs(token));
+  const restored = splitClasses(original).filter(belongs);
+  // Font-size utilities also carry a default line height. Put restored sizes
+  // before retained leading-* overrides so downstream cn() does not erase them.
+  return (prefix === "text"
+    ? [...restored, ...kept]
+    : [...kept, ...restored]
+  ).join(" ");
 }
 
 export function replaceSharedClasses(
