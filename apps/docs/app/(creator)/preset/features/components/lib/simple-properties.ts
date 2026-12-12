@@ -60,16 +60,6 @@ export type SimpleProperty = {
 const pixels = { unit: "px", min: 0, max: 512, step: 1 } as const;
 export const SIMPLE_PROPERTIES: SimpleProperty[] = [
   {
-    prefix: "family",
-    label: "Font family",
-    group: "Typography",
-    options: [
-      ["sans", "Body"],
-      ["heading", "Headings"],
-      ["mono", "Code"],
-    ],
-  },
-  {
     prefix: "min-w",
     label: "Minimum width",
     group: "Layout",
@@ -218,18 +208,6 @@ export const SIMPLE_PROPERTIES: SimpleProperty[] = [
       ["dashed", "Dashed"],
       ["dotted", "Dotted"],
       ["double", "Double"],
-    ],
-  },
-  {
-    prefix: "opacity",
-    label: "Opacity",
-    group: "Shape & effects",
-    precise: { unit: "%", min: 0, max: 100, step: 1 },
-    options: [
-      ["100", "Fully visible"],
-      ["75", "Soft"],
-      ["50", "Faded"],
-      ["25", "Subtle"],
     ],
   },
   {

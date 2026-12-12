@@ -134,9 +134,13 @@ test("workspace panels provide shared custom scrolling, sticky headers and horiz
     await page.getByRole("button", { name: "Colors", exact: true }).click();
     await frame.getByRole("heading", { name: "Your interface, together.", exact: true }).waitFor();
     await frame.locator("[data-preset-examples]").waitFor();
+    const examplesHeader = frame.locator("header").filter({ has: frame.getByRole("heading", { name: "Your interface, together.", exact: true }) });
+    const examplesHeaderTop = (await examplesHeader.boundingBox())!.y;
     assert.ok(await previewViewport.evaluate((element) => element.scrollHeight > element.clientHeight));
     await previewViewport.evaluate((element) => { element.scrollTop = element.scrollHeight; });
     assert.ok(await previewViewport.evaluate((element) => element.scrollTop > 0));
+    await previewViewport.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+    assert.ok(Math.abs((await examplesHeader.boundingBox())!.y - examplesHeaderTop) <= 1, "The examples header and selectors stay visible while scrolling");
     await selectCreatorComponent(page, "Button");
     const source = frame.locator('[data-source-preview="button"]');
     await source.locator('section[aria-label="Preset preview"]').waitFor({ timeout: 90_000 });

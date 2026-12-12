@@ -22,7 +22,8 @@ const record = (value: unknown): value is Record<string, unknown> =>
 
 /** Reject unrelated/malformed messages before handing them to the live canvas. */
 export function isPlaygroundState(value: unknown): value is PlaygroundState {
-  return record(value) &&
+  return (
+    record(value) &&
     record(value.preset) &&
     record(value.preset.base) &&
     record(value.preset.base.layout) &&
@@ -32,5 +33,7 @@ export function isPlaygroundState(value: unknown): value is PlaygroundState {
     Array.isArray(value.groups) &&
     typeof value.selectedGroup === "string" &&
     typeof value.dark === "boolean" &&
-    (value.selected === null || (record(value.selected) && typeof value.selected.id === "string"));
+    (value.selected === null ||
+      (record(value.selected) && typeof value.selected.id === "string"))
+  );
 }
