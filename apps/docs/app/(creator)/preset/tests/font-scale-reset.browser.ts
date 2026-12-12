@@ -63,6 +63,7 @@ test(
         name: "Simple editor",
         exact: true,
       });
+      await editor.getByRole("tab", { name: "Design", exact: true }).click();
       const scale = editor.getByRole("group", {
         name: "Font scale",
         exact: true,

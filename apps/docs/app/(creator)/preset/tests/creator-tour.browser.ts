@@ -411,7 +411,7 @@ test(
             })
             .waitFor();
           await page
-            .locator('[data-creator-tour="simple-design"]')
+            .locator(`[data-creator-tour="${CREATOR_SIMPLE_TOUR_STEPS[0].target}"]`)
             .waitFor({ state: "attached" });
           await dialog
             .getByRole("button", { name: "Next", exact: true })

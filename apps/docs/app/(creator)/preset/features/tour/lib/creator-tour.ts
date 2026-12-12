@@ -52,20 +52,20 @@ export const CREATOR_TOUR_STEPS = [
 
 export const CREATOR_SIMPLE_TOUR_STEPS = [
   {
-    target: "simple-design",
-    anchor: "simple-properties",
-    simpleTab: "design",
-    title: "Set your design direction",
-    description:
-      "Start with spacing and geometry, then choose borders, elevation, typography and motion. These controls shape your interface without writing classes.",
-  },
-  {
     target: "simple-colors",
     anchor: "simple-properties",
     simpleTab: "colors",
     title: "Build your palette",
     description:
       "Palette follows the preview theme by default. Choose a harmony, lock colors you want to keep, then generate. Small warnings point out low text contrast. Semantic colors and the full Tokens editor remain available for precise changes.",
+  },
+  {
+    target: "simple-design",
+    anchor: "simple-properties",
+    simpleTab: "design",
+    title: "Set your design direction",
+    description:
+      "With your palette in place, adjust spacing, geometry, borders and typography. Each setting has its own reset, and the header resets the active category after confirmation.",
   },
   {
     target: "simple-components",

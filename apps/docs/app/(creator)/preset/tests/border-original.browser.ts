@@ -33,6 +33,7 @@ test(
         name: "Simple editor",
         exact: true,
       });
+      await editor.getByRole("tab", { name: "Design", exact: true }).click();
       const group = editor.getByRole("group", {
         name: "Global borders",
         exact: true,

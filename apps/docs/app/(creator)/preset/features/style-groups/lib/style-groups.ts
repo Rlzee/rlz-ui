@@ -172,6 +172,7 @@ export function restoreGroupProperty(
   original: string,
   prefix: string
 ) {
+  if (classes === original) return classes;
   const belongs = (token: string) =>
     appearanceFields(token).some((field) => field.prefix === prefix);
   const kept = splitClasses(classes).filter((token) => !belongs(token));

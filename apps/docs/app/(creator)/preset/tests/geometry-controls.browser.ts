@@ -35,6 +35,7 @@ test(
         name: "Simple editor",
         exact: true,
       });
+      await editor.getByRole("tab", { name: "Design", exact: true }).click();
       const number = editor.getByLabel("Global corner radius in pixels", {
         exact: true,
       });

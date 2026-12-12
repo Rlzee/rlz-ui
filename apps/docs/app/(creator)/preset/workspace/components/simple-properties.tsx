@@ -36,6 +36,7 @@ import { PaletteProperties } from "@creator/features/colors/components/palette-p
 import { DesignProperties } from "@creator/features/foundations/components/design-properties";
 import { InfoProperties } from "@creator/features/foundations/components/info-properties";
 import { ComponentCatalogue } from "@creator/features/components/components/component-catalogue";
+import { CategoryResetButton } from "./category-reset-button";
 
 const controls = ["button", "input", "textarea", "select"];
 
@@ -71,7 +72,10 @@ export function SimpleProperties() {
     >
       <header className="flex h-11 shrink-0 items-center justify-between border-b px-4">
         <h2 className="text-sm font-medium">Design editor</h2>
-        <EditorHelp text="Visual choices write ordinary preset edits. Switch to Advanced any time. Undo restores changes, including recipes and generated palettes." />
+        <div className="flex items-center gap-1">
+          <CategoryResetButton category={activeTab} />
+          <EditorHelp text="Visual choices write ordinary preset edits. Switch to Advanced any time. Reset restores the active category after confirmation. Undo restores changes, including category resets, recipes and generated palettes." />
+        </div>
       </header>
       <Tabs
         value={activeTab}
@@ -87,8 +91,8 @@ export function SimpleProperties() {
         className="min-h-0 flex-1 gap-0"
       >
         <Tabs.List className="mx-3 my-2 shrink-0">
-          <Tabs.Tab value="design">Design</Tabs.Tab>
           <Tabs.Tab value="colors">Colors</Tabs.Tab>
+          <Tabs.Tab value="design">Design</Tabs.Tab>
           <Tabs.Tab value="components">Components</Tabs.Tab>
           <Tabs.Tab value="info">Info</Tabs.Tab>
           <Tabs.Indicator />

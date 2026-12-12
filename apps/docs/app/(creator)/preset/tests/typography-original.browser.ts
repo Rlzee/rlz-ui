@@ -33,6 +33,7 @@ test(
         name: "Simple editor",
         exact: true,
       });
+      await editor.getByRole("tab", { name: "Design", exact: true }).click();
       for (const [label, description] of [
         ["Headings font", "Titles and headings that use the heading font."],
         ["Body font", "The default typeface for your interface."],

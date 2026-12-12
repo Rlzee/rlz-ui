@@ -31,6 +31,7 @@ import {
 } from "@creator/core/state/preset-builder";
 import { useCreatorDraftAutosave } from "@creator/features/draft/hooks/use-creator-draft-autosave";
 import { useCreatorHistory } from "@creator/features/history/hooks/use-creator-history";
+import { simpleEditorTabAtom } from "@creator/features/tour/state/creator-tour";
 
 type Session = {
   storage?: DraftStorage;
@@ -83,6 +84,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
       new URL(window.location.href).searchParams.get("preset")
     );
     setShowcase(requested);
+    store.set(simpleEditorTabAtom, "colors");
     store.set(resetPresetAtom);
     store.set(draftSaveStatusAtom, { state: "empty" });
     const empty = store.get(creatorDraftContentAtom);
@@ -133,6 +135,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
       if (session.storage)
         clearLocalDraft(session.storage, session.initial.raw);
       store.set(resetPresetAtom);
+      store.set(simpleEditorTabAtom, "colors");
       if (preset) applyShowcasePreset(store, preset);
       else if (showcase) consumeShowcaseRequest();
       store.set(selectedComponentAtom, null);

@@ -84,6 +84,7 @@ test(
         .getByRole("heading", { name: "Design editor", exact: true })
         .waitFor();
       assert.ok((await simple.locator("header").boundingBox())!.height <= 48);
+      await simple.getByRole("tab", { name: "Design", exact: true }).click();
       await simple
         .getByRole("button", {
           name: /Spacing and geometry tune shared design values/,

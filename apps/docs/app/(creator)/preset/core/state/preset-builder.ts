@@ -19,7 +19,7 @@ import { creatorHistoryActionAtom } from "@creator/features/history/state/creato
 function createPresetId() {
   return `preset-${crypto.randomUUID().split("-")[0]}`;
 }
-const DRAFT_NAME = "United";
+export const DRAFT_NAME = "United";
 function createDraftPreset(): RegistryPreset {
   return {
     ...structuredClone(defaultPreset),
