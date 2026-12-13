@@ -8,7 +8,7 @@ import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 import { skipCreatorTour } from "./helpers/creator-tour";
 
 test(
-  "Simple exposes Buttons and Fields families and applies changes to the complete selected family",
+  "Simple offers Gradient for compatible controls only",
   { timeout: 120_000 },
   async () => {
     const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
@@ -169,27 +169,31 @@ test(
         content.edits,
         "Selecting a family does not edit anything"
       );
-      await editor
-        .getByRole("group", { name: "Shared corners", exact: true })
-        .getByRole("button", { name: "Round", exact: true })
-        .click();
-      await page.waitForFunction((key) => {
-        const edits = JSON.parse(localStorage.getItem(key)!).edits;
-        return [
-          ["input", "Root"],
-          ["textarea", "Root"],
-          ["combobox", "Input"],
-          ["autocomplete", "Input"],
-        ].every(([component, part]) =>
-          edits[component]?.partClasses?.[part]?.includes("rounded-xl")
-        );
-      }, CREATOR_DRAFT_KEY);
-      const saved = await page.evaluate(
-        (key) => JSON.parse(localStorage.getItem(key)!).edits,
-        CREATOR_DRAFT_KEY
+      const quickStyles = editor.getByRole("region", {
+        name: "Controls quick styles",
+        exact: true,
+      });
+      await quickStyles.waitFor();
+      const gradient = quickStyles.getByRole("button", {
+        name: "Gradient",
+        exact: true,
+      });
+      assert.equal(
+        await gradient.count(),
+        0,
+        "Fields have no compatible Gradient"
       );
-      assert.deepEqual(saved.button, content.edits.button);
-      assert.deepEqual(saved.select, content.edits.select);
+      for (const name of [
+        "Layout",
+        "Shape & effects",
+        "Typography",
+        "Motion",
+      ]) {
+        assert.equal(
+          await editor.getByRole("button", { name, exact: true }).count(),
+          0
+        );
+      }
       await search.fill("");
       await none.click();
       await catalogue
@@ -198,17 +202,85 @@ test(
       await editor
         .getByText("1 selection · 2 components affected", { exact: true })
         .waitFor();
-      await editor
-        .getByRole("group", { name: "Shared corners", exact: true })
-        .getByRole("button", { name: "Square", exact: true })
-        .click();
+      assert.equal(await gradient.isEnabled(), true);
+      await gradient.click();
+      await page.waitForFunction(
+        (key) =>
+          JSON.parse(
+            localStorage.getItem(key)!
+          ).edits.button?.variants?.variant?.some(
+            (option: { value: string; classes?: string }) =>
+              option.value === "primary" &&
+              option.classes?.includes("linear-gradient")
+          ),
+        CREATOR_DRAFT_KEY
+      );
+      const after = await page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key)!).edits,
+        CREATOR_DRAFT_KEY
+      );
+      assert.deepEqual(after.select, content.edits.select);
+      assert.deepEqual(after.input, content.edits.input);
+      const preview = page.frameLocator('iframe[title="Preset playground"]');
+      const outlineButton = preview.getByRole("button", {
+        name: "Add $250 to travel fund",
+        exact: true,
+      });
+      await outlineButton.waitFor();
+      assert.equal(
+        await outlineButton.evaluate(
+          (element) => getComputedStyle(element).backgroundImage
+        ),
+        "none",
+        "Outline examples must not inherit the Primary gradient"
+      );
+      await catalogue.getByRole("button", { name: "Selection", exact: true }).click();
+      for (const name of ["Switches", "Checkboxes"]) {
+        await catalogue.getByRole("checkbox", { name, exact: true }).check();
+      }
+      const selectionProperties = editor.getByRole("region", {
+        name: "Selection properties",
+        exact: true,
+      });
+      await selectionProperties.waitFor();
+      const selectionGradient = selectionProperties.getByRole("button", {
+        name: "Gradient",
+        exact: true,
+      });
+      await selectionGradient.click();
       await page.waitForFunction((key) => {
         const edits = JSON.parse(localStorage.getItem(key)!).edits;
         return (
-          edits.button?.partClasses?.Root?.includes("rounded-none") &&
-          edits.select?.partClasses?.Trigger?.includes("rounded-none")
+          edits.switch?.partClasses?.Root?.includes(
+            "data-checked:bg-[linear-gradient"
+          ) &&
+          edits.checkbox?.partClasses?.Indicator?.includes(
+            "data-checked:bg-[linear-gradient"
+          )
         );
       }, CREATOR_DRAFT_KEY);
+      const groupedEdits = await page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key)!).edits,
+        CREATOR_DRAFT_KEY
+      );
+      assert.deepEqual(
+        groupedEdits.button,
+        after.button,
+        "Selection action must not change Controls"
+      );
+      await none.click();
+      assert.equal(
+        await editor
+          .getByRole("region", { name: "Selection properties", exact: true })
+          .count(),
+        0
+      );
+      assert.equal(
+        await editor
+          .getByRole("region", { name: "Controls properties", exact: true })
+          .count(),
+        0
+      );
       await page.setViewportSize({ width: 1024, height: 768 });
       assert.ok(
         await page.evaluate(

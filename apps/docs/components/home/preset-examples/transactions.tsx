@@ -19,7 +19,7 @@ export function Transactions() {
   ];
   return (
     <ExampleCard title="Recent transactions" description="The everyday rhythm of your business."
-      footer={<Button variant="outline" className={cn(part("button"), "w-full")} onClick={() => setAll(!all)}>{all ? "Show fewer transactions" : "View all transactions"}</Button>}>
+      footer={<Button variant="outline" className={cn(part("button", "Root", { variant: "outline" }), "w-full")} onClick={() => setAll(!all)}>{all ? "Show fewer transactions" : "View all transactions"}</Button>}>
       <ul className="divide-y">{items.slice(0, all ? items.length : 3).map((item) => <li key={item.name} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent">{item.incoming ? <ArrowDownLeft className="size-4" aria-hidden="true" /> : <ArrowUpRight className="size-4" aria-hidden="true" />}</span>
         <div className="min-w-0 flex-1"><p className="text-xs font-medium">{item.name}</p><p className="mt-1 text-[11px] text-muted-foreground">{item.category}</p></div>

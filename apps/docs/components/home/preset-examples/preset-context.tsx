@@ -16,5 +16,5 @@ export function PresetExamplesProvider({ preset, children }: {
 export function usePart() {
   const preset = useContext(PresetContext);
   if (!preset) throw new Error("usePart must be used within PresetExamplesProvider");
-  return (component: string, name = "Root") => showcasePartClass(preset, component, name);
+  return (component: string, name = "Root", variants: Record<string, string> = {}) => showcasePartClass(preset, component, name, variants);
 }

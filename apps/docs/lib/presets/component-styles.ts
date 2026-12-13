@@ -22,14 +22,14 @@ export function showcaseComponentStyles(
 }
 
 /** Same class ordering as an installed preset: base, variants, then caller layout. */
-export function showcasePartClass(preset: RegistryPreset, component: string, part = "Root") {
+export function showcasePartClass(preset: RegistryPreset, component: string, part = "Root", selectedVariants: Record<string, string> = {}) {
   const edit = preset.components?.[component];
   if (!edit) return undefined;
   const axes = capabilitiesOf(component)?.variants;
   return cn(
     edit.partClasses?.[part] ?? edit.baseClasses?.[part],
     ...Object.entries(edit.variants ?? {}).map(([axis, values]) => {
-      const selected = edit.defaultVariants?.[axis] ?? axes?.find(({ name }) => name === axis)?.default;
+      const selected = selectedVariants[axis] ?? edit.defaultVariants?.[axis] ?? axes?.find(({ name }) => name === axis)?.default;
       const option = values.find(({ value }) => value === selected);
       return option?.partClasses?.[part] ?? option?.classes;
     })

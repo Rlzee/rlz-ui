@@ -18,7 +18,7 @@ export function SavingsGoals() {
       footer={
         <Button
           variant="outline"
-          className={cn(part("button"), "w-full")}
+          className={cn(part("button", "Root", { variant: "outline" }), "w-full")}
           disabled={contribution >= 1500}
           onClick={() =>
             setContribution((value) => Math.min(value + 250, 1500))

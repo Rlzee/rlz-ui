@@ -14,7 +14,7 @@ export function ContributionHistory() {
   const labels = period === "month" ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   return (
     <ExampleCard title="Contribution history" description={period === "month" ? "A little progress, every month." : "Your contributions this week."}
-      footer={<Button variant="outline" className={cn(part("button"), "w-full")} onClick={() => setPeriod(period === "month" ? "week" : "month")}>
+      footer={<Button variant="outline" className={cn(part("button", "Root", { variant: "outline" }), "w-full")} onClick={() => setPeriod(period === "month" ? "week" : "month")}>
         {period === "month" ? "View this week" : "View monthly history"} <ArrowUpRight aria-hidden="true" />
       </Button>}>
       <div role="img" aria-label={`${period === "month" ? "Monthly" : "Weekly"} contributions: ${values.join(", ")} dollars`} className="flex h-40 items-end gap-3">

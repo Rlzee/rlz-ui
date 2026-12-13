@@ -48,6 +48,19 @@ test("homepage examples are complete, valid registry presets without mutating th
   assert.equal(new Set(SHOWCASE_PRESETS.map((item) => item.preset.base.layout.radius)).size, 4);
 });
 
+test("preview respects explicit Button variants instead of applying Primary to every button", () => {
+  const preset = structuredClone(findShowcasePreset("grey")!.preset);
+  preset.components = { button: { variants: { variant: [
+    { value: "primary", classes: "bg-primary bg-linear-to-br from-primary to-primary/60" },
+    { value: "secondary", classes: "bg-accent" },
+  ] } } };
+  assert.match(showcasePartClass(preset, "button")!, /bg-linear-to-br/);
+  assert.equal(showcasePartClass(preset, "button", "Root", { variant: "secondary" }), "bg-accent");
+  for (const variant of ["outline", "ghost", "link", "destructive"]) {
+    assert.doesNotMatch(showcasePartClass(preset, "button", "Root", { variant }) ?? "", /bg-primary|bg-linear-to-br/);
+  }
+});
+
 test("Grey exports real component overrides and never invents new parts", () => {
   const preset = findShowcasePreset("grey")!.preset;
   const roundTrip = RegistryPresetSchema.parse(JSON.parse(JSON.stringify(preset)));
