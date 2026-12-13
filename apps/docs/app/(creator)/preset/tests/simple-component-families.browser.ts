@@ -221,6 +221,36 @@ test(
       );
       assert.deepEqual(after.select, content.edits.select);
       assert.deepEqual(after.input, content.edits.input);
+      assert.equal(await gradient.getAttribute("aria-pressed"), "true");
+      await gradient.click();
+      await page.waitForFunction(
+        (key) =>
+          !JSON.parse(
+            localStorage.getItem(key)!
+          ).edits.button?.variants?.variant?.some(
+            (option: { classes?: string }) =>
+              option.classes?.includes("linear-gradient")
+          ),
+        CREATOR_DRAFT_KEY
+      );
+      assert.equal(await gradient.getAttribute("aria-pressed"), "false");
+      await gradient.click();
+      assert.equal(await gradient.getAttribute("aria-pressed"), "true");
+      const controlsGrid = quickStyles.locator(".grid");
+      assert.equal(
+        await controlsGrid
+          .getByRole("button", { name: "Blur", exact: true })
+          .count(),
+        1
+      );
+      const gradientBox = (await gradient.boundingBox())!;
+      const blurBox = (await controlsGrid
+        .getByRole("button", { name: "Blur", exact: true })
+        .boundingBox())!;
+      assert.ok(
+        Math.abs(gradientBox.y - blurBox.y) < 1,
+        "Quick styles share a grid row"
+      );
       const preview = page.frameLocator('iframe[title="Preset playground"]');
       const outlineButton = preview.getByRole("button", {
         name: "Add $250 to travel fund",
