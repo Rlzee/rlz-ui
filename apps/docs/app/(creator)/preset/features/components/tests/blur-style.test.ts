@@ -55,3 +55,22 @@ test("Blur targets selected popup parts only, preserving cards, controls and unr
     false
   );
 });
+
+test("Buttons and Fields expose Blur only on their composed popups", () => {
+  const store = createStore();
+  store.set(componentEditsAtom, {
+    select: { partClasses: { Trigger: "px-8" } },
+    combobox: { partClasses: { Input: "px-6" } },
+    autocomplete: { partClasses: { Input: "px-4" } },
+  });
+  const before = structuredClone(store.get(componentEditsAtom));
+  store.set(applyBlurStyleAtom, selectedComponentMembers(["button", "input"]));
+  const edits = store.get(componentEditsAtom);
+  for (const [component, part] of [["select", "Trigger"], ["combobox", "Input"], ["autocomplete", "Input"]]) {
+    assert.equal(edits[component]!.partClasses![part], before[component]!.partClasses![part]);
+    assert.match(edits[component]!.partClasses!.Popup!, /backdrop-blur-md/);
+  }
+  assert.equal(edits.button, undefined);
+  assert.equal(edits.input, undefined);
+  assert.equal(edits.textarea, undefined);
+});

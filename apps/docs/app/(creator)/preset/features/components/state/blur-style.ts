@@ -7,13 +7,18 @@ import {
   type GroupMember,
 } from "@creator/features/style-groups/lib/style-groups";
 
-const POPUP_COMPONENTS = new Set(["popover", "menu", "tooltip"]);
+const POPUP_COMPONENTS = new Set(["popover", "menu", "tooltip", "select", "combobox", "autocomplete"]);
+const COMPOSED_POPUPS = new Set(["select", "combobox", "autocomplete"]);
 export const BLUR_CLASSES = "bg-popover/70 backdrop-blur-md";
 
 export function blurTargets(members: GroupMember[]) {
-  return members.filter(
-    ({ component, part }) => part === "Popup" && POPUP_COMPONENTS.has(component)
-  );
+  const targets = new Map<string, GroupMember>();
+  for (const { component, part } of members) {
+    if (POPUP_COMPONENTS.has(component) && (part === "Popup" || COMPOSED_POPUPS.has(component))) {
+      targets.set(component, { component, part: "Popup" });
+    }
+  }
+  return [...targets.values()];
 }
 
 export const applyBlurStyleAtom = atom(

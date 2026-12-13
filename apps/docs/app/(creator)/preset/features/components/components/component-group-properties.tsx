@@ -72,10 +72,11 @@ export function ComponentGroupProperties({ selected }: { selected: string[] }) {
                           )} · Checked only. Other selection controls stay unchanged.`}
                   </p>
                 </>
-              ) : popups.length ? (
+              ) : null}
+              {popups.length ? (
                 <>
                   <VisualChoices
-                    label={`${family} quick styles`}
+                    label={`${family} popup styles`}
                     action
                     options={[
                       {
@@ -91,15 +92,15 @@ export function ComponentGroupProperties({ selected }: { selected: string[] }) {
                     onChange={() => applyBlur(members)}
                   />
                   <p className="text-[11px] leading-relaxed text-muted-foreground">
-                    Popovers, Menus and Tooltips only · Translucent background
-                    with backdrop blur. Cards, Dialogs, Alert dialogs and Commands stay unchanged.
+                    Selected popups only: {popups.map(({ component }) => component).join(", ")}.
+                    Translucent background with backdrop blur. Fields and triggers stay unchanged.
                   </p>
                 </>
-              ) : (
+              ) : !compatible.length ? (
                 <p className="text-[11px] text-muted-foreground">
                   No compatible styles available yet.
                 </p>
-              )}
+              ) : null}
             </section>
           </div>
         </CollapsibleProperties>
