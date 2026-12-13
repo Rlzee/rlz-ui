@@ -54,6 +54,7 @@ test("Gradient edits only primary Button and checked selection controls", () => 
     }
   }
   assert.deepEqual(Object.keys(after).sort(), [
+    "badge",
     "button",
     "checkbox",
     "input",
@@ -71,4 +72,21 @@ test("Gradient edits only primary Button and checked selection controls", () => 
     ),
     false
   );
+});
+
+test("Badge Gradient preserves every non-primary variant and unrelated component", () => {
+  const store = createStore();
+  const others = ["secondary", "outline", "error", "info", "success", "warning"].map((value) => ({ value, classes: `text-${value}` }));
+  store.set(componentEditsAtom, {
+    badge: { partClasses: { Root: "px-4" }, variants: { variant: others } },
+    button: { partClasses: { Root: "px-6" } },
+  });
+  const before = structuredClone(store.get(componentEditsAtom));
+  assert.equal(store.set(applyGradientStyleAtom, selectedComponentMembers(["badge"])), true);
+  const after = store.get(componentEditsAtom);
+  assert.deepEqual(after.badge!.partClasses, before.badge!.partClasses);
+  assert.deepEqual(after.badge!.variants!.variant!.filter(({ value }) => value !== "primary"), others);
+  assert.ok(after.badge!.variants!.variant!.find(({ value }) => value === "primary")!.classes!.includes(GRADIENT_CLASS));
+  assert.deepEqual(after.button, before.button);
+  assert.equal(store.set(applyGradientStyleAtom, selectedComponentMembers(["badge"])), false);
 });

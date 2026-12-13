@@ -56,7 +56,9 @@ export function ComponentGroupProperties({ selected }: { selected: string[] }) {
                     onChange={() => applyGradient(members)}
                   />
                   <p className="text-[11px] leading-relaxed text-muted-foreground">
-                    {family === "Controls"
+                    {compatible.includes("badge")
+                      ? "Badge · Primary only. Other variants stay unchanged."
+                      : family === "Controls"
                       ? "Button · Primary only. Selects, Fields and other variants stay unchanged."
                       : `Applies to ${compatible
                           .map((component) =>

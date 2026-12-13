@@ -281,6 +281,11 @@ test(
           .count(),
         0
       );
+      await catalogue.getByRole("button", { name: "Indicators", exact: true }).click();
+      await catalogue.getByRole("checkbox", { name: "Badges", exact: true }).check();
+      const badgeProperties = editor.getByRole("region", { name: "Indicators properties", exact: true });
+      await badgeProperties.getByRole("button", { name: "Gradient", exact: true }).click();
+      await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key)!).edits.badge?.variants?.variant?.some((option: { value: string; classes?: string }) => option.value === "primary" && option.classes?.includes("linear-gradient")), CREATOR_DRAFT_KEY);
       await page.setViewportSize({ width: 1024, height: 768 });
       assert.ok(
         await page.evaluate(

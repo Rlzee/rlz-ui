@@ -9,7 +9,7 @@ import {
 } from "@creator/features/style-groups/lib/style-groups";
 
 export const GRADIENT_CLASS =
-  "bg-[linear-gradient(135deg,var(--primary),color-mix(in_srgb,var(--primary)_70%,var(--primary-foreground)))]";
+  "bg-[linear-gradient(135deg,var(--primary),color-mix(in_srgb,var(--primary)_70%,var(--foreground)))]";
 
 export function gradientTargets(members: GroupMember[]) {
   return [
@@ -18,14 +18,14 @@ export function gradientTargets(members: GroupMember[]) {
         .filter(
           ({ component, part }) =>
             part === "Root" &&
-            ["button", "switch", "checkbox"].includes(component)
+            ["button", "badge", "switch", "checkbox"].includes(component)
         )
         .map(({ component }) => component)
     ),
   ];
 }
 
-/** Variant-scoped for Button, state-scoped for selection controls. Never restyle a shared base. */
+/** Primary-only for Button/Badge, checked-only for selection controls. */
 export const applyGradientStyleAtom = atom(
   null,
   (get, set, members: GroupMember[]) => {
@@ -33,13 +33,14 @@ export const applyGradientStyleAtom = atom(
     if (!targets.length) return false;
     const current = get(componentEditsAtom);
     let next = current;
-    if (targets.includes("button")) {
-      const edit = current.button ?? {};
+    for (const component of ["button", "badge"]) {
+      if (!targets.includes(component)) continue;
+      const edit = current[component] ?? {};
       const options = edit.variants?.variant ?? [];
       const primary = options.find(({ value }) => value === "primary");
       const classes = cn(
         primary?.classes ??
-          variantClassesOf("button")?.byValue?.variant?.primary,
+          variantClassesOf(component)?.byValue?.variant?.primary,
         GRADIENT_CLASS
       );
       const variant = primary
@@ -49,7 +50,7 @@ export const applyGradientStyleAtom = atom(
         : [...options, { value: "primary", classes }];
       next = {
         ...next,
-        button: { ...edit, variants: { ...edit.variants, variant } },
+        [component]: { ...edit, variants: { ...edit.variants, variant } },
       };
     }
     const checkedMembers = targets.flatMap((component): GroupMember[] =>

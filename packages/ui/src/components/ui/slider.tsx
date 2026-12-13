@@ -70,7 +70,7 @@ function SliderThumb({ className, ...props }: SliderPrimitive.Thumb.Props) {
     <SliderPrimitive.Thumb
       data-slot="slider-thumb"
       className={cn(
-        "size-4 shrink-0 rounded-full bg-primary outline-1 outline-ring select-none",
+        "size-3.5 shrink-0 rounded-full bg-primary outline-1 outline-ring select-none",
         "focus-visible:state-focus-ring",
         className
       )}

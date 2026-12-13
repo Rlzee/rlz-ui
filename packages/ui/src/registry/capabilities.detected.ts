@@ -2302,7 +2302,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Thumb": {
       "slot": "slider-thumb",
-      "classes": "size-4 shrink-0 rounded-full bg-primary outline-1 outline-ring select-none focus-visible:state-focus-ring"
+      "classes": "size-3.5 shrink-0 rounded-full bg-primary outline-1 outline-ring select-none focus-visible:state-focus-ring"
     }
   },
   "switch": {
