@@ -47,7 +47,9 @@ export function SavingsGoals() {
               aria-label={`${goal.name} savings`}
               className={part("progress")}
             >
-              <Progress.Track className={part("progress", "Track")}>
+              <Progress.Track
+                className={cn(part("progress", "Track"), "bg-muted/70")}
+              >
                 <Progress.Indicator className={part("progress", "Indicator")} />
               </Progress.Track>
             </Progress.Root>

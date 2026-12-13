@@ -52,8 +52,8 @@ export const PALETTE_ROLES = [
     vars: ["--foreground", "--card-foreground", "--popover-foreground"],
   },
   { label: "Secondary text", vars: ["--muted-foreground"] },
-  { label: "Accent", vars: ["--primary"] },
-  { label: "Text on accent", vars: ["--primary-foreground"] },
+  { label: "Primary", vars: ["--primary"] },
+  { label: "Text on primary", vars: ["--primary-foreground"] },
   { label: "Borders", vars: ["--border"] },
 ] as const;
 
@@ -90,10 +90,10 @@ export const PALETTE_CONTRAST_PAIRS = [
     role: "Secondary text",
   },
   {
-    label: "Text on accent / Accent",
+    label: "Text on primary / Primary",
     foreground: "--primary-foreground",
     background: "--primary",
-    role: "Text on accent",
+    role: "Text on primary",
   },
 ] as const;
 
@@ -206,7 +206,11 @@ export function generatePalette(
         ? 98
         : 99)
   );
-  const muted = tone(achromaticTones?.[2] ?? (dark ? 18 : 94));
+  const mutedLightness = achromaticTones?.[2] ?? (dark ? 18 : 94);
+  const muted = tone(
+    mutedLightness +
+      (harmony === "neutral" || harmony === "tinted" ? (dark ? 7 : -5) : 0)
+  );
   const text = tone(
     dark ? 96 : 10,
     harmony === "neutral" || harmony === "deep-black" ? 0 : 12
@@ -219,7 +223,7 @@ export function generatePalette(
       : hue;
   const softAccent =
     harmony === "neutral" || harmony === "tinted"
-      ? muted
+      ? tone(mutedLightness)
       : tone(
           achromaticTones?.[3] ?? (dark ? 22 : 90),
           harmony === "deep-black" ? 0 : 38,

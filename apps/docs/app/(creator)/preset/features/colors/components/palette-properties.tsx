@@ -229,7 +229,7 @@ export function PaletteProperties() {
                 <EditorHelp text="Choose a direction, then generate. Locks protect each appearance separately. Status and chart colors stay unchanged. Unlocked text colors adapt to preserved backgrounds when they can be evaluated. Undo restores the palette." />
               </div>
               <ColorField
-                label="Accent"
+                label="Primary"
                 value={seed}
                 ariaLabel="Palette seed color"
                 onChange={setSeed}

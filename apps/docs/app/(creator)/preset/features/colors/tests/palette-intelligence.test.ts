@@ -30,6 +30,19 @@ import {
   redoCreatorAtom,
 } from "@creator/features/history/state/creator-history";
 
+test("generated muted tracks stay distinct from accent surfaces", () => {
+  assert.equal(generatePalette("#ffa2a2", "dark", "neutral")!["--accent"], "#2e2e2e");
+  assert.equal(generatePalette("#ffa2a2", "light", "neutral")!["--accent"], "#f0f0f0");
+  for (const seed of ["#ffa2a2", "#193cb8", "#808080", "#000000", "#ffffff"]) {
+    for (const mode of ["light", "dark"] as const) {
+      for (const { id } of PALETTE_HARMONIES) {
+        const palette = generatePalette(seed, mode, id)!;
+        assert.notEqual(palette["--muted"], palette["--accent"], `${seed} ${mode} ${id}`);
+      }
+    }
+  }
+});
+
 test("harmonies create distinct directions while preserving primary, neutral outlines and outline surfaces", () => {
   for (const mode of ["light", "dark"] as const) {
     const outputs = new Set<string>();
