@@ -60,6 +60,14 @@ test(
         .getByRole("button", { name: "Rounded", exact: true })
         .click();
       assert.equal(Number(await number.inputValue()), 16);
+      await page.waitForFunction(() => {
+        const doc = document.querySelector("iframe")!.contentDocument!;
+        const checkbox = doc.querySelector('[data-slot="checkbox"]');
+        const indicator = checkbox?.querySelector('[data-slot="checkbox-indicator"]');
+        return checkbox && indicator &&
+          getComputedStyle(checkbox).borderTopLeftRadius === "6px" &&
+          getComputedStyle(indicator).borderTopLeftRadius === "6px";
+      });
       await number.fill("12.5");
       await number.press("Tab");
       await page.waitForFunction(
@@ -122,6 +130,16 @@ test(
             .trim() === `${radius}rem`
         );
       }, defaultPreset.base.layout.radius);
+      await choices.getByRole("button", { name: "Pill", exact: true }).click();
+      await page.waitForFunction(() => {
+        const doc = document.querySelector("iframe")!.contentDocument!;
+        return getComputedStyle(doc.documentElement).getPropertyValue("--radius").trim() === "2rem";
+      });
+      const preview = page.frameLocator('iframe[title="Preset playground"]');
+      await preview.getByLabel("Preview type", { exact: true }).click();
+      const popup = preview.locator('[data-slot="select-popup"]');
+      await popup.waitFor();
+      assert.equal(await popup.evaluate((element) => getComputedStyle(element).borderTopLeftRadius), "16px");
     } finally {
       await browser.close();
     }

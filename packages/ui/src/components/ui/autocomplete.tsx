@@ -139,6 +139,7 @@ function AutocompletePopup({
       data-slot="autocomplete-popup"
       className={cn(
         "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-foreground shadow-md",
+        "[--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)]",
         "data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95",
         "data-disabled:state-disabled",
         "has-data-[slot=autocomplete-input]:p-2 **:data-[slot=input-control]:has-focus-visible:ring-0 **:data-[slot=input-control]:has-focus-visible:border-border",

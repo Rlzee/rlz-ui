@@ -133,6 +133,7 @@ function SelectPopup({ className, ...props }: SelectPrimitive.Popup.Props) {
       data-slot="select-popup"
       className={cn(
         "relative flex flex-col border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md",
+        "[--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)]",
         className
       )}
       {...props}

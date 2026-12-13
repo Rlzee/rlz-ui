@@ -1236,7 +1236,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Popup": {
       "slot": "autocomplete-popup",
-      "classes": "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-foreground shadow-md data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 data-disabled:state-disabled has-data-[slot=autocomplete-input]:p-2 **:data-[slot=input-control]:has-focus-visible:ring-0 **:data-[slot=input-control]:has-focus-visible:border-border"
+      "classes": "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-foreground shadow-md [--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)] data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 data-disabled:state-disabled has-data-[slot=autocomplete-input]:p-2 **:data-[slot=input-control]:has-focus-visible:ring-0 **:data-[slot=input-control]:has-focus-visible:border-border"
     },
     "Arrow": {
       "slot": "autocomplete-arrow",
@@ -1380,11 +1380,11 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "checkbox": {
     "Root": {
       "slot": "checkbox",
-      "classes": "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-sm outline-none transition-shadow data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed"
+      "classes": "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-[clamp(0px,var(--radius-sm),6px)] outline-none transition-shadow data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed"
     },
     "Indicator": {
       "slot": "checkbox-indicator",
-      "classes": "-inset-px absolute flex items-center justify-center rounded-sm text-primary-foreground data-unchecked:hidden data-checked:bg-primary"
+      "classes": "-inset-px absolute flex items-center justify-center rounded-[clamp(0px,var(--radius-sm),6px)] text-primary-foreground data-unchecked:hidden data-checked:bg-primary"
     },
     "Icon": {
       "slot": "checkbox-icon",
@@ -1444,7 +1444,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Popup": {
       "slot": "combobox-popup",
-      "classes": "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 has-data-[slot=combobox-input]:p-2"
+      "classes": "border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md [--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)] data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 has-data-[slot=combobox-input]:p-2"
     },
     "Arrow": {
       "slot": "combobox-arrow",
@@ -1848,7 +1848,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Popup": {
       "slot": "menu-popup",
-      "classes": "bg-popover text-popover-foreground z-50 flex min-w-32 flex-col max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border p-1 shadow-md outline-none data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 has-data-[slot=menu-input]:p-2 has-data-[slot=menu-list]:overflow-hidden"
+      "classes": "bg-popover text-popover-foreground z-50 flex min-w-32 flex-col max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border p-1 shadow-md outline-none [--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)] data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 has-data-[slot=menu-input]:p-2 has-data-[slot=menu-list]:overflow-hidden"
     },
     "Arrow": {
       "slot": "menu-arrow",
@@ -2006,7 +2006,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Popup": {
       "slot": "popover-popup",
-      "classes": "h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md bg-popover text-popover-foreground px-3 py-4 shadow-md border data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2"
+      "classes": "h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md bg-popover text-popover-foreground px-3 py-4 shadow-md border [--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)] data-open:animate-in data-ending-style:animate-out data-ending-style:fade-out-0 data-open:fade-in-0 data-ending-style:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2"
     },
     "Arrow": {
       "slot": "popover-arrow",
@@ -2152,7 +2152,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Popup": {
       "slot": "select-popup",
-      "classes": "relative flex flex-col border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md"
+      "classes": "relative flex flex-col border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md [--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)]"
     },
     "List": {
       "slot": "select-list",
@@ -2186,7 +2186,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "separator": {
     "Root": {
       "slot": "separator",
-      "classes": "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch"
+      "classes": "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:not-[[class^='h-']]:not-[[class*='_h-']]:self-stretch"
     }
   },
   "shortcut": {

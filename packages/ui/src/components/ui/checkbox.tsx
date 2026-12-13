@@ -11,7 +11,7 @@ function CheckboxRoot({ className, ...props }: CheckboxPrimitive.Root.Props) {
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-sm outline-none transition-shadow",
+        "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-[clamp(0px,var(--radius-sm),6px)] outline-none transition-shadow",
         "data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed",
@@ -30,7 +30,7 @@ function CheckboxIndicator({
     <CheckboxPrimitive.Indicator
       data-slot="checkbox-indicator"
       className={cn(
-        "-inset-px absolute flex items-center justify-center rounded-sm text-primary-foreground",
+        "-inset-px absolute flex items-center justify-center rounded-[clamp(0px,var(--radius-sm),6px)] text-primary-foreground",
         "data-unchecked:hidden data-checked:bg-primary",
         className
       )}
