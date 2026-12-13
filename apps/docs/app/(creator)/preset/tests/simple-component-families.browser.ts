@@ -234,7 +234,9 @@ test(
         "none",
         "Outline examples must not inherit the Primary gradient"
       );
-      await catalogue.getByRole("button", { name: "Selection", exact: true }).click();
+      await catalogue
+        .getByRole("button", { name: "Selection", exact: true })
+        .click();
       for (const name of ["Switches", "Checkboxes"]) {
         await catalogue.getByRole("checkbox", { name, exact: true }).check();
       }
@@ -281,11 +283,54 @@ test(
           .count(),
         0
       );
-      await catalogue.getByRole("button", { name: "Indicators", exact: true }).click();
-      await catalogue.getByRole("checkbox", { name: "Badges", exact: true }).check();
-      const badgeProperties = editor.getByRole("region", { name: "Indicators properties", exact: true });
-      await badgeProperties.getByRole("button", { name: "Gradient", exact: true }).click();
-      await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key)!).edits.badge?.variants?.variant?.some((option: { value: string; classes?: string }) => option.value === "primary" && option.classes?.includes("linear-gradient")), CREATOR_DRAFT_KEY);
+      await catalogue
+        .getByRole("button", { name: "Indicators", exact: true })
+        .click();
+      await catalogue
+        .getByRole("checkbox", { name: "Badges", exact: true })
+        .check();
+      const badgeProperties = editor.getByRole("region", {
+        name: "Indicators properties",
+        exact: true,
+      });
+      await badgeProperties
+        .getByRole("button", { name: "Gradient", exact: true })
+        .click();
+      await page.waitForFunction(
+        (key) =>
+          JSON.parse(
+            localStorage.getItem(key)!
+          ).edits.badge?.variants?.variant?.some(
+            (option: { value: string; classes?: string }) =>
+              option.value === "primary" &&
+              option.classes?.includes("linear-gradient")
+          ),
+        CREATOR_DRAFT_KEY
+      );
+      await editor
+        .getByRole("group", {
+          name: "Component selection shortcuts",
+          exact: true,
+        })
+        .getByRole("button", { name: "Surfaces", exact: true })
+        .click();
+      const surfaces = editor.getByRole("region", {
+        name: "Surfaces properties",
+        exact: true,
+      });
+      await surfaces.getByRole("button", { name: "Blur", exact: true }).click();
+      await page.waitForFunction(
+        (key) =>
+          JSON.parse(
+            localStorage.getItem(key)!
+          ).edits.popover?.partClasses?.Popup?.includes("backdrop-blur-md"),
+        CREATOR_DRAFT_KEY
+      );
+      const blurred = await page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key)!).edits,
+        CREATOR_DRAFT_KEY
+      );
+      assert.deepEqual(blurred.card, content.edits.card);
       await page.setViewportSize({ width: 1024, height: 768 });
       assert.ok(
         await page.evaluate(

@@ -11,9 +11,11 @@ import {
   applyGradientStyleAtom,
   gradientTargets,
 } from "../state/gradient-style";
+import { applyBlurStyleAtom, blurTargets } from "../state/blur-style";
 
 export function ComponentGroupProperties({ selected }: { selected: string[] }) {
   const applyGradient = useSetAtom(applyGradientStyleAtom);
+  const applyBlur = useSetAtom(applyBlurStyleAtom);
   const choices = COMPONENT_CHOICES.filter(({ id }) => selected.includes(id));
   const families = [...new Set(choices.map(({ family }) => family))];
 
@@ -21,6 +23,7 @@ export function ComponentGroupProperties({ selected }: { selected: string[] }) {
     const group = choices.filter((choice) => choice.family === family);
     const members = selectedComponentMembers(group.map(({ id }) => id));
     const compatible = gradientTargets(members);
+    const popups = blurTargets(members);
     return (
       <section
         key={family}
@@ -67,6 +70,29 @@ export function ComponentGroupProperties({ selected }: { selected: string[] }) {
                           .join(
                             " and "
                           )} · Checked only. Other selection controls stay unchanged.`}
+                  </p>
+                </>
+              ) : popups.length ? (
+                <>
+                  <VisualChoices
+                    label={`${family} quick styles`}
+                    action
+                    options={[
+                      {
+                        value: "blur",
+                        label: "Blur",
+                        preview: (
+                          <span className="flex h-6 w-10 items-center justify-center rounded-md border bg-popover/70 text-[10px] text-popover-foreground backdrop-blur-md">
+                            Aa
+                          </span>
+                        ),
+                      },
+                    ]}
+                    onChange={() => applyBlur(members)}
+                  />
+                  <p className="text-[11px] leading-relaxed text-muted-foreground">
+                    Popovers, Menus and Tooltips only · Translucent background
+                    with backdrop blur. Cards, Dialogs, Alert dialogs and Commands stay unchanged.
                   </p>
                 </>
               ) : (
