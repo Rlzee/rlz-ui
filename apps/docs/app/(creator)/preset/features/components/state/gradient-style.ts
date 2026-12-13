@@ -1,6 +1,7 @@
 import { atom } from "jotai";
 import { cn } from "@rlz/ui/lib/cn";
-import { variantClassesOf } from "@rlz/ui/registry/resolve-capabilities";
+import { capabilitiesOf, variantClassesOf } from "@rlz/ui/registry/resolve-capabilities";
+import { currentVariantOptions } from "@creator/core/lib/component-edits";
 import { componentEditsAtom } from "@creator/core/state/preset-builder";
 import { creatorHistoryActionAtom } from "@creator/features/history/state/creator-history-action";
 import {
@@ -124,7 +125,9 @@ export const applyGradientStyleAtom = atom(
     for (const component of ["button", "badge"]) {
       if (!targets.includes(component)) continue;
       const edit = current[component] ?? {};
-      const options = edit.variants?.variant ?? [];
+      const axis = capabilitiesOf(component)?.variants?.find(({ name }) => name === "variant");
+      if (!axis) continue;
+      const options = currentVariantOptions(axis, edit);
       const primary = options.find(({ value }) => value === "primary");
       const classes = cn(
         primary?.classes ??

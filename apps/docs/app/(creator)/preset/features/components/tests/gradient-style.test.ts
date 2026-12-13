@@ -9,7 +9,7 @@ import {
 import {
   applyGradientStyleAtom,
   GRADIENT_CLASS,
-} from "../state/gradient-style";
+} from "./state/gradient-style";
 
 test("Gradient edits only primary Button and checked selection controls", () => {
   const store = createStore();
