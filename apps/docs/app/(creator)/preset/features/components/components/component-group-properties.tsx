@@ -10,8 +10,8 @@ import {
 import {
   applyGradientStyleAtom,
   gradientTargets,
-} from "../tests/state/gradient-style";
-import { applyBlurStyleAtom, blurTargets } from "../tests/state/blur-style";
+} from "../state/gradient-style";
+import { applyBlurStyleAtom, blurTargets } from "../state/blur-style";
 
 export function ComponentGroupProperties({ selected }: { selected: string[] }) {
   const applyGradient = useSetAtom(applyGradientStyleAtom);
