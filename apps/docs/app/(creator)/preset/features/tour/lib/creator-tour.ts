@@ -1,7 +1,7 @@
 export const CREATOR_TOUR_KEY = "rlz-creator-tour-v1";
 
 export type CreatorTourMode = "simple" | "advanced";
-export type SimpleEditorTab = "design" | "colors" | "components" | "info";
+export type SimpleEditorTab = "design" | "colors" | "info";
 export type CreatorTourStep = {
   target: string;
   /** Steps in the same region share one stable spotlight and popup position. */
@@ -66,14 +66,6 @@ export const CREATOR_SIMPLE_TOUR_STEPS = [
     title: "Set your design direction",
     description:
       "With your palette in place, adjust spacing, geometry, borders and typography. Each setting has its own reset, and the header resets the active category after confirmation.",
-  },
-  {
-    target: "simple-components",
-    anchor: "simple-properties",
-    simpleTab: "components",
-    title: "Customize components together",
-    description:
-      "Select one component or a family, apply a Quick style, then refine individual properties. Custom reveals exact values. Incompatible dimensions are hidden, and one selected component gives access to its parts.",
   },
   {
     target: "simple-info",

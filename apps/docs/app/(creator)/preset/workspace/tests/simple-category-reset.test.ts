@@ -10,7 +10,6 @@ import {
   resetPresetAtom,
   DRAFT_NAME,
 } from "@creator/core/state/preset-builder";
-import { animationSettingsAtom } from "@creator/features/animation/state/animation-state";
 import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
 import {
   creatorHistoryEntriesAtom,
@@ -75,7 +74,7 @@ test("Simple starts on Colors and default category resets are no-ops", () => {
   const store = createStore();
   store.set(resetPresetAtom);
   assert.equal(store.get(simpleEditorTabAtom), "colors");
-  for (const category of ["colors", "design", "components", "info"] as const) {
+  for (const category of ["colors", "design", "info"] as const) {
     assert.equal(store.set(resetSimpleCategoryAtom, category), false, category);
   }
 });
@@ -121,21 +120,9 @@ test("Design resets its controls without clearing color tokens, component layout
   );
 });
 
-test("Components clears all component overrides, while Info preserves registry identity", () => {
+test("Info restores the default name and description while preserving registry identity", () => {
   const store = editedStore();
   const before = store.get(presetBuilderAtom);
-  store.set(resetSimpleCategoryAtom, "components");
-  assert.deepEqual(store.get(componentEditsAtom), {});
-  assert.deepEqual(store.get(animationSettingsAtom), {});
-  assert.deepEqual(
-    store.get(presetBuilderAtom).base.layout,
-    before.base.layout
-  );
-  assert.deepEqual(store.get(presetBuilderAtom).colors, before.colors);
-  assert.deepEqual(
-    store.get(presetBuilderAtom).recommendations,
-    before.recommendations
-  );
   store.set(resetSimpleCategoryAtom, "info");
   const after = store.get(presetBuilderAtom);
   assert.equal(after.name, DRAFT_NAME);
@@ -146,7 +133,7 @@ test("Components clears all component overrides, while Info preserves registry i
 });
 
 test("every category reset is one undoable step, with no duplicate steps for repeated resets", () => {
-  for (const category of ["colors", "design", "components", "info"] as const) {
+  for (const category of ["colors", "design", "info"] as const) {
     const store = editedStore();
     store.set(startCreatorHistoryAtom, 1000);
     const before = store.get(creatorDraftContentAtom);

@@ -71,7 +71,6 @@ test(
       assert.deepEqual(await tabs.allTextContents(), [
         "Colors",
         "Design",
-        "Components",
         "Info",
       ]);
       assert.equal(
@@ -149,16 +148,6 @@ test(
         { key: CREATOR_DRAFT_KEY, radius: defaultPreset.base.layout.radius }
       );
       assert.match((await saved()).edits.input.partClasses.Root, /px-8/);
-      await editor
-        .getByRole("tab", { name: "Components", exact: true })
-        .click();
-      await confirm("Components");
-      await page.waitForFunction(
-        (key) =>
-          Object.keys(JSON.parse(localStorage.getItem(key)!).edits).length ===
-          0,
-        CREATOR_DRAFT_KEY
-      );
       await editor.getByRole("tab", { name: "Info", exact: true }).click();
       await confirm("Info");
       await page.waitForFunction(

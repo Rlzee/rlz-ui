@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useAtom, useSetAtom } from "jotai";
 import { Tabs } from "@rlz/ui/components/ui/tabs";
 import { Button } from "@rlz/ui/components/ui/button";
@@ -8,31 +7,14 @@ import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 import { creatorModeAtom } from "@creator/workspace/state/creator-mode";
 import { simpleEditorTabAtom } from "@creator/features/tour/state/creator-tour";
 import { EditorHelp } from "@creator/shared/components/visual-choices";
-import { ComponentGroupProperties } from "@creator/features/components/components/component-group-properties";
 import { PaletteProperties } from "@creator/features/colors/components/palette-properties";
 import { DesignProperties } from "@creator/features/foundations/components/design-properties";
 import { InfoProperties } from "@creator/features/foundations/components/info-properties";
-import { ComponentCatalogue } from "@creator/features/components/components/component-catalogue";
 import { CategoryResetButton } from "./category-reset-button";
-import {
-  COMPONENT_CHOICES,
-  selectedComponentMembers,
-} from "@creator/features/components/lib/component-families";
-
-const controls = ["button", "input"];
 
 export function SimpleProperties() {
   const [activeTab, setActiveTab] = useAtom(simpleEditorTabAtom);
   const setMode = useSetAtom(creatorModeAtom);
-  const [targets, setTargets] = useState<string[]>(controls);
-  const selected = COMPONENT_CHOICES.filter((item) =>
-    targets.includes(item.id)
-  );
-  const selection = selectedComponentMembers(targets);
-  const members = selection;
-  const choose = (next: string[]) => {
-    setTargets(next);
-  };
   return (
     <aside
       aria-label="Simple editor"
@@ -52,7 +34,6 @@ export function SimpleProperties() {
           if (
             value === "design" ||
             value === "colors" ||
-            value === "components" ||
             value === "info"
           )
             setActiveTab(value);
@@ -62,7 +43,6 @@ export function SimpleProperties() {
         <Tabs.List className="mx-3 my-2 shrink-0">
           <Tabs.Tab value="colors">Colors</Tabs.Tab>
           <Tabs.Tab value="design">Design</Tabs.Tab>
-          <Tabs.Tab value="components">Components</Tabs.Tab>
           <Tabs.Tab value="info">Info</Tabs.Tab>
           <Tabs.Indicator />
         </Tabs.List>
@@ -89,78 +69,6 @@ export function SimpleProperties() {
         >
           <ScrollArea className="h-full">
             <InfoProperties />
-          </ScrollArea>
-        </Tabs.Panel>
-        <Tabs.Panel
-          value="components"
-          data-creator-tour="simple-components"
-          className="min-h-0 flex-1 overflow-hidden"
-        >
-          <ScrollArea className="h-full">
-            <div className="space-y-4 px-4 pb-5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-medium">Component selection</h3>
-                <EditorHelp text="Buttons styles Buttons and Selects together. Fields styles Inputs, Text areas, Comboboxes and Autocomplete together. Individual exceptions are available in Advanced. Other components built from these families may also inherit their styles." />
-              </div>
-              <div
-                role="group"
-                aria-label="Component selection shortcuts"
-                className="flex flex-wrap gap-1"
-              >
-                {[
-                  {
-                    label: "Controls",
-                    values: COMPONENT_CHOICES.filter(
-                      (target) => target.family === "Controls"
-                    ).map((target) => target.id),
-                  },
-                  {
-                    label: "Selection",
-                    values: COMPONENT_CHOICES.filter(
-                      (target) => target.family === "Selection"
-                    ).map((target) => target.id),
-                  },
-                  {
-                    label: "Surfaces",
-                    values: COMPONENT_CHOICES.filter(
-                      (target) => target.family === "Surfaces"
-                    ).map((target) => target.id),
-                  },
-                  {
-                    label: "All",
-                    values: COMPONENT_CHOICES.map((target) => target.id),
-                  },
-                  { label: "None", values: [] },
-                ].map(({ label, values }) => (
-                  <Button
-                    key={label}
-                    size="sm"
-                    variant="outline"
-                    onClick={() => choose(values)}
-                  >
-                    {label}
-                  </Button>
-                ))}
-              </div>
-              <ComponentCatalogue selected={targets} onChange={choose} />
-              <p role="status" className="text-xs text-muted-foreground">
-                {members.length
-                  ? `${selected.length} ${
-                      selected.length === 1 ? "selection" : "selections"
-                    } · ${
-                      new Set(members.map(({ component }) => component)).size
-                    } components affected`
-                  : "Select at least one component to start."}
-              </p>
-              {selected.some(({ members }) => members.length > 1) && (
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
-                  Family changes apply to every included control. Use Advanced
-                  for individual exceptions. Other components built from these
-                  controls may inherit changes.
-                </p>
-              )}
-              <ComponentGroupProperties selected={targets} />
-            </div>
           </ScrollArea>
         </Tabs.Panel>
       </Tabs>

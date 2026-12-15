@@ -259,106 +259,6 @@ test(
         .getByRole("textbox", { name: "light value of --primary", exact: true })
         .waitFor();
       await page.setViewportSize({ width: 1440, height: 1000 });
-      await simple
-        .getByRole("tab", { name: "Components", exact: true })
-        .click();
-      const catalogue = simple.getByRole("region", {
-        name: "Component catalogue",
-        exact: true,
-      });
-      const catalogueViewport = catalogue.locator(
-        '[data-slot="scroll-area-viewport"]'
-      );
-      assert.ok(
-        (await catalogueViewport.boundingBox())!.height >= 288,
-        "The component catalogue should not feel like a tiny clipped list"
-      );
-      await catalogue
-        .getByText("Scroll for more components", { exact: true })
-        .waitFor();
-      const scrollbar = catalogue.getByLabel("Component catalogue scrollbar", {
-        exact: true,
-      });
-      await scrollbar.waitFor();
-      assert.equal(
-        await scrollbar.evaluate(
-          (element) => getComputedStyle(element).opacity
-        ),
-        "1"
-      );
-      await assertWheelScroll(page, catalogueViewport);
-      const search = catalogue.getByRole("textbox", {
-        name: "Search components",
-        exact: true,
-      });
-      await search.fill("switch");
-      await catalogue
-        .getByRole("checkbox", { name: "Switches", exact: true })
-        .waitFor();
-      await search.fill("does-not-exist");
-      await catalogue
-        .getByText("No matching components.", { exact: true })
-        .waitFor();
-      await search.fill("");
-      assert.equal(
-        await catalogue
-          .getByRole("checkbox", { name: "Buttons", exact: true })
-          .isChecked(),
-        true,
-        "Filtering the catalogue must preserve selection"
-      );
-      await simple
-        .getByRole("group", {
-          name: "Component selection shortcuts",
-          exact: true,
-        })
-        .getByRole("button", { name: "None", exact: true })
-        .click();
-      await simple
-        .getByRole("checkbox", { name: "Buttons", exact: true })
-        .check();
-      await simple
-        .getByRole("checkbox", { name: "Dialogs", exact: true })
-        .check();
-      assert.equal(
-        await simple
-          .getByRole("group", { name: "Shared width", exact: true })
-          .count(),
-        0,
-        "Incompatible dimensions should be hidden"
-      );
-      const cardBefore = await page.evaluate(
-        (key) =>
-          JSON.stringify(JSON.parse(localStorage.getItem(key)!).edits.card),
-        CREATOR_DRAFT_KEY
-      );
-      await simple
-        .getByRole("group", { name: "Quick styles", exact: true })
-        .getByRole("button", { name: "Terminal", exact: true })
-        .click();
-      await page.waitForFunction((key) => {
-        const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
-        return (
-          draft.edits?.button?.partClasses?.Root?.includes("font-mono") &&
-          draft.edits?.dialog?.partClasses?.Popup?.includes("tracking-wider")
-        );
-      }, CREATOR_DRAFT_KEY);
-      assert.equal(
-        await page.evaluate(
-          (key) =>
-            JSON.stringify(JSON.parse(localStorage.getItem(key)!).edits.card),
-          CREATOR_DRAFT_KEY
-        ),
-        cardBefore
-      );
-      await page.getByRole("button", { name: "Undo", exact: true }).click();
-      await page.waitForFunction(
-        (key) =>
-          !JSON.parse(
-            localStorage.getItem(key)!
-          ).edits?.button?.partClasses?.Root?.includes("font-mono"),
-        CREATOR_DRAFT_KEY
-      );
       await simple.getByRole("tab", { name: "Info", exact: true }).click();
       assert.equal(
         await simple.getByRole("textbox", { name: "Id", exact: true }).count(),
@@ -374,7 +274,7 @@ test(
         true
       );
       await page.setViewportSize({ width: 1024, height: 768 });
-      for (const tab of ["Design", "Colors", "Components", "Info"]) {
+      for (const tab of ["Design", "Colors", "Info"]) {
         await simple.getByRole("tab", { name: tab, exact: true }).click();
         assert.equal(
           await page.evaluate(

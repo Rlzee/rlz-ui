@@ -456,9 +456,7 @@ test(
         name: "Simple editor",
         exact: true,
       });
-      await editor
-        .getByRole("tab", { name: "Components", exact: true })
-        .click();
+      await editor.getByRole("tab", { name: "Design", exact: true }).click();
       await page.getByRole("button", { name: "Help", exact: true }).click();
       await dialog
         .getByRole("heading", {
@@ -477,7 +475,7 @@ test(
       await dialog.waitFor({ state: "hidden" });
       assert.equal(
         await editor
-          .getByRole("tab", { name: "Components", exact: true })
+          .getByRole("tab", { name: "Design", exact: true })
           .getAttribute("aria-selected"),
         "true"
       );

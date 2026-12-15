@@ -11,9 +11,6 @@ import {
   typographyMembers,
 } from "@creator/features/foundations/lib/style-recipes";
 import { animationSettingsAtom } from "@creator/features/animation/state/animation-state";
-import { animationStudioOpenAtom } from "@creator/features/animation/state/animation-panel-state";
-import { pruneUnusedCreatorAnimations } from "@creator/features/animation/lib/animation-apply";
-import { classEditorRequestAtom } from "@creator/features/class-editor/state/class-editor-state";
 import { creatorHistoryActionAtom } from "@creator/features/history/state/creator-history-action";
 import type { SimpleEditorTab } from "@creator/features/tour/lib/creator-tour";
 
@@ -27,11 +24,6 @@ export const SIMPLE_CATEGORIES = {
     label: "Design",
     description:
       "Restore global spacing, geometry, font choices, typography and surface borders. Colors, component-specific layout and info are kept. Overrides of the same typography and border properties are also restored.",
-  },
-  components: {
-    label: "Components",
-    description:
-      "Remove all component part styles, variants, props and animation assignments, not just the current selection. This also removes Design styles applied to component parts. Color tokens, global spacing, geometry, font choices and info are kept.",
   },
   info: {
     label: "Info",
@@ -89,14 +81,6 @@ export const resetSimpleCategoryAtom = atom(
         };
         break;
       }
-      case "components":
-        nextEdits = {};
-        nextSettings = {};
-        nextPreset = pruneUnusedCreatorAnimations(
-          { ...preset, components: shipped.components },
-          nextEdits
-        );
-        break;
       case "info":
         nextPreset = {
           ...preset,
@@ -119,10 +103,6 @@ export const resetSimpleCategoryAtom = atom(
     if (presetChanged) set(presetBuilderAtom, nextPreset);
     if (editsChanged) set(componentEditsAtom, nextEdits);
     if (settingsChanged) set(animationSettingsAtom, nextSettings);
-    if (category === "components") {
-      set(classEditorRequestAtom, null);
-      set(animationStudioOpenAtom, false);
-    }
     return true;
   }
 );

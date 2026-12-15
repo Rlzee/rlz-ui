@@ -23,7 +23,7 @@ test("each editor has its own tour and independent completion key", () => {
     creatorTourSteps("simple")
       .filter((step) => step.simpleTab)
       .map((step) => step.anchor),
-    Array(4).fill("simple-properties")
+    Array(3).fill("simple-properties")
   );
   for (const mode of ["simple", "advanced"] as const) {
     const steps = creatorTourSteps(mode);
