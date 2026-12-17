@@ -9,7 +9,7 @@ import { updateCssPreset } from "../src/presets/update-css";
 
 const base: PresetBaseConfig = {
   typography: { letterSpacing: 0.03 },
-  layout: { radius: 0.75, spacing: 0.3 },
+  layout: { radius: 0.75 },
 };
 
 test("replaces shared utilities, adds custom ones and preserves unrelated CSS", async (t) => {
@@ -153,7 +153,6 @@ test("applies base tokens and shadows with no colors", async (t) => {
   });
   const installed = await readFile(path, "utf8");
   assert.match(installed, /--radius: 0.75rem;/);
-  assert.match(installed, /--spacing: 0.3rem;/);
   assert.match(installed, /--tracking-normal: 0.03em;/);
   for (const declaration of [
     "--shadow-x: 2px;",
@@ -174,7 +173,7 @@ test("installs, replaces and removes preset animations without duplicates", asyn
     '@import "tailwindcss";\n\n@keyframes app-spin { to { rotate: 360deg; } }\n';
   const base: PresetBaseConfig = {
     typography: { letterSpacing: 0 },
-    layout: { radius: 0.5, spacing: 0.25 },
+    layout: { radius: 0.5 },
     animations: {
       fade: {
         value: "fade 300ms ease-out both",

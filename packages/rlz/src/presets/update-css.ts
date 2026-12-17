@@ -123,10 +123,6 @@ export async function updateCssPreset(
     css = replaceVariable(css, "--radius", `${preset.base.layout.radius}rem`);
   }
 
-  if (preset.base?.layout?.spacing !== undefined) {
-    css = replaceVariable(css, "--spacing", `${preset.base.layout.spacing}rem`);
-  }
-
   if (preset.base?.typography?.letterSpacing !== undefined) {
     css = replaceVariable(
       css,

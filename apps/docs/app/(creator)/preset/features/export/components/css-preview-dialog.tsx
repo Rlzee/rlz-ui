@@ -78,8 +78,8 @@ export function CssPreviewDialog({
               <>
                 The theme your app reads from these foundations: light values under{" "}
                 <code className="font-mono text-xs">:root</code>, dark values under{" "}
-                <code className="font-mono text-xs">.dark</code>. Every color, radius
-                and spacing utility resolves through them.
+                <code className="font-mono text-xs">.dark</code>. Every color and
+                radius utility resolves through them.
               </>
             )}
           </Dialog.Description>

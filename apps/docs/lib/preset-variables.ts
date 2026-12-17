@@ -24,7 +24,6 @@ export function presetVariables(preset: RegistryPreset, isDark: boolean): Record
     Number.isFinite(value) ? `${value}${unit}` : "";
   Object.assign(vars, {
     radius: settled(preset.base.layout.radius, "rem"),
-    spacing: settled(preset.base.layout.spacing, "rem"),
     "tracking-normal": settled(preset.base.typography.letterSpacing, "em"),
   });
   const typography = preset.recommendations?.typography;

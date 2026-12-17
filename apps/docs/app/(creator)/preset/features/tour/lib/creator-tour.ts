@@ -65,7 +65,7 @@ export const CREATOR_SIMPLE_TOUR_STEPS = [
     simpleTab: "design",
     title: "Set your design direction",
     description:
-      "With your palette in place, adjust spacing, geometry, borders and typography. Each setting has its own reset, and the header resets the active category after confirmation.",
+      "With your palette in place, adjust geometry, borders and typography. Each setting has its own reset, and the header resets the active category after confirmation.",
   },
   {
     target: "simple-info",

@@ -87,7 +87,7 @@ test(
       await simple.getByRole("tab", { name: "Design", exact: true }).click();
       await simple
         .getByRole("button", {
-          name: /Spacing and geometry tune shared design values/,
+          name: /Geometry tunes the shared corner radius/,
         })
         .hover();
       const help = page.locator('[data-slot="tooltip-popup"]');

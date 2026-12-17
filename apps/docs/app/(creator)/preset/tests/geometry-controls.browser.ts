@@ -49,9 +49,6 @@ test(
         defaultPreset.base.layout.radius * 16
       );
       assert.equal(await reset.isDisabled(), true);
-      await editor
-        .getByLabel("Global spacing in pixels", { exact: true })
-        .fill("5.3");
       const choices = editor.getByRole("group", {
         name: "Geometry",
         exact: true,
@@ -99,14 +96,6 @@ test(
       assert.equal(
         Number(await number.inputValue()),
         defaultPreset.base.layout.radius * 16
-      );
-      assert.equal(
-        Number(
-          await editor
-            .getByLabel("Global spacing in pixels", { exact: true })
-            .inputValue()
-        ),
-        5.3
       );
       await page.getByRole("button", { name: "Undo", exact: true }).click();
       await page.waitForFunction(

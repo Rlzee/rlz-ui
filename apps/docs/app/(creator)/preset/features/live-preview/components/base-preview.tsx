@@ -6,9 +6,9 @@ import { Card } from "@rlz/ui/components/ui/card";
 
 import { PreviewSection } from "./preview-shell";
 
-/* Base: live visuals that react to radius, letter spacing and spacing. */
+/* Base: live visuals that react to radius and letter spacing. */
 export function BasePreview({ preset }: { preset: RegistryPreset }) {
-  const { radius, spacing } = preset.base.layout;
+  const { radius } = preset.base.layout;
   const { letterSpacing } = preset.base.typography;
 
   return (
@@ -54,34 +54,6 @@ export function BasePreview({ preset }: { preset: RegistryPreset }) {
             >
               Sphinx of black quartz, judge my vow — 0123456789.
             </p>
-          </Card.Body>
-        </Card>
-      </PreviewSection>
-
-      <PreviewSection title="Spacing" value={`${spacing}rem`}>
-        <Card className="border-sidebar-border">
-          {/* Padding is the token under test, so it overrides the body padding. */}
-          <Card.Body style={{ padding: `${spacing}rem` }}>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: `${spacing}rem`,
-              }}
-            >
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="bg-primary/15 text-muted-foreground flex items-center justify-center text-xs"
-                  style={{
-                    padding: `${spacing}rem`,
-                    borderRadius: `${radius}rem`,
-                  }}
-                >
-                  Item {i + 1}
-                </div>
-              ))}
-            </div>
           </Card.Body>
         </Card>
       </PreviewSection>

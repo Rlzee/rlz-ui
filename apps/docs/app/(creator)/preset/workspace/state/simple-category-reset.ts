@@ -23,7 +23,7 @@ export const SIMPLE_CATEGORIES = {
   design: {
     label: "Design",
     description:
-      "Restore global spacing, geometry, font choices, typography and surface borders. Colors, component-specific layout and info are kept. Overrides of the same typography and border properties are also restored.",
+      "Restore geometry, font choices, typography and surface borders. Colors, component-specific layout and info are kept. Overrides of the same typography and border properties are also restored.",
   },
   info: {
     label: "Info",

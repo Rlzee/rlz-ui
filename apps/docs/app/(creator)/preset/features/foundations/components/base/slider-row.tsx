@@ -33,8 +33,8 @@ export function SliderRow({
   showLabel?: boolean;
 }) {
   // The box keeps its own text: `0,` or an emptied field is not a value yet, and
-  // writing one into the draft would be worse than keeping what it had - the whole
-  // Tailwind radius and spacing scale is computed from these two numbers.
+  // writing one into the draft would be worse than keeping what it had - the
+  // Tailwind radius scale is computed from this number.
   const [text, setText] = React.useState(String(value));
 
   // Re-seed only when the number moved elsewhere (the slider, a Reset, an imported

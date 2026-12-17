@@ -52,7 +52,7 @@ const preset: RegistryPreset = {
   path: "preset.json",
   base: {
     typography: { letterSpacing: 0 },
-    layout: { spacing: 0.25, radius: 0.5 },
+    layout: { radius: 0.5 },
   },
   colors: [],
   components: {

@@ -63,12 +63,12 @@ export function DesignProperties() {
         )
       )
   );
-  const updateLayout = (key: "radius" | "spacing", value: number) =>
+  const updateLayout = (value: number) =>
     setPreset((current) => ({
       ...current,
       base: {
         ...current.base,
-        layout: { ...current.base.layout, [key]: value / 16 },
+        layout: { ...current.base.layout, radius: value / 16 },
       },
     }));
   const geometry = [
@@ -132,40 +132,8 @@ export function DesignProperties() {
     <div className="space-y-5 px-4 pb-5">
       <section className="space-y-3">
         <SectionTitle
-          label="Overall feel"
-          help="Spacing and geometry tune shared design values. Individual component overrides remain in place."
-        />
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs">Spacing</span>
-          <ExactNumber
-            label="Global spacing in pixels"
-            value={Number((preset.base.layout.spacing * 16).toFixed(2))}
-            min={0}
-            max={Math.max(12, preset.base.layout.spacing * 16)}
-            step={0.1}
-            unit="px"
-            onChange={(value) => updateLayout("spacing", value)}
-          />
-        </div>
-        <Slider
-          aria-label="Global spacing"
-          value={preset.base.layout.spacing * 16}
-          min={0}
-          max={Math.max(12, preset.base.layout.spacing * 16)}
-          step={0.1}
-          onValueChange={(value) =>
-            updateLayout("spacing", Array.isArray(value) ? value[0] : value)
-          }
-        />
-        <div className="flex justify-between text-[11px] text-muted-foreground">
-          <span>Compact</span>
-          <span>Airy</span>
-        </div>
-      </section>
-      <section className="space-y-3 border-t pt-4">
-        <SectionTitle
           label="Geometry"
-          help="The pill direction uses a generous shared radius. Components with their own exact radius remain independent."
+          help="Geometry tunes the shared corner radius. The pill direction uses a generous radius, while components with their own exact radius remain independent."
           reset={{
             onClick: resetGeometry,
             disabled:
@@ -184,7 +152,7 @@ export function DesignProperties() {
             max={Math.max(128, preset.base.layout.radius * 16)}
             step={0.1}
             unit="px"
-            onChange={(value) => updateLayout("radius", value)}
+            onChange={updateLayout}
           />
         </div>
         <VisualChoices
@@ -200,7 +168,7 @@ export function DesignProperties() {
               />
             ),
           }))}
-          onChange={(value) => updateLayout("radius", Number(value))}
+          onChange={(value) => updateLayout(Number(value))}
         />
         <Slider
           aria-label="Global roundness"
@@ -209,7 +177,7 @@ export function DesignProperties() {
           max={Math.max(32, preset.base.layout.radius * 16)}
           step={0.5}
           onValueChange={(value) =>
-            updateLayout("radius", Array.isArray(value) ? value[0] : value)
+            updateLayout(Array.isArray(value) ? value[0] : value)
           }
         />
       </section>

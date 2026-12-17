@@ -83,7 +83,6 @@ export const PresetBaseConfigSchema = z.object({
 
   layout: z.object({
     radius: z.number(),
-    spacing: z.number(),
   }),
 
   // One shadow box: the color it is drawn in, the alpha, and how far it reaches.

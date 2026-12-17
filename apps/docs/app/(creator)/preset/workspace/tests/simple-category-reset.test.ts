@@ -55,7 +55,7 @@ function editedStore() {
     description: "My description",
     base: {
       ...preset.base,
-      layout: { spacing: 0.4, radius: 2 },
+      layout: { radius: 2 },
       typography: { ...preset.base.typography, letterSpacing: 0.025 },
     },
     recommendations: {

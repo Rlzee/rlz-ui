@@ -1581,8 +1581,7 @@
           "letterSpacing": 0
         },
         "layout": {
-          "radius": 0.575,
-          "spacing": 0.25
+          "radius": 0.575
         }
       },
       "colors": [

@@ -127,18 +127,6 @@ export function BaseProperties() {
           />
         </CollapsibleProperties>
 
-        <CollapsibleProperties name="SPACING" defaultOpen>
-          <SliderRow
-            label="Spacing"
-            value={preset.base.layout.spacing}
-            min={0}
-            max={1}
-            step={0.05}
-            unit="rem"
-            onChange={(value) => updateBase("layout", "spacing", value)}
-          />
-        </CollapsibleProperties>
-
         {shadow && (
           <ShadowBoxFields box={shadow} onChange={updateShadow} />
         )}

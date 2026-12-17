@@ -14,7 +14,7 @@ const preset: RegistryPreset = {
   version: "1.0.0",
   base: {
     typography: { letterSpacing: 0 },
-    layout: { spacing: 0.25, radius: 0.5 },
+    layout: { radius: 0.5 },
   },
   colors: [],
   components: { button: { partClasses: { Root: "rounded-full" } } },

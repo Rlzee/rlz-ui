@@ -15,7 +15,6 @@ export const defaultPreset: RegistryPreset = {
     },
     layout: {
       radius: 0.575,
-      spacing: 0.25,
     },
     shadows: {
       color: "hsl(0 0% 0%)",

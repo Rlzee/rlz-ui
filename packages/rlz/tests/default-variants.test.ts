@@ -36,7 +36,7 @@ async function fixture(id: string) {
 test("the CLI installs the exact exported Button CVA rather than a part-class approximation", async () => {
   const exported = RegistryPresetSchema.parse({
     id: "fixture", name: "Fixture", type: "preset", version: "1.0.0", path: "preset.json",
-    base: { typography: { letterSpacing: 0 }, layout: { spacing: 0.25, radius: 0.625 } },
+    base: { typography: { letterSpacing: 0 }, layout: { radius: 0.625 } },
     colors: [],
     components: { button: JSON.parse(JSON.stringify(buttonCustomization)) },
   });
@@ -82,7 +82,7 @@ test("the CLI installs the exact exported Button CVA rather than a part-class ap
 test("the CLI installs exported defaults even without any variant class edits", async () => {
   const exported = RegistryPresetSchema.parse(JSON.parse(JSON.stringify({
     id: "fixture", name: "Fixture", type: "preset", version: "1.0.0", path: "preset.json",
-    base: { typography: { letterSpacing: 0 }, layout: { spacing: 0.25, radius: 0.5 } },
+    base: { typography: { letterSpacing: 0 }, layout: { radius: 0.5 } },
     colors: [],
     components: { button: { defaultVariants: { variant: "outline", size: "sm" } } },
   })));

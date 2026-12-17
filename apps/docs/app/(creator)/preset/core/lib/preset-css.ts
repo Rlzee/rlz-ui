@@ -19,7 +19,7 @@ const designSystemUtilities: Record<string, string> =
 /**
  * The stylesheet a consuming app ends up with, described once and rendered twice:
  * as text for the preview, as a form for the value editor. The design system reads
- * every color, radius and spacing through a custom property, so a preset is applied
+ * every color and radius through a custom property, so a preset is applied
  * by writing its values into the ones the app already declares - light values under
  * `:root`, dark values under `.dark` - and the shared utility classes come along at
  * the end, since a preset retunes them through `base.utilities`.
@@ -43,7 +43,6 @@ const designSystemUtilities: Record<string, string> =
 export type CssTarget =
   | { kind: "color"; cssVar: string; mode: "light" | "dark" }
   | { kind: "radius" }
-  | { kind: "spacing" }
   | { kind: "letterSpacing" }
   | { kind: "font"; key: "fontSans" | "fontHeading" | "fontMono" }
   | { kind: "utility"; name: string }
@@ -73,7 +72,7 @@ export type CssRule = {
 /** The draft, read as the declarations it writes. Empty values stay listed: an
  *  entry the user cleared is still one they are editing. */
 export function cssSheet(preset: RegistryPreset): CssRule[] {
-  const { radius, spacing } = preset.base.layout;
+  const { radius } = preset.base.layout;
   const { letterSpacing } = preset.base.typography;
   const typography = preset.recommendations?.typography;
 
@@ -85,16 +84,6 @@ export function cssSheet(preset: RegistryPreset): CssRule[] {
           name: "--radius",
           value: sized(radius, "rem"),
           target: { kind: "radius" },
-        },
-      ],
-    },
-    {
-      title: "Spacing",
-      entries: [
-        {
-          name: "--spacing",
-          value: sized(spacing, "rem"),
-          target: { kind: "spacing" },
         },
       ],
     },
@@ -226,7 +215,6 @@ export function writeCssValue(
       return writeColor(preset, target, safe(raw.trim()));
 
     case "radius":
-    case "spacing":
     case "letterSpacing": {
       const number = Number.parseFloat(raw);
 
@@ -242,12 +230,13 @@ export function writeCssValue(
         };
       }
 
-      const layout =
-        target.kind === "radius"
-          ? { ...preset.base.layout, radius: number }
-          : { ...preset.base.layout, spacing: number };
-
-      return { ...preset, base: { ...preset.base, layout } };
+      return {
+        ...preset,
+        base: {
+          ...preset.base,
+          layout: { ...preset.base.layout, radius: number },
+        },
+      };
     }
 
     case "font": {

@@ -56,12 +56,12 @@ test(
       await assertColors();
       await editor.getByRole("tab", { name: "Design", exact: true }).click();
       await editor
-        .getByLabel("Global spacing in pixels", { exact: true })
-        .fill("5.3");
+        .getByLabel("Global corner radius in pixels", { exact: true })
+        .fill("8");
       await page.waitForFunction(
         (key) =>
-          JSON.parse(localStorage.getItem(key) ?? "null")?.preset.base.layout.spacing ===
-          5.3 / 16,
+          JSON.parse(localStorage.getItem(key) ?? "null")?.preset.base.layout.radius ===
+          8 / 16,
         CREATOR_DRAFT_KEY
       );
       await page.getByRole("button", { name: "Back", exact: true }).click();

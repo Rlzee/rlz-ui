@@ -15,7 +15,6 @@ export const testPreset: RegistryPreset = {
     },
     layout: {
       radius: 0.575,
-      spacing: 0.25,
     },
   },
 
