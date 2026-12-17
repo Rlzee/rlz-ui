@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "@rlz/ui/components/ui/select";
+import { Select, type SelectTriggerProps } from "@rlz/ui/components/ui/select";
 
 /** Friendly labels over technical values, using the design system's select. */
 export function SimpleSelect({
@@ -9,6 +9,7 @@ export function SimpleSelect({
   options,
   placeholder = "Current / mixed styles",
   disabled,
+  size,
   onChange,
 }: {
   label: string;
@@ -16,6 +17,7 @@ export function SimpleSelect({
   options: readonly (readonly [string, string])[];
   placeholder?: string;
   disabled?: boolean;
+  size?: SelectTriggerProps["size"];
   onChange: (value: string) => void;
 }) {
   const selected = options.find(([key]) => key === value);
@@ -27,7 +29,11 @@ export function SimpleSelect({
         if (next !== null) onChange(next);
       }}
     >
-      <Select.Trigger aria-label={label} className="w-full min-w-0">
+      <Select.Trigger
+        aria-label={label}
+        size={size}
+        className="w-full min-w-0"
+      >
         <Select.Value>{selected?.[1] ?? placeholder}</Select.Value>
         <Select.Icon />
       </Select.Trigger>

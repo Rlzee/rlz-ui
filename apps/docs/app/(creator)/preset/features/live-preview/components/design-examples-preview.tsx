@@ -37,36 +37,32 @@ export function DesignExamplesPreview({
       ? ["button", "input", "card", "select"]
       : [component];
   return (
-    <div className="space-y-6 px-5 pb-5">
-      <header className="sticky top-0 z-20 -mx-5 flex flex-wrap items-start justify-between gap-4 border-b bg-background p-5">
-        <div>
-          <h1 className="text-xl font-semibold">Your interface, together.</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Try your design on real interfaces from the homepage, or inspect
-            individual components.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <div className="flex w-44 flex-col gap-2 text-xs">
-            <span>Preview</span>
+    <div className="space-y-4 px-5 pb-5">
+      <header className="sticky top-0 z-20 -mx-5 flex py-4 items-center gap-3 bg-background px-5">
+        <h1 className="min-w-0 flex-1 truncate text-sm font-medium">
+          Your interface, together.
+        </h1>
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="w-44">
             <SimpleSelect
+              size="sm"
               label="Preview type"
               value={mode}
               options={[
-                ["examples", "Homepage examples"],
+                ["examples", "Examples"],
                 ["components", "Components"],
               ]}
               onChange={setMode}
             />
           </div>
-          <div className="flex w-48 flex-col gap-2 text-xs">
-            <span>{mode === "examples" ? "Example" : "Component"}</span>
+          <div className="w-56">
             {mode === "examples" ? (
               <SimpleSelect
+                size="sm"
                 label="Preview example"
                 value={example}
                 options={[
-                  ["all", "All homepage examples"],
+                  ["all", "All examples"],
                   ...HOMEPAGE_EXAMPLES.map(
                     (item) => [item.id, item.label] as const
                   ),
@@ -75,6 +71,7 @@ export function DesignExamplesPreview({
               />
             ) : (
               <SimpleSelect
+                size="sm"
                 label="Simple preview component"
                 value={component}
                 options={[
@@ -89,10 +86,6 @@ export function DesignExamplesPreview({
           </div>
         </div>
       </header>
-      <p className="text-xs text-muted-foreground">
-        Preview only · Switching examples never replaces your preset. Demo
-        interactions are local.
-      </p>
       {mode === "examples" ? (
         <section
           aria-label={
