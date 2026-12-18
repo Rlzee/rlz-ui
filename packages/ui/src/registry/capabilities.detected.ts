@@ -2160,7 +2160,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Item": {
       "slot": "select-item",
-      "classes": "relative flex cursor-default items-center gap-3 py-2 pl-3 pr-9 text-sm leading-4 outline-none select-none pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem] hover:relative hover:text-accent-foreground hover:z-0 hover:before:absolute hover:before:inset-x-1 hover:before:inset-y-0 hover:before:z-[-1] hover:before:rounded-sm hover:before:bg-accent/70 data-highlighted:relative data-highlighted:text-accent-foreground data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70 data-disabled:state-disabled data-disabled:pointer-events-none"
+      "classes": "relative flex cursor-default items-center gap-3 py-2 pl-3 pr-9 text-sm leading-4 outline-none select-none group-data-[size=xs]:pl-2 group-data-[size=lg]:pl-4 group-data-[size=xl]:pl-4 pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem] hover:relative hover:text-accent-foreground hover:z-0 hover:before:absolute hover:before:inset-x-1 hover:before:inset-y-0 hover:before:z-[-1] hover:before:rounded-sm hover:before:bg-accent/70 data-highlighted:relative data-highlighted:text-accent-foreground data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70 data-disabled:state-disabled data-disabled:pointer-events-none"
     },
     "ItemText": {
       "slot": "select-item-text",

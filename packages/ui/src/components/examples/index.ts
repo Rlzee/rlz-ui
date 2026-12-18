@@ -147,6 +147,7 @@ export const demoPaths: Record<string, string> = {
   "scroll-area": "scroll-area/default",
   // Select
   select: "select/default",
+  "select-size": "select/size",
   "select-disabled": "select/disabled",
   "select-indicator": "select/indicator",
   "select-group": "select/group",

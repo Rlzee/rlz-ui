@@ -19,7 +19,7 @@ export default function Example() {
           {fonts.map(({ label, value }) => (
             <Select.Item key={value} value={value}>
               <Select.ItemIndicator />
-              <Select.ItemText>{label}</Select.ItemText>
+              {label}
             </Select.Item>
           ))}
         </Select.List>

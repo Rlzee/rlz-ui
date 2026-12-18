@@ -13,8 +13,7 @@ function CheckboxRoot({ className, ...props }: CheckboxPrimitive.Root.Props) {
       className={cn(
         "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-[clamp(0px,var(--radius-sm),6px)] outline-none transition-shadow",
         "data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0",
-        "disabled:cursor-not-allowed disabled:opacity-50",
-        "focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+        "focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:state-disabled",
         className
       )}
       {...props}

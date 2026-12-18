@@ -14,8 +14,6 @@ import {
   applyVisualStyle,
   visualStyle,
   typographyMembers,
-  resetSurfaceBorders,
-  surfaceBordersAreOriginal,
   type VisualStyleAction,
 } from "../lib/style-recipes";
 
@@ -104,14 +102,3 @@ export const resetGeometryAtom = atom(null, (get, set) => {
   });
 });
 
-export const resetSurfaceBordersAtom = atom(null, (get, set) => {
-  const current = get(componentEditsAtom);
-  if (surfaceBordersAreOriginal(current)) return;
-  const next = resetSurfaceBorders(current);
-  set(creatorHistoryActionAtom, {
-    kind: "component",
-    title: "Surface borders restored",
-    detail: "Original borders and dark rings",
-  });
-  set(componentEditsAtom, next);
-});

@@ -108,10 +108,12 @@ test(
         .getByRole("group", { name: "Geometry", exact: true })
         .getByRole("button", { name: "Soft", exact: true })
         .click();
-      await simple
-        .getByRole("group", { name: "Global borders", exact: true })
-        .getByRole("button", { name: "Bold", exact: true })
-        .click();
+      assert.equal(
+        await simple
+          .getByRole("group", { name: "Global borders", exact: true })
+          .count(),
+        0
+      );
       assert.equal(
         await simple
           .getByRole("group", { name: "Global elevation", exact: true })
@@ -132,7 +134,6 @@ test(
         const draft = JSON.parse(localStorage.getItem(key) ?? "{}");
         return (
           draft.preset.base.layout.radius === 0.375 &&
-          draft.edits?.card?.partClasses?.Root?.includes("border-2") &&
           draft.edits?.card?.partClasses?.Title?.includes("uppercase")
         );
       }, CREATOR_DRAFT_KEY);
@@ -144,12 +145,9 @@ test(
         const document =
           window.document.querySelector("iframe")!.contentDocument!;
         const title = document.querySelector('[data-slot="card-title"]');
-        const card = document.querySelector('[data-slot="card"]');
         return (
           title &&
-          card &&
-          getComputedStyle(title).textTransform === "uppercase" &&
-          getComputedStyle(card).borderTopWidth === "2px"
+          getComputedStyle(title).textTransform === "uppercase"
         );
       });
       const oldColors = await page.evaluate(

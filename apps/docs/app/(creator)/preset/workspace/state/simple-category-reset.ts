@@ -6,10 +6,7 @@ import {
   DRAFT_NAME,
 } from "@creator/core/state/preset-builder";
 import { resetSimpleProperty } from "@creator/features/components/lib/simple-properties";
-import {
-  resetSurfaceBorders,
-  typographyMembers,
-} from "@creator/features/foundations/lib/style-recipes";
+import { typographyMembers } from "@creator/features/foundations/lib/style-recipes";
 import { animationSettingsAtom } from "@creator/features/animation/state/animation-state";
 import { creatorHistoryActionAtom } from "@creator/features/history/state/creator-history-action";
 import type { SimpleEditorTab } from "@creator/features/tour/lib/creator-tour";
@@ -23,7 +20,7 @@ export const SIMPLE_CATEGORIES = {
   design: {
     label: "Design",
     description:
-      "Restore geometry, font choices, typography and surface borders. Colors, component-specific layout and info are kept. Overrides of the same typography and border properties are also restored.",
+      "Restore geometry, font choices and typography. Colors, component-specific layout and info are kept. Overrides of the same typography properties are also restored.",
   },
   info: {
     label: "Info",
@@ -54,7 +51,6 @@ export const resetSimpleCategoryAtom = atom(
       case "design": {
         const headings = typographyMembers("heading");
         const bodies = typographyMembers("body");
-        nextEdits = resetSurfaceBorders(edits);
         nextEdits = resetSimpleProperty(
           nextEdits,
           [...bodies, ...headings],

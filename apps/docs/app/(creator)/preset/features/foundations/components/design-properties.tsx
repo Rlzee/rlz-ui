@@ -3,33 +3,24 @@
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { Slider } from "@rlz/ui/components/ui/slider";
 import { defaultPreset } from "@rlz/ui/styles/presets";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import {
   componentEditsAtom,
   presetBuilderAtom,
 } from "@creator/core/state/preset-builder";
 import {
-  applyVisualStyleAtom,
   applyTypographyScaleAtom,
   resetTypographyScaleAtom,
   resetGeometryAtom,
-  resetSurfaceBordersAtom,
 } from "@creator/features/foundations/state/design-actions";
 import {
   applySimplePropertyAtom,
   resetSimplePropertyAtom,
 } from "@creator/features/components/state/simple-component-actions";
-import {
-  BORDER_STYLES,
-  borderStyleMembers,
-  surfaceBordersAreOriginal,
-  typographyMembers,
-} from "@creator/features/foundations/lib/style-recipes";
+import { typographyMembers } from "@creator/features/foundations/lib/style-recipes";
 import {
   simplePropertyValue,
   simplePropertyIsOriginal,
 } from "@creator/features/components/lib/simple-properties";
-import { splitClasses } from "@creator/core/lib/appearance";
 import {
   VisualChoices,
   EditorHelp,
@@ -42,27 +33,13 @@ import { typographyPropertyValue } from "../lib/typography-values";
 export function DesignProperties() {
   const [preset, setPreset] = useAtom(presetBuilderAtom);
   const edits = useAtomValue(componentEditsAtom);
-  const applyStyle = useSetAtom(applyVisualStyleAtom);
   const apply = useSetAtom(applySimplePropertyAtom);
   const scale = useSetAtom(applyTypographyScaleAtom);
   const resetScale = useSetAtom(resetTypographyScaleAtom);
   const resetGeometry = useSetAtom(resetGeometryAtom);
-  const resetBorders = useSetAtom(resetSurfaceBordersAtom);
-  const bordersOriginal = surfaceBordersAreOriginal(edits);
   const reset = useSetAtom(resetSimplePropertyAtom);
   const headings = typographyMembers("heading");
   const bodies = typographyMembers("body");
-  const borderMembers = borderStyleMembers();
-  const borderClasses = borderMembers.map(
-    ({ component, part }) =>
-      new Set(
-        splitClasses(
-          edits[component]?.partClasses?.[part] ??
-            edits[component]?.baseClasses?.[part] ??
-            partsOf(component).find(({ name }) => name === part)!.classes
-        )
-      )
-  );
   const updateLayout = (value: number) =>
     setPreset((current) => ({
       ...current,
@@ -178,64 +155,6 @@ export function DesignProperties() {
           step={0.5}
           onValueChange={(value) =>
             updateLayout(Array.isArray(value) ? value[0] : value)
-          }
-        />
-      </section>
-      <section className="space-y-3 border-t pt-4">
-        <SectionTitle
-          label="Borders"
-          help="Styles decorative borders on cards and popup panels. Inputs, outline buttons and other controls keep their own borders and focus states."
-          reset={{
-            onClick: resetBorders,
-            disabled: bordersOriginal,
-            title: "Restore original surface borders and dark rings",
-          }}
-        />
-        <VisualChoices
-          label="Global borders"
-          columns={4}
-          value={
-            bordersOriginal
-              ? "original"
-              : BORDER_STYLES.find(
-                  (style) =>
-                    borderClasses.length > 0 &&
-                    borderClasses.every((tokens) =>
-                      splitClasses(style.classes).every((token) =>
-                        tokens.has(token)
-                      )
-                    )
-                )?.id
-          }
-          options={[
-            {
-              value: "original",
-              label: "Original",
-              preview: (
-                <span className="h-6 w-10 rounded-sm border border-border bg-muted dark:border-0 dark:ring-1 dark:ring-ring/17" />
-              ),
-            },
-            ...BORDER_STYLES.map((style, index) => ({
-              value: style.id,
-              label: style.label,
-              preview: (
-                <span
-                  className="h-6 w-10 rounded-sm"
-                  style={{
-                    borderStyle: "solid",
-                    borderWidth: index === 0 ? 0 : index === 1 ? 1 : 2,
-                    borderColor:
-                      index === 3 ? "var(--foreground)" : "var(--border)",
-                    background: "var(--muted)",
-                  }}
-                />
-              ),
-            })),
-          ]}
-          onChange={(id) =>
-            id === "original"
-              ? resetBorders()
-              : applyStyle(borderMembers, { kind: "border", id })
           }
         />
       </section>

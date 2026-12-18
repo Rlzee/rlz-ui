@@ -23,15 +23,8 @@ import {
   paletteLocksAtom,
   setPaletteLockAtom,
 } from "@creator/features/colors/state/palette-controls";
-import {
-  applyTypographyScaleAtom,
-  applyVisualStyleAtom,
-} from "@creator/features/foundations/state/design-actions";
-import {
-  borderStyleMembers,
-  surfaceBordersAreOriginal,
-  typographyMembers,
-} from "@creator/features/foundations/lib/style-recipes";
+import { applyTypographyScaleAtom } from "@creator/features/foundations/state/design-actions";
+import { typographyMembers } from "@creator/features/foundations/lib/style-recipes";
 import { simplePropertyIsOriginal } from "@creator/features/components/lib/simple-properties";
 import { simpleEditorTabAtom } from "@creator/features/tour/state/creator-tour";
 import { resetSimpleCategoryAtom } from "../state/simple-category-reset";
@@ -45,10 +38,6 @@ function editedStore() {
   });
   store.set(generateSimplePaletteAtom, "#ef4444", "both");
   store.set(applyTypographyScaleAtom, "large");
-  store.set(applyVisualStyleAtom, borderStyleMembers(), {
-    kind: "border",
-    id: "bold",
-  });
   store.set(presetBuilderAtom, (preset) => ({
     ...preset,
     name: "Scoped draft",
@@ -109,7 +98,6 @@ test("Design resets its controls without clearing color tokens, component layout
   const edits = store.get(componentEditsAtom);
   assert.match(edits.input!.partClasses!.Root!, /px-8/);
   assert.match(edits.input!.partClasses!.Root!, /bg-primary/);
-  assert.equal(surfaceBordersAreOriginal(edits), true);
   assert.equal(
     simplePropertyIsOriginal(
       edits,

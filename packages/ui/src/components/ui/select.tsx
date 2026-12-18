@@ -1,22 +1,46 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
 import { type ButtonProps, buttonVariants } from "@rlz/ui/components/ui/button";
 import { cn } from "cn";
 import { ChevronDown, Check } from "lucide-react";
 
-const SelectRoot: typeof SelectPrimitive.Root = SelectPrimitive.Root;
-
 type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
   size?: Exclude<
-    ButtonProps["size"],
+    NonNullable<ButtonProps["size"]>,
     "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | "icon-xl"
   >;
 };
 
-function SelectTrigger({ size, className, ...props }: SelectTriggerProps) {
+type SelectSize = NonNullable<SelectTriggerProps["size"]>;
+
+const SelectSizeContext = React.createContext<{
+  size: SelectSize;
+  setSize: (size: SelectSize) => void;
+}>({ size: "md", setSize: () => {} });
+
+function SelectRoot<Value, Multiple extends boolean | undefined = false>(
+  props: SelectPrimitive.Root.Props<Value, Multiple>
+) {
+  const [size, setSize] = React.useState<SelectSize>("md");
+  const context = React.useMemo(() => ({ size, setSize }), [size]);
+
+  return (
+    <SelectSizeContext.Provider value={context}>
+      <SelectPrimitive.Root {...props} />
+    </SelectSizeContext.Provider>
+  );
+}
+
+function SelectTrigger({ size = "md", className, ...props }: SelectTriggerProps) {
+  const { setSize } = React.useContext(SelectSizeContext);
+
+  React.useEffect(() => {
+    setSize(size);
+  }, [setSize, size]);
+
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -128,9 +152,12 @@ function SelectScrollDownArrow({
 }
 
 function SelectPopup({ className, ...props }: SelectPrimitive.Popup.Props) {
+  const { size } = React.useContext(SelectSizeContext);
+
   return (
     <SelectPrimitive.Popup
       data-slot="select-popup"
+      data-size={size}
       className={cn(
         "relative flex flex-col border group w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) bg-clip-padding rounded-md bg-popover text-popover-foreground shadow-md",
         "[--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)]",
@@ -218,6 +245,7 @@ function SelectItem({
         // Match the trigger's text inset: Base UI aligns ItemText with Value.
         // Keep the indicator absolute so it does not shift that alignment.
         "relative flex cursor-default items-center gap-3 py-2 pl-3 pr-9 text-sm leading-4 outline-none select-none",
+        "group-data-[size=xs]:pl-2 group-data-[size=lg]:pl-4 group-data-[size=xl]:pl-4",
         "pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem]",
         "hover:relative hover:text-accent-foreground hover:z-0 hover:before:absolute hover:before:inset-x-1 hover:before:inset-y-0 hover:before:z-[-1] hover:before:rounded-sm hover:before:bg-accent/70",
         "data-highlighted:relative data-highlighted:text-accent-foreground data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70",

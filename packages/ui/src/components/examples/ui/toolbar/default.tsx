@@ -45,11 +45,13 @@ export default function Example() {
           <Select.Icon />
         </Select.Trigger>
         <Select.Content>
-          {items.map(({ label, value }) => (
-            <Select.Item key={value} value={value}>
-              <Select.ItemText>{label}</Select.ItemText>
-            </Select.Item>
-          ))}
+          <Select.List>
+            {items.map(({ label, value }) => (
+              <Select.Item key={value} value={value}>
+                {label}
+              </Select.Item>
+            ))}
+          </Select.List>
         </Select.Content>
       </Select>
       <Toolbar.Separator />
