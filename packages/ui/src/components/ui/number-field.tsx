@@ -147,7 +147,8 @@ const stepperClassName = cn(
   "flex h-9 px-3 items-center justify-center rounded-md border bg-secondary bg-clip-padding text-secondary-foreground select-none",
   "hover:bg-accent/70 active:bg-accent/70",
   "outline-none focus-visible:z-1 focus-visible:state-focus-ring",
-  "data-disabled:state-disabled",
+  "data-disabled:[&_svg]:opacity-50 data-disabled:cursor-not-allowed",
+  "group-data-disabled/number-field:opacity-50",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   "[&_svg:not([class*='size-'])]:size-4"
 );
