@@ -19,7 +19,10 @@ import { siteConfig } from "@/lib/config";
 import type { source } from "@/lib/source";
 import { dialogHandle } from "./project-dialog";
 
-export function SiteHeader({ container, tree }: {
+export function SiteHeader({
+  container,
+  tree,
+}: {
   container?: boolean;
   tree: typeof source.pageTree;
 }) {
