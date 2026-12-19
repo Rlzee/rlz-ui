@@ -311,7 +311,7 @@
 }
 
 @utility state-focus-ring {
-  @apply outline-none border-ring ring-ring/50 ring-2;
+  @apply relative z-10 outline-none border-ring ring-ring/50 ring-2;
 }
 
 @utility state-invalid {
