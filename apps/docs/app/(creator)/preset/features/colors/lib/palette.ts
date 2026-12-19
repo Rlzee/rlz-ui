@@ -152,13 +152,25 @@ export function generatePalette(
   harmony: PaletteHarmony = "tinted"
 ) {
   if (!PALETTE_HARMONIES.some(({ id }) => id === harmony)) return undefined;
+
   const channels = hexRgb(accent);
   if (!channels) return undefined;
+
+  // Deep black only changes primary and its foreground.
+  if (harmony === "deep-black") {
+    return {
+      "--primary": accent,
+      "--primary-foreground": accessibleForeground(accent),
+    } satisfies Record<string, string>;
+  }
+
   const rgb = channels.map((value) => value / 255);
   const [r, g, b] = rgb as [number, number, number];
-  const max = Math.max(...rgb),
-    min = Math.min(...rgb),
-    delta = max - min;
+
+  const max = Math.max(...rgb);
+  const min = Math.min(...rgb);
+  const delta = max - min;
+
   let hue =
     delta === 0
       ? 0
@@ -167,35 +179,53 @@ export function generatePalette(
       : max === g
       ? (b - r) / delta + 2
       : (r - g) / delta + 4;
+
   hue = (hue * 60 + 360) % 360;
+
   const dark = mode === "dark";
   const surfaceHue = harmony === "analogous" ? (hue + 335) % 360 : hue;
+
   const surfaceSaturation =
-    harmony === "neutral" || harmony === "deep-black"
-      ? 0
-      : harmony === "monochrome"
-      ? 28
-      : 18;
+    harmony === "neutral" ? 0 : harmony === "monochrome" ? 28 : 18;
+
   const tone = (
     lightness: number,
     saturation = surfaceSaturation,
     colorHue = surfaceHue
   ) => hslHex(colorHue, delta === 0 ? 0 : saturation, lightness);
-  // Achromatic seeds have no hue to rotate. Give each direction its own tonal
-  // structure instead of inventing a hue or collapsing the harmonies together.
+
+  // Achromatic seeds have no hue to rotate.
   const neutralTones = {
-    neutral: { light: [98, 100, 94, 94], dark: [7, 11, 18, 18] },
-    tinted: { light: [96, 98, 91, 91], dark: [9, 14, 21, 21] },
-    analogous: { light: [97, 99, 92, 85], dark: [8, 13, 20, 28] },
-    complementary: { light: [98, 100, 93, 24], dark: [6, 12, 19, 78] },
-    monochrome: { light: [93, 97, 86, 76], dark: [4, 10, 23, 34] },
-    "deep-black": { light: [99, 100, 95, 90], dark: [0, 4, 9, 14] },
+    neutral: {
+      light: [98, 100, 94, 94],
+      dark: [7, 11, 18, 18],
+    },
+    tinted: {
+      light: [96, 98, 91, 91],
+      dark: [9, 14, 21, 21],
+    },
+    analogous: {
+      light: [97, 99, 92, 85],
+      dark: [8, 13, 20, 28],
+    },
+    complementary: {
+      light: [98, 100, 93, 24],
+      dark: [6, 12, 19, 78],
+    },
+    monochrome: {
+      light: [93, 97, 86, 76],
+      dark: [4, 10, 23, 34],
+    },
+    "deep-black": {
+      light: [99, 100, 95, 90],
+      dark: [0, 4, 9, 14],
+    },
   } satisfies Record<PaletteHarmony, Record<PaletteMode, number[]>>;
-  const achromaticTones =
-    delta === 0 || harmony === "deep-black"
-      ? neutralTones[harmony][mode]
-      : undefined;
+
+  const achromaticTones = delta === 0 ? neutralTones[harmony][mode] : undefined;
+
   const background = tone(achromaticTones?.[0] ?? (dark ? 7 : 98));
+
   const surface = tone(
     achromaticTones?.[1] ??
       (dark
@@ -206,37 +236,35 @@ export function generatePalette(
         ? 98
         : 99)
   );
+
   const mutedLightness = achromaticTones?.[2] ?? (dark ? 18 : 94);
+
   const muted = tone(
     mutedLightness +
       (harmony === "neutral" || harmony === "tinted" ? (dark ? 7 : -5) : 0)
   );
-  const text = tone(
-    dark ? 96 : 10,
-    harmony === "neutral" || harmony === "deep-black" ? 0 : 12
-  );
+
+  const text = tone(dark ? 96 : 10, harmony === "neutral" ? 0 : 12);
+
   const softHue =
     harmony === "complementary"
       ? (hue + 180) % 360
       : harmony === "analogous"
       ? (hue + 25) % 360
       : hue;
+
   const softAccent =
     harmony === "neutral" || harmony === "tinted"
       ? tone(mutedLightness)
-      : tone(
-          achromaticTones?.[3] ?? (dark ? 22 : 90),
-          harmony === "deep-black" ? 0 : 38,
-          softHue
-        );
-  // Darker accents get slightly more defined outlines; brighter accents get softer ones.
-  // Keep the range modest and fully neutral. Opaque grays remain predictable on every
-  // surface, while components retain their existing ring opacity and focus styling.
+      : tone(achromaticTones?.[3] ?? (dark ? 22 : 90), 38, softHue);
+
+  // Neutral borders adapt to the primary brightness.
   const definition = 1 - 2 * Math.sqrt(relativeLuminance(channels));
-  const borderLightness = dark
-    ? (harmony === "deep-black" ? 18 : 26) + definition * 4
-    : 84 - definition * 4;
+
+  const borderLightness = dark ? 26 + definition * 4 : 84 - definition * 4;
+
   const ringLightness = dark ? 45 + definition * 5 : 63 - definition * 5;
+
   return {
     "--background": background,
     "--foreground": text,
@@ -245,8 +273,6 @@ export function generatePalette(
     "--popover": surface,
     "--popover-foreground": text,
     "--input": surface,
-    // Outline controls use secondary as their background: keep them on the
-    // surface, rather than making them look like filled muted buttons.
     "--secondary": surface,
     "--secondary-foreground": text,
     "--accent": softAccent,
@@ -255,15 +281,10 @@ export function generatePalette(
         ? text
         : accessibleForeground(softAccent),
     "--muted": muted,
-    "--muted-foreground": tone(
-      dark ? 73 : 40,
-      harmony === "neutral" || harmony === "deep-black" ? 0 : 10
-    ),
+    "--muted-foreground": tone(dark ? 73 : 40, harmony === "neutral" ? 0 : 10),
     "--border": tone(borderLightness, 0),
     "--primary": accent,
     "--primary-foreground": accessibleForeground(accent),
-    // Surface outlines and focus rings stay neutral, like the default theme.
-    // More defined than borders, without picking up the primary accent.
     "--ring": tone(ringLightness, 0),
   } satisfies Record<string, string>;
 }
