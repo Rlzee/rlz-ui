@@ -6,7 +6,7 @@ import { SHOWCASE_PRESETS, findShowcasePreset, showcaseCreatorHref } from "../..
 import { presetVariables } from "../../../../lib/preset-variables";
 import { showcaseComponentStyles, showcasePartClass } from "../../../../lib/presets/component-styles";
 import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { Project } from "ts-morph";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import { themeCss } from "@creator/core/lib/preset-css";
@@ -46,6 +46,32 @@ test("homepage examples are complete, valid registry presets without mutating th
   assert.equal(JSON.stringify(defaultPreset), original);
   assert.equal(new Set(SHOWCASE_PRESETS.map((item) => presetVariables(item.preset, false)["font-sans"])).size, 6);
   assert.equal(new Set(SHOWCASE_PRESETS.map((item) => item.preset.base.layout.radius)).size, 4);
+});
+
+function relativeLuminance(hex: string) {
+  const [r, g, b] = hex.slice(1).match(/../g)!.map((value) => {
+    const channel = parseInt(value, 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return r! * 0.2126 + g! * 0.7152 + b! * 0.0722;
+}
+
+test("expressive showcase presets keep muted for icons instead of surfaces", () => {
+  for (const id of ["bloom", "neuro", "terminal"]) {
+    const preset = findShowcasePreset(id)!.preset;
+    for (const dark of [false, true]) {
+      const variables = presetVariables(preset, dark);
+      for (const surface of ["background", "card", "accent"]) {
+        const foreground = relativeLuminance(variables.muted!);
+        const background = relativeLuminance(variables[surface]!);
+        const contrast = (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+        assert.ok(contrast >= 4.5, `${id} ${dark ? "dark" : "light"} muted on ${surface}: ${contrast}`);
+      }
+    }
+    const directory = new URL(`../../../../lib/presets/${id}/`, import.meta.url);
+    const source = readdirSync(directory).map((file) => readFileSync(new URL(file, directory), "utf8")).join("\n");
+    assert.doesNotMatch(source, /bg-muted(?!-)/, `${id} must not paint muted as a surface`);
+  }
 });
 
 test("preview respects explicit Button variants instead of applying Primary to every button", () => {

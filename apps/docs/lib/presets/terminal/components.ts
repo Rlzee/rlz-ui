@@ -34,13 +34,13 @@ export const terminalComponentStyles = showcaseComponentStyles({
   },
   slider: {
     Track:
-      "rounded-none border border-border bg-muted data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
+      "rounded-none border border-border bg-accent data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
     Indicator: "rounded-none bg-primary",
     Thumb:
       "size-4 rounded-none border border-primary bg-background outline-0 shadow-[0_0_8px_-2px_var(--primary)]",
   },
   progress: {
-    Track: "h-3 rounded-none border border-border",
+    Track: "h-3 rounded-none border border-border bg-background/47",
     Indicator:
       "bg-[repeating-linear-gradient(90deg,var(--primary)_0px,var(--primary)_7px,transparent_7px,transparent_10px)]",
     Label: "font-mono text-xs font-bold uppercase tracking-wider text-warning",

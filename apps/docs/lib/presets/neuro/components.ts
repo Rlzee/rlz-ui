@@ -30,7 +30,7 @@ export const neuroComponentStyles = showcaseComponentStyles({
     Icon: "size-4 stroke-3 text-secondary-foreground",
   },
   switch: {
-    Root: "h-7 w-12 rounded-full border-2 border-border bg-input p-0.5 shadow-[2px_2px_0_#101010] data-unchecked:bg-muted data-checked:bg-chart-4 data-checked:shadow-[2px_2px_0_#101010]",
+    Root: "h-7 w-12 rounded-full border-2 border-border bg-input p-0.5 shadow-[2px_2px_0_#101010] data-unchecked:bg-background data-checked:bg-chart-4 data-checked:shadow-[2px_2px_0_#101010]",
     Thumb:
       "size-5 rounded-full border-2 border-[#101010] bg-card data-unchecked:bg-card dark:data-unchecked:bg-card data-checked:bg-[#fffcf2] data-checked:translate-x-5 rtl:data-checked:-translate-x-5",
   },
@@ -40,7 +40,7 @@ export const neuroComponentStyles = showcaseComponentStyles({
   },
   slider: {
     Track:
-      "rounded-sm border border-border bg-muted data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
+      "rounded-sm border border-border bg-background data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
     Indicator: "rounded-none bg-secondary",
     Thumb:
       "size-5 rounded-sm border-2 border-border bg-card outline-0 shadow-[2px_2px_0_#101010]",
@@ -107,7 +107,7 @@ neuroComponentStyles.button!.variants = {
     {
       value: "ghost",
       classes:
-        "border-dashed border-border bg-transparent text-foreground shadow-none hover:bg-muted",
+        "border-dashed border-border bg-transparent text-foreground shadow-none hover:bg-accent",
     },
     {
       value: "link",

@@ -12,10 +12,10 @@ export const bloomComponentStyles = showcaseComponentStyles({
       "mx-3 -mb-4 gap-3 rounded-[1.5rem] border-0 bg-secondary/70 px-4 py-4",
   },
   input: {
-    Root: "h-12 min-h-12 rounded-full border-2 border-transparent bg-muted px-5 font-medium transition-[background-color,border-color,box-shadow] placeholder:text-muted-foreground/80 focus-visible:border-primary/40 focus-visible:bg-input [:where(&:not([data-variant=ghost]))]:px-5 [:where(&:not([data-variant=ghost]))]:shadow-none",
+    Root: "h-12 min-h-12 rounded-full border-2 border-transparent bg-accent px-5 font-medium transition-[background-color,border-color,box-shadow] placeholder:text-muted-foreground/80 focus-visible:border-primary/40 focus-visible:bg-input [:where(&:not([data-variant=ghost]))]:px-5 [:where(&:not([data-variant=ghost]))]:shadow-none",
   },
   textarea: {
-    Root: "min-h-32 rounded-3xl border-2 border-transparent bg-muted px-5 py-4 text-sm leading-relaxed focus-visible:border-primary/40 focus-visible:bg-input",
+    Root: "min-h-32 rounded-3xl border-2 border-transparent bg-accent px-5 py-4 text-sm leading-relaxed focus-visible:border-primary/40 focus-visible:bg-input",
   },
   badge: {
     Root: "min-h-7 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em]",
@@ -26,7 +26,7 @@ export const bloomComponentStyles = showcaseComponentStyles({
     Icon: "size-4 stroke-3",
   },
   switch: {
-    Root: "h-7 w-12 rounded-full border-2 border-transparent bg-muted p-0.5 data-unchecked:bg-muted data-checked:shadow-none",
+    Root: "h-7 w-12 rounded-full border-2 border-transparent bg-accent p-0.5 data-unchecked:bg-accent data-checked:shadow-none",
     Thumb:
       "size-5 rounded-full shadow-sm data-unchecked:bg-card dark:data-unchecked:bg-card data-checked:bg-primary-foreground data-checked:translate-x-5 rtl:data-checked:-translate-x-5",
   },
@@ -52,7 +52,7 @@ export const bloomComponentStyles = showcaseComponentStyles({
   },
   select: {
     Trigger:
-      "h-12 rounded-full border-2 border-transparent bg-muted px-5 font-bold shadow-none data-popup-open:border-primary/40 data-popup-open:bg-accent data-popup-open:text-foreground",
+      "h-12 rounded-full border-2 border-transparent bg-accent px-5 font-bold shadow-none data-popup-open:border-primary/40 data-popup-open:bg-accent data-popup-open:text-foreground",
     Popup: "rounded-3xl border-2 border-border/50 bg-popover p-1 shadow-xl",
     Item: "py-3 pl-4 pr-10 font-medium hover:before:rounded-2xl data-highlighted:before:rounded-2xl",
     GroupLabel: "px-4 py-3 text-[10px] font-bold uppercase tracking-widest",
@@ -73,7 +73,7 @@ export const bloomComponentStyles = showcaseComponentStyles({
     Title: "text-2xl font-bold tracking-tight",
   },
   tabs: {
-    List: "gap-1 rounded-full bg-muted p-1.5",
+    List: "gap-1 rounded-full bg-accent p-1.5",
     Tab: "h-11 rounded-full px-5 font-bold before:rounded-full data-active:text-primary",
     Indicator: "rounded-full bg-card shadow-sm",
   },
@@ -92,7 +92,7 @@ export const bloomComponentStyles = showcaseComponentStyles({
 bloomComponentStyles.button = bloomButton;
 bloomComponentStyles.input!.variants = {
   variant: [
-    { value: "primary", classes: "bg-muted" },
+    { value: "primary", classes: "bg-accent" },
     { value: "secondary", classes: "bg-secondary text-secondary-foreground" },
     {
       value: "ghost",

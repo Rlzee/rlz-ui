@@ -15,7 +15,7 @@ const palette: Record<string, readonly [string, string]> = {
   "--card-foreground": ["#171717", "#ededed"],
   "--popover": ["#ffffff", "#181818"],
   "--popover-foreground": ["#171717", "#ededed"],
-  "--muted": ["#f0f0f0", "#1b1b1b"],
+  "--muted": ["#666666", "#a1a1a1"],
   "--muted-foreground": ["#666666", "#a3a3a3"],
   "--border": ["#dedede", "#282828"],
   "--input": ["#ffffff", "#151515"],
