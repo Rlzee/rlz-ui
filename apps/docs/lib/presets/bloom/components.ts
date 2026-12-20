@@ -8,7 +8,8 @@ export const bloomComponentStyles = showcaseComponentStyles({
     Title: "text-2xl font-bold tracking-tight leading-tight",
     Description: "text-sm leading-relaxed text-muted-foreground",
     Body: "px-7",
-    Footer: "mx-3 -mb-4 gap-3 rounded-[1.5rem] border-0 bg-secondary/70 px-4 py-4",
+    Footer:
+      "mx-3 -mb-4 gap-3 rounded-[1.5rem] border-0 bg-secondary/70 px-4 py-4",
   },
   input: {
     Root: "h-12 min-h-12 rounded-full border-2 border-transparent bg-muted px-5 font-medium transition-[background-color,border-color,box-shadow] placeholder:text-muted-foreground/80 focus-visible:border-primary/40 focus-visible:bg-input [:where(&:not([data-variant=ghost]))]:px-5 [:where(&:not([data-variant=ghost]))]:shadow-none",
@@ -26,7 +27,8 @@ export const bloomComponentStyles = showcaseComponentStyles({
   },
   switch: {
     Root: "h-7 w-12 rounded-full border-2 border-transparent bg-muted p-0.5 data-unchecked:bg-muted data-checked:shadow-none",
-    Thumb: "size-5 rounded-full shadow-sm data-unchecked:bg-card dark:data-unchecked:bg-card data-checked:bg-primary-foreground data-checked:translate-x-5 rtl:data-checked:-translate-x-5",
+    Thumb:
+      "size-5 rounded-full shadow-sm data-unchecked:bg-card dark:data-unchecked:bg-card data-checked:bg-primary-foreground data-checked:translate-x-5 rtl:data-checked:-translate-x-5",
   },
   "radio-group": {
     Root: "size-6 border-2 border-border bg-card data-checked:border-primary data-checked:bg-primary data-unchecked:border-2",
@@ -34,19 +36,23 @@ export const bloomComponentStyles = showcaseComponentStyles({
     Group: "gap-4",
   },
   slider: {
-    Control: "data-[orientation=horizontal]:py-3 data-[orientation=vertical]:px-3",
-    Track: "rounded-full bg-accent data-[orientation=horizontal]:h-3 data-[orientation=vertical]:w-3",
+    Control:
+      "data-[orientation=horizontal]:py-3 data-[orientation=vertical]:px-3",
+    Track:
+      "rounded-full bg-accent data-[orientation=horizontal]:h-3 data-[orientation=vertical]:w-3",
     Indicator: "rounded-full",
-    Thumb: "size-6 rounded-full border-4 border-primary bg-card shadow-md outline-0",
+    Thumb:
+      "size-6 rounded-full border-4 border-primary bg-card shadow-md outline-0",
   },
   progress: {
-    Track: "h-3 rounded-full bg-accent",
+    Track: "h-3 rounded-full",
     Indicator: "rounded-full bg-linear-to-r from-primary to-primary/60",
     Label: "font-bold text-sm",
     Value: "font-bold text-sm text-primary",
   },
   select: {
-    Trigger: "h-12 rounded-full border-2 border-transparent bg-muted px-5 font-bold shadow-none data-popup-open:border-primary/40 data-popup-open:bg-accent data-popup-open:text-foreground",
+    Trigger:
+      "h-12 rounded-full border-2 border-transparent bg-muted px-5 font-bold shadow-none data-popup-open:border-primary/40 data-popup-open:bg-accent data-popup-open:text-foreground",
     Popup: "rounded-3xl border-2 border-border/50 bg-popover p-1 shadow-xl",
     Item: "py-3 pl-4 pr-10 font-medium hover:before:rounded-2xl data-highlighted:before:rounded-2xl",
     GroupLabel: "px-4 py-3 text-[10px] font-bold uppercase tracking-widest",
@@ -62,7 +68,8 @@ export const bloomComponentStyles = showcaseComponentStyles({
     Footer: "gap-3 border-0 bg-secondary/60 px-8 py-6",
   },
   "alert-dialog": {
-    Popup: "rounded-[2.5rem] border-2 border-border/50 bg-popover p-8 shadow-2xl",
+    Popup:
+      "rounded-[2.5rem] border-2 border-border/50 bg-popover p-8 shadow-2xl",
     Title: "text-2xl font-bold tracking-tight",
   },
   tabs: {
@@ -87,14 +94,20 @@ bloomComponentStyles.input!.variants = {
   variant: [
     { value: "primary", classes: "bg-muted" },
     { value: "secondary", classes: "bg-secondary text-secondary-foreground" },
-    { value: "ghost", classes: "border-transparent bg-transparent shadow-none" },
+    {
+      value: "ghost",
+      classes: "border-transparent bg-transparent shadow-none",
+    },
   ],
 };
 bloomComponentStyles.badge!.variants = {
   variant: [
     { value: "primary", classes: "bg-accent text-accent-foreground" },
     { value: "secondary", classes: "bg-secondary text-secondary-foreground" },
-    { value: "outline", classes: "border-2 border-border bg-transparent text-foreground" },
+    {
+      value: "outline",
+      classes: "border-2 border-border bg-transparent text-foreground",
+    },
     { value: "error", classes: "bg-destructive/15 text-destructive" },
     { value: "info", classes: "bg-info/15 text-info" },
     { value: "success", classes: "bg-success/15 text-success" },
@@ -105,11 +118,13 @@ bloomComponentStyles.tabs!.variants = {
   variant: [
     {
       value: "default",
-      classes: "rounded-full bg-card shadow-sm [:where(&[data-orientation=horizontal])]:top-1/2 [:where(&[data-orientation=horizontal])]:h-(--active-tab-height) [:where(&[data-orientation=horizontal])]:-translate-y-1/2 [:where(&[data-orientation=vertical])]:left-1/2 [:where(&[data-orientation=vertical])]:w-(--active-tab-width) [:where(&[data-orientation=vertical])]:-translate-x-1/2",
+      classes:
+        "rounded-full bg-card shadow-sm [:where(&[data-orientation=horizontal])]:top-1/2 [:where(&[data-orientation=horizontal])]:h-(--active-tab-height) [:where(&[data-orientation=horizontal])]:-translate-y-1/2 [:where(&[data-orientation=vertical])]:left-1/2 [:where(&[data-orientation=vertical])]:w-(--active-tab-width) [:where(&[data-orientation=vertical])]:-translate-x-1/2",
     },
     {
       value: "underline",
-      classes: "bg-primary shadow-none data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:h-1 data-[orientation=vertical]:end-0 data-[orientation=vertical]:w-1",
+      classes:
+        "bg-primary shadow-none data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:h-1 data-[orientation=vertical]:end-0 data-[orientation=vertical]:w-1",
     },
   ],
 };

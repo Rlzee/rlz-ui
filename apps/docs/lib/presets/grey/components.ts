@@ -49,4 +49,7 @@ export const greyComponentStyles = showcaseComponentStyles({
     List: "rounded-none",
     Tab: "rounded-none font-normal",
   },
+  progress: {
+    Track: "rounded-none",
+  },
 });
