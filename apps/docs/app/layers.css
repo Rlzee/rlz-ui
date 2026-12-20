@@ -1,0 +1,5 @@
+/* Route-specific utilities (e.g. the Creator safelist) load in their own CSS
+   chunks that stay active after client navigation. Keep them above component
+   styles but below Tailwind's shared utilities so they cannot override
+   responsive site classes like `lg:py-20`. */
+@layer theme, base, components, creator, utilities;

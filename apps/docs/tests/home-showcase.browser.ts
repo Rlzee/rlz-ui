@@ -162,6 +162,26 @@ test("the homepage changes real preset styles without losing interactions or sav
   }
 });
 
+test("the homepage hero keeps its responsive padding after visiting the Creator", { timeout: 120_000 }, async () => {
+  const browser = await launch();
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  try {
+    await page.addInitScript((key) => localStorage.setItem(key, "seen"), CREATOR_TOUR_KEY);
+    await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    const hero = page.locator("#header");
+    const padding = () => hero.evaluate((element) => getComputedStyle(element).paddingTop);
+    assert.equal(await padding(), "80px");
+    await page.getByRole("link", { name: "Presets", exact: true }).click();
+    await page.waitForURL("**/preset/create");
+    await page.getByRole("button", { name: "New preset", exact: true }).waitFor();
+    await page.goBack();
+    await hero.waitFor();
+    assert.equal(await padding(), "80px", "The Creator CSS chunk must not override responsive site utilities");
+  } finally {
+    await browser.close();
+  }
+});
+
 test("customizing an example never silently replaces an existing Creator draft", { timeout: 120_000 }, async () => {
   const browser = await launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
