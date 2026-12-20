@@ -38,7 +38,7 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
     <ProgressPrimitive.Track
       data-slot="progress-track"
       className={cn(
-        "col-span-full h-1.5 overflow-hidden rounded bg-accent",
+        "col-span-full h-1.5 overflow-hidden rounded bg-muted/70",
         className
       )}
       {...props}

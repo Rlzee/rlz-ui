@@ -1348,7 +1348,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Title": {
       "slot": "card-title",
-      "classes": "font-heading text-lg text-card-foreground leading-none font-semibold"
+      "classes": "ui-title text-card-foreground capitalize"
     },
     "Description": {
       "slot": "card-description",
@@ -1380,7 +1380,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
   "checkbox": {
     "Root": {
       "slot": "checkbox",
-      "classes": "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-[clamp(0px,var(--radius-sm),6px)] outline-none transition-shadow data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:opacity-50 data-disabled:cursor-not-allowed"
+      "classes": "relative inline-flex bg-transparent border peer size-4 shrink-0 rounded-[clamp(0px,var(--radius-sm),6px)] outline-none transition-shadow data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-md ring-0 focus-visible:state-focus-ring aria-invalid:state-invalid data-disabled:state-disabled"
     },
     "Indicator": {
       "slot": "checkbox-indicator",
@@ -1786,7 +1786,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Separator": {
       "slot": "group-separator",
-      "classes": "pointer-events-none relative z-2 shrink-0 bg-border in-data-[orientation=horizontal]:self-stretch in-data-[orientation=horizontal]:w-px in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full in-data-[orientation=horizontal]:[[data-slot=input]:focus-visible+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&,[data-slot=number-field]:focus-within+input+&]:-translate-x-px in-data-[orientation=horizontal]:has-[+[data-slot=input]:focus-visible,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*,+[data-slot=number-field]:focus-within]:translate-x-px in-data-[orientation=vertical]:[[data-slot=input]:focus-visible+&,[data-slot=input-group]:focus-within+&,[data-slot=select-trigger]:focus-visible+*+&,[data-slot=number-field]:focus-within+input+&]:-translate-y-px in-data-[orientation=vertical]:has-[+[data-slot=input]:focus-visible,+[data-slot=input-group]:focus-within,+[data-slot=select-trigger]:focus-visible+*,+[data-slot=number-field]:focus-within]:translate-y-px"
+      "classes": "pointer-events-none relative z-2 shrink-0 bg-border in-data-[orientation=horizontal]:self-stretch in-data-[orientation=horizontal]:w-px in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full"
     },
     "Text": {
       "slot": "group-text",
@@ -1962,11 +1962,11 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Decrement": {
       "slot": "number-field-decrement",
-      "classes": "flex h-9 px-3 items-center justify-center rounded-md border bg-secondary bg-clip-padding text-secondary-foreground select-none hover:bg-accent/70 active:bg-accent/70 outline-none focus-visible:z-1 focus-visible:state-focus-ring data-disabled:state-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+      "classes": "flex h-9 px-3 items-center justify-center rounded-md border bg-secondary bg-clip-padding text-secondary-foreground select-none hover:bg-accent/70 active:bg-accent/70 outline-none focus-visible:z-1 focus-visible:state-focus-ring data-disabled:[&_svg]:opacity-50 data-disabled:cursor-not-allowed group-data-disabled/number-field:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
     },
     "Increment": {
       "slot": "number-field-increment",
-      "classes": "flex h-9 px-3 items-center justify-center rounded-md border bg-secondary bg-clip-padding text-secondary-foreground select-none hover:bg-accent/70 active:bg-accent/70 outline-none focus-visible:z-1 focus-visible:state-focus-ring data-disabled:state-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+      "classes": "flex h-9 px-3 items-center justify-center rounded-md border bg-secondary bg-clip-padding text-secondary-foreground select-none hover:bg-accent/70 active:bg-accent/70 outline-none focus-visible:z-1 focus-visible:state-focus-ring data-disabled:[&_svg]:opacity-50 data-disabled:cursor-not-allowed group-data-disabled/number-field:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
     },
     "Input": {
       "slot": "number-field-input",
@@ -2074,7 +2074,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Track": {
       "slot": "progress-track",
-      "classes": "col-span-full h-1.5 overflow-hidden rounded bg-accent"
+      "classes": "col-span-full h-1.5 overflow-hidden rounded bg-muted/70"
     },
     "Indicator": {
       "slot": "progress-indicator",

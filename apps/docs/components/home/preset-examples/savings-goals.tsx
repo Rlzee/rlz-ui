@@ -18,7 +18,10 @@ export function SavingsGoals() {
       footer={
         <Button
           variant="outline"
-          className={cn(part("button", "Root", { variant: "outline" }), "w-full")}
+          className={cn(
+            part("button", "Root", { variant: "outline" }),
+            "w-full"
+          )}
           disabled={contribution >= 1500}
           onClick={() =>
             setContribution((value) => Math.min(value + 250, 1500))
@@ -47,9 +50,7 @@ export function SavingsGoals() {
               aria-label={`${goal.name} savings`}
               className={part("progress")}
             >
-              <Progress.Track
-                className={cn(part("progress", "Track"), "bg-muted/70")}
-              >
+              <Progress.Track className={part("progress", "Track")}>
                 <Progress.Indicator className={part("progress", "Indicator")} />
               </Progress.Track>
             </Progress.Root>
