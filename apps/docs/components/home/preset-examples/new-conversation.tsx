@@ -23,7 +23,7 @@ export function NewConversation() {
         {messages.length === 0 ? (
           <div className="py-6 text-center">
             <Sparkles
-              className="mx-auto mb-4 size-7 text-primary"
+              className="mx-auto mb-4 size-7 text-foreground"
               aria-hidden="true"
             />
             <p className="text-sm font-medium">What are we making today?</p>

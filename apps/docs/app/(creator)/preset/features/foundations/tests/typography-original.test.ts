@@ -56,7 +56,11 @@ test("restored font sizes retain native and custom line heights after rendering 
 test("native heading weight resolves ui-title as Semibold instead of offering a duplicate Original", () => {
   const headings = typographyMembers("heading");
   assert.equal(typographyPropertyValue({}, headings, "font"), "semibold");
-  assert.equal(typographyPropertyValue({}, headings, "case"), "normal-case");
+  assert.equal(
+    typographyPropertyValue({}, headings, "case"),
+    undefined,
+    "Mixed native capitalization must not be presented as one default"
+  );
   const bold = applySimpleProperty({}, headings, "font", "bold");
   assert.equal(typographyPropertyValue(bold, headings, "font"), "bold");
   assert.equal(

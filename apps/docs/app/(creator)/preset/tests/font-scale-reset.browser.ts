@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { skipCreatorTour } from "./helpers/creator-tour";
 
 test(
-  "Original font scale restores title line height and title-description spacing exactly",
+  "Resetting font scale restores title line height and title-description spacing exactly",
   { timeout: 120_000 },
   async () => {
     const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
@@ -70,8 +70,11 @@ test(
       });
       for (const choice of ["Small", "Regular", "Large"]) {
         await scale.getByRole("button", { name: choice, exact: true }).click();
-        await scale
-          .getByRole("button", { name: "Original", exact: true })
+        await editor
+          .getByRole("button", {
+            name: "Restore original font scale",
+            exact: true,
+          })
           .click();
         await page.waitForFunction((size) => {
           const doc = document.querySelector("iframe")!.contentDocument!;
@@ -83,7 +86,7 @@ test(
         assert.deepEqual(
           await measure(),
           before,
-          `${choice} → Original must preserve the native heading metrics`
+          `${choice} → reset must preserve the native heading metrics`
         );
       }
     } finally {

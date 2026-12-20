@@ -87,18 +87,6 @@ export function DesignProperties() {
     "font",
     preset.base.utilities
   );
-  const nativeBodyWeight = typographyPropertyValue(
-    {},
-    bodies,
-    "font",
-    preset.base.utilities
-  );
-  const nativeLineHeight = typographyPropertyValue(
-    {},
-    bodies,
-    "leading",
-    preset.base.utilities
-  );
   const nativeCapitalization = typographyPropertyValue(
     {},
     headings,
@@ -161,12 +149,13 @@ export function DesignProperties() {
       <section className="space-y-4 border-t pt-4">
         <SectionTitle
           label="Typography"
-          help="Native values are selected directly when they match a choice. Original is shown only for mixed native values or values outside the choices. Each reset restores that setting without touching other styles."
+          help="Native values are selected directly. Each reset restores that setting without touching other styles."
         />
         <TypographyFontFields compact />
         <TypographyChoice
           label="Font scale"
           value={fontScale}
+          nativeValue="regular"
           original={simplePropertyIsOriginal(
             edits,
             [...bodies, ...headings],
@@ -183,7 +172,7 @@ export function DesignProperties() {
         <TypographyChoice
           label="Heading weight"
           value={headingWeight}
-          defaultValue={nativeHeadingWeight}
+          nativeValue={nativeHeadingWeight}
           original={simplePropertyIsOriginal(edits, headings, "font")}
           onReset={() => reset(headings, "font")}
           options={[
@@ -197,7 +186,7 @@ export function DesignProperties() {
         <TypographyChoice
           label="Body weight"
           value={bodyWeight}
-          defaultValue={nativeBodyWeight}
+          nativeValue="normal"
           original={simplePropertyIsOriginal(edits, bodies, "font")}
           onReset={() => reset(bodies, "font")}
           options={[
@@ -215,10 +204,10 @@ export function DesignProperties() {
             "leading",
             preset.base.utilities
           )}
-          defaultValue={nativeLineHeight}
+          nativeValue="normal"
           original={simplePropertyIsOriginal(edits, bodies, "leading")}
           onReset={() => reset(bodies, "leading")}
-          help="Line height is the vertical space between lines of text, not the font size. Tight brings lines closer together; Relaxed spreads them out. Original restores each component's native line height."
+          help="Line height is the vertical space between lines of text, not the font size. Tight brings lines closer together; Relaxed spreads them out. Reset restores each component's native line height."
           options={[
             ["tight", "Tight"],
             ["normal", "Regular"],
@@ -229,7 +218,7 @@ export function DesignProperties() {
         <TypographyChoice
           label="Heading capitalization"
           value={capitalization}
-          defaultValue={nativeCapitalization}
+          nativeValue={nativeCapitalization ?? "normal-case"}
           original={simplePropertyIsOriginal(edits, headings, "case")}
           onReset={() => reset(headings, "case")}
           options={[
@@ -325,7 +314,7 @@ function TypographyChoice({
   original,
   onReset,
   help,
-  defaultValue,
+  nativeValue,
 }: {
   label: string;
   value?: string;
@@ -334,10 +323,8 @@ function TypographyChoice({
   original: boolean;
   onReset: () => void;
   help?: string;
-  defaultValue?: string;
+  nativeValue?: string;
 }) {
-  const defaultOption = options.find(([value]) => value === defaultValue);
-  const showOriginal = !defaultOption;
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
@@ -346,11 +333,7 @@ function TypographyChoice({
           {help && <EditorHelp text={help} />}
           <EditorReset
             label={`Restore original ${label.toLowerCase()}`}
-            title={
-              defaultOption
-                ? `Restore default: ${defaultOption[1]}`
-                : "Restore each component's original values"
-            }
+            title={`Restore original ${label.toLowerCase()}`}
             disabled={original}
             onClick={onReset}
           />
@@ -358,14 +341,9 @@ function TypographyChoice({
       </div>
       <VisualChoices
         label={label}
-        value={original ? defaultOption?.[0] ?? "__original" : value}
-        options={[
-          ...(showOriginal ? [{ value: "__original", label: "Original" }] : []),
-          ...options.map(([value, label]) => ({ value, label })),
-        ]}
-        onChange={(value) =>
-          value === "__original" ? onReset() : onChange(value)
-        }
+        value={original ? nativeValue ?? value : value}
+        options={options.map(([value, label]) => ({ value, label }))}
+        onChange={onChange}
       />
     </div>
   );

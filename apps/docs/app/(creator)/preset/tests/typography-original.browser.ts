@@ -76,22 +76,20 @@ test(
         0
       );
       for (const [label, choice, nativeChoice] of [
-        ["Font scale", "Large", "Original"],
+        ["Font scale", "Large", "Regular"],
         ["Heading weight", "Bold", "Semibold"],
-        ["Body weight", "Semibold", "Original"],
-        ["Line height", "Relaxed", "Original"],
+        ["Body weight", "Semibold", "Regular"],
+        ["Line height", "Relaxed", "Regular"],
         ["Heading capitalization", "UPPERCASE", "As written"],
       ]) {
         const group = editor.getByRole("group", { name: label, exact: true });
-        if (nativeChoice !== "Original") {
-          assert.equal(
-            await group
-              .getByRole("button", { name: "Original", exact: true })
-              .count(),
-            0,
-            `${label} must not duplicate its native choice`
-          );
-        }
+        assert.equal(
+          await group
+            .getByRole("button", { name: "Original", exact: true })
+            .count(),
+          0,
+          `${label} must not offer a duplicate Original choice`
+        );
         const original = group.getByRole("button", {
           name: nativeChoice,
           exact: true,
