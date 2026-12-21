@@ -643,3 +643,30 @@ test("preview selection preserves boolean axis and property types", () => {
     false
   );
 });
+
+test("Group keeps attached as a property and stretches vertical attached children", async () => {
+  const capabilities = capabilitiesOf("group");
+  assert.deepEqual(
+    capabilities?.variants?.map(({ name }) => name),
+    ["orientation"]
+  );
+  assert.ok(capabilities?.editableProperties?.includes("attached"));
+  const bundle = await compileSourcePreview("group", {});
+  const runtime = new SourcePreviewRuntime();
+  const loaded = runtime.load(bundle, dependencies(bundle));
+  assert.ok(
+    !loaded.scenarios.some(({ id }) => id.startsWith("variant-attached-"))
+  );
+  assert.ok(
+    loaded.scenarios.some(({ id }) => id === "variant-orientation-horizontal")
+  );
+  const vertical = loaded.scenarios.find(
+    ({ id }) => id === "variant-orientation-vertical"
+  )!;
+  assert.ok(vertical.Component);
+  const markup = renderToStaticMarkup(
+    React.createElement(vertical.Component)
+  );
+  assert.ok(markup.includes("*:data-slot:has-[~[data-slot]]:w-full"));
+  assert.ok(markup.includes("*:[[data-slot]~[data-slot]]:w-full"));
+});

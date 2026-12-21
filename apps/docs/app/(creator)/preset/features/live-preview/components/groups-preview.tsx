@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Select } from "@rlz/ui/components/ui/select";
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
+import { WorkspaceScrollArea } from "@creator/workspace/components/workspace-scroll-area";
 import { ComponentExamplesPreview } from "./component-examples-preview";
 import { EmptyState } from "./preview-shell";
 
@@ -19,11 +20,13 @@ export function GroupsPreview({
   const component = components.includes(chosen) ? chosen : components[0];
   if (!group || !component)
     return (
-      <EmptyState>Add component parts to the group to preview them.</EmptyState>
+      <WorkspaceScrollArea>
+        <EmptyState>Add component parts to the group to preview them.</EmptyState>
+      </WorkspaceScrollArea>
     );
   return (
-    <div className="flex min-w-0 flex-col">
-      <div className="flex items-center gap-3 border-b border-border p-4">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <header className="flex shrink-0 items-center gap-3 border-b border-border bg-background p-4">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium">{group.name}</p>
           <p className="text-xs text-muted-foreground">
@@ -54,8 +57,10 @@ export function GroupsPreview({
             </Select.List>
           </Select.Content>
         </Select>
-      </div>
-      <ComponentExamplesPreview slug={component} edits={edits} />
+      </header>
+      <WorkspaceScrollArea>
+        <ComponentExamplesPreview slug={component} edits={edits} />
+      </WorkspaceScrollArea>
     </div>
   );
 }

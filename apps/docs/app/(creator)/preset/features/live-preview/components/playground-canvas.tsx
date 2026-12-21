@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Eye } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
-import { WorkspaceScrollArea } from "@creator/workspace/components/workspace-scroll-area";
 import { WorkspacePanelHeader } from "@creator/workspace/components/workspace-panel";
 import { usePlaygroundCss } from "@creator/features/live-preview/hooks/use-playground-css";
 import { usePlaygroundConnection } from "@creator/features/live-preview/hooks/use-playground-connection";
@@ -148,23 +147,21 @@ function CanvasContent({
             </div>
           </WorkspacePanelHeader>
         )}
-        <WorkspaceScrollArea>
+        <SourcePreviewAppliedContext.Provider value={setAppliedSourceEdits}>
           {fontLoadFailed && (
-            <p role="status" className="border-b p-3 text-xs">
+            <p role="status" className="shrink-0 border-b p-3 text-xs">
               Selected fonts could not be loaded from Google Fonts. Showing
               fallback fonts; check your connection or browser restrictions.
             </p>
           )}
           {error && (
-            <p role="status" className="border-b p-3 text-xs">
+            <p role="status" className="shrink-0 border-b p-3 text-xs">
               Preview CSS could not be rebuilt. Keeping the last valid styles:{" "}
               {error}
             </p>
           )}
-          <SourcePreviewAppliedContext.Provider value={setAppliedSourceEdits}>
-            <LivePreview state={state} />
-          </SourcePreviewAppliedContext.Provider>
-        </WorkspaceScrollArea>
+          <LivePreview state={state} />
+        </SourcePreviewAppliedContext.Provider>
       </div>
     </>
   );

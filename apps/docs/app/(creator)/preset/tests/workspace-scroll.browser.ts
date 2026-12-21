@@ -153,6 +153,26 @@ test("workspace panels provide shared custom scrolling, sticky headers and horiz
     await previewViewport.evaluate((element) => { element.scrollTop = element.scrollHeight; });
     await previewViewport.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
     assert.ok(Math.abs((await sourceHeader.boundingBox())!.y - sourceHeaderTop) <= 1, "The shared source header stays visible");
+    await page.getByRole("button", { name: "Style groups", exact: true }).click();
+    const groupsHeader = frame.locator("header").filter({ hasText: "Changes apply to every member" });
+    await groupsHeader.waitFor();
+    await frame.locator("[data-source-preview]").first().locator('section[aria-label="Preset preview"]').waitFor({ timeout: 90_000 });
+    const groupsScroll = frame.locator("[data-workspace-scroll]");
+    assert.equal(await groupsScroll.count(), 1, "The groups preview owns one shared scroll area");
+    const groupsViewport = groupsScroll.locator('[data-slot="scroll-area-viewport"]');
+    const groupsHeaderBox = (await groupsHeader.boundingBox())!;
+    const groupsScrollBox = (await groupsScroll.boundingBox())!;
+    assert.ok(groupsScrollBox.y >= groupsHeaderBox.y + groupsHeaderBox.height - 1, "The preview scroll area starts below the groups header");
+    assert.ok(await groupsViewport.evaluate((element) => element.scrollHeight > element.clientHeight));
+    await groupsScroll.hover();
+    await groupsViewport.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+    assert.ok(await groupsViewport.evaluate((element) => element.scrollTop > 0));
+    await groupsViewport.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+    assert.ok(Math.abs((await groupsHeader.boundingBox())!.y - groupsHeaderBox.y) <= 1, "The groups header stays pinned while scrolling");
+    const groupsScrollbar = groupsScroll.locator('[data-slot="scroll-area-scrollbar"]').first();
+    await groupsScrollbar.waitFor({ state: "attached" });
+    const groupsScrollbarBox = (await groupsScrollbar.boundingBox())!;
+    assert.ok(groupsScrollbarBox.y >= groupsHeaderBox.y + groupsHeaderBox.height - 1, "The scrollbar never overlaps the groups header");
   } finally {
     await browser.close();
   }

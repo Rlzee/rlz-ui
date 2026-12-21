@@ -2,6 +2,7 @@
 
 import { slugFromId } from "@creator/shared/lib/slug";
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
+import { WorkspaceScrollArea } from "@creator/workspace/components/workspace-scroll-area";
 
 import { EmptyState } from "./preview-shell";
 import { ComponentExamplesPreview } from "./component-examples-preview";
@@ -17,9 +18,11 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
   const { selected, preset, edits, groups, selectedGroup } = state;
   if (!selected) {
     return (
-      <EmptyState>
-        Select an item in the explorer to preview it here.
-      </EmptyState>
+      <WorkspaceScrollArea>
+        <EmptyState>
+          Select an item in the explorer to preview it here.
+        </EmptyState>
+      </WorkspaceScrollArea>
     );
   }
 
@@ -30,11 +33,13 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
     case "base":
     case "recommendations":
       return (
-        <DesignExamplesPreview
-          preset={preset}
-          edits={edits}
-          layout={selected.id === "simple-overview" ? "homepage" : "creator"}
-        />
+        <WorkspaceScrollArea>
+          <DesignExamplesPreview
+            preset={preset}
+            edits={edits}
+            layout={selected.id === "simple-overview" ? "homepage" : "creator"}
+          />
+        </WorkspaceScrollArea>
       );
     case "groups":
       return (
@@ -46,10 +51,12 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
       );
     default:
       return (
-        <ComponentExamplesPreview
-          slug={slugFromId(selected.id)}
-          edits={edits}
-        />
+        <WorkspaceScrollArea>
+          <ComponentExamplesPreview
+            slug={slugFromId(selected.id)}
+            edits={edits}
+          />
+        </WorkspaceScrollArea>
       );
   }
 }

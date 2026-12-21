@@ -30,7 +30,7 @@ const groupVariants = cva(
         orientation: "vertical",
         attached: true,
         className:
-          "*:data-slot:has-[~[data-slot]]:rounded-b-none *:data-slot:has-[~[data-slot]]:border-b-0 *:[[data-slot]~[data-slot]]:rounded-t-none *:[[data-slot]~[data-slot]]:border-t-0",
+          "*:data-slot:has-[~[data-slot]]:w-full *:data-slot:has-[~[data-slot]]:rounded-b-none *:data-slot:has-[~[data-slot]]:border-b-0 *:[[data-slot]~[data-slot]]:w-full *:[[data-slot]~[data-slot]]:rounded-t-none *:[[data-slot]~[data-slot]]:border-t-0",
       },
     ],
     defaultVariants: {

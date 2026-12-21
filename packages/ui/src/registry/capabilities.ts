@@ -75,6 +75,12 @@ export const componentCapabilitiesOverrides: Record<
     variants: [{ name: "variant", customizable: true }],
   },
 
+  group: {
+    // `attached` is already a boolean property; exposing the CVA axis too
+    // duplicates it as a preview scenario and a styling section.
+    exclude: { variants: ["attached"] },
+  },
+
   dialog: {
     exclude: {
       // The viewport's spacing and layout are editable; Close stays behavioral.

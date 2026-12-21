@@ -759,14 +759,6 @@
               "vertical"
             ],
             "default": "horizontal"
-          },
-          {
-            "name": "attached",
-            "values": [
-              "true",
-              "false"
-            ],
-            "default": "true"
           }
         ],
         "parts": [
