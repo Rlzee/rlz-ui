@@ -667,6 +667,8 @@ test("Group keeps attached as a property and stretches vertical attached childre
   const markup = renderToStaticMarkup(
     React.createElement(vertical.Component)
   );
-  assert.ok(markup.includes("*:data-slot:has-[~[data-slot]]:w-full"));
-  assert.ok(markup.includes("*:[[data-slot]~[data-slot]]:w-full"));
+  assert.ok(markup.includes("items-stretch"));
+  assert.ok(markup.includes("w-max"));
+  assert.ok(markup.includes("data-slot=group]]:w-full"));
+  assert.ok(markup.includes(":only-child)]:items-center"));
 });

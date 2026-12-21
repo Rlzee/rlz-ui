@@ -1011,7 +1011,7 @@ export const detectedVariantClasses: Record<string, ComponentVariantClasses> = {
     "byValue": {
       "orientation": {
         "horizontal": "*:data-slot:has-[~[data-slot]]:rounded-e-none *:data-slot:has-[~[data-slot]]:border-e-0 *:[[data-slot]~[data-slot]]:rounded-s-none *:[[data-slot]~[data-slot]]:border-s-0",
-        "vertical": "flex-col"
+        "vertical": "flex-col items-stretch w-max [&:has(>:only-child)]:items-center [&>[data-slot=group]]:w-full"
       },
       "attached": {
         "true": "*:data-slot:has-[~[data-slot]]:rounded-e-none *:data-slot:has-[~[data-slot]]:border-e-0 *:[[data-slot]~[data-slot]]:rounded-s-none *:[[data-slot]~[data-slot]]:border-s-0",
