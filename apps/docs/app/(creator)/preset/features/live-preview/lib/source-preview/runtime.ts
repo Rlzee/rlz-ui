@@ -5,6 +5,15 @@ type Wrapper = Implementation & { displayName?: string };
 type ModuleExports = Record<string, any>;
 type PreviewScope = { selection: SourcePreviewSelection; forceAxes?: string[] };
 const unavailableExample: Implementation = () => null;
+const NO_INHERITED_AXES: ReadonlySet<string> = new Set();
+
+/** Context values are plain records; their keys name the props they supply. */
+function contextKeys(value: unknown): string[] {
+  if (!value || typeof value !== "object") return [];
+  return Object.entries(value)
+    .filter(([, entry]) => entry !== undefined)
+    .map(([key]) => key);
+}
 
 /** Scoped to one canvas. No global React patching or DOM class mutation. */
 export class SourcePreviewRuntime {
@@ -18,6 +27,7 @@ export class SourcePreviewRuntime {
   private resourceOptions: Record<string, string> = {};
   private selection: SourcePreviewSelection = {};
   private selectionContext: { Provider: unknown } | undefined;
+  private inheritedAxesContext: { Provider: unknown } | undefined;
 
   setSelection(selection: SourcePreviewSelection) {
     this.selection = selection;
@@ -62,12 +72,44 @@ export class SourcePreviewRuntime {
       | {
           createContext: (value: unknown) => { Provider: unknown };
           createElement: Implementation;
-          useContext: (context: unknown) => PreviewScope | null;
+          useContext: <T = unknown>(context: unknown) => T;
         }
       | undefined;
     const selectionContext = bundle.selection
       ? this.selectionContext ?? react?.createContext(null)
       : undefined;
+    const inheritedAxesContext = react?.createContext
+      ? (this.inheritedAxesContext ??= react.createContext(NO_INHERITED_AXES))
+      : undefined;
+    // Compound groups pass their variant/size to descendants through context.
+    // Track the keys supplied by preview contexts so those inherited values take
+    // precedence over axis defaults injected into public consumers.
+    const trackContext = (context: any) => {
+      if (
+        !react?.createElement ||
+        !react?.useContext ||
+        !inheritedAxesContext ||
+        !context ||
+        typeof context !== "object" ||
+        !context.Provider
+      )
+        return context;
+      const Provider = context.Provider;
+      context.Provider = (props: { value?: unknown; children?: unknown }) => {
+        const inherited =
+          react.useContext<ReadonlySet<string>>(inheritedAxesContext);
+        const supplied = contextKeys(props.value);
+        const keys = supplied.length
+          ? new Set([...inherited, ...supplied])
+          : inherited;
+        return react.createElement(
+          inheritedAxesContext.Provider,
+          { value: keys },
+          react.createElement(Provider, props)
+        );
+      };
+      return context;
+    };
     const previousEvaluation = this.evaluating;
     this.evaluating = staged;
     const component = (
@@ -102,7 +144,7 @@ export class SourcePreviewRuntime {
             )
           : this.selection,
       context: (key: string, factory: () => unknown) => {
-        if (!contexts.has(key)) contexts.set(key, factory());
+        if (!contexts.has(key)) contexts.set(key, trackContext(factory()));
         return contexts.get(key);
       },
       selectedProps: (
@@ -112,7 +154,10 @@ export class SourcePreviewRuntime {
       ) => {
         if (!selectionContext || !react)
           throw new Error("The preview selection scope is unavailable");
-        const scope = react.useContext(selectionContext);
+        const scope = react.useContext<PreviewScope | null>(selectionContext);
+        const inheritedAxes = react.useContext<ReadonlySet<string>>(
+          inheritedAxesContext
+        );
         const selection = scope?.selection;
         const original = input ?? {};
         if (!selection) return original;
@@ -122,6 +167,7 @@ export class SourcePreviewRuntime {
             next[key] = selection[key];
         for (const key of axes)
           if (
+            !inheritedAxes.has(key) &&
             Object.hasOwn(selection, key) &&
             (original[key] === undefined || scope?.forceAxes?.includes(key))
           )
@@ -282,6 +328,7 @@ export class SourcePreviewRuntime {
       this.contextDefaults = { ...this.contextDefaults, ...bundle.contexts };
       this.resourceOptions = { ...this.resourceOptions, ...bundle.resources };
       this.selectionContext = selectionContext ?? this.selectionContext;
+      this.inheritedAxesContext = inheritedAxesContext ?? this.inheritedAxesContext;
       return { preview, example, scenarios, examples };
     } catch (error) {
       // Object.assign exports attach public parts to the stable root function.

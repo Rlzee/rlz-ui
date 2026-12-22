@@ -34,7 +34,7 @@ export const greyComponentStyles = showcaseComponentStyles({
   select: {
     Trigger: "rounded-none font-normal shadow-none",
     Popup: "rounded-none border-border bg-popover shadow-none",
-    Item: "text-sm before:rounded-none hover:before:rounded-none data-highlighted:before:rounded-none",
+    Item: "hover:before:rounded-none data-highlighted:before:rounded-none",
   },
   popover: {
     Popup: "rounded-none border-border bg-popover shadow-none",

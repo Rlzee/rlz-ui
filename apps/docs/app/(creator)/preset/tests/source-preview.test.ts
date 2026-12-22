@@ -451,6 +451,36 @@ test("scenario props reach their public consuming part without becoming installe
   assert.match(original, /data-close="true"/);
 });
 
+test("compound group context takes precedence over preview selection defaults", async () => {
+  const bundle = await compileSourcePreview("toggle", {});
+  const runtime = new SourcePreviewRuntime();
+  const loaded = runtime.load(bundle, dependencies(bundle));
+  runtime.setSelection(previewSelection("toggle"));
+  const scenario = (id: string) =>
+    React.createElement(
+      loaded.scenarios.find((entry) => entry.id === id)!.Component!
+    );
+  const markup = renderToStaticMarkup(scenario("toggle-group-variant"));
+  const classes = [
+    ...markup.matchAll(
+      /class="([^"]*)"[^>]*data-slot="toggle"|data-slot="toggle"[^>]*class="([^"]*)"/g
+    ),
+  ].map((match) => match[1] ?? match[2]!);
+  assert.equal(classes.length, 6);
+  for (const value of classes) {
+    assert.ok(value.includes("border-border"), "Group outline variant is inherited");
+    assert.ok(value.includes("size-9 p-0"), "Group icon-md size is inherited");
+  }
+  const sized = renderToStaticMarkup(scenario("toggle-group-size"));
+  assert.ok(sized.includes("bg-secondary h-7 px-2"));
+  assert.ok(sized.includes("bg-secondary size-11 p-0"));
+  assert.ok(!sized.includes("bg-transparent"));
+  runtime.setSelection({ variant: "outline", size: "lg" });
+  const standalone = renderToStaticMarkup(scenario("toggle"));
+  assert.ok(standalone.includes("border border-border bg-secondary"));
+  assert.ok(standalone.includes("h-10"));
+});
+
 test("a removed dependency value is reported even when it invalidates the default scenario", async () => {
   const bundle = await compileSourcePreview("dialog", {
     button: {

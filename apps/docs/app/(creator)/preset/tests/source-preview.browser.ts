@@ -460,6 +460,47 @@ test(
   }
 );
 
+test("compound Toggle groups inherit their variant and size in live preview", { timeout: 120_000 }, async () => {
+  await select("toggle");
+  const variants = await scenario("toggle-group-variant")
+    .locator('[data-slot="toggle"]')
+    .evaluateAll((elements) =>
+      elements.map((element) => {
+        const style = getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return {
+          width: Math.round(rect.width),
+          height: Math.round(rect.height),
+          border: style.borderTopWidth,
+          background: style.backgroundColor,
+        };
+      })
+    );
+  assert.equal(variants.length, 6);
+  for (const toggle of variants) {
+    assert.equal(toggle.width, 36);
+    assert.equal(toggle.height, 36);
+    assert.equal(toggle.border, "1px");
+    assert.notEqual(toggle.background, "rgba(0, 0, 0, 0)");
+  }
+  const sizes = await scenario("toggle-group-size")
+    .locator('[data-slot="toggle"]')
+    .evaluateAll((elements) =>
+      elements.slice(10).map((element) => {
+        const rect = element.getBoundingClientRect();
+        return [Math.round(rect.width), Math.round(rect.height)];
+      })
+    );
+  assert.deepEqual(sizes, [
+    [28, 28], [28, 28],
+    [32, 32], [32, 32],
+    [36, 36], [36, 36],
+    [40, 40], [40, 40],
+    [44, 44], [44, 44],
+  ]);
+  assert.deepEqual(pageErrors, []);
+});
+
 test("Toast appearances style both layouts and Preview Card variants style the popup", { timeout: 120_000 }, async () => {
   await select("toast", edits("toast", {
     variants: { appearance: [
