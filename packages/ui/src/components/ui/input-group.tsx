@@ -79,6 +79,7 @@ function InputGroupRoot({
         "[&_:is(input,textarea)]:inset-shadow-none!",
         "[&_:is(input,textarea)]:px-0",
         "[&_:is(input,textarea)]:focus-visible:ring-0",
+        "[&_:is(input,textarea)]:focus-visible:ring-offset-0",
         "[&_:is(input,textarea)]:disabled:opacity-100",
         "[&_:is(input,textarea)]:mb-0",
 
