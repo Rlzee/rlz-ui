@@ -1,0 +1,120 @@
+---
+title: Listbox
+description: List of selectable options with keyboard navigation and single or multiple selection.
+links:
+  doc: https://base-ui.com/react/components/listbox
+  api: https://base-ui.com/react/components/listbox/#api-reference
+---
+
+<ComponentPreview name="listbox" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+  <TabsIndicator />
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx rlz@latest add listbox
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step className="mb-4">Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>
+  Install the [Label](/docs/components/label) and [Scroll
+  Area](/docs/components/scroll-area) components, then copy and paste the
+  following code into your project.
+</Step>
+
+<ComponentSource name="listbox" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Listbox } from "@/components/ui/listbox";
+```
+
+```tsx
+const frameworks = [
+  { value: "next", label: "Next.js" },
+  { value: "vite", label: "Vite" },
+  { value: "astro", label: "Astro" },
+];
+
+<Listbox defaultValue="next">
+  <Listbox.Label>Framework</Listbox.Label>
+  <Listbox.List>
+    {frameworks.map((framework) => (
+      <Listbox.Item key={framework.value} value={framework.value}>
+        <Listbox.ItemIndicator />
+        {framework.label}
+      </Listbox.Item>
+    ))}
+  </Listbox.List>
+</Listbox>;
+```
+
+## API Reference
+
+Each component extends its [Base UI](https://base-ui.com/react/components/listbox/#api-reference) counterpart.
+Only additions and modifications are listed here.
+
+### Listbox List
+
+Wraps the list in a [Scroll Area](/docs/components/scroll-area) with a vertical scrollbar, scrollbar gutter, and scroll fade by default. Set `scrollArea={false}` to use native vertical scrolling without the Scroll Area wrappers.
+
+| Prop         | Type      | Default |
+| ------------ | --------- | ------- |
+| `scrollArea` | `boolean` | `true`  |
+
+### Listbox Item
+
+Pointer movement highlights the hovered item for pointer and keyboard consistency.
+
+### Listbox Item Indicator
+
+Renders a `Check` icon by default; custom `children` replace the default icon. The indicator stays mounted and is hidden unless its item is selected.
+
+## Examples
+
+### Disabled
+
+Use `disabled` on an item to prevent it from being selected.
+
+<ComponentPreview name="listbox-disabled" />
+
+### Group
+
+Group related options with `Listbox.Group` and `Listbox.GroupLabel`.
+
+<ComponentPreview name="listbox-group" />
+
+### Multiple
+
+Use `multiple` on `Listbox` to allow selecting more than one option. Provide an array as `defaultValue` or `value`.
+
+<ComponentPreview name="listbox-multiple" />

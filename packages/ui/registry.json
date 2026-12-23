@@ -411,7 +411,6 @@
         "parts": [
           "Root",
           "Indicator",
-          "Icon",
           "Group"
         ]
       }
@@ -864,6 +863,34 @@
       "capabilities": {
         "parts": [
           "Root"
+        ]
+      }
+    },
+    "listbox": {
+      "id": "listbox",
+      "name": "listbox",
+      "version": "1.0.0",
+      "path": "components/ui/listbox.tsx",
+      "description": "A listbox component for selecting options from a list",
+      "dependencies": [
+        "cn"
+      ],
+      "type": "component",
+      "registryDependencies": [
+        "label",
+        "scroll-area"
+      ],
+      "capabilities": {
+        "parts": [
+          "Label",
+          "List",
+          "Item",
+          "ItemIndicator",
+          "Group",
+          "GroupLabel"
+        ],
+        "editableProperties": [
+          "scrollArea"
         ]
       }
     },

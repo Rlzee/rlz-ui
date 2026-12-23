@@ -25,6 +25,7 @@ const loaders: Record<string, () => Promise<unknown>> = {
   "@base-ui/react/fieldset": () => import("@base-ui/react/fieldset"),
   "@base-ui/react/form": () => import("@base-ui/react/form"),
   "@base-ui/react/input": () => import("@base-ui/react/input"),
+  "@base-ui/react/listbox": () => import("@base-ui/react/listbox"),
   "@base-ui/react/menu": () => import("@base-ui/react/menu"),
   "@base-ui/react/menubar": () => import("@base-ui/react/menubar"),
   "@base-ui/react/merge-props": () => import("@base-ui/react/merge-props"),

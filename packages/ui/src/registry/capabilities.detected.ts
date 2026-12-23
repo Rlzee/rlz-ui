@@ -508,6 +508,19 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
       "Group"
     ]
   },
+  "listbox": {
+    "parts": [
+      "Label",
+      "List",
+      "Item",
+      "ItemIndicator",
+      "Group",
+      "GroupLabel"
+    ],
+    "editableProperties": [
+      "scrollArea"
+    ]
+  },
   "menu": {
     "variants": [
       {
@@ -1824,6 +1837,32 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
       "classes": "inline-flex items-center gap-2 text-sm font-medium text-foreground leading-none select-none group-data-disabled:state-disabled group-data-disabled/field:state-disabled peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
     }
   },
+  "listbox": {
+    "Label": {
+      "slot": "listbox-label",
+      "classes": ""
+    },
+    "List": {
+      "slot": "listbox-list",
+      "classes": "relative min-h-0 flex-1 overflow-y-auto py-1 scroll-py-6 max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] data-empty:hidden"
+    },
+    "Item": {
+      "slot": "listbox-item",
+      "classes": "flex rounded-sm cursor-default items-center gap-2 py-2 pr-4 pl-2.5 text-sm leading-4 outline-none select-none [&_svg]:text-muted [&_svg]:size-4 pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem] data-highlighted:relative data-highlighted:text-accent-foreground data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70"
+    },
+    "ItemIndicator": {
+      "slot": "listbox-item-indicator",
+      "classes": "col-start-1 order-first invisible data-selected:visible"
+    },
+    "Group": {
+      "slot": "listbox-group",
+      "classes": "py-1"
+    },
+    "GroupLabel": {
+      "slot": "listbox-group-label",
+      "classes": "px-2.5 py-1.5 text-xs font-medium text-muted-foreground"
+    }
+  },
   "menu": {
     "Trigger": {
       "slot": "menu-trigger",
@@ -2926,6 +2965,56 @@ export const detectedDependencies: Record<string, ComponentDependency[]> = {
           "props": [
             "variant"
           ]
+        }
+      ]
+    }
+  ],
+  "listbox": [
+    {
+      "component": "label",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Label",
+          "part": "Label",
+          "slot": "listbox-label"
+        }
+      ]
+    },
+    {
+      "component": "scroll-area",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "ScrollArea.Root",
+          "part": "List",
+          "slot": "listbox-list"
+        },
+        {
+          "kind": "render",
+          "symbol": "ScrollArea.Viewport",
+          "part": "List",
+          "slot": "listbox-list",
+          "props": [
+            "render",
+            "scrollFade",
+            "scrollbarGutter"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "ScrollArea.Scrollbar",
+          "part": "List",
+          "slot": "listbox-list",
+          "props": [
+            "orientation"
+          ]
+        },
+        {
+          "kind": "render",
+          "symbol": "ScrollArea.Thumb",
+          "part": "List",
+          "slot": "listbox-list"
         }
       ]
     }

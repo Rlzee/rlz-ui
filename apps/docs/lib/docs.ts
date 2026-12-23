@@ -2,7 +2,7 @@ import { defaultPreset } from "@rlz/ui/styles/presets";
 import { registryBaseComponents } from "@rlz/ui/registry/base_components";
 import type { RegistryPreset } from "@rlz/registry";
 
-export const PAGES_NEW = [""];
+export const PAGES_NEW = ["/docs/components/listbox"];
 
 export const FOUNDATION_TITLE = "Foundation";
 export const BASE_COMPONENTS_TITLE = "Base Components";

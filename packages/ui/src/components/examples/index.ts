@@ -115,6 +115,11 @@ export const demoPaths: Record<string, string> = {
   "kbd-input-group": "kbd/input-group",
   // label
   label: "label/default",
+  // Listbox
+  listbox: "listbox/default",
+  "listbox-disabled": "listbox/disabled",
+  "listbox-group": "listbox/group",
+  "listbox-multiple": "listbox/multiple",
   // Menu
   menu: "menu/default",
   "menu-checkbox-variant": "menu/checkbox-variant",

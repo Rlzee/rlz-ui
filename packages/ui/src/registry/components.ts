@@ -210,6 +210,14 @@ export const registryComponents = defineRegistryItems("component", {
     dependencies: ["cn"],
     registryDependencies: [],
   },
+  listbox: {
+    name: "listbox",
+    description: "A listbox component for selecting options from a list",
+    path: "components/ui/listbox.tsx",
+    version: "1.0.0",
+    dependencies: ["cn"],
+    registryDependencies: ["label", "scroll-area"],
+  },
   menu: {
     name: "menu",
     description: "A dropdown or contextual menu component",
