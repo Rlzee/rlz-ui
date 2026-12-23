@@ -54,7 +54,7 @@ export const terminalComponentStyles = showcaseComponentStyles({
       "min-h-10 rounded-none border border-primary bg-input font-mono text-xs font-bold uppercase tracking-wide shadow-none data-popup-open:bg-accent data-popup-open:text-primary",
     Popup:
       "rounded-none border-primary/70 bg-popover shadow-[0_0_16px_-8px_var(--primary)]",
-    Item: "py-3 font-mono text-xs hover:before:rounded-none data-highlighted:before:rounded-none",
+    Item: "py-3 pl-4 font-mono text-xs hover:before:rounded-none data-highlighted:before:rounded-none",
     GroupLabel: "font-mono text-[10px] uppercase tracking-widest text-warning",
   },
   tabs: {

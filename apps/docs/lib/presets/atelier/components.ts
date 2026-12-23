@@ -20,4 +20,8 @@ export const atelierComponentStyles = showcaseComponentStyles({
     Root: "h-6 w-11 rounded-none border-2 border-foreground p-0.5",
     Thumb: "size-4 rounded-none data-checked:translate-x-5",
   },
+  select: {
+    // Match the trigger's px-5 so the popup stays left-aligned with it.
+    Item: "pl-5",
+  },
 });

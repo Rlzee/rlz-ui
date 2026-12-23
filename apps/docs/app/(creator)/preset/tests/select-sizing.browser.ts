@@ -111,12 +111,18 @@ test(
           const secondItem = items.nth(1);
           const secondItemText = secondItem.locator('[data-slot="select-item-text"]');
 
-          const [valueBox, firstTextBox, secondTextBeforeHover] = await Promise.all([
+          const [triggerBox, popupBox, valueBox, firstTextBox, secondTextBeforeHover] = await Promise.all([
+            trigger.boundingBox(),
+            popup.boundingBox(),
             trigger.locator('[data-slot="select-value"]').boundingBox(),
             firstItemText.boundingBox(),
             secondItemText.boundingBox(),
           ]);
-          assert.ok(valueBox && firstTextBox && secondTextBeforeHover, showcase.id);
+          assert.ok(triggerBox && popupBox && valueBox && firstTextBox && secondTextBeforeHover, showcase.id);
+          assert.ok(
+            Math.abs(popupBox.x - triggerBox.x) < 0.5,
+            `${showcase.id}: popup should align with the trigger (${popupBox.x} vs ${triggerBox.x})`
+          );
           assert.ok(
             Math.abs(valueBox.x - firstTextBox.x) < 0.5,
             `${showcase.id}: popup item text should align with the trigger value (${firstTextBox.x} vs ${valueBox.x})`
