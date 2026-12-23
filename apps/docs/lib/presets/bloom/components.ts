@@ -22,8 +22,8 @@ export const bloomComponentStyles = showcaseComponentStyles({
   },
   checkbox: {
     Root: "size-6 items-center justify-center rounded-full border-2 border-border bg-card shadow-none data-checked:border-primary data-checked:shadow-none",
-    Indicator: "inset-0 rounded-full",
-    Icon: "size-4 stroke-3",
+    Indicator:
+      "inset-0 rounded-full [&_svg:not([class*='size-'])]:size-4 [&_svg]:stroke-3",
   },
   switch: {
     Root: "h-7 w-12 rounded-full border-2 border-transparent bg-accent p-0.5 data-unchecked:bg-accent data-checked:shadow-none",

@@ -231,7 +231,6 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
     "parts": [
       "Root",
       "Indicator",
-      "Icon",
       "Group"
     ]
   },
@@ -1384,11 +1383,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Indicator": {
       "slot": "checkbox-indicator",
-      "classes": "-inset-px absolute flex items-center justify-center rounded-[clamp(0px,var(--radius-sm),6px)] text-primary-foreground data-unchecked:hidden data-checked:bg-primary"
-    },
-    "Icon": {
-      "slot": "checkbox-icon",
-      "classes": "size-3.5 text-primary-foreground flex items-center justify-center"
+      "classes": "group/indicator -inset-px absolute flex items-center justify-center rounded-[clamp(0px,var(--radius-sm),6px)] text-primary-foreground data-unchecked:hidden data-checked:bg-primary data-indeterminate:text-primary [&_svg:not([class*='size-'])]:size-3.5"
     },
     "Group": {
       "slot": "checkbox-group",

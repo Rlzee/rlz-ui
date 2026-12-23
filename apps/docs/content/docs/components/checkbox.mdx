@@ -60,13 +60,19 @@ import { Checkbox } from "@/components/ui/checkbox";
 <Checkbox />
 ```
 
+Pass `children` to customize the indicator content:
+
+```tsx
+<Checkbox>
+  <MyIcon />
+</Checkbox>
+```
+
 ### Compound
 
 ```tsx
 <Checkbox.Root>
-  <Checkbox.Indicator>
-    <Checkbox.Icon />
-  </Checkbox.Indicator>
+  <Checkbox.Indicator />
 </Checkbox.Root>
 ```
 
@@ -74,22 +80,21 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 ### Checkbox
 
-| Prop                | Type                                                 | Default |
-| ------------------- | ---------------------------------------------------- | ------- |
-| `icon`              | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `Check` |
-| `indeterminateIcon` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `Minus` |
+Shorthand that combines `Checkbox.Root` and `Checkbox.Indicator`. Other props are forwarded to the root.
 
-### Checkbox Icon
+| Prop       | Type              | Default                            |
+| ---------- | ----------------- | ---------------------------------- |
+| `children` | `React.ReactNode` | Built-in `Check` and `Minus` icons |
 
-Accepts standard SVG props, including `className`, `style`, and event handlers, and forwards them to the selected icon component. Icons are decorative by default (`aria-hidden="true"`); label the checkbox itself.
+`CheckboxProps` is exported for typing custom wrappers.
 
-| Prop   | Type                                                 | Default   |
-| ------ | ---------------------------------------------------- | --------- |
-| `icon` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `"Check"` |
+### Checkbox Root and Indicator
 
-`CheckboxProps` and `CheckboxIconProps` are exported for typing custom wrappers.
+The root applies shared focus, invalid, and disabled styles. The indicator displays the checked background and content, and hides itself when unchecked.
 
-`Checkbox.Group` uses `data-slot="checkbox-group"`.
+By default, the indicator renders a `Check` icon and swaps it for a `Minus` icon in the indeterminate state. Icons without an explicit `size-*` class are sized to `size-3.5`. Passing `children` to the indicator replaces these default icons, so render your own icons and style them with Base UI state selectors as needed. Icons are decorative; label the checkbox or group itself.
+
+`Checkbox.Root` uses `data-slot="checkbox"`, `Checkbox.Indicator` uses `data-slot="checkbox-indicator"`, and `Checkbox.Group` uses `data-slot="checkbox-group"`.
 
 See the [Base UI](https://base-ui.com/react/components/checkbox#api-reference) documentation for more information.
 

@@ -26,8 +26,7 @@ export const neuroComponentStyles = showcaseComponentStyles({
   checkbox: {
     Root: "size-5 items-center justify-center rounded-sm border-2 border-border bg-input shadow-[2px_2px_0_#101010] data-checked:bg-secondary data-checked:text-secondary-foreground data-checked:shadow-[2px_2px_0_#101010]",
     Indicator:
-      "inset-0 rounded-none text-secondary-foreground data-checked:bg-secondary",
-    Icon: "size-4 stroke-3 text-secondary-foreground",
+      "inset-0 rounded-none text-secondary-foreground data-checked:bg-secondary [&_svg:not([class*='size-'])]:size-4 [&_svg]:stroke-3",
   },
   switch: {
     Root: "h-7 w-12 rounded-full border-2 border-border bg-input p-0.5 shadow-[2px_2px_0_#101010] data-unchecked:bg-background data-checked:bg-chart-4 data-checked:shadow-[2px_2px_0_#101010]",

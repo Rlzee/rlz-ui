@@ -24,8 +24,7 @@ export const terminalComponentStyles = showcaseComponentStyles({
   },
   checkbox: {
     Root: "size-5 rounded-none border-primary bg-input data-checked:shadow-none",
-    Indicator: "rounded-none",
-    Icon: "size-4",
+    Indicator: "rounded-none [&_svg:not([class*='size-'])]:size-4",
   },
   switch: {
     Root: "h-6 w-11 rounded-none border-2 border-primary p-0.5 data-unchecked:bg-input data-checked:bg-accent data-checked:shadow-none",

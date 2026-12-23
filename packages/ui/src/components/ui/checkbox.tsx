@@ -1,6 +1,5 @@
 "use client";
 
-import type * as React from "react";
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group";
 import { cn } from "cn";
@@ -22,6 +21,7 @@ function CheckboxRoot({ className, ...props }: CheckboxPrimitive.Root.Props) {
 }
 
 function CheckboxIndicator({
+  children,
   className,
   ...props
 }: CheckboxPrimitive.Indicator.Props) {
@@ -29,63 +29,29 @@ function CheckboxIndicator({
     <CheckboxPrimitive.Indicator
       data-slot="checkbox-indicator"
       className={cn(
-        "-inset-px absolute flex items-center justify-center rounded-[clamp(0px,var(--radius-sm),6px)] text-primary-foreground",
-        "data-unchecked:hidden data-checked:bg-primary",
+        "group/indicator -inset-px absolute flex items-center justify-center rounded-[clamp(0px,var(--radius-sm),6px)] text-primary-foreground",
+        "data-unchecked:hidden data-checked:bg-primary data-indeterminate:text-primary",
+        "[&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
       {...props}
-    />
-  );
-}
-
-type CheckboxIconProps = React.ComponentProps<"svg"> & {
-  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-};
-
-function CheckboxIcon({
-  icon: Icon = Check,
-  className,
-  ...props
-}: CheckboxIconProps) {
-  return (
-    <Icon
-      data-slot="checkbox-icon"
-      aria-hidden="true"
-      className={cn(
-        "size-3.5 text-primary-foreground flex items-center justify-center",
-        className
+    >
+      {children ?? (
+        <>
+          <Check className="group-data-indeterminate/indicator:hidden" />
+          <Minus className="hidden group-data-indeterminate/indicator:block" />
+        </>
       )}
-      {...props}
-    />
+    </CheckboxPrimitive.Indicator>
   );
 }
 
-type CheckboxProps = CheckboxPrimitive.Root.Props & {
-  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-  indeterminateIcon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-};
+type CheckboxProps = CheckboxPrimitive.Root.Props;
 
-function Checkbox({
-  icon: Icon = Check,
-  indeterminateIcon: IndeterminateIcon = Minus,
-  ...props
-}: CheckboxProps) {
+function Checkbox({ children, ...props }: CheckboxProps) {
   return (
     <CheckboxRoot {...props}>
-      <CheckboxIndicator
-        render={(
-          props: React.ComponentProps<"span">,
-          state: CheckboxPrimitive.Indicator.State
-        ) => (
-          <span {...props}>
-            {state.indeterminate ? (
-              <CheckboxIcon icon={IndeterminateIcon} className="text-primary" />
-            ) : (
-              <CheckboxIcon icon={Icon} />
-            )}
-          </span>
-        )}
-      />
+      <CheckboxIndicator>{children}</CheckboxIndicator>
     </CheckboxRoot>
   );
 }
@@ -103,7 +69,6 @@ function CheckboxGroup({ className, ...props }: CheckboxGroupPrimitive.Props) {
 const CheckboxExport = Object.assign(Checkbox, {
   Root: CheckboxRoot,
   Indicator: CheckboxIndicator,
-  Icon: CheckboxIcon,
   Group: CheckboxGroup,
 });
 
@@ -111,8 +76,6 @@ export {
   CheckboxExport as Checkbox,
   CheckboxRoot,
   CheckboxIndicator,
-  CheckboxIcon,
   CheckboxGroup,
   type CheckboxProps,
-  type CheckboxIconProps,
 };

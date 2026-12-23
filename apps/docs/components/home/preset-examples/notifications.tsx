@@ -25,7 +25,7 @@ export function Notifications() {
         ].map(([label, description], index) => (
           <label key={label} className="flex cursor-pointer items-start gap-3">
             <Checkbox.Root checked={settings[index]} onCheckedChange={(checked) => setSettings((previous) => previous.map((value, i) => i === index ? checked : value))} className={cn(part("checkbox"), "mt-0.5")}>
-              <Checkbox.Indicator className={part("checkbox", "Indicator")}><Checkbox.Icon className={part("checkbox", "Icon")} /></Checkbox.Indicator>
+              <Checkbox.Indicator className={part("checkbox", "Indicator")} />
             </Checkbox.Root>
             <span><span className="block text-sm font-medium">{label}</span><span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{description}</span></span>
           </label>
