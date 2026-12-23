@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Send, Sparkles } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
+import { Empty } from "@rlz/ui/components/ui/empty";
 import { Textarea } from "@rlz/ui/components/ui/textarea";
 import { InputGroup } from "@rlz/ui/components/ui/input-group";
 import { cn } from "@rlz/ui/lib/cn";
@@ -21,18 +22,24 @@ export function NewConversation() {
     >
       <div className="flex min-h-44 flex-col justify-center justify">
         {messages.length === 0 ? (
-          <div className="py-6 text-center">
-            <Sparkles
-              className="mx-auto mb-4 size-7 text-foreground"
-              aria-hidden="true"
-            />
-            <p className="text-sm font-medium">What are we making today?</p>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Draft a brief, untangle an idea,
-              <br />
-              or start with a simple hello.
-            </p>
-          </div>
+          <Empty className="gap-0 p-0 py-6 md:p-0 md:py-6">
+            <Empty.Header>
+              <Empty.Media>
+                <Sparkles
+                  className="size-7 text-foreground"
+                  aria-hidden="true"
+                />
+              </Empty.Media>
+              <Empty.Title className="text-sm font-medium">
+                What are we making today?
+              </Empty.Title>
+              <Empty.Description className="text-xs leading-relaxed">
+                Draft a brief, untangle an idea,
+                <br />
+                or start with a simple hello.
+              </Empty.Description>
+            </Empty.Header>
+          </Empty>
         ) : (
           <ol
             aria-label="Demo conversation"
@@ -57,7 +64,7 @@ export function NewConversation() {
             setDraft("");
           }
         }}
-        className="-mx-3"
+        className="-mx-3 pt-4"
       >
         <InputGroup variant="secondary">
           <Textarea
