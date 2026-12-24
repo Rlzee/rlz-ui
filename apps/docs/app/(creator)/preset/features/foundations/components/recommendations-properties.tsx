@@ -11,7 +11,7 @@ import { Label } from "@rlz/ui/components/ui/label";
 import { presetBuilderAtom } from "@creator/core/state/preset-builder";
 
 export function RecommendationsProperties() {
-  const [preset] = useAtom(presetBuilderAtom);
+  const [preset, setPreset] = useAtom(presetBuilderAtom);
 
   const recommendations = preset.recommendations ?? {};
 
@@ -30,7 +30,22 @@ export function RecommendationsProperties() {
               Library
             </Label>
 
-            <IconLibSelect defaultValue={recommendations.icons?.library} />
+            <IconLibSelect
+              value={recommendations.icons?.library}
+              defaultValue={recommendations.icons?.library}
+              onValueChange={(library) =>
+                setPreset((current) => ({
+                  ...current,
+                  recommendations: {
+                    ...current.recommendations,
+                    icons: {
+                      ...(current.recommendations?.icons ?? {}),
+                      library,
+                    },
+                  },
+                }))
+              }
+            />
           </div>
         </CollapsibleProperties>
       </div>

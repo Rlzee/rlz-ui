@@ -1,6 +1,7 @@
 import { Combobox } from "@rlz/ui/components/ui/combobox";
+import { ICON_LIBS } from "@rlz/registry";
 
-const iconLibList = ["lucide", "tabler"];
+const iconLibList = Object.keys(ICON_LIBS);
 
 type IconLibSelectProps = {
   value?: string;

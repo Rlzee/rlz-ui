@@ -4,7 +4,10 @@ import { updateIcons } from "../icons/update";
 import { defaultUiComponentsAliases } from "@/config/constants";
 import { SourceFile } from "ts-morph";
 import { updateAliases } from "./update-aliases";
-import type { PresetComponentCustomization } from "@rlz/registry";
+import type {
+  ComponentIcon,
+  PresetComponentCustomization,
+} from "@rlz/registry";
 import { transformPresetComponent } from "@rlz/preset-transform";
 import { logger } from "./logger";
 
@@ -14,6 +17,7 @@ type UpdateComponentParams = {
   componentId: string;
   customization?: PresetComponentCustomization;
   componentEdits?: Record<string, PresetComponentCustomization>;
+  icons?: ComponentIcon[];
 };
 
 export async function UpdateComponent({
@@ -22,17 +26,26 @@ export async function UpdateComponent({
   componentId,
   customization,
   componentEdits,
+  icons,
 }: UpdateComponentParams): Promise<void> {
   if (config.framework === "vite") {
     removeUseClient(sourceFile);
   }
 
-  if (config.icons !== "lucide") {
-    await updateIcons({ sourceFile, iconLib: config.icons });
-  }
+  await updateIcons({
+    sourceFile,
+    iconLib: config.icons,
+    icons,
+    componentId,
+  });
 
   const { variants: skippedVariants, parts: skippedParts } =
-    transformPresetComponent(sourceFile, componentId, customization, componentEdits);
+    transformPresetComponent(
+      sourceFile,
+      componentId,
+      customization,
+      componentEdits
+    );
   if (skippedVariants.length) {
     logger.warn(
       `Some preset variant changes were not applied to ${componentId}: ${skippedVariants.join(

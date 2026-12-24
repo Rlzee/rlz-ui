@@ -5,6 +5,10 @@ export * from "./define";
 export * from "./read";
 export * from "./schema";
 
+// icons
+
+export * from "./icons";
+
 // items
 
 export * from "./items/define-items";

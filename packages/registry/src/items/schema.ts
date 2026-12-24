@@ -2,6 +2,11 @@ import { z } from "zod";
 import { BaseRegistryItemSchema } from "../base-schema";
 import { ComponentCapabilitiesSchema } from "../capabilities/schema";
 
+export const ComponentIconSchema = z.object({
+  name: z.string(),
+  libraries: z.record(z.string(), z.string()),
+});
+
 export const RegistryComponentItemSchema = BaseRegistryItemSchema.extend({
   type: z.literal("component"),
   destPath: z.string().optional(),
@@ -11,6 +16,9 @@ export const RegistryComponentItemSchema = BaseRegistryItemSchema.extend({
     .optional(),
   // What the component exposes so the Creator can generate its panel.
   capabilities: ComponentCapabilitiesSchema.optional(),
+  // Icons imported by the component source, keyed by semantic name and library
+  // export so consumers can convert between icon libraries from metadata.
+  icons: z.array(ComponentIconSchema).optional(),
 });
 
 export const RegistryHookItemSchema = BaseRegistryItemSchema.extend({

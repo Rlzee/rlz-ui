@@ -8,6 +8,9 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn"],
     registryDependencies: [],
+    icons: [
+      { name: "plus", libraries: { lucide: "Plus", tabler: "IconPlus" } },
+    ],
   },
   "alert-dialog": {
     name: "alert-dialog",
@@ -32,6 +35,13 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn"],
     registryDependencies: ["input", "scroll-area", "popup-arrow"],
+    icons: [
+      {
+        name: "chevron-down",
+        libraries: { lucide: "ChevronDown", tabler: "IconChevronDown" },
+      },
+      { name: "close", libraries: { lucide: "X", tabler: "IconX" } },
+    ],
   },
   avatar: {
     name: "avatar",
@@ -64,6 +74,12 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn", "class-variance-authority"],
     registryDependencies: [],
+    icons: [
+      {
+        name: "loader-circle",
+        libraries: { lucide: "LoaderCircle", tabler: "IconLoader" },
+      },
+    ],
   },
   card: {
     name: "card",
@@ -89,6 +105,10 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn"],
     registryDependencies: [],
+    icons: [
+      { name: "check", libraries: { lucide: "Check", tabler: "IconCheck" } },
+      { name: "minus", libraries: { lucide: "Minus", tabler: "IconMinus" } },
+    ],
   },
   collapsible: {
     name: "collapsible",
@@ -105,6 +125,14 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn"],
     registryDependencies: ["scroll-area", "input", "popup-arrow"],
+    icons: [
+      { name: "check", libraries: { lucide: "Check", tabler: "IconCheck" } },
+      {
+        name: "chevron-down",
+        libraries: { lucide: "ChevronDown", tabler: "IconChevronDown" },
+      },
+      { name: "close", libraries: { lucide: "X", tabler: "IconX" } },
+    ],
   },
   command: {
     name: "command",
@@ -217,6 +245,9 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn"],
     registryDependencies: ["label", "scroll-area"],
+    icons: [
+      { name: "check", libraries: { lucide: "Check", tabler: "IconCheck" } },
+    ],
   },
   menu: {
     name: "menu",
@@ -225,6 +256,10 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn", "class-variance-authority"],
     registryDependencies: ["popup-arrow", "shortcut", "input", "scroll-area"],
+    icons: [
+      { name: "check", libraries: { lucide: "Check", tabler: "IconCheck" } },
+      { name: "close", libraries: { lucide: "X", tabler: "IconX" } },
+    ],
   },
   menubar: {
     name: "menubar",
@@ -249,6 +284,10 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn"],
     registryDependencies: ["label", "group"],
+    icons: [
+      { name: "minus", libraries: { lucide: "Minus", tabler: "IconMinus" } },
+      { name: "plus", libraries: { lucide: "Plus", tabler: "IconPlus" } },
+    ],
   },
   "otp-field": {
     name: "otp-field",
@@ -305,6 +344,13 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn"],
     registryDependencies: ["scroll-area", "button"],
+    icons: [
+      {
+        name: "chevron-down",
+        libraries: { lucide: "ChevronDown", tabler: "IconChevronDown" },
+      },
+      { name: "check", libraries: { lucide: "Check", tabler: "IconCheck" } },
+    ],
   },
   separator: {
     name: "separator",
@@ -369,6 +415,25 @@ export const registryComponents = defineRegistryItems("component", {
     version: "1.0.0",
     dependencies: ["cn"],
     registryDependencies: ["button"],
+    icons: [
+      {
+        name: "circle-alert",
+        libraries: { lucide: "CircleAlert", tabler: "IconAlertCircle" },
+      },
+      {
+        name: "circle-check",
+        libraries: { lucide: "CircleCheck", tabler: "IconCircleCheck" },
+      },
+      { name: "info", libraries: { lucide: "Info", tabler: "IconInfoCircle" } },
+      {
+        name: "loader-circle",
+        libraries: { lucide: "LoaderCircle", tabler: "IconLoader" },
+      },
+      {
+        name: "triangle-alert",
+        libraries: { lucide: "TriangleAlert", tabler: "IconAlertTriangle" },
+      },
+    ],
   },
   toggle: {
     name: "toggle",
@@ -409,6 +474,20 @@ export const registryComponents = defineRegistryItems("component", {
       "tooltip",
       "separator",
       "collapsible",
+    ],
+    icons: [
+      {
+        name: "chevron-right",
+        libraries: { lucide: "ChevronRight", tabler: "IconChevronRight" },
+      },
+      {
+        name: "panel-left",
+        libraries: { lucide: "PanelLeft", tabler: "IconLayoutSidebar" },
+      },
+      {
+        name: "chevron-left",
+        libraries: { lucide: "ChevronLeft", tabler: "IconChevronLeft" },
+      },
     ],
   },
 });

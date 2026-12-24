@@ -40,5 +40,6 @@ export const registryBaseComponents = defineRegistryItems("component", {
     dependencies: ["cn"],
     registryDependencies: [],
     allowManualInstall: false,
+    icons: [{ name: "close", libraries: { lucide: "X", tabler: "IconX" } }],
   },
 });

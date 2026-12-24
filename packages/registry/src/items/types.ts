@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type {
+  ComponentIconSchema,
   RegistryComponentItemSchema,
   RegistryHookItemSchema,
   RegistryItemSchema,
@@ -14,9 +15,9 @@ export function isRegistryItemType(value: string): value is RegistryItemType {
   return REGISTRY_ITEM_TYPES.includes(value as RegistryItemType);
 }
 
-export type RegistryComponentItem = z.infer<
-  typeof RegistryComponentItemSchema
->;
+export type ComponentIcon = z.infer<typeof ComponentIconSchema>;
+
+export type RegistryComponentItem = z.infer<typeof RegistryComponentItemSchema>;
 
 export type RegistryHookItem = z.infer<typeof RegistryHookItemSchema>;
 

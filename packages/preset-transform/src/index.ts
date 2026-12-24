@@ -8,6 +8,8 @@ import {
 } from "./update-classes";
 
 export { applyPresetPartClasses, applyPresetVariantClasses };
+export { updateIcons } from "./icons";
+export type { UpdateIconsOptions } from "./icons";
 
 /** Source-only preset engine. No CLI, framework, filesystem or Creator behavior. */
 export function transformPresetComponent(
@@ -25,13 +27,16 @@ export function transformPresetComponent(
       customization?.props,
       customization?.defaultVariants
     ),
-    parts: applyPresetPartClasses(
-      source,
-      componentId,
-      { ...customization?.baseClasses, ...customization?.partClasses }
-    ),
+    parts: applyPresetPartClasses(source, componentId, {
+      ...customization?.baseClasses,
+      ...customization?.partClasses,
+    }),
   };
-  if (Object.values(customization?.variants ?? {}).some((values) => !values.length))
+  if (
+    Object.values(customization?.variants ?? {}).some(
+      (values) => !values.length
+    )
+  )
     result.variants.push(...flattenEmptyCvas(source));
   return result;
 }

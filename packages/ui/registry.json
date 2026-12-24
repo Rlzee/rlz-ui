@@ -81,7 +81,16 @@
         "parts": [
           "Root"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "close",
+          "libraries": {
+            "lucide": "X",
+            "tabler": "IconX"
+          }
+        }
+      ]
     },
     "accordion": {
       "id": "accordion",
@@ -103,7 +112,16 @@
           "Icon",
           "Panel"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "plus",
+          "libraries": {
+            "lucide": "Plus",
+            "tabler": "IconPlus"
+          }
+        }
+      ]
     },
     "alert-dialog": {
       "id": "alert-dialog",
@@ -208,7 +226,23 @@
           "backdrop",
           "scrollArea"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "chevron-down",
+          "libraries": {
+            "lucide": "ChevronDown",
+            "tabler": "IconChevronDown"
+          }
+        },
+        {
+          "name": "close",
+          "libraries": {
+            "lucide": "X",
+            "tabler": "IconX"
+          }
+        }
+      ]
     },
     "avatar": {
       "id": "avatar",
@@ -354,7 +388,16 @@
         "editableProperties": [
           "loading"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "loader-circle",
+          "libraries": {
+            "lucide": "LoaderCircle",
+            "tabler": "IconLoader"
+          }
+        }
+      ]
     },
     "card": {
       "id": "card",
@@ -413,7 +456,23 @@
           "Indicator",
           "Group"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "check",
+          "libraries": {
+            "lucide": "Check",
+            "tabler": "IconCheck"
+          }
+        },
+        {
+          "name": "minus",
+          "libraries": {
+            "lucide": "Minus",
+            "tabler": "IconMinus"
+          }
+        }
+      ]
     },
     "collapsible": {
       "id": "collapsible",
@@ -479,7 +538,30 @@
           "backdrop",
           "scrollArea"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "check",
+          "libraries": {
+            "lucide": "Check",
+            "tabler": "IconCheck"
+          }
+        },
+        {
+          "name": "chevron-down",
+          "libraries": {
+            "lucide": "ChevronDown",
+            "tabler": "IconChevronDown"
+          }
+        },
+        {
+          "name": "close",
+          "libraries": {
+            "lucide": "X",
+            "tabler": "IconX"
+          }
+        }
+      ]
     },
     "command": {
       "id": "command",
@@ -892,7 +974,16 @@
         "editableProperties": [
           "scrollArea"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "check",
+          "libraries": {
+            "lucide": "Check",
+            "tabler": "IconCheck"
+          }
+        }
+      ]
     },
     "menu": {
       "id": "menu",
@@ -955,7 +1046,23 @@
           "clearable",
           "scrollArea"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "check",
+          "libraries": {
+            "lucide": "Check",
+            "tabler": "IconCheck"
+          }
+        },
+        {
+          "name": "close",
+          "libraries": {
+            "lucide": "X",
+            "tabler": "IconX"
+          }
+        }
+      ]
     },
     "menubar": {
       "id": "menubar",
@@ -1024,7 +1131,23 @@
           "scrubAreaCursor",
           "attached"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "minus",
+          "libraries": {
+            "lucide": "Minus",
+            "tabler": "IconMinus"
+          }
+        },
+        {
+          "name": "plus",
+          "libraries": {
+            "lucide": "Plus",
+            "tabler": "IconPlus"
+          }
+        }
+      ]
     },
     "otp-field": {
       "id": "otp-field",
@@ -1212,7 +1335,23 @@
           "backdrop",
           "scrollArea"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "chevron-down",
+          "libraries": {
+            "lucide": "ChevronDown",
+            "tabler": "IconChevronDown"
+          }
+        },
+        {
+          "name": "check",
+          "libraries": {
+            "lucide": "Check",
+            "tabler": "IconCheck"
+          }
+        }
+      ]
     },
     "separator": {
       "id": "separator",
@@ -1391,7 +1530,44 @@
           "tooltipStyle",
           "anchored"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "circle-alert",
+          "libraries": {
+            "lucide": "CircleAlert",
+            "tabler": "IconAlertCircle"
+          }
+        },
+        {
+          "name": "circle-check",
+          "libraries": {
+            "lucide": "CircleCheck",
+            "tabler": "IconCircleCheck"
+          }
+        },
+        {
+          "name": "info",
+          "libraries": {
+            "lucide": "Info",
+            "tabler": "IconInfoCircle"
+          }
+        },
+        {
+          "name": "loader-circle",
+          "libraries": {
+            "lucide": "LoaderCircle",
+            "tabler": "IconLoader"
+          }
+        },
+        {
+          "name": "triangle-alert",
+          "libraries": {
+            "lucide": "TriangleAlert",
+            "tabler": "IconAlertTriangle"
+          }
+        }
+      ]
     },
     "toggle": {
       "id": "toggle",
@@ -1565,7 +1741,30 @@
         "editableProperties": [
           "canGoBack"
         ]
-      }
+      },
+      "icons": [
+        {
+          "name": "chevron-right",
+          "libraries": {
+            "lucide": "ChevronRight",
+            "tabler": "IconChevronRight"
+          }
+        },
+        {
+          "name": "panel-left",
+          "libraries": {
+            "lucide": "PanelLeft",
+            "tabler": "IconLayoutSidebar"
+          }
+        },
+        {
+          "name": "chevron-left",
+          "libraries": {
+            "lucide": "ChevronLeft",
+            "tabler": "IconChevronLeft"
+          }
+        }
+      ]
     },
     "use-copy-to-clipboard": {
       "id": "use-copy-to-clipboard",
