@@ -518,7 +518,9 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
       "GroupLabel"
     ],
     "editableProperties": [
-      "scrollArea"
+      "scrollArea",
+      "scrollFade",
+      "scrollbarGutter"
     ]
   },
   "menu": {
@@ -1848,7 +1850,7 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
     },
     "Item": {
       "slot": "listbox-item",
-      "classes": "flex rounded-sm cursor-default items-center gap-2 py-2 pr-4 pl-2.5 text-sm leading-4 outline-none select-none [&_svg]:text-muted [&_svg]:size-4 pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem] data-highlighted:relative data-highlighted:text-accent-foreground data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70"
+      "classes": "flex rounded-sm cursor-default items-center gap-2 py-2 pr-4 pl-2.5 text-sm leading-4 outline-none select-none [&_svg]:text-muted [&_svg]:size-4 pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem] data-disabled:state-disabled data-highlighted:relative data-highlighted:text-accent-foreground data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent/70"
     },
     "ItemIndicator": {
       "slot": "listbox-item-indicator",

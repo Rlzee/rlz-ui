@@ -2,12 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
-import { Check, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { ICON_CATALOG_NAMES, type ComponentIcon } from "@rlz/registry";
 import { Badge } from "@rlz/ui/components/ui/badge";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Input } from "@rlz/ui/components/ui/input";
-import { presetBuilderAtom, setIconOverrideAtom } from "@creator/core/state/preset-builder";
+import { Listbox } from "@rlz/ui/components/ui/listbox";
+import {
+  presetBuilderAtom,
+  setIconOverrideAtom,
+} from "@creator/core/state/preset-builder";
 import {
   iconLibraryOf,
   iconOverridesForComponent,
@@ -81,7 +85,10 @@ export function IconProperties({
                     {icon.name.replaceAll("-", " ")}
                   </span>
                   {overridden && (
-                    <Badge variant="secondary" className="px-1.5 py-0 text-[10px]">
+                    <Badge
+                      variant="secondary"
+                      className="px-1.5 py-0 text-[10px]"
+                    >
                       Custom
                     </Badge>
                   )}
@@ -114,13 +121,17 @@ export function IconProperties({
               )}
             </div>
             {resolved.warning && (
-              <p role="status" className="text-[10px] leading-snug text-muted-foreground">
+              <p
+                role="status"
+                className="text-[10px] leading-snug text-muted-foreground"
+              >
                 {resolved.warning}
               </p>
             )}
             {open && (
               <div className="flex flex-col gap-1.5 rounded-md bg-muted/20 p-2">
                 <Input
+                  autoFocus
                   variant="secondary"
                   className="h-8 text-xs"
                   value={query}
@@ -128,39 +139,43 @@ export function IconProperties({
                   placeholder={`Search ${library} icons`}
                   aria-label={`Search ${library} icons for ${icon.name}`}
                 />
-                <div
-                  role="listbox"
-                  aria-label={`${library} icons for ${icon.name}`}
-                  className="flex max-h-48 flex-col overflow-y-auto"
+                <Listbox
+                  value={resolved.exportName ?? null}
+                  onValueChange={(value) => {
+                    if (
+                      typeof value === "string" &&
+                      value !== resolved.exportName
+                    )
+                      choose(value);
+                  }}
                 >
-                  {matches.items.map((name) => {
-                    const current = name === resolved.exportName;
-                    return (
-                      <button
+                  <Listbox.List
+                    scrollFade={false}
+                    aria-label={`${library} icons for ${icon.name}`}
+                    className="max-h-48 rounded-md border bg-popover p-1"
+                  >
+                    {matches.items.map((name) => (
+                      <Listbox.Item
                         key={name}
-                        type="button"
-                        role="option"
-                        aria-selected={current}
-                        onClick={() => choose(name)}
-                        className="flex items-center gap-2 rounded-sm px-1.5 py-1 text-left text-[11px] outline-none hover:bg-accent focus-visible:bg-accent data-[current=true]:bg-accent/60"
-                        data-current={current}
+                        value={name}
+                        className="gap-1.5 py-1 pr-2 pl-1.5 text-[11px]"
                       >
+                        <Listbox.ItemIndicator />
                         <IconGlyph
                           library={library}
                           exportName={name}
                           className="size-3.5"
                         />
                         <span className="truncate font-mono">{name}</span>
-                        {current && <Check className="ml-auto size-3 shrink-0" />}
-                      </button>
-                    );
-                  })}
-                  {matches.items.length === 0 && (
-                    <p className="px-1.5 py-2 text-xs text-muted-foreground">
-                      No icons found.
-                    </p>
-                  )}
-                </div>
+                      </Listbox.Item>
+                    ))}
+                  </Listbox.List>
+                </Listbox>
+                {matches.items.length === 0 && (
+                  <p className="px-1.5 py-2 text-xs text-muted-foreground">
+                    No icons found.
+                  </p>
+                )}
                 <p className="text-[10px] text-muted-foreground">
                   {matches.count} of {names.length} {library} exports
                   {defaultExport

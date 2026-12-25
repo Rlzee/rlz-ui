@@ -21,9 +21,13 @@ function ListboxLabel(props: ListboxPrimitive.Label.Props) {
 function ListboxList({
   className,
   scrollArea = true,
+  scrollFade = true,
+  scrollbarGutter = true,
   ...props
 }: ListboxPrimitive.List.Props & {
   scrollArea?: boolean;
+  scrollFade?: boolean;
+  scrollbarGutter?: boolean;
 }) {
   const list = (
     <ListboxPrimitive.List
@@ -40,7 +44,11 @@ function ListboxList({
 
   return (
     <ScrollArea.Root className="min-h-0 flex-1">
-      <ScrollArea.Viewport render={list} scrollbarGutter scrollFade />
+      <ScrollArea.Viewport
+        render={list}
+        scrollbarGutter={scrollbarGutter}
+        scrollFade={scrollFade}
+      />
       <ScrollArea.Scrollbar orientation="vertical">
         <ScrollArea.Thumb />
       </ScrollArea.Scrollbar>

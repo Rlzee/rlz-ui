@@ -972,7 +972,9 @@
           "GroupLabel"
         ],
         "editableProperties": [
-          "scrollArea"
+          "scrollArea",
+          "scrollFade",
+          "scrollbarGutter"
         ]
       },
       "icons": [
