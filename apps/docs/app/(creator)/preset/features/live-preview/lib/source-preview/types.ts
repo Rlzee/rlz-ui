@@ -28,6 +28,7 @@ export type SourcePreviewBundle = {
   exampleWarning?: string;
   contexts: Record<string, string>;
   resources?: Record<string, string>;
+  iconExports?: Record<string, string[]>;
   selection?: SourcePreviewSelectionDefinition;
   consumers?: Record<string, string[]>;
   warnings: string[];

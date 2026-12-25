@@ -7,6 +7,7 @@ import { SIMPLE_TARGETS } from "@creator/features/components/lib/simple-properti
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
 import { ComponentExamplesPreview } from "./component-examples-preview";
 import { SimpleSelect } from "@creator/shared/components/simple-select";
+import { iconConfigFromPreset } from "@creator/core/lib/icon-settings";
 
 const PresetExamples = dynamic(() =>
   import("@/components/home/preset-examples").then(
@@ -31,6 +32,7 @@ export function DesignExamplesPreview({
     }),
     [preset, edits]
   );
+  const iconConfig = useMemo(() => iconConfigFromPreset(preset), [preset]);
   const selectedExample = HOMEPAGE_EXAMPLES.find((item) => item.id === example);
   const components =
     component === "overview"
@@ -114,7 +116,11 @@ export function DesignExamplesPreview({
                   ?.label
               }
             </h2>
-            <ComponentExamplesPreview slug={slug} edits={edits} />
+            <ComponentExamplesPreview
+              slug={slug}
+              edits={edits}
+              icons={iconConfig}
+            />
           </section>
         ))
       )}

@@ -2,9 +2,16 @@ import { atom } from "jotai";
 import { defaultPreset } from "@rlz/ui/styles/presets";
 import type { PresetSection } from "@/lib/docs";
 import type {
+  IconLibraries,
+  IconLib,
   PresetComponentCustomization,
   RegistryPreset,
 } from "@rlz/registry";
+import {
+  resetComponentIconOverridesInPreset,
+  setIconOverrideInPreset,
+  switchIconLibraryInPreset,
+} from "@creator/core/lib/icon-settings";
 import { animationSettingsAtom, animationPhaseAtom } from "@creator/features/animation/state/animation-state";
 import { pruneUnusedCreatorAnimations } from "@creator/features/animation/lib/animation-apply";
 import { classEditorRequestAtom } from "@creator/features/class-editor/state/class-editor-state";
@@ -37,6 +44,39 @@ export const ensurePresetIdAtom = atom(null, (get, set) => {
 export const componentEditsAtom = atom<
   Record<string, PresetComponentCustomization>
 >({});
+/** Transient feedback from the last icon-library switch; never persisted. */
+export const iconLibraryWarningsAtom = atom<string[]>([]);
+
+export const switchIconLibraryAtom = atom(
+  null,
+  (get, set, library: IconLib) => {
+    const result = switchIconLibraryInPreset(get(presetBuilderAtom), library);
+    set(presetBuilderAtom, result.preset);
+    set(iconLibraryWarningsAtom, result.warnings);
+  }
+);
+
+export const setIconOverrideAtom = atom(
+  null,
+  (
+    get,
+    set,
+    slug: string,
+    iconName: string,
+    mapping: IconLibraries | undefined
+  ) => {
+    set(
+      presetBuilderAtom,
+      setIconOverrideInPreset(
+        get(presetBuilderAtom),
+        slug,
+        iconName,
+        mapping
+      )
+    );
+    set(iconLibraryWarningsAtom, []);
+  }
+);
 
 /** Import ordinary classes, exactly as for individually edited components. */
 export const importCreatorPresetAtom = atom(
@@ -54,6 +94,7 @@ export const importCreatorPresetAtom = atom(
     set(selectedStyleGroupAtom, "dialog-popups");
     set(animationSettingsAtom, {});
     set(classEditorRequestAtom, null);
+    set(iconLibraryWarningsAtom, []);
     set(animationStudioOpenAtom, false);
   }
 );
@@ -73,6 +114,7 @@ export const resetPresetAtom = atom(null, (_get, set) => {
   set(animationPhaseAtom, "enter");
   set(animationStudioOpenAtom, false);
   set(classEditorRequestAtom, null);
+  set(iconLibraryWarningsAtom, []);
 });
 
 export const resetSectionAtom = atom(
@@ -109,6 +151,7 @@ export const resetSectionAtom = atom(
           ...preset,
           recommendations: shipped.recommendations,
         });
+        set(iconLibraryWarningsAtom, []);
         break;
     }
   }
@@ -139,8 +182,12 @@ export const resetComponentEditsAtom = atom(null, (get, set, slug: string) => {
   set(animationSettingsAtom, remainingSettings);
   set(
     presetBuilderAtom,
-    pruneUnusedCreatorAnimations(get(presetBuilderAtom), remainingEdits)
+    resetComponentIconOverridesInPreset(
+      pruneUnusedCreatorAnimations(get(presetBuilderAtom), remainingEdits),
+      slug
+    )
   );
+  set(iconLibraryWarningsAtom, []);
 });
 
 export const setComponentEditAtom = atom(

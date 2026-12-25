@@ -5,10 +5,11 @@ import * as ReactDOM from "react-dom";
 import * as CVA from "class-variance-authority";
 import Link from "next/link";
 import { cn } from "@rlz/ui/lib/cn";
+import { ICON_LIBS, type IconLib } from "@rlz/registry";
+import { loadIconComponent } from "@creator/shared/lib/icon-runtime";
 import type { SourcePreviewBundle } from "./types";
 
 const loaders: Record<string, () => Promise<unknown>> = {
-  "lucide-react": () => import("./icons"),
   recharts: () => import("@rlz/ui/components/ui/chart").then((m) => m.Recharts),
   "@base-ui/react/accordion": () => import("@base-ui/react/accordion"),
   "@base-ui/react/alert-dialog": () => import("@base-ui/react/alert-dialog"),
@@ -52,6 +53,56 @@ const loaders: Record<string, () => Promise<unknown>> = {
 };
 const loaded = new Map<string, Promise<unknown>>();
 
+const iconLibByPackage = new Map<string, IconLib>(
+  (Object.entries(ICON_LIBS) as [IconLib, { package: string }][]).map(
+    ([library, meta]) => [meta.package, library]
+  )
+);
+let baseLucideIcons: Promise<typeof import("./icons")> | undefined;
+const loadBaseLucideIcons = () =>
+  (baseLucideIcons ??= import("./icons"));
+const loadedIconPackages = new Map<string, Promise<Record<string, unknown>>>();
+
+function loadIconPackage(
+  library: IconLib,
+  exportNames: string[]
+): Promise<Record<string, unknown>> {
+  const sorted = [...new Set(exportNames)].sort();
+  const cacheKey = `${library}:${sorted.join(",")}`;
+  let load = loadedIconPackages.get(cacheKey);
+  if (!load) {
+    load = (async () => {
+      if (library === "lucide") {
+        const base = await loadBaseLucideIcons();
+        const missing = sorted.filter((name) => !Object.hasOwn(base, name));
+        if (missing.length === 0)
+          return base as unknown as Record<string, unknown>;
+        const result: Record<string, unknown> = { ...base };
+        await Promise.all(
+          missing.map(async (name) => {
+            result[name] = await loadIconComponent(library, name);
+          })
+        );
+        return result;
+      }
+      const result: Record<string, unknown> = {};
+      await Promise.all(
+        sorted.map(async (name) => {
+          result[name] = await loadIconComponent(library, name);
+        })
+      );
+      return result;
+    })();
+    loadedIconPackages.set(cacheKey, load);
+    const current = load;
+    void load.catch(() => {
+      if (loadedIconPackages.get(cacheKey) === current)
+        loadedIconPackages.delete(cacheKey);
+    });
+  }
+  return load;
+}
+
 /** Reuse native identities, but load only the dependencies this canvas needs. */
 export async function sourcePreviewExternals(bundle: SourcePreviewBundle) {
   const dependencies: Record<string, unknown> = {
@@ -68,6 +119,14 @@ export async function sourcePreviewExternals(bundle: SourcePreviewBundle) {
   ));
   await Promise.all([...names].map(async (name) => {
     if (Object.hasOwn(dependencies, name)) return;
+    const iconLibrary = iconLibByPackage.get(name);
+    if (iconLibrary) {
+      dependencies[name] = await loadIconPackage(
+        iconLibrary,
+        bundle.iconExports?.[name] ?? []
+      );
+      return;
+    }
     if (!Object.hasOwn(loaders, name)) throw new Error(`Unavailable preview dependency: ${name}`);
     let promise = loaded.get(name);
     if (!promise) {

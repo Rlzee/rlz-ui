@@ -1,10 +1,21 @@
-import { PresetComponentCustomizationSchema, type PresetComponentCustomization } from "@rlz/registry";
+import {
+  IconConfigSchema,
+  PresetComponentCustomizationSchema,
+  type IconConfig,
+  type PresetComponentCustomization,
+} from "@rlz/registry";
 import { isSourcePreviewComponent } from "./catalog";
 
+export type SourcePreviewRequest = {
+  slug: string;
+  edits: Record<string, PresetComponentCustomization>;
+  icons?: IconConfig;
+};
+
 /** Both generated code and the canvas accept bounded preset data, never source text. */
-export async function readSourcePreviewRequest(request: Request): Promise<
-  { slug: string; edits: Record<string, PresetComponentCustomization> } | Response
-> {
+export async function readSourcePreviewRequest(
+  request: Request
+): Promise<SourcePreviewRequest | Response> {
   if (request.headers.get("origin") !== new URL(request.url).origin)
     return new Response("Invalid origin", { status: 403 });
   const reader = request.body?.getReader();
@@ -28,11 +39,14 @@ export async function readSourcePreviewRequest(request: Request): Promise<
       typeof body.edits !== "object" || Array.isArray(body.edits) ||
       Object.keys(body.edits).length > 100)
       return new Response("Invalid source preview request", { status: 400 });
+    const icons =
+      body.icons === undefined ? undefined : IconConfigSchema.parse(body.icons);
     return {
       slug: body.slug,
       edits: Object.fromEntries(Object.entries(body.edits).map(([key, value]) => [
         key, PresetComponentCustomizationSchema.parse(value),
       ])),
+      ...(icons ? { icons } : {}),
     };
   } catch {
     return new Response("Invalid source preview request", { status: 400 });

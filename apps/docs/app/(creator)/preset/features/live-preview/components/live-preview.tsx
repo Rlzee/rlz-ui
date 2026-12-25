@@ -8,6 +8,7 @@ import { EmptyState } from "./preview-shell";
 import { ComponentExamplesPreview } from "./component-examples-preview";
 import { GroupsPreview } from "./groups-preview";
 import { DesignExamplesPreview } from "./design-examples-preview";
+import { iconConfigFromPreset } from "@creator/core/lib/icon-settings";
 
 /**
  * Live preview of the playground: reflects whatever is selected in the
@@ -16,6 +17,7 @@ import { DesignExamplesPreview } from "./design-examples-preview";
  */
 export function LivePreview({ state }: { state: PlaygroundState }) {
   const { selected, preset, edits, groups, selectedGroup } = state;
+  const icons = iconConfigFromPreset(preset);
   if (!selected) {
     return (
       <WorkspaceScrollArea>
@@ -47,6 +49,7 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
           groups={groups}
           selectedId={selectedGroup}
           edits={edits}
+          icons={icons}
         />
       );
     default:
@@ -55,6 +58,7 @@ export function LivePreview({ state }: { state: PlaygroundState }) {
           <ComponentExamplesPreview
             slug={slugFromId(selected.id)}
             edits={edits}
+            icons={icons}
           />
         </WorkspaceScrollArea>
       );

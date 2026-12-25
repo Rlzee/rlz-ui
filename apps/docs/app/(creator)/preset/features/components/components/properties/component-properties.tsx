@@ -15,8 +15,9 @@ import {
 } from "@creator/core/lib/component-edits";
 import { appearanceFields, setAppearanceValue } from "@creator/core/lib/appearance";
 import {
-  setComponentEditAtom,
-} from "@creator/core/state/preset-builder";
+  componentIcons,
+} from "@creator/core/lib/icon-settings";
+import { setComponentEditAtom } from "@creator/core/state/preset-builder";
 import { selectedComponentEditAtom } from "@creator/core/state/editor-selectors";
 import { CollapsibleProperties } from "@creator/shared/components/collapsible-properties";
 import { AnimationProperties } from "./animation-properties";
@@ -24,6 +25,7 @@ import { VariantList } from "./variant-list";
 import { AppearancePart } from "./appearance-part";
 import { PartRow } from "./part-row";
 import { BoolRow } from "./bool-row";
+import { IconProperties } from "./icon-properties";
 import { StyleGroupNotice } from "@creator/shared/components/style-group-notice";
 import {
   ComponentDependencies,
@@ -40,6 +42,7 @@ export function ComponentProperties() {
   const slug = selected ? slugFromId(selected.id) : "";
   const capabilities = getCapabilities(slug) ?? {};
   const parts = partsOf(slug);
+  const icons = componentIcons(slug);
   if (!selected) return null;
 
   const update = (patch: PresetComponentCustomization) => setEdit(slug, patch);
@@ -83,6 +86,11 @@ export function ComponentProperties() {
             </div>
           </CollapsibleProperties>
         )}
+      {icons.length > 0 && (
+        <CollapsibleProperties name="Icons" defaultOpen>
+          <IconProperties slug={slug} icons={icons} />
+        </CollapsibleProperties>
+      )}
       {appearanceBoxes.length > 0 && (
         <CollapsibleProperties name="Appearance" defaultOpen>
           <div className="flex flex-col gap-3 px-2 py-2">

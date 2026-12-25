@@ -8,6 +8,7 @@ export * from "./schema";
 // icons
 
 export * from "./icons";
+export * from "./icon-catalog";
 
 // items
 

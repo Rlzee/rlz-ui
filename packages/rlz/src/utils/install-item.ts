@@ -66,6 +66,7 @@ export async function installItem(
         config,
         componentId: item.id,
         icons: item.icons,
+        iconOverrides: preset?.recommendations?.icons?.overrides?.[item.id],
         customization: preset?.components?.[item.id],
         componentEdits: preset?.components,
       });

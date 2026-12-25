@@ -1,24 +1,30 @@
-import type { ComponentIcon } from "@rlz/registry";
-import { ICON_LIBS, type IconLib } from "@rlz/registry";
+import type { ComponentIcon, IconLibraries } from "@rlz/registry";
+import { ICON_LIBS, isKnownIconExport, type IconLib } from "@rlz/registry";
 import type { ImportSpecifier, SourceFile } from "ts-morph";
 
 export type UpdateIconsOptions = {
   sourceFile: SourceFile;
   iconLib: string;
   icons?: ComponentIcon[];
+  /** Per-component user overrides, keyed by semantic icon name. */
+  overrides?: Record<string, IconLibraries>;
   componentId?: string;
 };
 
 /**
- * Rewrites named icon imports from another supported library to `iconLib`,
- * using the component's declared `icons` metadata to find each equivalent.
- * Imports are left untouched when a conversion cannot be proven, and every
- * skipped import is reported in the returned warnings.
+ * Rewrites named icon imports from a supported library to `iconLib`, using
+ * the component's declared `icons` metadata and optional user overrides.
+ *
+ * Each import declaration is converted atomically: if any specifier cannot be
+ * proven safe (undeclared icon, missing equivalent, invalid override, type-only
+ * or default/namespace mixing), the whole import is left untouched and an
+ * explicit warning is reported. Existing local aliases are preserved.
  */
 export function updateIcons({
   sourceFile,
   iconLib,
   icons = [],
+  overrides,
   componentId,
 }: UpdateIconsOptions): string[] {
   const warnings: string[] = [];
@@ -45,7 +51,7 @@ export function updateIcons({
   const iconsByLibrary = new Map<IconLib, Map<string, ComponentIcon>>();
   for (const icon of icons) {
     for (const [library, exportName] of Object.entries(icon.libraries)) {
-      if (!Object.hasOwn(ICON_LIBS, library)) continue;
+      if (!Object.hasOwn(ICON_LIBS, library) || !exportName) continue;
       const lib = library as IconLib;
       const byExport =
         iconsByLibrary.get(lib) ?? new Map<string, ComponentIcon>();
@@ -57,28 +63,65 @@ export function updateIcons({
   for (const imp of sourceFile.getImportDeclarations()) {
     const specifier = imp.getModuleSpecifierValue();
     const sourceLib = knownPackages.get(specifier);
-    if (!sourceLib || sourceLib === targetLib || imp.isTypeOnly()) continue;
+    if (!sourceLib) continue;
+    if (imp.isTypeOnly()) continue;
 
+    const sameLibrary = sourceLib === targetLib;
     const namedImports = imp.getNamedImports();
-    if (namedImports.length === 0) {
-      if (imp.getDefaultImport() || imp.getNamespaceImport()) {
-        warn(
-          `Cannot convert icon import from "${specifier}": only named icon imports are supported.`
+    const sourceIcons = iconsByLibrary.get(sourceLib);
+    const overrideFor = (icon: ComponentIcon) =>
+      overrides && Object.hasOwn(overrides, icon.name)
+        ? overrides[icon.name]
+        : undefined;
+
+    if (sameLibrary) {
+      // Nothing to rewrite when no imported specifier has a user override.
+      const needsWork = namedImports.some((namedImport) => {
+        if (namedImport.isTypeOnly()) return false;
+        const icon = sourceIcons?.get(namedImport.getName());
+        return (
+          icon !== undefined &&
+          overrideFor(icon) !== undefined
         );
-        continue;
-      }
-      imp.setModuleSpecifier(targetPackage);
+      });
+      if (!needsWork) continue;
+    }
+
+    if (imp.getDefaultImport() || imp.getNamespaceImport()) {
+      warn(
+        `Cannot convert icon import from "${specifier}": only named icon imports are supported; import left unchanged.`
+      );
       continue;
     }
 
-    const sourceIcons = iconsByLibrary.get(sourceLib);
-    const replacements: { node: ImportSpecifier; text: string }[] = [];
+    if (namedImports.length === 0) {
+      if (!sameLibrary) {
+        warn(
+          `Cannot convert side-effect import from "${specifier}"; import left unchanged.`
+        );
+      }
+      continue;
+    }
+
+    const replacements: {
+      node: ImportSpecifier;
+      text: string;
+      changed: boolean;
+    }[] = [];
     let failed = false;
 
     for (const namedImport of namedImports) {
       const importedName = namedImport.getName();
-      const icon = sourceIcons?.get(importedName);
 
+      if (namedImport.isTypeOnly()) {
+        warn(
+          `Cannot convert icon import from "${specifier}": it mixes type-only and value imports; import left unchanged.`
+        );
+        failed = true;
+        continue;
+      }
+
+      const icon = sourceIcons?.get(importedName);
       if (!icon) {
         warn(
           `Icon export "${importedName}" from "${specifier}" is not declared in the component's icons metadata; import left unchanged.`
@@ -87,34 +130,55 @@ export function updateIcons({
         continue;
       }
 
-      const desiredName = icon.libraries[targetLib];
-      if (!desiredName) {
-        warn(
-          `Icon "${icon.name}" has no "${targetLib}" equivalent; import from "${specifier}" left unchanged.`
-        );
-        failed = true;
-        continue;
+      const override = overrideFor(icon);
+      let desiredName: string | undefined;
+      if (override) {
+        desiredName = override[targetLib];
+        if (!desiredName) {
+          warn(
+            `Override for icon "${icon.name}" has no "${targetLib}" export; import from "${specifier}" left unchanged.`
+          );
+          failed = true;
+          continue;
+        }
+        if (!isKnownIconExport(targetLib, desiredName)) {
+          warn(
+            `Override for icon "${icon.name}" uses unknown "${targetLib}" export "${desiredName}"; import from "${specifier}" left unchanged.`
+          );
+          failed = true;
+          continue;
+        }
+      } else {
+        desiredName = icon.libraries[targetLib];
+        if (!desiredName) {
+          warn(
+            `Icon "${icon.name}" has no "${targetLib}" equivalent; import from "${specifier}" left unchanged.`
+          );
+          failed = true;
+          continue;
+        }
       }
 
       const aliasText = namedImport.getAliasNode()?.getText();
-      let replacement: string;
-      if (aliasText) {
-        replacement = `${desiredName} as ${aliasText}`;
-      } else if (desiredName !== importedName) {
-        replacement = `${desiredName} as ${importedName}`;
-      } else {
-        replacement = desiredName;
-      }
+      const replacement = aliasText
+        ? `${desiredName} as ${aliasText}`
+        : desiredName !== importedName
+        ? `${desiredName} as ${importedName}`
+        : desiredName;
 
-      replacements.push({ node: namedImport, text: replacement });
+      replacements.push({
+        node: namedImport,
+        text: replacement,
+        changed: replacement !== namedImport.getText(),
+      });
     }
 
     if (failed) continue;
 
-    for (const { node, text } of replacements) {
-      node.replaceWithText(text);
+    for (const { node, text, changed } of replacements) {
+      if (changed) node.replaceWithText(text);
     }
-    imp.setModuleSpecifier(targetPackage);
+    if (!sameLibrary) imp.setModuleSpecifier(targetPackage);
   }
 
   return warnings;

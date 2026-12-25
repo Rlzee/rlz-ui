@@ -6,6 +6,7 @@ import { SourceFile } from "ts-morph";
 import { updateAliases } from "./update-aliases";
 import type {
   ComponentIcon,
+  IconLibraries,
   PresetComponentCustomization,
 } from "@rlz/registry";
 import { transformPresetComponent } from "@rlz/preset-transform";
@@ -18,6 +19,7 @@ type UpdateComponentParams = {
   customization?: PresetComponentCustomization;
   componentEdits?: Record<string, PresetComponentCustomization>;
   icons?: ComponentIcon[];
+  iconOverrides?: Record<string, IconLibraries>;
 };
 
 export async function UpdateComponent({
@@ -27,6 +29,7 @@ export async function UpdateComponent({
   customization,
   componentEdits,
   icons,
+  iconOverrides,
 }: UpdateComponentParams): Promise<void> {
   if (config.framework === "vite") {
     removeUseClient(sourceFile);
@@ -36,6 +39,7 @@ export async function UpdateComponent({
     sourceFile,
     iconLib: config.icons,
     icons,
+    overrides: iconOverrides,
     componentId,
   });
 

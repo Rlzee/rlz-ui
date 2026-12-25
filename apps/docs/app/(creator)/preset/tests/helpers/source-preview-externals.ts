@@ -6,6 +6,7 @@ import * as ReactDOM from "react-dom";
 import * as BaseUI from "@base-ui/react";
 import * as CVA from "class-variance-authority";
 import * as Icons from "lucide-react";
+import * as TablerIcons from "@tabler/icons-react";
 import Link from "next/link";
 import { Recharts } from "@rlz/ui/components/ui/chart";
 import { cn } from "@rlz/ui/lib/cn";
@@ -19,6 +20,7 @@ export function sourcePreviewExternals(bundle: SourcePreviewBundle) {
     "class-variance-authority": CVA,
     cn: { cn },
     "lucide-react": Icons,
+    "@tabler/icons-react": TablerIcons,
     "next/link": { __esModule: true, default: Link },
     recharts: Recharts,
   };

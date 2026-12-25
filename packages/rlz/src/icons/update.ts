@@ -1,4 +1,4 @@
-import type { ComponentIcon } from "@rlz/registry";
+import type { ComponentIcon, IconLibraries } from "@rlz/registry";
 import { updateIcons as transformIcons } from "@rlz/preset-transform";
 import type { SourceFile } from "ts-morph";
 import { logger } from "@/utils/logger";
@@ -8,6 +8,7 @@ type UpdateIconsProps = {
   sourceFile: SourceFile;
   iconLib: IconLib;
   icons?: ComponentIcon[];
+  overrides?: Record<string, IconLibraries>;
   componentId?: string;
 };
 
@@ -16,12 +17,14 @@ export async function updateIcons({
   sourceFile,
   iconLib,
   icons,
+  overrides,
   componentId,
 }: UpdateIconsProps): Promise<string[]> {
   const warnings = transformIcons({
     sourceFile,
     iconLib,
     icons,
+    overrides,
     componentId,
   });
   for (const warning of warnings) {

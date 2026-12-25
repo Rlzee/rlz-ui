@@ -1,19 +1,26 @@
 "use client";
 
-import { useAtom } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 
 import { CollapsibleProperties } from "@creator/shared/components/collapsible-properties";
 import { TypographyFontFields } from "./typography-font-fields";
 import { IconLibSelect } from "@/components/icon-lib-select";
 
 import { Label } from "@rlz/ui/components/ui/label";
+import type { IconLib } from "@rlz/registry";
 
-import { presetBuilderAtom } from "@creator/core/state/preset-builder";
+import {
+  iconLibraryWarningsAtom,
+  presetBuilderAtom,
+  switchIconLibraryAtom,
+} from "@creator/core/state/preset-builder";
+import { iconLibraryOf } from "@creator/core/lib/icon-settings";
 
 export function RecommendationsProperties() {
-  const [preset, setPreset] = useAtom(presetBuilderAtom);
-
-  const recommendations = preset.recommendations ?? {};
+  const preset = useAtomValue(presetBuilderAtom);
+  const switchLibrary = useSetAtom(switchIconLibraryAtom);
+  const warnings = useAtomValue(iconLibraryWarningsAtom);
+  const library = iconLibraryOf(preset);
 
   return (
     <section id="editor-recommendations" className="h-full">
@@ -25,27 +32,34 @@ export function RecommendationsProperties() {
         </CollapsibleProperties>
 
         <CollapsibleProperties name="ICON LIBRARY" defaultOpen>
-          <div className="flex items-center gap-3 px-2 py-1.5">
-            <Label className="text-xs w-16 flex shrink-0 text-muted-foreground">
-              Library
-            </Label>
+          <div className="flex flex-col gap-2 px-2 py-1.5">
+            <div className="flex items-center gap-3">
+              <Label className="text-xs w-16 flex shrink-0 text-muted-foreground">
+                Library
+              </Label>
 
-            <IconLibSelect
-              value={recommendations.icons?.library}
-              defaultValue={recommendations.icons?.library}
-              onValueChange={(library) =>
-                setPreset((current) => ({
-                  ...current,
-                  recommendations: {
-                    ...current.recommendations,
-                    icons: {
-                      ...(current.recommendations?.icons ?? {}),
-                      library,
-                    },
-                  },
-                }))
-              }
-            />
+              <IconLibSelect
+                value={library}
+                defaultValue={library}
+                onValueChange={(next) => {
+                  if (typeof next === "string")
+                    switchLibrary(next as IconLib);
+                }}
+              />
+            </div>
+            <p className="text-[11px] leading-snug text-muted-foreground">
+              Component icons and user overrides are converted to this library.
+              Overrides with no verified equivalent are kept unchanged.
+            </p>
+            {warnings.map((warning, index) => (
+              <p
+                key={index}
+                role="status"
+                className="text-[11px] leading-snug text-warning"
+              >
+                {warning}
+              </p>
+            ))}
           </div>
         </CollapsibleProperties>
       </div>

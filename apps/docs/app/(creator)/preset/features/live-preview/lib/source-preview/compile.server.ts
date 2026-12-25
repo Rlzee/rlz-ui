@@ -2,8 +2,12 @@ import { realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { Node, Project, ts, type SourceFile } from "ts-morph";
-import type { PresetComponentCustomization } from "@rlz/registry";
-import { transformPresetComponent } from "@rlz/preset-transform";
+import {
+  ICON_LIBS,
+  type IconConfig,
+  type PresetComponentCustomization,
+} from "@rlz/registry";
+import { transformPresetComponent, updateIcons } from "@rlz/preset-transform";
 import { sourcePreviewComponents, isSourcePreviewComponent } from "./catalog";
 import { instrumentPreviewSource } from "./instrument.server";
 import { injectScenarioConsumers } from "./consumers.server";
@@ -25,7 +29,7 @@ const EXTERNALS = new Set([
   "react-dom",
   "class-variance-authority",
   "cn",
-  "lucide-react",
+  ...Object.values(ICON_LIBS).map(({ package: packageName }) => packageName),
   "next/link",
   "recharts",
 ]);
@@ -67,18 +71,22 @@ async function resolveSourceImport(filename: string, specifier: string) {
  */
 export async function compileSourcePreview(
   slug: string,
-  edits: Record<string, PresetComponentCustomization>
+  edits: Record<string, PresetComponentCustomization>,
+  icons?: IconConfig
 ): Promise<SourcePreviewBundle> {
   if (!isSourcePreviewComponent(slug))
     throw new Error("Unsupported source preview component");
 
   edits = sourcePreviewCompileEdits(edits);
-  return cachedPreview([slug, edits], (readSource) => buildSourcePreview(slug, edits, readSource));
+  return cachedPreview([slug, edits, icons], (readSource) =>
+    buildSourcePreview(slug, edits, icons, readSource)
+  );
 }
 
 async function buildSourcePreview(
   slug: string,
   edits: Record<string, PresetComponentCustomization>,
+  icons: IconConfig | undefined,
   readSource: (filename: string) => Promise<string>
 ): Promise<SourcePreviewBundle> {
   const uiRoot = path.dirname(
@@ -134,7 +142,18 @@ async function buildSourcePreview(
       ([, item]) => item.path === relative
     );
     if (item) {
-      const [componentId] = item;
+      const [componentId, componentItem] = item;
+      if (icons) {
+        bundle.warnings.push(
+          ...updateIcons({
+            sourceFile: source,
+            iconLib: icons.library,
+            icons: componentItem.icons,
+            overrides: icons.overrides?.[componentId],
+            componentId,
+          })
+        );
+      }
       const warnings = transformPresetComponent(
         source,
         componentId,
@@ -153,6 +172,9 @@ async function buildSourcePreview(
     }
     instrumentPreviewSource(source, id, bundle);
     const imports: Record<string, string> = {};
+    const iconPackages = new Map<string, unknown>(
+      Object.values(ICON_LIBS).map((entry) => [entry.package, entry])
+    );
     for (const declaration of [
       ...source.getImportDeclarations(),
       ...source.getExportDeclarations(),
@@ -163,6 +185,20 @@ async function buildSourcePreview(
         (Node.isImportDeclaration(declaration) && declaration.isTypeOnly())
       )
         continue;
+      if (Node.isImportDeclaration(declaration) && iconPackages.has(specifier)) {
+        if (!declaration.isTypeOnly()) {
+          const names =
+            bundle.iconExports?.[specifier] ?? [];
+          const next = new Set(names);
+          for (const namedImport of declaration.getNamedImports()) {
+            if (!namedImport.isTypeOnly()) next.add(namedImport.getName());
+          }
+          bundle.iconExports = {
+            ...bundle.iconExports,
+            [specifier]: [...next].sort(),
+          };
+        }
+      }
       if (specifier.startsWith("@rlz/ui/") || specifier.startsWith(".")) {
         imports[specifier] = await load(
           await resolveSourceImport(filename, specifier)

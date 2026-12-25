@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Select } from "@rlz/ui/components/ui/select";
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
+import type { IconConfig } from "@rlz/registry";
 import { WorkspaceScrollArea } from "@creator/workspace/components/workspace-scroll-area";
 import { ComponentExamplesPreview } from "./component-examples-preview";
 import { EmptyState } from "./preview-shell";
@@ -11,7 +12,11 @@ export function GroupsPreview({
   groups,
   selectedId,
   edits,
-}: Pick<PlaygroundState, "groups" | "edits"> & { selectedId: string }) {
+  icons,
+}: Pick<PlaygroundState, "groups" | "edits"> & {
+  selectedId: string;
+  icons?: IconConfig;
+}) {
   const group = groups.find(({ id }) => id === selectedId) ?? groups[0];
   const components = [
     ...new Set(group?.members.map(({ component }) => component)),
@@ -59,7 +64,11 @@ export function GroupsPreview({
         </Select>
       </header>
       <WorkspaceScrollArea>
-        <ComponentExamplesPreview slug={component} edits={edits} />
+        <ComponentExamplesPreview
+          slug={component}
+          edits={edits}
+          icons={icons}
+        />
       </WorkspaceScrollArea>
     </div>
   );

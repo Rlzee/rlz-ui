@@ -24,6 +24,7 @@
     "@rlz/preset-transform": "workspace:^",
     "@rlz/registry": "workspace:^",
     "@rlz/ui": "workspace:*",
+    "@tabler/icons-react": "3.61.0",
     "@takumi-rs/image-response": "^0.71.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

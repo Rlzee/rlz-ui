@@ -138,6 +138,62 @@ test("confirmation replaces only the requested component and reapplies the prese
   assert.deepEqual(await readdir(path.dirname(button)), ["button.tsx"]);
 });
 
+test("the CLI applies preset icon overrides when installing", async (t) => {
+  const { button, options } = await fixture(t);
+  const registryWithIcons: Registry = {
+    ...registry,
+    items: {
+      ...registry.items,
+      button: {
+        ...registry.items.button!,
+        icons: [
+          {
+            name: "loader-circle",
+            libraries: { lucide: "LoaderCircle", tabler: "IconLoader" },
+          },
+        ],
+      },
+    },
+  };
+  const result = await installItem(
+    {
+      ...options,
+      registry: registryWithIcons,
+      item: registryWithIcons.items.button!,
+      config: { ...config, icons: "tabler" },
+      preset: {
+        ...preset,
+        components: undefined,
+        recommendations: {
+          icons: {
+            library: "tabler",
+            overrides: {
+              button: {
+                "loader-circle": { lucide: "LoaderCircle", tabler: "IconHeart" },
+              },
+            },
+          },
+        },
+      },
+      async confirmOverwrite() {
+        return true;
+      },
+    },
+    async (_url, destination) => {
+      await writeFile(
+        destination,
+        'import { LoaderCircle } from "lucide-react";\nexport function Button() { return <LoaderCircle />; }\n'
+      );
+    }
+  );
+  assert.equal(result, "overwritten");
+  const installed = await readFile(button, "utf8");
+  assert.match(
+    installed,
+    /import \{ IconHeart as LoaderCircle \} from "@tabler\/icons-react";/
+  );
+});
+
 test("failed downloads leave the original file intact and clean up staging", async (t) => {
   const { button, options } = await fixture(t);
   await assert.rejects(

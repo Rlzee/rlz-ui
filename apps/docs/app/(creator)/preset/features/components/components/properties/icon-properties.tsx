@@ -1,0 +1,177 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useAtomValue, useSetAtom } from "jotai";
+import { Check, RotateCcw } from "lucide-react";
+import { ICON_CATALOG_NAMES, type ComponentIcon } from "@rlz/registry";
+import { Badge } from "@rlz/ui/components/ui/badge";
+import { Button } from "@rlz/ui/components/ui/button";
+import { Input } from "@rlz/ui/components/ui/input";
+import { presetBuilderAtom, setIconOverrideAtom } from "@creator/core/state/preset-builder";
+import {
+  iconLibraryOf,
+  iconOverridesForComponent,
+  resolveComponentIcon,
+} from "@creator/core/lib/icon-settings";
+import { IconGlyph } from "@creator/shared/components/icon-glyph";
+
+/** Generic per-icon editor derived from the component's registry metadata. */
+export function IconProperties({
+  slug,
+  icons,
+}: {
+  slug: string;
+  icons: readonly ComponentIcon[];
+}) {
+  const preset = useAtomValue(presetBuilderAtom);
+  const setIconOverride = useSetAtom(setIconOverrideAtom);
+  const library = iconLibraryOf(preset);
+  const overrides = iconOverridesForComponent(preset, slug);
+  const [openIcon, setOpenIcon] = useState("");
+  const [query, setQuery] = useState("");
+  const names = ICON_CATALOG_NAMES[library];
+  const trimmed = query.trim().toLowerCase();
+  const matches = useMemo(() => {
+    const matching = trimmed
+      ? names.filter((name) => name.toLowerCase().includes(trimmed))
+      : names;
+    return { count: matching.length, items: matching.slice(0, 80) };
+  }, [names, trimmed]);
+
+  if (icons.length === 0) return null;
+
+  return (
+    <div className="flex flex-col gap-2 px-2 py-2">
+      {icons.map((icon) => {
+        const override = overrides?.[icon.name];
+        const resolved = resolveComponentIcon(preset, slug, icon);
+        const defaultExport = icon.libraries[library];
+        const overridden = override !== undefined;
+        const open = openIcon === icon.name;
+
+        const choose = (exportName: string) => {
+          setIconOverride(slug, icon.name, {
+            ...(override ?? {}),
+            [library]: exportName,
+          });
+          setOpenIcon("");
+          setQuery("");
+        };
+        const reset = () => {
+          setIconOverride(slug, icon.name, undefined);
+          if (open) {
+            setOpenIcon("");
+            setQuery("");
+          }
+        };
+
+        return (
+          <div
+            key={icon.name}
+            data-icon-property={icon.name}
+            className="flex flex-col gap-1.5 rounded-md border border-border/60 p-2"
+          >
+            <div className="flex items-center gap-2">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-md border bg-muted/30">
+                <IconGlyph library={library} exportName={resolved.exportName} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="truncate text-xs font-medium capitalize">
+                    {icon.name.replaceAll("-", " ")}
+                  </span>
+                  {overridden && (
+                    <Badge variant="secondary" className="px-1.5 py-0 text-[10px]">
+                      Custom
+                    </Badge>
+                  )}
+                </div>
+                <p className="truncate font-mono text-[10px] text-muted-foreground">
+                  {resolved.exportName ?? `No ${library} export`}
+                </p>
+              </div>
+              <Button
+                variant="ghost"
+                size="xs"
+                aria-expanded={open}
+                onClick={() => {
+                  setOpenIcon(open ? "" : icon.name);
+                  setQuery("");
+                }}
+              >
+                {open ? "Close" : "Change"}
+              </Button>
+              {overridden && (
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={`Reset ${icon.name} icon`}
+                  title="Use the library default"
+                  onClick={reset}
+                >
+                  <RotateCcw />
+                </Button>
+              )}
+            </div>
+            {resolved.warning && (
+              <p role="status" className="text-[10px] leading-snug text-muted-foreground">
+                {resolved.warning}
+              </p>
+            )}
+            {open && (
+              <div className="flex flex-col gap-1.5 rounded-md bg-muted/20 p-2">
+                <Input
+                  variant="secondary"
+                  className="h-8 text-xs"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder={`Search ${library} icons`}
+                  aria-label={`Search ${library} icons for ${icon.name}`}
+                />
+                <div
+                  role="listbox"
+                  aria-label={`${library} icons for ${icon.name}`}
+                  className="flex max-h-48 flex-col overflow-y-auto"
+                >
+                  {matches.items.map((name) => {
+                    const current = name === resolved.exportName;
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        role="option"
+                        aria-selected={current}
+                        onClick={() => choose(name)}
+                        className="flex items-center gap-2 rounded-sm px-1.5 py-1 text-left text-[11px] outline-none hover:bg-accent focus-visible:bg-accent data-[current=true]:bg-accent/60"
+                        data-current={current}
+                      >
+                        <IconGlyph
+                          library={library}
+                          exportName={name}
+                          className="size-3.5"
+                        />
+                        <span className="truncate font-mono">{name}</span>
+                        {current && <Check className="ml-auto size-3 shrink-0" />}
+                      </button>
+                    );
+                  })}
+                  {matches.items.length === 0 && (
+                    <p className="px-1.5 py-2 text-xs text-muted-foreground">
+                      No icons found.
+                    </p>
+                  )}
+                </div>
+                <p className="text-[10px] text-muted-foreground">
+                  {matches.count} of {names.length} {library} exports
+                  {defaultExport
+                    ? ` · default ${defaultExport}`
+                    : " · no library default"}
+                </p>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

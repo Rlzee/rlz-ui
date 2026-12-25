@@ -5,6 +5,7 @@ import { CircleAlert, LoaderCircle, RotateCcw } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
 import { Select } from "@rlz/ui/components/ui/select";
 import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
+import type { IconConfig } from "@rlz/registry";
 import { previewSelection } from "@creator/features/live-preview/lib/source-preview/selection";
 import { sourcePreviewCompileEdits } from "@creator/features/live-preview/lib/source-preview/compile-edits";
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
@@ -26,9 +27,11 @@ type RenderedExample = {
 export function SourceComponentPreview({
   slug,
   edits,
+  icons,
   onApplied,
 }: Pick<PlaygroundState, "edits"> & {
   slug: string;
+  icons?: IconConfig;
   onApplied: (edits: PlaygroundState["edits"]) => void;
 }) {
   const [runtime, setRuntime] = React.useState(
@@ -45,6 +48,7 @@ export function SourceComponentPreview({
   const serialized = React.useMemo(
     () => JSON.stringify(sourcePreviewCompileEdits(edits)), [edits]
   );
+  const serializedIcons = JSON.stringify(icons ?? null);
   const selectedProps = JSON.stringify(previewSelection(slug, edits[slug]));
   const selection = React.useRef(previewSelection(slug, edits[slug]));
   const installedDefaults = JSON.stringify(edits[slug]?.defaultVariants ?? {});
@@ -72,7 +76,11 @@ export function SourceComponentPreview({
         const response = await fetch("/preset/preview/source/compile", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ slug, edits: JSON.parse(serialized) }),
+          body: JSON.stringify({
+            slug,
+            edits: JSON.parse(serialized),
+            ...(icons ? { icons: JSON.parse(serializedIcons) } : {}),
+          }),
           signal: controller.signal,
         });
         if (!response.ok) throw new Error(await response.text());
@@ -103,7 +111,7 @@ export function SourceComponentPreview({
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [slug, serialized, runtime, onApplied]);
+  }, [slug, serialized, serializedIcons, runtime, onApplied]);
 
   const reset = () => {
     setRuntime(new SourcePreviewRuntime());

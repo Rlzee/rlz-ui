@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { BaseRegistryItemSchema } from "../base-schema";
 import { PresetComponentCustomizationSchema } from "../capabilities/schema";
+import { IconConfigSchema } from "../icons";
 
 export const PresetShadowConfigSchema = z.object({
   /** `--shadow-color`: what every layer of the ladder is drawn in */
@@ -124,11 +125,7 @@ export const PresetRecommendationsSchema = z.object({
     })
     .optional(),
 
-  icons: z
-    .object({
-      library: z.string(),
-    })
-    .optional(),
+  icons: IconConfigSchema.optional(),
 });
 
 export const RegistryPresetSchema = BaseRegistryItemSchema.extend({

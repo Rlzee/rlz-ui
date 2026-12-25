@@ -6,6 +6,8 @@ import { Download, LoaderCircle, RefreshCw } from "lucide-react";
 import { Button } from "@rlz/ui/components/ui/button";
 import { selectedComponentAtom } from "@/hooks/use-selected-component";
 import { selectedComponentEditAtom } from "@creator/core/state/editor-selectors";
+import { presetBuilderAtom } from "@creator/core/state/preset-builder";
+import { iconConfigFromPreset } from "@creator/core/lib/icon-settings";
 import { slugFromId } from "@creator/shared/lib/slug";
 import { isSourcePreviewComponent } from "@creator/features/live-preview/lib/source-preview/catalog";
 import type { GeneratedComponentSource } from "@creator/features/export/lib/generated-source.server";
@@ -16,9 +18,12 @@ import { EmptyState } from "@creator/features/live-preview/components/preview-sh
 export function GeneratedCodePreview({ active }: { active: boolean }) {
   const selected = useAtomValue(selectedComponentAtom);
   const edit = useAtomValue(selectedComponentEditAtom);
+  const preset = useAtomValue(presetBuilderAtom);
   const slug = selected ? slugFromId(selected.id) : "";
   const supported = isSourcePreviewComponent(slug);
   const serialized = JSON.stringify(edit ?? {});
+  const serializedIcons = JSON.stringify(iconConfigFromPreset(preset));
+  const signature = `${serialized}|${serializedIcons}`;
   const [view, setView] = React.useState<{
     data: GeneratedComponentSource;
     signature: string;
@@ -39,13 +44,17 @@ export function GeneratedCodePreview({ active }: { active: boolean }) {
         const response = await fetch("/preset/preview/source/code", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ slug, edits: { [slug]: JSON.parse(serialized) } }),
+          body: JSON.stringify({
+            slug,
+            edits: { [slug]: JSON.parse(serialized) },
+            icons: JSON.parse(serializedIcons),
+          }),
           signal: controller.signal,
         });
         if (!response.ok) throw new Error(await response.text());
         const data: GeneratedComponentSource = await response.json();
         if (controller.signal.aborted) return;
-        setView({ data, signature: serialized, revision: ++revision.current });
+        setView({ data, signature, revision: ++revision.current });
       } catch (error) {
         if (!controller.signal.aborted)
           setError(error instanceof Error ? error.message : String(error));
@@ -57,13 +66,16 @@ export function GeneratedCodePreview({ active }: { active: boolean }) {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [active, supported, slug, serialized, retry]);
+  }, [active, supported, slug, serialized, serializedIcons, signature, retry]);
 
   if (!supported)
     return <EmptyState>Select a component in the explorer to inspect its generated source.</EmptyState>;
 
   // Never label or copy another component's code, or a stale edit snapshot.
-  const current = view?.data.slug === slug && view.signature === serialized ? view : undefined;
+  const current =
+    view?.data.slug === slug && view.signature === signature
+      ? view
+      : undefined;
   function download() {
     if (!current || pending) return;
     const url = URL.createObjectURL(new Blob([current.data.code], { type: "text/plain;charset=utf-8" }));
