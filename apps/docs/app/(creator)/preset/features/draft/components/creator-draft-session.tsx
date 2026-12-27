@@ -32,6 +32,7 @@ import {
 import { useCreatorDraftAutosave } from "@creator/features/draft/hooks/use-creator-draft-autosave";
 import { useCreatorHistory } from "@creator/features/history/hooks/use-creator-history";
 import { simpleEditorTabAtom } from "@creator/features/tour/state/creator-tour";
+import { CreatorDraftSessionContext } from "@creator/features/draft/state/creator-draft-session";
 
 type Session = {
   storage?: DraftStorage;
@@ -71,6 +72,7 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
   const initialized = useRef(false);
+  const flushDraft = useRef<(() => void) | null>(null);
   const [showcase, setShowcase] =
     useState<ReturnType<typeof findShowcasePreset>>();
   const [replacement, setReplacement] = useState<{
@@ -149,12 +151,38 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
     }
   };
 
+  const goHome = () => {
+    if (!session || !ready) return;
+    flushDraft.current?.();
+    if (session.storage) {
+      try {
+        const latest = readLocalDraft(session.storage, session.empty);
+        setCandidate(latest.draft);
+        setSession((current) =>
+          current
+            ? {
+                ...current,
+                initial: { raw: latest.raw, draft: latest.draft },
+              }
+            : current
+        );
+      } catch {
+        // Keep the last known candidate if the flush could not be read back.
+      }
+    }
+    setReplacement(undefined);
+    setShowcase(undefined);
+    setReady(false);
+  };
+
   return (
-    <>
+    <CreatorDraftSessionContext.Provider value={{ goHome }}>
       <div hidden={!ready} inert={!ready} aria-hidden={!ready || undefined}>
         {children}
       </div>
-      {ready && session && <ActiveSession session={session} />}
+      {ready && session && (
+        <ActiveSession session={session} flushRef={flushDraft} />
+      )}
       {!ready &&
         (session ? (
           <>
@@ -266,12 +294,23 @@ export function CreatorDraftSession({ children }: { children: ReactNode }) {
             </p>
           </div>
         ))}
-    </>
+    </CreatorDraftSessionContext.Provider>
   );
 }
 
-function ActiveSession({ session }: { session: Session }) {
+function ActiveSession({
+  session,
+  flushRef,
+}: {
+  session: Session;
+  flushRef: { current: (() => void) | null };
+}) {
   useCreatorHistory(session.initial.draft, session.empty);
-  useCreatorDraftAutosave(session.storage, session.initial, session.empty);
+  useCreatorDraftAutosave(
+    session.storage,
+    session.initial,
+    session.empty,
+    flushRef
+  );
   return <CreatorTour />;
 }

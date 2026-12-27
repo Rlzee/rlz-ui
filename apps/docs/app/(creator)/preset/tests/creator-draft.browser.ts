@@ -115,6 +115,35 @@ test(
 );
 
 test(
+  "Back from the workspace returns to the Creator home with the saved draft",
+  { timeout: 120_000 },
+  async () => {
+    const page = await browser.newPage();
+    try {
+      await open(page);
+      await nameInput(page).fill("Back home draft");
+      await saved(page, "Back home draft");
+      await page.getByRole("button", { name: "Back", exact: true }).click();
+      await page
+        .getByRole("heading", { name: "Make it yours.", exact: true })
+        .waitFor();
+      await page
+        .getByRole("button", { name: "Resume draft", exact: true })
+        .waitFor();
+      await page.getByText("Back home draft", { exact: true }).waitFor();
+      assert.equal(await page.getByRole("dialog").count(), 0);
+      await page
+        .getByRole("button", { name: "Resume draft", exact: true })
+        .click();
+      await nameInput(page).waitFor();
+      assert.equal(await nameInput(page).inputValue(), "Back home draft");
+    } finally {
+      await page.close();
+    }
+  }
+);
+
+test(
   "an untouched visit creates no draft and asks no resume question",
   { timeout: 120_000 },
   async () => {
@@ -235,7 +264,7 @@ test(
       await nameInput(page).fill("Previous selection");
       await selectCreatorComponent(page, "Alert Dialog");
       await saved(page, "Previous selection");
-      await page.getByRole("button", { name: "Back", exact: true }).click();
+      await page.goBack();
       await page.waitForURL(`${baseUrl}/`);
       await page.getByRole("link", { name: "Presets", exact: true }).click();
       await page

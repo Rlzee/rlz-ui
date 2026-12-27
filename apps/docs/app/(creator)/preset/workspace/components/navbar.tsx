@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { creatorTourStepAtom } from "@creator/features/tour/state/creator-tour";
 import { creatorModeAtom } from "@creator/workspace/state/creator-mode";
+import { useCreatorDraftSessionControls } from "@creator/features/draft/state/creator-draft-session";
 import {
   canUndoCreatorAtom,
   canRedoCreatorAtom,
@@ -34,6 +35,7 @@ import {
 
 export function Navbar() {
   const router = useRouter();
+  const sessionControls = useCreatorDraftSessionControls();
   const resetPreset = useSetAtom(resetPresetAtom);
   const ensurePresetId = useSetAtom(ensurePresetIdAtom);
   const [preset, setPreset] = useAtom(presetBuilderAtom);
@@ -57,7 +59,10 @@ export function Navbar() {
             size="icon-sm"
             variant="secondary"
             aria-label="Back"
-            onClick={() => router.back()}
+            onClick={() => {
+              if (sessionControls) sessionControls.goHome();
+              else router.back();
+            }}
           >
             <ArrowLeft />
           </Button>

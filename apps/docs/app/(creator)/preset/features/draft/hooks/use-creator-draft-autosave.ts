@@ -19,7 +19,8 @@ import { creatorDraftSnapshotAtom } from "@creator/features/draft/state/creator-
 export function useCreatorDraftAutosave(
   storage: DraftStorage | undefined,
   initial: { raw: string | null; draft?: CreatorDraft },
-  empty: CreatorDraftContent
+  empty: CreatorDraftContent,
+  flushRef?: { current: (() => void) | null }
 ) {
   const store = useStore();
   // Keep our own successful writes across Strict Mode's effect replay. Reading
@@ -116,6 +117,7 @@ export function useCreatorDraftAutosave(
       store.set(draftSaveStatusAtom, { state: "saving" });
       timer = setTimeout(flush, 400);
     }
+    if (flushRef) flushRef.current = flush;
     const onVisibility = () => {
       if (document.visibilityState === "hidden") flush();
     };
@@ -126,6 +128,7 @@ export function useCreatorDraftAutosave(
       window.removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", onVisibility);
       flush();
+      if (flushRef) flushRef.current = null;
     };
-  }, [store, storage, initial, empty]);
+  }, [store, storage, initial, empty, flushRef]);
 }
