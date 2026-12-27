@@ -190,8 +190,9 @@ test("the CLI applies preset icon overrides when installing", async (t) => {
   const installed = await readFile(button, "utf8");
   assert.match(
     installed,
-    /import \{ IconHeart as LoaderCircle \} from "@tabler\/icons-react";/
+    /import \{ IconHeart \} from "@tabler\/icons-react";/
   );
+  assert.match(installed, /return <IconHeart \/>;/);
 });
 
 test("failed downloads leave the original file intact and clean up staging", async (t) => {

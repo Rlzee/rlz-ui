@@ -181,7 +181,11 @@ test("a multi-icon import is converted atomically when one icon has no equivalen
   assert.deepEqual(complete, []);
   assert.match(
     source.getFullText(),
-    /import \{ IconCheck as Check, IconMinus as Minus \} from "@tabler\/icons-react";/
+    /import \{ IconCheck, IconMinus \} from "@tabler\/icons-react";/
+  );
+  assert.match(
+    source.getFullText(),
+    /return <><IconCheck \/><IconMinus \/><\/>;/
   );
 });
 
@@ -269,7 +273,7 @@ test("default, namespace and side-effect imports report an explicit warning", ()
   }
 });
 
-test("same-library overrides rewrite the export and preserve the local binding", () => {
+test("same-library overrides rewrite plain imports in place", () => {
   const source = new Project({ useInMemoryFileSystem: true }).createSourceFile(
     "/x-close.tsx",
     `import { X } from "lucide-react";\nexport function Close() { return <X />; }\n`
@@ -295,8 +299,77 @@ test("same-library overrides rewrite the export and preserve the local binding",
   );
   assert.match(
     source.getFullText(),
-    /import \{ Heart as X \} from "lucide-react";/
+    /import \{ Heart \} from "lucide-react";/
   );
+  assert.match(source.getFullText(), /return <Heart \/>;/);
+});
+
+test("plain imports rename the import and every usage directly", () => {
+  const source = new Project({ useInMemoryFileSystem: true }).createSourceFile(
+    "/button.tsx",
+    `import { LoaderCircle } from "lucide-react";\nconst Spinner = LoaderCircle;\nexport function Button() { return <><LoaderCircle className="size-4" /><Spinner /></>; }\n`
+  );
+  assert.deepEqual(
+    updateIcons({
+      sourceFile: source,
+      iconLib: "tabler",
+      icons: [
+        {
+          name: "loader-circle",
+          libraries: { lucide: "LoaderCircle", tabler: "IconLoader" },
+        },
+      ],
+      overrides: { "loader-circle": { tabler: "IconHeart" } },
+    }),
+    []
+  );
+  const code = source.getFullText();
+  assert.match(code, /import \{ IconHeart \} from "@tabler\/icons-react";/);
+  assert.match(code, /const Spinner = IconHeart;/);
+  assert.match(code, /<IconHeart className="size-4" \/><Spinner \/>/);
+  assert.doesNotMatch(code, /LoaderCircle|\bas\b/);
+});
+
+test("plain imports fall back to an alias when direct renaming is unsafe", () => {
+  const cases = [
+    [
+      `import { LoaderCircle } from "lucide-react";\nconst IconHeart = 1;\nexport function Button() { return <LoaderCircle />; }\n`,
+      /import \{ IconHeart as LoaderCircle \} from "@tabler\/icons-react";/,
+      /return <LoaderCircle \/>;/,
+    ],
+    [
+      `import { LoaderCircle } from "lucide-react";\nexport { LoaderCircle };\n`,
+      /import \{ IconHeart as LoaderCircle \} from "@tabler\/icons-react";/,
+      /export \{ LoaderCircle \};/,
+    ],
+    [
+      `import { LoaderCircle } from "lucide-react";\nconst sizes = { LoaderCircle };\nexport const x = sizes;\n`,
+      /import \{ IconHeart as LoaderCircle \} from "@tabler\/icons-react";/,
+      /const sizes = \{ LoaderCircle \};/,
+    ],
+  ] as const;
+  for (const [code, importPattern, usagePattern] of cases) {
+    const source = new Project({ useInMemoryFileSystem: true }).createSourceFile(
+      "/button.tsx",
+      code
+    );
+    assert.deepEqual(
+      updateIcons({
+        sourceFile: source,
+        iconLib: "tabler",
+        icons: [
+          {
+            name: "loader-circle",
+            libraries: { lucide: "LoaderCircle", tabler: "IconLoader" },
+          },
+        ],
+        overrides: { "loader-circle": { tabler: "IconHeart" } },
+      }),
+      []
+    );
+    assert.match(source.getFullText(), importPattern);
+    assert.match(source.getFullText(), usagePattern);
+  }
 });
 
 test("override target missing, unknown export or unknown library leaves the source alone", () => {
@@ -410,6 +483,10 @@ test("UpdateComponent receives the component's declared icons metadata", async (
 
   assert.match(
     source.getFullText(),
-    /import \{ IconCheck as Check, IconMinus as Minus \} from "@tabler\/icons-react";/
+    /import \{ IconCheck, IconMinus \} from "@tabler\/icons-react";/
+  );
+  assert.match(
+    source.getFullText(),
+    /return <><IconCheck \/><IconMinus \/><\/>;/
   );
 });

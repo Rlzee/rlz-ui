@@ -1,6 +1,11 @@
 import type { ComponentIcon, IconLibraries } from "@rlz/registry";
 import { ICON_LIBS, isKnownIconExport, type IconLib } from "@rlz/registry";
-import type { ImportSpecifier, SourceFile } from "ts-morph";
+import {
+  Node,
+  SyntaxKind,
+  type ImportSpecifier,
+  type SourceFile,
+} from "ts-morph";
 
 export type UpdateIconsOptions = {
   sourceFile: SourceFile;
@@ -18,8 +23,49 @@ export type UpdateIconsOptions = {
  * Each import declaration is converted atomically: if any specifier cannot be
  * proven safe (undeclared icon, missing equivalent, invalid override, type-only
  * or default/namespace mixing), the whole import is left untouched and an
- * explicit warning is reported. Existing local aliases are preserved.
+ * explicit warning is reported. Explicit source aliases are preserved; a
+ * plain import is renamed in place (import and usages) when that is safe, and
+ * falls back to an alias when the new name would collide or alter a property
+ * key or re-export.
  */
+
+type ReferenceEdit = { node: Node; text: string };
+
+function directRenameEdits(
+  sourceFile: SourceFile,
+  namedImport: ImportSpecifier,
+  desiredName: string,
+  existingIdentifiers: ReadonlySet<string>,
+  plannedNames: ReadonlySet<string>
+): ReferenceEdit[] | undefined {
+  if (existingIdentifiers.has(desiredName) || plannedNames.has(desiredName))
+    return undefined;
+
+  const nameNode = namedImport.getNameNode();
+  const definitionStart = nameNode.getStart();
+  const edits: ReferenceEdit[] = [];
+
+  for (const reference of nameNode.findReferencesAsNodes()) {
+    if (reference.getSourceFile() !== sourceFile) return undefined;
+    const parent = reference.getParent();
+    if (
+      reference.getStart() === definitionStart &&
+      Node.isImportSpecifier(parent)
+    )
+      continue;
+    if (
+      Node.isExportSpecifier(parent) ||
+      Node.isShorthandPropertyAssignment(parent) ||
+      (Node.isPropertyAssignment(parent) &&
+        parent.getNameNode().getStart() === reference.getStart())
+    )
+      return undefined;
+    edits.push({ node: reference, text: desiredName });
+  }
+
+  return edits;
+}
+
 export function updateIcons({
   sourceFile,
   iconLib,
@@ -107,7 +153,14 @@ export function updateIcons({
       node: ImportSpecifier;
       text: string;
       changed: boolean;
+      referenceEdits: ReferenceEdit[];
     }[] = [];
+    const existingIdentifiers = new Set(
+      sourceFile
+        .getDescendantsOfKind(SyntaxKind.Identifier)
+        .map((identifier) => identifier.getText())
+    );
+    const plannedNames = new Set<string>();
     let failed = false;
 
     for (const namedImport of namedImports) {
@@ -160,23 +213,60 @@ export function updateIcons({
       }
 
       const aliasText = namedImport.getAliasNode()?.getText();
-      const replacement = aliasText
-        ? `${desiredName} as ${aliasText}`
-        : desiredName !== importedName
-        ? `${desiredName} as ${importedName}`
-        : desiredName;
+      if (aliasText) {
+        const replacement = `${desiredName} as ${aliasText}`;
+        replacements.push({
+          node: namedImport,
+          text: replacement,
+          changed: replacement !== namedImport.getText(),
+          referenceEdits: [],
+        });
+        continue;
+      }
+      if (desiredName === importedName) {
+        replacements.push({
+          node: namedImport,
+          text: desiredName,
+          changed: false,
+          referenceEdits: [],
+        });
+        continue;
+      }
 
-      replacements.push({
-        node: namedImport,
-        text: replacement,
-        changed: replacement !== namedImport.getText(),
-      });
+      const referenceEdits = directRenameEdits(
+        sourceFile,
+        namedImport,
+        desiredName,
+        existingIdentifiers,
+        plannedNames
+      );
+      if (referenceEdits) {
+        plannedNames.add(desiredName);
+        replacements.push({
+          node: namedImport,
+          text: desiredName,
+          changed: true,
+          referenceEdits,
+        });
+      } else {
+        const replacement = `${desiredName} as ${importedName}`;
+        replacements.push({
+          node: namedImport,
+          text: replacement,
+          changed: replacement !== namedImport.getText(),
+          referenceEdits: [],
+        });
+      }
     }
 
     if (failed) continue;
 
-    for (const { node, text, changed } of replacements) {
-      if (changed) node.replaceWithText(text);
+    for (const { node, text, changed, referenceEdits } of replacements) {
+      if (!changed) continue;
+      for (const edit of referenceEdits) {
+        edit.node.replaceWithText(edit.text);
+      }
+      node.replaceWithText(text);
     }
     if (!sameLibrary) imp.setModuleSpecifier(targetPackage);
   }

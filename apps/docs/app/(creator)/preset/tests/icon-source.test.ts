@@ -25,6 +25,20 @@ test("generated component source applies verified user overrides", async () => {
   assert.match(generated.code, /import \{ Heart as XIcon \} from "lucide-react";/);
 });
 
+test("generated source renames plain icon imports and their usages directly", async () => {
+  const generated = await generateComponentSource("button", undefined, undefined, {
+    library: "tabler",
+    overrides: { button: { "loader-circle": { tabler: "IconHeart" } } },
+  });
+  assert.deepEqual(generated.warnings, []);
+  assert.match(
+    generated.code,
+    /import \{ IconHeart \} from "@tabler\/icons-react";/
+  );
+  assert.match(generated.code, /<IconHeart/);
+  assert.doesNotMatch(generated.code, /LoaderCircle|as IconHeart/);
+});
+
 test("generated source keeps the original import and warns on a missing override", async () => {
   const generated = await generateComponentSource("x-close", undefined, undefined, {
     library: "tabler",
