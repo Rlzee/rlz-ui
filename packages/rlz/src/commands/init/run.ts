@@ -20,6 +20,7 @@ import { DEFAULT_CSS_BY_FRAMEWORK } from "@/utils/get-default-css-by-framework";
 import { addFonts } from "@/fonts/add";
 import { iconLibSchema } from "@/icons/schema";
 import { type IconLib, ICON_LIBS } from "@/icons/libs";
+import { getIconLibraryDependency } from "@/icons/dependencies";
 import { GOOGLE_FONTS, getFontByFamily } from "@rlz/fonts";
 
 import type { RegistryPreset } from "@rlz/registry";
@@ -336,7 +337,15 @@ export async function runInit({
   // Dependencies
   // --------------------------------
 
-  await installDependencies(defaultDependencies, cwd);
+  await installDependencies(
+    [
+      ...new Set([
+        ...defaultDependencies,
+        getIconLibraryDependency(selectedIconLib),
+      ]),
+    ],
+    cwd
+  );
 
   // --------------------------------
   // CSS

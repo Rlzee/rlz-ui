@@ -6,6 +6,8 @@ import { readConfig } from "@/config/read";
 import { readRegistry } from "@/utils/read-registry";
 import { resolveDirs } from "@/config/utils";
 import { installItem } from "@/utils/install-item";
+import { installDependencies } from "@/utils/install-dependencies";
+import { getIconLibraryDependency } from "@/icons/dependencies";
 import { resolveProjectPreset } from "@/presets/project";
 
 export const addCommand = new Command()
@@ -48,6 +50,12 @@ export const addCommand = new Command()
         cwd,
       });
       const preset = await resolveProjectPreset(cwd, config.preset, registry);
+
+      await installDependencies(
+        [getIconLibraryDependency(config.icons)],
+        cwd,
+        true
+      );
 
       const outcome = await installItem({
         item,
