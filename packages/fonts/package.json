@@ -30,12 +30,10 @@
   },
   "devDependencies": {
     "dotenv": "^17.4.2",
+    "fs-extra": "^11.3.3",
     "tsup": "^6.6.3",
     "tsx": "^4.1.4",
     "type-fest": "^3.8.0",
     "typescript": "^5.5.3"
-  },
-  "dependencies": {
-    "fs-extra": "^11.3.3"
   }
 }

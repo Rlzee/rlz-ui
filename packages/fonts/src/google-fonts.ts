@@ -5,7 +5,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "ABeeZee",
     category: "sans-serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Abel",
@@ -121,7 +121,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Agbalumo",
@@ -136,10 +136,16 @@ export const GOOGLE_FONTS: FontInfo[] = [
     variable: false,
   },
   {
+    family: "Agrave Pro",
+    category: "handwriting",
+    variants: ["100", "200", "300", "regular", "500", "600", "700"],
+    variable: true,
+  },
+  {
     family: "Agu Display",
     category: "display",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Aguafina Script",
@@ -175,7 +181,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Akshar",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Akt",
@@ -191,7 +197,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Aladin",
@@ -203,7 +209,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Alan Sans",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Alata",
@@ -292,7 +298,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Alegreya Sans SC",
@@ -313,7 +319,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Alegreya SC",
@@ -330,7 +336,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Aleo",
@@ -377,7 +383,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Alfa Slab One",
@@ -419,7 +425,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Alkatra",
     category: "display",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Allan",
@@ -467,7 +473,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Almendra",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Almendra Display",
@@ -510,19 +516,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Alumni Sans Collegiate One",
     category: "sans-serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Alumni Sans Inline One",
     category: "display",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Alumni Sans Pinstripe",
     category: "sans-serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Alumni Sans SC",
@@ -553,7 +559,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Alyamama",
     category: "serif",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Amarante",
@@ -565,7 +571,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Amaranth",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Amarna",
@@ -610,7 +616,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Amiri",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Amiri Quran",
@@ -628,7 +634,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Anaheim",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Ancizar Sans",
@@ -697,67 +703,67 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Andika",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Anek Bangla",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Devanagari",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Gujarati",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Gurmukhi",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Kannada",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Latin",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Malayalam",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Odia",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Tamil",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anek Telugu",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Angkor",
@@ -781,7 +787,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Anonymous Pro",
     category: "monospace",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Anta",
@@ -823,13 +829,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Antonio",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anuphan",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Anybody",
@@ -866,13 +872,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "AR One Sans",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Arapey",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Arbutus",
@@ -960,7 +966,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Arima",
     category: "display",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Arimo",
@@ -993,13 +999,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Arsenal",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Arsenal SC",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Artifika",
@@ -1011,7 +1017,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Arvo",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Arya",
@@ -1065,6 +1071,31 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
+    variable: false,
+  },
+  {
+    family: "Asap Sharp",
+    category: "sans-serif",
+    variants: [
+      "100",
+      "200",
+      "300",
+      "regular",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+      "100italic",
+      "200italic",
+      "300italic",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+      "800italic",
+      "900italic",
+    ],
     variable: true,
   },
   {
@@ -1089,13 +1120,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Assistant",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Asta Sans",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Astloch",
@@ -1119,7 +1150,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Atkinson Hyperlegible",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Atkinson Hyperlegible Mono",
@@ -1215,19 +1246,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Averia Libre",
     category: "display",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Averia Sans Libre",
     category: "display",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Averia Serif Libre",
     category: "display",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Azeret Mono",
@@ -1258,13 +1289,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "B612",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "B612 Mono",
     category: "monospace",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Babylonica",
@@ -1325,7 +1356,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Bakbak One",
@@ -1337,73 +1368,73 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Ballet",
     category: "handwriting",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Bhai 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Bhaijaan 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Bhaina 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Chettan 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Da 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Paaji 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Tamma 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Tammudu 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Baloo Thambi 2",
     category: "display",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Balsamiq Sans",
     category: "display",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Balthazar",
@@ -1440,7 +1471,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Barlow Condensed",
@@ -1465,7 +1496,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Barlow Semi Condensed",
@@ -1490,7 +1521,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Barriecito",
@@ -1529,7 +1560,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Baskervville SC",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Battambang",
@@ -1590,7 +1621,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Beau Rivage",
@@ -1608,7 +1639,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Beiruti",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Belanosima",
@@ -1638,13 +1669,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Bellota",
     category: "display",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Bellota Text",
     category: "display",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "BenchNine",
@@ -1723,7 +1754,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Bevan",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "BhuTuka Expanded One",
@@ -1745,7 +1776,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Big Shoulders Inline",
@@ -1761,7 +1792,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Big Shoulders Stencil",
@@ -1777,7 +1808,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bigelow Rules",
@@ -1807,7 +1838,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "BioRhyme",
     category: "serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "BioRhyme Expanded",
@@ -1847,7 +1878,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Grid Double",
@@ -1863,7 +1894,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Grid Double Ink",
@@ -1879,7 +1910,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Grid Single",
@@ -1895,7 +1926,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Grid Single Ink",
@@ -1911,7 +1942,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Ink",
@@ -1927,7 +1958,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Prop Double",
@@ -1943,7 +1974,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Prop Double Ink",
@@ -1959,7 +1990,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Prop Single",
@@ -1975,7 +2006,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Prop Single Ink",
@@ -1991,7 +2022,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Single",
@@ -2007,7 +2038,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitcount Single Ink",
@@ -2023,7 +2054,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bitter",
@@ -2176,13 +2207,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Bona Nova",
     category: "serif",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Bona Nova SC",
     category: "serif",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Bonbon",
@@ -2260,7 +2291,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Bricolage Grotesque",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bruno Ace",
@@ -2311,7 +2342,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Buenard",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Bungee",
@@ -2374,6 +2405,12 @@ export const GOOGLE_FONTS: FontInfo[] = [
     variable: false,
   },
   {
+    family: "Caacupe One",
+    category: "display",
+    variants: ["regular"],
+    variable: false,
+  },
+  {
     family: "Cabin",
     category: "sans-serif",
     variants: [
@@ -2422,13 +2459,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Cairo",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Cairo Play",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Cal Sans",
@@ -2440,7 +2477,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Caladea",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Calistoga",
@@ -2458,7 +2495,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Cambay",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Cambo",
@@ -2476,7 +2513,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Cantarell",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Cantata One",
@@ -2518,13 +2555,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Cardo",
     category: "serif",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Carlito",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Carme",
@@ -2591,7 +2628,16 @@ export const GOOGLE_FONTS: FontInfo[] = [
   {
     family: "Castoro",
     category: "serif",
-    variants: ["regular", "italic"],
+    variants: [
+      "regular",
+      "500",
+      "600",
+      "700",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+    ],
     variable: true,
   },
   {
@@ -2614,13 +2660,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Caudex",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Cause",
@@ -2636,13 +2682,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Caveat",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Caveat Brush",
@@ -2677,19 +2723,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Changa",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Changa One",
     category: "display",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Chango",
@@ -2701,7 +2747,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Charis SIL",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Charm",
@@ -2725,7 +2771,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Chau Philomene One",
     category: "sans-serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Chela One",
@@ -2791,7 +2837,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Chiron GoRound TC",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Chiron Hei HK",
@@ -2911,13 +2957,38 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Cinzel",
     category: "serif",
     variants: ["regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Cinzel Decorative",
     category: "display",
     variants: ["regular", "700", "900"],
     variable: false,
+  },
+  {
+    family: "Clarity City",
+    category: "sans-serif",
+    variants: [
+      "100",
+      "200",
+      "300",
+      "regular",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+      "100italic",
+      "200italic",
+      "300italic",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+      "800italic",
+      "900italic",
+    ],
+    variable: true,
   },
   {
     family: "Clicker Script",
@@ -2929,7 +3000,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Climate Crisis",
     category: "display",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Coda",
@@ -2959,7 +3030,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Comfortaa",
     category: "display",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Comforter",
@@ -2977,7 +3048,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Comic Neue",
     category: "handwriting",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Comic Relief",
@@ -3005,7 +3076,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Commissioner",
@@ -3021,7 +3092,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Concert One",
@@ -3174,13 +3245,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Courier Prime",
     category: "monospace",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Cousine",
     category: "monospace",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Coustard",
@@ -3210,7 +3281,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Crete Round",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Crimson Pro",
@@ -3239,7 +3310,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Crimson Text",
     category: "serif",
     variants: ["regular", "italic", "600", "600italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Croissant One",
@@ -3301,7 +3372,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Damion",
@@ -3313,13 +3384,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Dancing Script",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Danfo",
     category: "serif",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Dangrek",
@@ -3331,7 +3402,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Darker Grotesque",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Darumadrop One",
@@ -3353,7 +3424,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "David Libre",
@@ -3461,7 +3532,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "DM Mono",
     category: "monospace",
     variants: ["300", "300italic", "regular", "italic", "500", "500italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "DM Sans",
@@ -3492,13 +3563,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "DM Serif Display",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "DM Serif Text",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Do Hyeon",
@@ -3516,7 +3587,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Domine",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Donegal One",
@@ -3546,7 +3617,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Dosis",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "DotGothic16",
@@ -3568,7 +3639,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Dr Sugiyama",
@@ -3592,7 +3663,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "DynaPuff",
     category: "display",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Eagle Lake",
@@ -3633,115 +3704,115 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Economica",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Eczar",
     category: "serif",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu AU VIC WA NT Arrows",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu AU VIC WA NT Dots",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu AU VIC WA NT Guides",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu AU VIC WA NT Hand",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu AU VIC WA NT Pre",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu NSW ACT Cursive",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu NSW ACT Foundation",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu NSW ACT Hand Pre",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu QLD Beginner",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu QLD Hand",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu SA Beginner",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu SA Hand",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu TAS Beginner",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu VIC WA NT Beginner",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu VIC WA NT Hand",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Edu VIC WA NT Hand Pre",
     category: "handwriting",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "El Messiri",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Electrolize",
@@ -3812,7 +3883,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Encode Sans Condensed",
@@ -3860,7 +3931,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Encode Sans Semi Condensed",
@@ -4011,7 +4082,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Estonia",
@@ -4131,7 +4202,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Familjen Grotesk",
@@ -4152,7 +4223,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Fanwood Text",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Farro",
@@ -4326,7 +4397,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Fira Code",
     category: "monospace",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Fira Mono",
@@ -4357,7 +4428,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Fira Sans Condensed",
@@ -4382,7 +4453,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Fira Sans Extra Condensed",
@@ -4407,6 +4478,12 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
+    variable: false,
+  },
+  {
+    family: "Firjar",
+    category: "sans-serif",
+    variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
     variable: true,
   },
   {
@@ -4471,13 +4548,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Fondamento",
     category: "handwriting",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Fontdiner Swanky",
@@ -4495,7 +4572,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Fragment Mono",
     category: "monospace",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Francois One",
@@ -4507,7 +4584,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Frank Ruhl Libre",
     category: "serif",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Fraunces",
@@ -4550,7 +4627,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Fredoka",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Freehand",
@@ -4580,7 +4657,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Fruktur",
     category: "display",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Fugaz One",
@@ -4598,7 +4675,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Funnel Display",
     category: "display",
     variants: ["300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Funnel Sans",
@@ -4623,7 +4700,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Fustat",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Fuzzy Bubbles",
@@ -4641,7 +4718,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Gabarito",
     category: "display",
     variants: ["regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Gabriela",
@@ -4779,6 +4856,12 @@ export const GOOGLE_FONTS: FontInfo[] = [
     variable: true,
   },
   {
+    family: "Geist Pixel",
+    category: "display",
+    variants: ["regular"],
+    variable: true,
+  },
+  {
     family: "Gelasio",
     category: "serif",
     variants: [
@@ -4797,7 +4880,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Gemunu Libre",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Genos",
@@ -4828,19 +4911,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Gentium Book Plus",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Gentium Plus",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Geo",
     category: "sans-serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Geologica",
@@ -4856,7 +4939,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Geom",
@@ -4877,6 +4960,12 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800italic",
       "900italic",
     ],
+    variable: true,
+  },
+  {
+    family: "Geomini",
+    category: "sans-serif",
+    variants: ["200", "300", "regular", "500", "600", "700", "800"],
     variable: true,
   },
   {
@@ -4932,7 +5021,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "GFS Neohellenic",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Gideon Roman",
@@ -5031,7 +5120,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Goblin One",
@@ -5055,7 +5144,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Golos Text",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Google Sans",
@@ -5105,7 +5194,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Gorditas",
@@ -5259,7 +5348,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Grey Qo",
@@ -5283,7 +5372,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Gudea",
     category: "sans-serif",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Gugi",
@@ -5347,7 +5436,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Halant",
@@ -5387,7 +5476,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Handlee",
@@ -5434,7 +5523,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Happy Monkey",
@@ -5464,7 +5553,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Hedvig Letters Serif",
     category: "serif",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Heebo",
@@ -5480,7 +5569,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Henny Penny",
@@ -5502,7 +5591,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Herr Von Muellerhoff",
@@ -5513,6 +5602,12 @@ export const GOOGLE_FONTS: FontInfo[] = [
   {
     family: "Hi Melody",
     category: "handwriting",
+    variants: ["regular"],
+    variable: false,
+  },
+  {
+    family: "Hibur Mono",
+    category: "monospace",
     variants: ["regular"],
     variable: false,
   },
@@ -5580,7 +5675,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Honk",
     category: "display",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Host Grotesk",
@@ -5682,7 +5777,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "IBM Plex Sans",
@@ -5730,7 +5825,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "IBM Plex Sans Devanagari",
@@ -5787,7 +5882,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Iceberg",
@@ -5811,7 +5906,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "IM Fell Double Pica",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "IM Fell Double Pica SC",
@@ -5823,7 +5918,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "IM Fell DW Pica",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "IM Fell DW Pica SC",
@@ -5835,7 +5930,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "IM Fell English",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "IM Fell English SC",
@@ -5847,7 +5942,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "IM Fell French Canon",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "IM Fell French Canon SC",
@@ -5859,7 +5954,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "IM Fell Great Primer",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "IM Fell Great Primer SC",
@@ -5881,7 +5976,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Imperial Script",
@@ -5916,7 +6011,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Inconsolata",
     category: "monospace",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Inder",
@@ -5952,13 +6047,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Inria Sans",
     category: "sans-serif",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Inria Serif",
     category: "serif",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Inspiration",
@@ -5985,7 +6080,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Instrument Serif",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Intel One Mono",
@@ -6067,7 +6162,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Iosevka Charon Mono",
@@ -6082,7 +6177,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Irish Grover",
@@ -6097,10 +6192,16 @@ export const GOOGLE_FONTS: FontInfo[] = [
     variable: false,
   },
   {
+    family: "Isometra",
+    category: "serif",
+    variants: ["regular"],
+    variable: false,
+  },
+  {
     family: "Istok Web",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Italiana",
@@ -6190,7 +6291,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Jaro",
     category: "sans-serif",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Jersey 10",
@@ -6382,7 +6483,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Judson",
     category: "serif",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Julee",
@@ -6406,7 +6507,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Jura",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Just Another Hand",
@@ -6441,13 +6542,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "800italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Kablammo",
     category: "display",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Kadwa",
@@ -6489,19 +6590,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Kalnia",
     category: "serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Kalnia Glaze",
     category: "display",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Kameron",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Kanchenjunga",
@@ -6532,7 +6633,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Kantumruy Pro",
@@ -6559,7 +6660,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Kapakana",
     category: "handwriting",
     variants: ["300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Karantina",
@@ -6737,13 +6838,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Kode Mono",
     category: "monospace",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Koh Santepheap",
@@ -6768,7 +6869,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Kolker Brush",
@@ -6816,7 +6917,23 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Kreon",
     category: "serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
+  },
+  {
+    family: "Kripa",
+    category: "sans-serif",
+    variants: [
+      "100",
+      "200",
+      "300",
+      "regular",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+    ],
+    variable: true,
   },
   {
     family: "Kristi",
@@ -6847,7 +6964,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Kufam",
@@ -6883,7 +7000,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Kumar One",
@@ -6911,7 +7028,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Kurale",
@@ -7007,7 +7124,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Lavishly Yours",
@@ -7019,7 +7136,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "League Gothic",
     category: "sans-serif",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "League Script",
@@ -7041,7 +7158,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Leckerli One",
@@ -7059,7 +7176,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Lekton",
     category: "monospace",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Lemon",
@@ -7071,7 +7188,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Lemonada",
     category: "display",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lexend",
@@ -7087,7 +7204,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lexend Deca",
@@ -7103,7 +7220,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lexend Exa",
@@ -7119,7 +7236,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lexend Giga",
@@ -7135,7 +7252,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lexend Mega",
@@ -7151,7 +7268,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lexend Peta",
@@ -7167,7 +7284,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lexend Tera",
@@ -7183,7 +7300,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lexend Zetta",
@@ -7199,7 +7316,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Libertinus Keyboard",
@@ -7223,13 +7340,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Libertinus Sans",
     category: "sans-serif",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Libertinus Serif",
     category: "serif",
     variants: ["regular", "italic", "600", "600italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Libertinus Serif Display",
@@ -7310,6 +7427,21 @@ export const GOOGLE_FONTS: FontInfo[] = [
     variable: true,
   },
   {
+    family: "Libre Caslon Condensed",
+    category: "serif",
+    variants: [
+      "regular",
+      "500",
+      "600",
+      "700",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+    ],
+    variable: true,
+  },
+  {
     family: "Libre Caslon Display",
     category: "serif",
     variants: ["regular"],
@@ -7319,7 +7451,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Libre Caslon Text",
     category: "serif",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Libre Franklin",
@@ -7401,7 +7533,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Linden Hill",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "LINE Seed JP",
@@ -7423,7 +7555,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Lisu Bosa",
@@ -7446,7 +7578,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Liter",
@@ -7504,7 +7636,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Lobster",
@@ -7516,7 +7648,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Lobster Two",
     category: "display",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Londrina Outline",
@@ -7667,13 +7799,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "M PLUS 1 Code",
     category: "monospace",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "M PLUS 1p",
@@ -7695,13 +7827,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "M PLUS Code Latin",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "M PLUS Rounded 1c",
@@ -7723,7 +7855,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Ma Shan Zheng",
@@ -7747,7 +7879,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Mada",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Madimi One",
@@ -7802,7 +7934,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Mallanna",
@@ -7832,7 +7964,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Manrope",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Mansalva",
@@ -7893,13 +8025,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Marhey",
     category: "display",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Markazi Text",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Marko One",
@@ -7929,25 +8061,25 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Martian Mono",
     category: "monospace",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Marvel",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Matangi",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Mate",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Mate SC",
@@ -7995,31 +8127,31 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Material Symbols",
     category: "monospace",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Material Symbols Outlined",
     category: "monospace",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Material Symbols Rounded",
     category: "monospace",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Material Symbols Sharp",
     category: "monospace",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Maven Pro",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "McLaren",
@@ -8073,7 +8205,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Menbere",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Meow Script",
@@ -8085,7 +8217,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Merienda",
     category: "handwriting",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Merriweather",
@@ -8224,7 +8356,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Miriam Libre",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Mirza",
@@ -8272,7 +8404,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Moderustic",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Mogra",
@@ -8313,7 +8445,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Molle",
     category: "handwriting",
     variants: ["italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Momo Signature",
@@ -8331,7 +8463,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Momo Trust Sans",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Mona Sans",
@@ -8360,7 +8492,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Monda",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Monofett",
@@ -8402,11 +8534,17 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Montagu Slab",
     category: "serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "MonteCarlo",
     category: "handwriting",
+    variants: ["regular"],
+    variable: false,
+  },
+  {
+    family: "Montenegrin Gothic One",
+    category: "serif",
     variants: ["regular"],
     variable: false,
   },
@@ -8464,7 +8602,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Montserrat Underline",
@@ -8537,13 +8675,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Mozilla Headline",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Mozilla Text",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Mr Bedfort",
@@ -8642,7 +8780,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "MuseoModerno",
@@ -8691,7 +8829,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Nabla",
     category: "display",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Namdhinggo",
@@ -8749,13 +8887,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "National Park",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Neonderthaw",
@@ -8779,7 +8917,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Neuton",
     category: "serif",
     variants: ["200", "300", "regular", "italic", "700", "800"],
-    variable: true,
+    variable: false,
   },
   {
     family: "New Amsterdam",
@@ -8849,7 +8987,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Nixie One",
@@ -8861,7 +8999,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Nobile",
     category: "sans-serif",
     variants: ["regular", "italic", "500", "500italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Nokora",
@@ -8877,7 +9015,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Norican",
@@ -8907,7 +9045,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noticia Text",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Noto Color Emoji",
@@ -8919,7 +9057,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Emoji",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Kufi Arabic",
@@ -8935,7 +9073,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Music",
@@ -8947,13 +9085,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Naskh Arabic",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Nastaliq Urdu",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Rashi Hebrew",
@@ -8969,7 +9107,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans",
@@ -9000,13 +9138,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Adlam",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Adlam Unjoined",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Anatolian Hieroglyphs",
@@ -9028,7 +9166,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Armenian",
@@ -9044,7 +9182,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Avestan",
@@ -9056,19 +9194,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Balinese",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Bamum",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Bassa Vah",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Batak",
@@ -9090,7 +9228,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Bhaiksuki",
@@ -9130,7 +9268,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Carian",
@@ -9164,7 +9302,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Cherokee",
@@ -9180,7 +9318,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Chorasmian",
@@ -9232,7 +9370,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Display",
@@ -9297,7 +9435,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Georgian",
@@ -9313,7 +9451,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Glagolitic",
@@ -9347,13 +9485,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Gunjala Gondi",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Gurmukhi",
@@ -9369,13 +9507,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Hanifi Rohingya",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Hanunoo",
@@ -9403,7 +9541,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans HK",
@@ -9419,7 +9557,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Imperial Aramaic",
@@ -9449,7 +9587,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Javanese",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans JP",
@@ -9465,7 +9603,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Kaithi",
@@ -9487,19 +9625,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Kawi",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Kayah Li",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Kharoshthi",
@@ -9521,7 +9659,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Khojki",
@@ -9549,7 +9687,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Lao",
@@ -9565,7 +9703,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Lao Looped",
@@ -9581,7 +9719,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Lepcha",
@@ -9611,7 +9749,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Lisu",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Lycian",
@@ -9645,7 +9783,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Mandaic",
@@ -9687,7 +9825,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Medefaidrin",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Meetei Mayek",
@@ -9703,7 +9841,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Mende Kikakui",
@@ -9749,7 +9887,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Mro",
@@ -9777,7 +9915,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Nabataean",
@@ -9789,7 +9927,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Nag Mundari",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Nandinagari",
@@ -9801,7 +9939,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans New Tai Lue",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Newa",
@@ -9819,7 +9957,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans NKo Unjoined",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Nushu",
@@ -9837,7 +9975,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Ol Chiki",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Old Hungarian",
@@ -9901,7 +10039,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Osage",
@@ -9989,7 +10127,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Sharada",
@@ -10029,7 +10167,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Sogdian",
@@ -10041,7 +10179,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Sora Sompeng",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Soyombo",
@@ -10053,7 +10191,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Sundanese",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Sunuwar",
@@ -10081,7 +10219,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Symbols 2",
@@ -10103,7 +10241,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Syriac Eastern",
@@ -10119,7 +10257,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Syriac Western",
@@ -10135,7 +10273,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Tagalog",
@@ -10159,7 +10297,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Tai Tham",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Tai Viet",
@@ -10187,7 +10325,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Tamil Supplement",
@@ -10199,7 +10337,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Tangsa",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans TC",
@@ -10215,7 +10353,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Telugu",
@@ -10231,7 +10369,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Thaana",
@@ -10247,7 +10385,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Thai",
@@ -10263,7 +10401,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Thai Looped",
@@ -10279,7 +10417,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Tifinagh",
@@ -10309,7 +10447,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Sans Vithkuqi",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Sans Wancho",
@@ -10380,7 +10518,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Balinese",
@@ -10402,7 +10540,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Devanagari",
@@ -10418,7 +10556,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Display",
@@ -10471,7 +10609,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Georgian",
@@ -10487,7 +10625,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Grantha",
@@ -10509,7 +10647,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Gurmukhi",
@@ -10525,7 +10663,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Hebrew",
@@ -10541,25 +10679,25 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Hentaigana",
     category: "serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif HK",
     category: "serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif JP",
     category: "serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Kannada",
@@ -10575,7 +10713,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Khitan Small Script",
@@ -10597,19 +10735,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Khojki",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif KR",
     category: "serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Lao",
@@ -10625,7 +10763,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Makasar",
@@ -10647,7 +10785,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Myanmar",
@@ -10669,7 +10807,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Serif NP Hmong",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Old Uyghur",
@@ -10681,7 +10819,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Serif Oriya",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Ottoman Siyaq",
@@ -10693,7 +10831,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Serif SC",
     category: "serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Sinhala",
@@ -10709,7 +10847,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Tamil",
@@ -10746,7 +10884,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Serif TC",
     category: "serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Telugu",
@@ -10762,7 +10900,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Thai",
@@ -10778,7 +10916,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Tibetan",
@@ -10794,7 +10932,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Todhri",
@@ -10806,25 +10944,25 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Noto Serif Toto",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Vithkuqi",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Serif Yezidi",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Traditional Nushu",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Noto Znamenny Musical Notation",
@@ -10972,13 +11110,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Ojuju",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Old Standard TT",
     category: "serif",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Oldenburg",
@@ -11018,7 +11156,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Oooh Baby",
@@ -11061,13 +11199,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Orbitron",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Oregano",
     category: "display",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Orelega One",
@@ -11091,7 +11229,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Oswald",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Outfit",
@@ -11107,7 +11245,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Over the Rainbow",
@@ -11119,7 +11257,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Overlock",
     category: "display",
     variants: ["regular", "italic", "700", "700italic", "900", "900italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Overlock SC",
@@ -11156,7 +11294,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Overpass Mono",
     category: "monospace",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Ovo",
@@ -11168,7 +11306,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Oxanium",
     category: "display",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Oxygen",
@@ -11234,7 +11372,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Parastoo",
     category: "serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Parisienne",
@@ -11246,7 +11384,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Parkinsans",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Passero One",
@@ -11398,13 +11536,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Philosopher",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Phudu",
     category: "display",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Piazzolla",
@@ -11453,7 +11591,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Pixelify Sans",
     category: "display",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Plaster",
@@ -11536,43 +11674,43 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playfair Display SC",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic", "900", "900italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Playpen Sans",
     category: "handwriting",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playpen Sans Arabic",
     category: "handwriting",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playpen Sans Deva",
     category: "handwriting",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playpen Sans Hebrew",
     category: "handwriting",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playpen Sans Thai",
     category: "handwriting",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite AR",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite AR Guides",
@@ -11599,13 +11737,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite AT Guides",
     category: "handwriting",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Playwrite AU NSW",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite AU NSW Guides",
@@ -11617,7 +11755,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite AU QLD",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite AU QLD Guides",
@@ -11629,7 +11767,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite AU SA",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite AU SA Guides",
@@ -11641,7 +11779,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite AU TAS",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite AU TAS Guides",
@@ -11653,7 +11791,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite AU VIC",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite AU VIC Guides",
@@ -11665,7 +11803,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite BE VLG",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite BE VLG Guides",
@@ -11677,7 +11815,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite BE WAL",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite BE WAL Guides",
@@ -11689,7 +11827,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite BR",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite BR Guides",
@@ -11701,7 +11839,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite CA",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite CA Guides",
@@ -11713,7 +11851,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite CL",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite CL Guides",
@@ -11725,7 +11863,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite CO",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite CO Guides",
@@ -11737,7 +11875,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite CU",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite CU Guides",
@@ -11749,7 +11887,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite CZ",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite CZ Guides",
@@ -11761,7 +11899,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite DE Grund",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite DE Grund Guides",
@@ -11773,7 +11911,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite DE LA",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite DE LA Guides",
@@ -11785,7 +11923,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite DE SAS",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite DE SAS Guides",
@@ -11797,7 +11935,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite DE VA",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite DE VA Guides",
@@ -11809,7 +11947,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite DK Loopet",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite DK Loopet Guides",
@@ -11821,7 +11959,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite DK Uloopet",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite DK Uloopet Guides",
@@ -11833,13 +11971,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite ES",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite ES Deco",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite ES Deco Guides",
@@ -11857,7 +11995,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite FR Moderne",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite FR Moderne Guides",
@@ -11869,7 +12007,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite FR Trad",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite FR Trad Guides",
@@ -11896,7 +12034,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite GB J Guides",
     category: "handwriting",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Playwrite GB S",
@@ -11917,13 +12055,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite GB S Guides",
     category: "handwriting",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Playwrite HR",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite HR Guides",
@@ -11935,7 +12073,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite HR Lijeva",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite HR Lijeva Guides",
@@ -11947,7 +12085,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite HU",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite HU Guides",
@@ -11959,7 +12097,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite ID",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite ID Guides",
@@ -11971,7 +12109,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite IE",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite IE Guides",
@@ -11983,7 +12121,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite IN",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite IN Guides",
@@ -11995,7 +12133,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite IS",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite IS Guides",
@@ -12007,7 +12145,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite IT Moderna",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite IT Moderna Guides",
@@ -12019,7 +12157,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite IT Trad",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite IT Trad Guides",
@@ -12031,7 +12169,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite MX",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite MX Guides",
@@ -12043,7 +12181,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite NG Modern",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite NG Modern Guides",
@@ -12055,7 +12193,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite NL",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite NL Guides",
@@ -12067,7 +12205,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite NO",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite NO Guides",
@@ -12079,13 +12217,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite NZ",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite NZ Basic",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite NZ Basic Guides",
@@ -12103,7 +12241,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite PE",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite PE Guides",
@@ -12115,7 +12253,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite PL",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite PL Guides",
@@ -12127,7 +12265,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite PT",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite PT Guides",
@@ -12139,7 +12277,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite RO",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite RO Guides",
@@ -12151,7 +12289,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite SK",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite SK Guides",
@@ -12163,7 +12301,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite TZ",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite TZ Guides",
@@ -12175,7 +12313,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite US Modern",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite US Modern Guides",
@@ -12187,7 +12325,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite US Trad",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite US Trad Guides",
@@ -12199,7 +12337,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite VN",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite VN Guides",
@@ -12211,7 +12349,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Playwrite ZA",
     category: "handwriting",
     variants: ["100", "200", "300", "regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Playwrite ZA Guides",
@@ -12275,7 +12413,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Podkova",
     category: "serif",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Poetsen One",
@@ -12314,7 +12452,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Poly",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Pompiere",
@@ -12338,7 +12476,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Pontano Sans",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Poor Story",
@@ -12369,7 +12507,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Port Lligat Sans",
@@ -12460,7 +12598,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Prosto One",
@@ -12507,7 +12645,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "800italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "PT Mono",
@@ -12519,7 +12657,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "PT Sans",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "PT Sans Caption",
@@ -12537,13 +12675,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "PT Serif",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "PT Serif Caption",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Public Sans",
@@ -12580,7 +12718,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Puritan",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Purple Purse",
@@ -12604,7 +12742,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Quantico",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Quattrocento",
@@ -12616,7 +12754,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Quattrocento Sans",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Questrial",
@@ -12628,7 +12766,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Quicksand",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Quintessential",
@@ -12690,7 +12828,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Radley",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Rajdhani",
@@ -12751,7 +12889,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Rambla",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Rammetto One",
@@ -12822,13 +12960,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Readex Pro",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Recursive",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Red Hat Display",
@@ -12889,7 +13027,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Red Rose",
     category: "display",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Redacted",
@@ -12904,10 +13042,52 @@ export const GOOGLE_FONTS: FontInfo[] = [
     variable: false,
   },
   {
+    family: "Redaction",
+    category: "serif",
+    variants: ["regular", "italic", "700"],
+    variable: false,
+  },
+  {
+    family: "Redaction 10",
+    category: "serif",
+    variants: ["regular", "italic", "700"],
+    variable: false,
+  },
+  {
+    family: "Redaction 100",
+    category: "display",
+    variants: ["regular", "italic", "700"],
+    variable: false,
+  },
+  {
+    family: "Redaction 20",
+    category: "serif",
+    variants: ["regular", "italic", "700"],
+    variable: false,
+  },
+  {
+    family: "Redaction 35",
+    category: "display",
+    variants: ["regular", "italic", "700"],
+    variable: false,
+  },
+  {
+    family: "Redaction 50",
+    category: "display",
+    variants: ["regular", "italic", "700"],
+    variable: false,
+  },
+  {
+    family: "Redaction 70",
+    category: "display",
+    variants: ["regular", "italic", "700"],
+    variable: false,
+  },
+  {
     family: "Reddit Mono",
     category: "monospace",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Reddit Sans",
@@ -12936,7 +13116,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Reddit Sans Condensed",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Redressed",
@@ -12948,13 +13128,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Reem Kufi",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Reem Kufi Fun",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Reem Kufi Ink",
@@ -13112,7 +13292,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Roboto Flex",
     category: "sans-serif",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Roboto Mono",
@@ -13174,7 +13354,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Rochester",
@@ -13235,7 +13415,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Ropa Sans",
     category: "sans-serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Rosario",
@@ -13258,7 +13438,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Rosarivo",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Rouge Script",
@@ -13465,7 +13645,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Ruda",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Rufina",
@@ -13647,7 +13827,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Sanchez",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Sancreek",
@@ -13665,7 +13845,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Sansation",
     category: "sans-serif",
     variants: ["300", "300italic", "regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Sansita",
@@ -13680,13 +13860,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Sansita Swashed",
     category: "display",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Sarabun",
@@ -13709,7 +13889,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "800italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Sarala",
@@ -13780,7 +13960,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Scada",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Scheherazade New",
@@ -13827,13 +14007,34 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Scope One",
     category: "serif",
     variants: ["regular"],
     variable: false,
+  },
+  {
+    family: "Scoutie Sans",
+    category: "sans-serif",
+    variants: [
+      "200",
+      "300",
+      "regular",
+      "500",
+      "600",
+      "700",
+      "800",
+      "200italic",
+      "300italic",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+      "800italic",
+    ],
+    variable: true,
   },
   {
     family: "Seaweed Script",
@@ -13851,7 +14052,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Sedan",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Sedan SC",
@@ -13881,7 +14082,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Sen",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Send Flowers",
@@ -13954,7 +14155,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Share",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Share Tech",
@@ -14038,13 +14239,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Signika",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Signika Negative",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Silkscreen",
@@ -14056,7 +14257,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Simonetta",
     category: "display",
     variants: ["regular", "italic", "900", "900italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Single Day",
@@ -14092,13 +14293,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Sixtyfour",
     category: "monospace",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Sixtyfour Convergence",
     category: "monospace",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Skranji",
@@ -14156,7 +14357,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Smythe",
@@ -14354,7 +14555,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Sono",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Sonsie One",
@@ -14366,13 +14567,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Sora",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Sorts Mill Goudy",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Sour Gummy",
@@ -14472,13 +14673,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Space Grotesk",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Space Mono",
     category: "monospace",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Special Elite",
@@ -14490,7 +14691,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Special Gothic",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Special Gothic Condensed One",
@@ -14523,7 +14724,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "800italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Spectral SC",
@@ -14544,7 +14745,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "800italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Spicy Rice",
@@ -14574,7 +14775,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Spline Sans",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Spline Sans Mono",
@@ -14633,19 +14834,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Stack Sans Headline",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Stack Sans Notch",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Stack Sans Text",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Stalemate",
@@ -14675,7 +14876,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Stick No Bills",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Stint Ultra Condensed",
@@ -14732,7 +14933,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Strichpunkt Sans",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Style Script",
@@ -14876,7 +15077,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Syne",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Syne Mono",
@@ -14936,13 +15137,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "TASA Explorer",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "TASA Orbiter",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Tauri",
@@ -14973,7 +15174,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Teachers",
@@ -14996,13 +15197,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Teko",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Tektur",
     category: "display",
     variants: ["regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Telex",
@@ -15057,7 +15258,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Thasadith",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "The Girl Next Door",
@@ -15081,7 +15282,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "TikTok Sans",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Tillana",
@@ -15093,19 +15294,19 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Tilt Neon",
     category: "display",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Tilt Prism",
     category: "display",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Tilt Warp",
     category: "display",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Timmana",
@@ -15117,61 +15318,105 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Tinos",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tiny5",
-    category: "sans-serif",
-    variants: ["regular"],
-    variable: false,
+    category: "display",
+    variants: [
+      "100",
+      "200",
+      "300",
+      "regular",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+      "100italic",
+      "200italic",
+      "300italic",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+      "800italic",
+      "900italic",
+    ],
+    variable: true,
+  },
+  {
+    family: "Tiny5 Duo",
+    category: "display",
+    variants: [
+      "100",
+      "200",
+      "300",
+      "regular",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+      "100italic",
+      "200italic",
+      "300italic",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+      "800italic",
+      "900italic",
+    ],
+    variable: true,
   },
   {
     family: "Tiro Bangla",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tiro Devanagari Hindi",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tiro Devanagari Marathi",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tiro Devanagari Sanskrit",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tiro Gurmukhi",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tiro Kannada",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tiro Tamil",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tiro Telugu",
     category: "serif",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tirra",
@@ -15201,7 +15446,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700italic",
       "900",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tomorrow",
@@ -15226,7 +15471,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tourney",
@@ -15294,13 +15539,13 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "900",
       "900italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Trispace",
     category: "sans-serif",
     variants: ["100", "200", "300", "regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Trocchi",
@@ -15312,7 +15557,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Trochut",
     category: "display",
     variants: ["regular", "italic", "700"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Truculenta",
@@ -15328,7 +15573,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Trykker",
@@ -15346,7 +15591,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Tuffy",
     category: "sans-serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Tulpen One",
@@ -15379,7 +15624,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Ubuntu Condensed",
@@ -15391,7 +15636,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Ubuntu Mono",
     category: "monospace",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Ubuntu Sans",
@@ -15447,7 +15692,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Unbounded",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700", "800", "900"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Uncial Antiqua",
@@ -15495,7 +15740,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Unna",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "UoqMunThenKhung",
@@ -15511,6 +15756,31 @@ export const GOOGLE_FONTS: FontInfo[] = [
   },
   {
     family: "Urbanist",
+    category: "sans-serif",
+    variants: [
+      "100",
+      "200",
+      "300",
+      "regular",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+      "100italic",
+      "200italic",
+      "300italic",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+      "800italic",
+      "900italic",
+    ],
+    variable: true,
+  },
+  {
+    family: "Valley Sans",
     category: "sans-serif",
     variants: [
       "100",
@@ -15556,7 +15826,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Varta",
     category: "sans-serif",
     variants: ["300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Vast Shadow",
@@ -15578,7 +15848,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Vend Sans",
@@ -15670,7 +15940,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Volkhov",
     category: "serif",
     variants: ["regular", "italic", "700", "700italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Vollkorn",
@@ -15765,7 +16035,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "WDXL Lubrifont JP N",
@@ -15880,7 +16150,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Wix Madefor Display",
     category: "sans-serif",
     variants: ["regular", "500", "600", "700", "800"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Wix Madefor Text",
@@ -15928,25 +16198,50 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Workbench",
     category: "monospace",
     variants: ["regular"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Xanh Mono",
     category: "monospace",
     variants: ["regular", "italic"],
+    variable: false,
+  },
+  {
+    family: "Xmind",
+    category: "sans-serif",
+    variants: [
+      "100",
+      "200",
+      "300",
+      "regular",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+      "100italic",
+      "200italic",
+      "300italic",
+      "italic",
+      "500italic",
+      "600italic",
+      "700italic",
+      "800italic",
+      "900italic",
+    ],
     variable: true,
   },
   {
     family: "Yaldevi",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Yanone Kaffeesatz",
     category: "sans-serif",
     variants: ["200", "300", "regular", "500", "600", "700"],
-    variable: false,
+    variable: true,
   },
   {
     family: "Yantramanav",
@@ -16126,7 +16421,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: false,
+    variable: true,
   },
   {
     family: "Yuji Boku",
@@ -16165,6 +16460,18 @@ export const GOOGLE_FONTS: FontInfo[] = [
     variable: false,
   },
   {
+    family: "Yuyu",
+    category: "handwriting",
+    variants: ["regular"],
+    variable: false,
+  },
+  {
+    family: "Yuyu Short",
+    category: "handwriting",
+    variants: ["regular"],
+    variable: false,
+  },
+  {
     family: "Zain",
     category: "sans-serif",
     variants: [
@@ -16177,7 +16484,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "800",
       "900",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Zalando Sans",
@@ -16306,7 +16613,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
     family: "Zen Loop",
     category: "display",
     variants: ["regular", "italic"],
-    variable: true,
+    variable: false,
   },
   {
     family: "Zen Maru Gothic",
@@ -16353,7 +16660,7 @@ export const GOOGLE_FONTS: FontInfo[] = [
       "700",
       "700italic",
     ],
-    variable: true,
+    variable: false,
   },
   {
     family: "Zilla Slab Highlight",

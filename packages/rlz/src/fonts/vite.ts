@@ -22,9 +22,9 @@ export async function addViteFonts({
   let css = await fs.readFile(cssPath, "utf8");
 
   const imports = [
-    buildGoogleFontImport(fontSans.family),
-    buildGoogleFontImport(fontHeading.family),
-    fontMono ? buildGoogleFontImport(fontMono.family) : null,
+    buildGoogleFontImport(fontSans),
+    buildGoogleFontImport(fontHeading),
+    fontMono ? buildGoogleFontImport(fontMono) : null,
   ]
     .filter(Boolean)
     .filter((v, i, arr) => arr.indexOf(v) === i)

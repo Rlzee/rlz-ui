@@ -5,10 +5,18 @@ import "dotenv/config";
 
 const API_KEY = process.env.GOOGLE_FONTS_API_KEY;
 
-function isVariableFont(variants: string[]) {
-  return variants.some(
-    (v) => v.includes("wght") || v.includes("ital") || v.includes("variable")
-  );
+async function fetchFonts(url: string): Promise<GoogleFontsResponse> {
+  const res = await fetch(url);
+
+  if (!res.ok) {
+    throw new Error(`Google Fonts API error: ${res.status}`);
+  }
+
+  return (await res.json()) as GoogleFontsResponse;
+}
+
+function isVariableFont(axes?: GoogleFontsResponse["items"][number]["axes"]) {
+  return Boolean(axes && axes.length > 0);
 }
 
 async function main() {
@@ -16,21 +24,23 @@ async function main() {
     throw new Error("Missing GOOGLE_FONTS_API_KEY");
   }
 
-  const res = await fetch(
-    `https://www.googleapis.com/webfonts/v1/webfonts?key=${API_KEY}`
+  const baseUrl = "https://www.googleapis.com/webfonts/v1/webfonts";
+  const [data, variableData] = await Promise.all([
+    fetchFonts(`${baseUrl}?key=${API_KEY}`),
+    fetchFonts(`${baseUrl}?capability=VF&key=${API_KEY}`),
+  ]);
+
+  const variableFamilies = new Set(
+    variableData.items
+      .filter((font) => isVariableFont(font.axes))
+      .map((font) => font.family)
   );
-
-  if (!res.ok) {
-    throw new Error(`Google Fonts API error: ${res.status}`);
-  }
-
-  const data = (await res.json()) as GoogleFontsResponse;
 
   const fonts: FontInfo[] = data.items.map((font) => ({
     family: font.family,
     category: font.category,
     variants: font.variants,
-    variable: isVariableFont(font.variants),
+    variable: variableFamilies.has(font.family),
   }));
 
   fonts.sort((a, b) => a.family.localeCompare(b.family));

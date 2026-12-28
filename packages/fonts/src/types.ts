@@ -15,10 +15,19 @@ export type FontInfo = {
   variable: boolean;
 };
 
+export type GoogleFontAxis = {
+  tag: string;
+  start: number;
+  end: number;
+};
+
+export type GoogleFontItem = {
+  family: string;
+  category: FontCategory;
+  variants: string[];
+  axes?: GoogleFontAxis[];
+};
+
 export type GoogleFontsResponse = {
-  items: {
-    family: string;
-    category: FontCategory;
-    variants: string[];
-  }[];
+  items: GoogleFontItem[];
 };
