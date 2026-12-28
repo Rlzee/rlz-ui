@@ -9,7 +9,7 @@ import { pinProjectPreset } from "@/presets/project";
 import { safeParseWithError } from "@/utils/validation";
 import { createConfig } from "@/config/create";
 import type { rlzConfig, PresetConfig } from "@/config/types";
-import { getUiFile } from "@/utils/get-ui-file";
+import { installInitCss } from "@/utils/init-css";
 import { UI_URL } from "@/config";
 import { defaultAliasesRlzConfig } from "@/config/constants";
 import { defaultDependencies } from "@/config";
@@ -88,6 +88,47 @@ export async function runInit({
     () => cssPathResponseSchema.parse({ cssPath }),
     "CSS path validation failed"
   ).cssPath;
+
+  // --------------------------------
+  // Existing CSS
+  // --------------------------------
+
+  let cssMode: "merge" | "replace" = "merge";
+  const resolvedCssPath = path.resolve(cwd, validatedCssPath);
+  const existingCssStat = await fs.stat(resolvedCssPath).catch(() => null);
+
+  if (existingCssStat?.isFile()) {
+    const existingCss = await fs.readFile(resolvedCssPath, "utf8");
+
+    if (existingCss.trim()) {
+      const action = await select<"merge" | "replace" | "cancel">({
+        message: `"${validatedCssPath}" already exists. How should rlz-ui handle your CSS? A backup will be saved in both cases.`,
+        choices: [
+          {
+            name: "Merge rlz-ui styles with my existing CSS (recommended)",
+            value: "merge",
+          },
+          {
+            name: "Replace it with rlz-ui styles",
+            value: "replace",
+          },
+          {
+            name: "Cancel",
+            value: "cancel",
+          },
+        ],
+      });
+
+      if (action === "cancel") {
+        logger.info(
+          `Initialization cancelled. "${validatedCssPath}" was left unchanged.`
+        );
+        return;
+      }
+
+      cssMode = action;
+    }
+  }
 
   // --------------------------------
   // Icon library
@@ -306,7 +347,24 @@ export async function runInit({
       ? `${UI_URL}/styles/globals.vite.css`
       : `${UI_URL}/styles/globals.css`;
 
-  await getUiFile(cssUrl, validatedCssPath);
+  const cssResult = await installInitCss({
+    cwd,
+    cssPath: validatedCssPath,
+    cssUrl,
+    mode: cssMode,
+  });
+
+  if (cssResult.merged) {
+    logger.info(
+      `Existing styles in "${validatedCssPath}" were preserved and merged with rlz-ui styles.`
+    );
+  }
+
+  if (cssResult.backupPath) {
+    logger.info(
+      `Existing CSS was backed up to "${path.relative(cwd, cssResult.backupPath)}".`
+    );
+  }
 
   // --------------------------------
   // Preset Css
