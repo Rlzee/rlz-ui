@@ -43,9 +43,9 @@ export async function addFonts({
     });
   } else if (framework === "next") {
     await addNextFonts({
-      fontSans: sans.family,
-      fontHeading: heading.family,
-      fontMono: mono?.family,
+      fontSans: sans,
+      fontHeading: heading,
+      fontMono: mono,
       cwd,
     });
   } else {

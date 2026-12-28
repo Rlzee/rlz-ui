@@ -1,15 +1,33 @@
 import { readConfig } from "@/config/read";
+import type { FontInfo } from "@rlz/fonts";
 import path from "path";
 import fs from "fs-extra";
 import { updateNextRootLayout } from "@/utils/update-next-layout";
-import { getNextImportName } from "./utils";
+import { getFontStyles, getNextImportName } from "./utils";
 
 type AddNextFontsOptions = {
-  fontSans: string;
-  fontHeading: string;
-  fontMono?: string;
+  fontSans: FontInfo;
+  fontHeading: FontInfo;
+  fontMono?: FontInfo;
   cwd: string;
 };
+
+function getNextFontOptions(font: FontInfo, variable: string) {
+  const styles = getFontStyles(font.variants);
+  const weights = [...new Set(styles.map((style) => String(style.weight)))];
+  const italics = [
+    ...new Set(styles.map((style) => (style.italic ? "italic" : "normal"))),
+  ];
+
+  return [
+    `variable: "${variable}"`,
+    `subsets: ["latin"]`,
+    ...(!font.variable ? [`weight: ${JSON.stringify(weights)}`] : []),
+    ...(italics.includes("italic")
+      ? [`style: ${JSON.stringify(italics)}`]
+      : []),
+  ].join(",\n  ");
+}
 
 export async function addNextFonts({
   fontSans,
@@ -29,9 +47,9 @@ export async function addNextFonts({
 
   const fontsPath = path.join(fontsDir, "fonts.ts");
 
-  const sansImport = getNextImportName(fontSans);
-  const headingImport = getNextImportName(fontHeading);
-  const monoImport = fontMono ? getNextImportName(fontMono) : null;
+  const sansImport = getNextImportName(fontSans.family);
+  const headingImport = getNextImportName(fontHeading.family);
+  const monoImport = fontMono ? getNextImportName(fontMono.family) : null;
 
   const imports = [sansImport, headingImport, monoImport].filter(Boolean);
 
@@ -42,20 +60,17 @@ export async function addNextFonts({
   )} } from "next/font/google";
 
 export const sansFont = ${sansImport}({
-  variable: "--font-sans",
-  subsets: ["latin"],
+  ${getNextFontOptions(fontSans, "--font-sans")},
 });
 
 export const headingFont = ${headingImport}({
-  variable: "--font-heading",
-  subsets: ["latin"],
+  ${getNextFontOptions(fontHeading, "--font-heading")},
 });
 
 ${
-  monoImport
+  fontMono && monoImport
     ? `export const monoFont = ${monoImport}({
-  variable: "--font-mono",
-  subsets: ["latin"],
+  ${getNextFontOptions(fontMono, "--font-mono")},
 });`
     : ""
 }
