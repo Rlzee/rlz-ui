@@ -121,6 +121,44 @@ export function variantDefaultEdits(
     edits.push(() => initial.replaceWithText(`[${values.join(", ")}]`));
   }
 
+  for (const call of source.getDescendantsOfKind(SyntaxKind.CallExpression)) {
+    const callee = call.getExpression();
+    if (!Node.isIdentifier(callee)) continue;
+    if (!domains.some((domain) => domain.cva === callee.getText())) continue;
+    const input = call.getArguments()[0];
+    if (!Node.isObjectLiteralExpression(input)) continue;
+    const initializer = assignment(input, axis)?.getInitializer();
+    if (!initializer) continue;
+    let fallback: Node = initializer;
+    while (
+      Node.isBinaryExpression(fallback) &&
+      ["??", "||"].includes(fallback.getOperatorToken().getText())
+    )
+      fallback = fallback.getRight();
+    const value = stringValue(fallback);
+    if (value === undefined) continue;
+    const owner = call.getAncestors().find((node) =>
+      Node.isFunctionDeclaration(node) ||
+      Node.isArrowFunction(node) ||
+      Node.isFunctionExpression(node)
+    );
+    if (
+      !owner ||
+      !(Node.isFunctionDeclaration(owner) ||
+        Node.isArrowFunction(owner) ||
+        Node.isFunctionExpression(owner))
+    )
+      continue;
+    const domain = lookup(owner.getParameters()[0]?.getTypeNode(), value);
+    if (domain) {
+      edits.push(() =>
+        fallback.replaceWithText(
+          domain.literal ?? JSON.stringify(domain.fallback)
+        )
+      );
+    }
+  }
+
   for (const attribute of source.getDescendantsOfKind(
     SyntaxKind.JsxAttribute
   )) {

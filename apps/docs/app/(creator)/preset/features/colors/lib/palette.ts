@@ -156,14 +156,6 @@ export function generatePalette(
   const channels = hexRgb(accent);
   if (!channels) return undefined;
 
-  // Deep black only changes primary and its foreground.
-  if (harmony === "deep-black") {
-    return {
-      "--primary": accent,
-      "--primary-foreground": accessibleForeground(accent),
-    } satisfies Record<string, string>;
-  }
-
   const rgb = channels.map((value) => value / 255);
   const [r, g, b] = rgb as [number, number, number];
 
@@ -186,7 +178,11 @@ export function generatePalette(
   const surfaceHue = harmony === "analogous" ? (hue + 335) % 360 : hue;
 
   const surfaceSaturation =
-    harmony === "neutral" ? 0 : harmony === "monochrome" ? 28 : 18;
+    harmony === "neutral" || harmony === "deep-black"
+      ? 0
+      : harmony === "monochrome"
+      ? 28
+      : 18;
 
   const tone = (
     lightness: number,
@@ -222,7 +218,10 @@ export function generatePalette(
     },
   } satisfies Record<PaletteHarmony, Record<PaletteMode, number[]>>;
 
-  const achromaticTones = delta === 0 ? neutralTones[harmony][mode] : undefined;
+  const achromaticTones =
+    delta === 0 || harmony === "deep-black"
+      ? neutralTones[harmony][mode]
+      : undefined;
 
   const background = tone(achromaticTones?.[0] ?? (dark ? 7 : 98));
 
@@ -244,7 +243,10 @@ export function generatePalette(
       (harmony === "neutral" || harmony === "tinted" ? (dark ? 7 : -5) : 0)
   );
 
-  const text = tone(dark ? 96 : 10, harmony === "neutral" ? 0 : 12);
+  const text = tone(
+    dark ? 96 : 10,
+    harmony === "neutral" || harmony === "deep-black" ? 0 : 12
+  );
 
   const softHue =
     harmony === "complementary"
@@ -256,12 +258,18 @@ export function generatePalette(
   const softAccent =
     harmony === "neutral" || harmony === "tinted"
       ? tone(mutedLightness)
-      : tone(achromaticTones?.[3] ?? (dark ? 22 : 90), 38, softHue);
+      : tone(
+          achromaticTones?.[3] ?? (dark ? 22 : 90),
+          harmony === "deep-black" ? 0 : 38,
+          softHue
+        );
 
   // Neutral borders adapt to the primary brightness.
   const definition = 1 - 2 * Math.sqrt(relativeLuminance(channels));
 
-  const borderLightness = dark ? 26 + definition * 4 : 84 - definition * 4;
+  const borderLightness = dark
+    ? (harmony === "deep-black" ? 18 : 26) + definition * 4
+    : 84 - definition * 4;
 
   const ringLightness = dark ? 45 + definition * 5 : 63 - definition * 5;
 
@@ -281,7 +289,10 @@ export function generatePalette(
         ? text
         : accessibleForeground(softAccent),
     "--muted": muted,
-    "--muted-foreground": tone(dark ? 73 : 40, harmony === "neutral" ? 0 : 10),
+    "--muted-foreground": tone(
+      dark ? 73 : 40,
+      harmony === "neutral" || harmony === "deep-black" ? 0 : 10
+    ),
     "--border": tone(borderLightness, 0),
     "--primary": accent,
     "--primary-foreground": accessibleForeground(accent),

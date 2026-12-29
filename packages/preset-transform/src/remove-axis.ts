@@ -1,4 +1,4 @@
-import { Node, SyntaxKind, type SourceFile, type TypeNode } from "ts-morph";
+﻿import { Node, SyntaxKind, type ObjectLiteralExpression, type SourceFile, type TypeNode } from "ts-morph";
 import type { VariantTarget } from "./add-variants";
 import { assignment, classJoin, cvaDefinition, isStaticClasses, staticName } from "./component-targets";
 import { manualVariantType } from "./variant-types";
@@ -149,6 +149,92 @@ export function removeVariantAxis(source: SourceFile, axis: string, targets: Var
   return [];
 }
 
+function booleanLiteral(node: Node | undefined) {
+  if (Node.isStringLiteral(node))
+    return node.getLiteralText() === "true" || node.getLiteralText() === "false"
+      ? node.getLiteralText()
+      : undefined;
+  return node && (node.getText() === "true" || node.getText() === "false")
+    ? node.getText()
+    : undefined;
+}
+
+/** Lower a CVA with only boolean axes left to a small helper function. */
+function lowerBooleanCva(
+  source: SourceFile,
+  declaration: NonNullable<ReturnType<SourceFile["getVariableDeclarations"]>[number]>,
+  base: Node,
+  options: ObjectLiteralExpression,
+  variants: ObjectLiteralExpression
+): string | undefined {
+  if (!isStaticClasses(source, base)) return undefined;
+  const compounds = assignment(options, "compoundVariants")?.getInitializer();
+  if (Node.isArrayLiteralExpression(compounds) && compounds.getElements().length)
+    return undefined;
+  const defaults = assignment(options, "defaultVariants")?.getInitializer();
+  if (defaults && !Node.isObjectLiteralExpression(defaults)) return undefined;
+  const axes: { name: string; keys: Map<string, string> }[] = [];
+  for (const property of variants.getProperties()) {
+    if (!Node.isPropertyAssignment(property)) return undefined;
+    const name = staticName(property.getNameNode());
+    const values = property.getInitializer();
+    if (!name || !Node.isObjectLiteralExpression(values)) return undefined;
+    const keys = new Map<string, string>();
+    for (const entry of values.getProperties()) {
+      if (!Node.isPropertyAssignment(entry)) return undefined;
+      const key = staticName(entry.getNameNode());
+      if (key !== "true" && key !== "false") return undefined;
+      if (!isStaticClasses(source, entry.getInitializer())) return undefined;
+      keys.set(key, entry.getInitializerOrThrow().getText());
+    }
+    if (!keys.size) return undefined;
+    axes.push({ name, keys });
+  }
+  if (!axes.length) return undefined;
+
+  const name = declaration.getName();
+  const references = source.getDescendantsOfKind(SyntaxKind.Identifier).filter((node) =>
+    node.getText() === name && node !== declaration.getNameNode());
+  if (references.some((node) => {
+    const parent = node.getParent();
+    return !(Node.isCallExpression(parent) && parent.getExpression() === node) &&
+      !Node.isExportSpecifier(parent) &&
+      !Node.isTypeQuery(parent);
+  }))
+    return undefined;
+  if (!source.getImportDeclarations().some((entry) =>
+    entry.getNamedImports().some((item) => item.getName() === "cn")))
+    source.addImportDeclaration({ namedImports: ["cn"], moduleSpecifier: "cn" });
+
+  const accessor = (axis: string) => `props?.[${JSON.stringify(axis)}]`;
+  const args = [base.getText()];
+  for (const axis of axes) {
+    const current = accessor(axis.name);
+    const isTrue = `${current} === true`;
+    const isFalse = `${current} === false`;
+    const trueClasses = axis.keys.get("true") ?? '""';
+    const falseClasses = axis.keys.get("false") ?? '""';
+    const rawDefault = Node.isObjectLiteralExpression(defaults)
+      ? assignment(defaults, axis.name)?.getInitializer()
+      : undefined;
+    const fallback = booleanLiteral(rawDefault);
+    if (fallback === "true") {
+      args.push(`(${isFalse} ? ${falseClasses} : ${current} === null ? "" : ${trueClasses})`);
+    } else if (fallback === "false") {
+      args.push(`(${isTrue} ? ${trueClasses} : ${current} === null ? "" : ${falseClasses})`);
+    } else {
+      args.push(`(${isTrue} ? ${trueClasses} : ${isFalse} ? ${falseClasses} : "")`);
+    }
+  }
+  args.push("props?.[\"class\"]", "props?.[\"className\"]");
+  const fields = axes.map((axis) => `${JSON.stringify(axis.name)}?: boolean | null`);
+  fields.push("class?: string", "className?: string");
+  declaration.setInitializer(
+    `(props?: { ${fields.join("; ")} }) => cn(${args.join(", ")})`
+  );
+  return undefined;
+}
+
 /** Inline static bases once every axis has been removed. No CVA helper is needed. */
 export function flattenEmptyCvas(source: SourceFile): string[] {
   const warnings: string[] = [];
@@ -159,7 +245,12 @@ export function flattenEmptyCvas(source: SourceFile): string[] {
     const [base, options] = initial.getArguments();
     if (!base || !Node.isObjectLiteralExpression(options)) continue;
     const variants = assignment(options, "variants")?.getInitializer();
-    if (!Node.isObjectLiteralExpression(variants) || variants.getProperties().length) continue;
+    if (!Node.isObjectLiteralExpression(variants)) continue;
+    if (variants.getProperties().length) {
+      const warning = lowerBooleanCva(source, declaration, base, options, variants);
+      if (warning) warnings.push(warning);
+      continue;
+    }
     const name = declaration.getName();
     if (!isStaticClasses(source, base)) {
       warnings.push(`${name} (cannot inline a dynamic CVA base)`);

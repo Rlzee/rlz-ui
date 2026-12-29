@@ -20,6 +20,7 @@ export const listCommand = new Command()
       const registry = await readRegistry();
 
       if (!registry) {
+        process.exitCode = 1;
         logger.error("Registry not found");
         return;
       }

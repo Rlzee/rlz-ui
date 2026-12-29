@@ -1,4 +1,4 @@
-import { execSync } from "child_process";
+import { execa } from "execa";
 import { getPackageInfo } from "./get-package-info";
 import { getPackageManager } from "./get-package-manager";
 import { isZodError, formatZodError } from "./validation";
@@ -50,9 +50,11 @@ export async function installDependencies(
     });
   } catch (error) {
     if (isZodError(error)) {
-      logger.error("Invalid package name:", formatZodError(error));
-      return;
+      const message = `Invalid package name: ${formatZodError(error)}`;
+      logger.error(message);
+      throw new Error(message);
     }
+    throw error;
   }
   const pkgInfo = await getPackageInfo(cwd);
   const installed = {
@@ -67,17 +69,19 @@ export async function installDependencies(
     return;
   }
   const pkgManager = await getPackageManager(cwd);
-  let installCmd = "";
-  if (pkgManager === "npm") {
-    installCmd = `npm install ${toInstall.join(" ")}`;
-  } else if (pkgManager === "yarn") {
-    installCmd = `yarn add ${toInstall.join(" ")}`;
-  } else {
-    installCmd = `pnpm add ${toInstall.join(" ")}`;
-  }
+  const installArgs: Record<typeof pkgManager, string[]> = {
+    npm: ["install", ...toInstall],
+    yarn: ["add", ...toInstall],
+    pnpm: ["add", ...toInstall],
+    bun: ["add", ...toInstall],
+    deno: ["add", ...toInstall.map((dep) => `npm:${dep}`)],
+  };
   console.log(
     `Installing dependencies: ${toInstall.join(", ")} using ${pkgManager}`
   );
-  execSync(installCmd, { stdio: "inherit", cwd });
+  await execa(pkgManager, installArgs[pkgManager], {
+    stdio: "inherit",
+    cwd,
+  });
   console.log("Dependencies have been installed.");
 }

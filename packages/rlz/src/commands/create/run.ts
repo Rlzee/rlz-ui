@@ -17,6 +17,17 @@ export async function runCreateCommand({
   const packageManager = await getPackageManager(cwd);
 
   if (project.framework === "next") {
+    const useManagerFlag =
+      packageManager === "npm"
+        ? "--use-npm"
+        : packageManager === "yarn"
+        ? "--use-yarn"
+        : packageManager === "pnpm"
+        ? "--use-pnpm"
+        : packageManager === "bun"
+        ? "--use-bun"
+        : undefined;
+
     await execa(
       packageManager,
       [
@@ -27,7 +38,7 @@ export async function runCreateCommand({
         "--eslint",
         "--app",
         "--src-dir",
-        "--use-pnpm",
+        ...(useManagerFlag ? [useManagerFlag] : []),
       ],
       { stdio: "inherit", cwd }
     );

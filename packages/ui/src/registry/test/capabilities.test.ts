@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveComponentCapabilities } from "@rlz/registry";
+import { resolveComponentCapabilities, type RegistryComponentItem } from "@rlz/registry";
 
 import { REGISTRY } from "../index";
 import { detectedCapabilities } from "../capabilities.detected";
 import { dependenciesOf } from "../component-dependencies";
 import { capabilitiesOf, partsOf, variantClassesOf } from "../resolve-capabilities";
+
+function componentItem(id: string): RegistryComponentItem {
+  const item = REGISTRY.items[id];
+  assert.ok(item && item.type === "component", id);
+  return item;
+}
 
 test("a full exclusion wins over detected capabilities and later overrides", () => {
   assert.equal(
@@ -40,7 +46,7 @@ test("context-menu exposes no registry customization", () => {
   assert.equal(capabilitiesOf("context-menu"), undefined);
   assert.deepEqual(partsOf("context-menu"), []);
   assert.equal(variantClassesOf("context-menu"), undefined);
-  assert.equal(REGISTRY.items["context-menu"].capabilities, undefined);
+  assert.equal(componentItem("context-menu").capabilities, undefined);
 });
 
 test("menu remains customizable independently of context-menu", () => {
@@ -50,7 +56,7 @@ test("menu remains customizable independently of context-menu", () => {
 
 test("shortcut exposes its root classes without variants or boolean props", () => {
   assert.deepEqual(capabilitiesOf("shortcut")?.parts, ["Root"]);
-  assert.deepEqual(REGISTRY.items.shortcut.capabilities, capabilitiesOf("shortcut"));
+  assert.deepEqual(componentItem("shortcut").capabilities, capabilitiesOf("shortcut"));
   assert.deepEqual(partsOf("shortcut"), [
     {
       name: "Root",
@@ -67,7 +73,7 @@ test("an unknown component exposes no customization", () => {
 
 test("x-close exposes its root classes for customization", () => {
   assert.deepEqual(capabilitiesOf("x-close")?.parts, ["Root"]);
-  assert.deepEqual(REGISTRY.items["x-close"].capabilities, capabilitiesOf("x-close"));
+  assert.deepEqual(componentItem("x-close").capabilities, capabilitiesOf("x-close"));
   const [root] = partsOf("x-close");
   assert.equal(root?.name, "Root");
   assert.equal(root?.slot, "x-close");
@@ -79,7 +85,7 @@ test("form exposes no registry customization", () => {
   assert.equal(capabilitiesOf("form"), undefined);
   assert.deepEqual(partsOf("form"), []);
   assert.equal(variantClassesOf("form"), undefined);
-  assert.equal(REGISTRY.items.form.capabilities, undefined);
+  assert.equal(componentItem("form").capabilities, undefined);
 });
 
 test("collapsible keeps only its styled panel editable", () => {
@@ -100,7 +106,7 @@ test("alert-dialog allows viewport customization while keeping blur internal", (
 
 test("dialog exposes its viewport styles in the resolved registry", () => {
   assert.ok(capabilitiesOf("dialog")?.parts?.includes("Viewport"));
-  assert.ok(REGISTRY.items.dialog.capabilities?.parts?.includes("Viewport"));
+  assert.ok(componentItem("dialog").capabilities?.parts?.includes("Viewport"));
   const viewport = partsOf("dialog").find(({ name }) => name === "Viewport");
   assert.equal(viewport?.slot, "dialog-viewport");
   assert.ok(viewport?.classes.includes("p-4"));
@@ -132,7 +138,7 @@ test("combined overlay Content wrappers are not customization targets", () => {
   ]) {
     assert.ok(detectedCapabilities[id]?.parts?.includes("Content"), id);
     assert.ok(!capabilitiesOf(id)?.parts?.includes("Content"), id);
-    assert.ok(!REGISTRY.items[id].capabilities?.parts?.includes("Content"), id);
+    assert.ok(!componentItem(id).capabilities?.parts?.includes("Content"), id);
     assert.ok(!partsOf(id).some(({ name }) => name === "Content"), id);
     assert.ok(partsOf(id).some(({ name }) => name === "Popup"), id);
   }
@@ -141,7 +147,7 @@ test("combined overlay Content wrappers are not customization targets", () => {
 test("Drawer hides its combined Panel while preserving native Content", () => {
   assert.ok(detectedCapabilities.drawer?.parts?.includes("Panel"));
   assert.ok(!capabilitiesOf("drawer")?.parts?.includes("Panel"));
-  assert.ok(!REGISTRY.items.drawer.capabilities?.parts?.includes("Panel"));
+  assert.ok(!componentItem("drawer").capabilities?.parts?.includes("Panel"));
   assert.ok(!partsOf("drawer").some(({ name }) => name === "Panel"));
   assert.ok(partsOf("drawer").some(({ name }) => name === "Popup"));
   assert.ok(capabilitiesOf("drawer")?.parts?.includes("Content"));
@@ -150,7 +156,7 @@ test("Drawer hides its combined Panel while preserving native Content", () => {
 
 test("Toast Content remains a visual customization target", () => {
   assert.ok(capabilitiesOf("toast")?.parts?.includes("Content"));
-  assert.ok(REGISTRY.items.toast.capabilities?.parts?.includes("Content"));
+  assert.ok(componentItem("toast").capabilities?.parts?.includes("Content"));
   assert.ok(partsOf("toast").some(({ name }) => name === "Content"));
 });
 

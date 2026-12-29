@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "detect:capabilities": "tsx src/scripts/detect-capabilities.ts",
-    "build:registry": "tsx src/scripts/detect-capabilities.ts && tsx src/scripts/generate-registry.ts"
+    "build:registry": "tsx src/scripts/detect-capabilities.ts && tsx src/scripts/generate-registry.ts",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint ."
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -21,6 +23,7 @@
     "tw-animate-css": "^1.0.0"
   },
   "devDependencies": {
+    "next": "16.1.6",
     "tsx": "^4.1.4"
   },
   "exports": {

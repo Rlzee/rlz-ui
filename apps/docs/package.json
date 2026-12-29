@@ -11,7 +11,9 @@
     "test:preset:browser": "tsx --test --test-concurrency=1 \"app/(creator)/preset/tests/*.browser.ts\"",
     "perf:measure": "node scripts/measure-performance.mjs",
     "test:perf:browser": "tsx --test \"app/(creator)/preset/tests/performance.browser.ts\"",
-    "postinstall": "fumadocs-mdx"
+    "postinstall": "fumadocs-mdx",
+    "check-types": "pnpm types:check",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

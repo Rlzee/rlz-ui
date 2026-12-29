@@ -9,15 +9,19 @@ export const infoCommand = new Command()
   .description("Show detailed information about a registry item")
   .argument("<name>", "The name of the registry item")
   .action(async (name: string) => {
+    const fail = (message: string) => {
+      process.exitCode = 1;
+      logger.error(message);
+    };
     try {
       if (!name || name.trim() === "") {
-        return logger.error("Name cannot be empty");
+        return fail("Name cannot be empty");
       }
 
       const registry = await readRegistry();
 
       if (!registry) {
-        return logger.error("Registry not found");
+        return fail("Registry not found");
       }
 
       const normalizedName = name.toLowerCase().replace(/\.(tsx?|ts?)$/, "");
@@ -25,7 +29,7 @@ export const infoCommand = new Command()
       const item: RegistryItem | undefined = registry.items[normalizedName];
 
       if (!item) {
-        return logger.error(`Item not found in registry: ${name}`);
+        return fail(`Item not found in registry: ${name}`);
       }
 
       logger.info(kleur.bold(`${item.name} (${item.type})`));

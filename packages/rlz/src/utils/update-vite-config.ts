@@ -37,7 +37,7 @@ export async function updateViteConfig(cwd: string): Promise<void> {
 
   const obj = configArg.asKindOrThrow(SyntaxKind.ObjectLiteralExpression);
 
-  let pluginsProp = obj.getProperty("plugins");
+  const pluginsProp = obj.getProperty("plugins");
 
   if (!pluginsProp) {
     obj.addPropertyAssignment({

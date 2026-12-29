@@ -26,7 +26,9 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "update:fonts": "tsx scripts/update-google-fonts.ts"
+    "update:fonts": "tsx scripts/update-google-fonts.ts",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint ."
   },
   "devDependencies": {
     "dotenv": "^17.4.2",

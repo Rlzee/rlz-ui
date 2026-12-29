@@ -99,6 +99,65 @@ function infersAxis(
   return infer(source.getTypeAlias(name)?.getTypeNode());
 }
 
+/** Resolve a local public string domain derived from a CVA definition, such as
+ * `NonNullable<VariantProps<typeof styles>["size"]>`. */
+function derivedVariantStrings(
+  source: SourceFile,
+  node: TypeNode
+): string[] | undefined {
+  if (Node.isParenthesizedTypeNode(node))
+    return derivedVariantStrings(source, node.getTypeNode());
+  if (Node.isTypeReference(node)) {
+    const name = node.getTypeName().getText();
+    const [target] = node.getTypeArguments();
+    if (name === "NonNullable") return target && derivedVariantStrings(source, target);
+    if (name === "Exclude") {
+      const [, filter] = node.getTypeArguments();
+      const values = target && derivedVariantStrings(source, target);
+      const excluded = filter && stringLiterals(filter);
+      return values && excluded
+        ? values.filter((value) => !excluded.includes(value))
+        : undefined;
+    }
+    return undefined;
+  }
+  if (!Node.isIndexedAccessTypeNode(node)) return undefined;
+  const key = stringLiterals(node.getIndexTypeNode());
+  if (!key || key.length !== 1) return undefined;
+  const object = node.getObjectTypeNode();
+  if (
+    !Node.isTypeReference(object) ||
+    object.getTypeName().getText() !== "VariantProps"
+  )
+    return undefined;
+  const [query] = object.getTypeArguments();
+  if (!Node.isTypeQuery(query) || !Node.isIdentifier(query.getExprName()))
+    return undefined;
+  const declaration = source.getVariableDeclaration(
+    query.getExprName().getText()
+  );
+  const initializer = declaration?.getInitializer();
+  if (
+    !Node.isCallExpression(initializer) ||
+    initializer.getExpression().getText() !== "cva"
+  )
+    return undefined;
+  const [, options] = initializer.getArguments();
+  if (!Node.isObjectLiteralExpression(options)) return undefined;
+  const variants = assignment(options, "variants")?.getInitializer();
+  if (!Node.isObjectLiteralExpression(variants)) return undefined;
+  const values = assignment(variants, key[0]!)?.getInitializer();
+  if (!Node.isObjectLiteralExpression(values)) return undefined;
+  const names = values.getProperties().map((property) =>
+    Node.isPropertyAssignment(property)
+      ? staticName(property.getNameNode())
+      : undefined
+  );
+  return names.every((name): name is string => name !== undefined)
+    ? names
+    : undefined;
+}
+
 function finiteAxisType(
   source: SourceFile,
   node: TypeNode | undefined,
@@ -114,6 +173,7 @@ function finiteAxisType(
       new Set([...seen, node])
     );
   }
+  if (derivedVariantStrings(source, node)) return node;
   return undefined;
 }
 
@@ -129,7 +189,8 @@ export function manualVariantType(
   for (const property of properties) {
     if (staticName(property.getNameNode()) !== axis) continue;
     const type = finiteAxisType(source, property.getTypeNode());
-    const domain = stringLiterals(type);
+    const domain = type &&
+      (stringLiterals(type) ?? derivedVariantStrings(source, type));
     if (
       type &&
       domain?.length === native.size &&

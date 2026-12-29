@@ -140,12 +140,14 @@ test("confirmation replaces only the requested component and reapplies the prese
 
 test("the CLI applies preset icon overrides when installing", async (t) => {
   const { button, options } = await fixture(t);
+  const buttonItem = registry.items.button;
+  assert.ok(buttonItem?.type === "component");
   const registryWithIcons: Registry = {
     ...registry,
     items: {
       ...registry.items,
       button: {
-        ...registry.items.button!,
+        ...buttonItem,
         icons: [
           {
             name: "loader-circle",
@@ -193,6 +195,46 @@ test("the CLI applies preset icon overrides when installing", async (t) => {
     /import \{ IconHeart \} from "@tabler\/icons-react";/
   );
   assert.match(installed, /return <IconHeart \/>;/);
+});
+
+test("a failed dependency install leaves no component behind for a retry", async (t) => {
+  const { button, options } = await fixture(t);
+  await rm(button);
+  const buttonItem = registry.items.button;
+  assert.ok(buttonItem?.type === "component");
+  const brokenRegistry: Registry = {
+    ...registry,
+    items: {
+      ...registry.items,
+      button: {
+        ...buttonItem,
+        dependencies: ["not a valid package name!"],
+      },
+    },
+  };
+  const download = async (_url: string, destination: string) => {
+    await writeFile(
+      destination,
+      'const defaultClass = "rounded-md";\nconst buttonVariants = cva(defaultClass, { variants: { variant: { outline: "bg-secondary" } } });\nfunction Button() { return <button data-slot="button" className={buttonVariants()} />; }'
+    );
+  };
+
+  await assert.rejects(
+    installItem(
+      {
+        ...options,
+        registry: brokenRegistry,
+        item: brokenRegistry.items.button!,
+      },
+      download
+    ),
+    /Invalid package name/
+  );
+  assert.deepEqual(await readdir(path.dirname(button)), []);
+
+  const result = await installItem(options, download);
+  assert.equal(result, "added");
+  assert.match(await readFile(button, "utf8"), /rounded-full/);
 });
 
 test("failed downloads leave the original file intact and clean up staging", async (t) => {

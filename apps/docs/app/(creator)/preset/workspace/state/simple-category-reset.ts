@@ -42,7 +42,7 @@ export const resetSimpleCategoryAtom = atom(
     const shipped = structuredClone(defaultPreset);
     let nextPreset = preset;
     let nextEdits = edits;
-    let nextSettings = settings;
+    const nextSettings = settings;
 
     switch (category) {
       case "colors":

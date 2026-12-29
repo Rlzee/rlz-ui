@@ -115,26 +115,22 @@ export async function installItem(
       }
     }
 
-    if (overwrite) {
-      // Prepare the replacement on the same filesystem so a failed download,
-      // transformation or dependency install never truncates the user's file.
-      const staging = await fs.mkdtemp(
-        path.join(path.dirname(itemPath), ".rlz-")
-      );
-      try {
-        const replacement = path.join(staging, path.basename(itemPath));
-        await prepareItem(registryItem, replacement);
-        await fs.rename(replacement, itemPath);
-      } finally {
-        await fs.remove(staging);
-      }
-      return "overwritten";
-    }
+    if (exists && !overwrite) return "skipped";
+    if (!overwrite && (await fs.pathExists(itemPath))) return "skipped";
 
-    if (exists || (await fs.pathExists(itemPath))) return "skipped";
     await fs.ensureDir(path.dirname(itemPath));
-    await prepareItem(registryItem, itemPath);
-    return "added";
+    // Prepare every file in staging on the same filesystem so a failed
+    // download, transformation or dependency install never leaves a partial
+    // file behind (or truncates the user's existing file).
+    const staging = await fs.mkdtemp(path.join(path.dirname(itemPath), ".rlz-"));
+    try {
+      const replacement = path.join(staging, path.basename(itemPath));
+      await prepareItem(registryItem, replacement);
+      await fs.rename(replacement, itemPath);
+    } finally {
+      await fs.remove(staging);
+    }
+    return overwrite ? "overwritten" : "added";
   };
 
   return install(item.id);

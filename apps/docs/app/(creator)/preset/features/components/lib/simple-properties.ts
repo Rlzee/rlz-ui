@@ -2,6 +2,7 @@ import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
 import {
   appearanceFields,
   setAppearanceValue,
+  splitClasses,
 } from "@creator/core/lib/appearance";
 import { cn } from "@rlz/ui/lib/cn";
 import {
@@ -211,6 +212,18 @@ export const SIMPLE_PROPERTIES: SimpleProperty[] = [
     ],
   },
   {
+    prefix: "opacity",
+    label: "Opacity",
+    group: "Shape & effects",
+    precise: { unit: "%", min: 0, max: 100, step: 1 },
+    options: [
+      ["100", "Fully visible"],
+      ["75", "Soft"],
+      ["50", "Faded"],
+      ["25", "Subtle"],
+    ],
+  },
+  {
     prefix: "text",
     label: "Text size",
     group: "Typography",
@@ -389,13 +402,23 @@ export function applySimpleProperty(
     (precise === null || simplePreciseToken(property, precise) !== value)
   )
     return edits;
-  return editGroupParts(edits, members, (classes) =>
-    prefix === "case"
-      ? cn(classes, value)
-      : prefix === "family"
-      ? cn(classes, `font-${value}`)
-      : cn(setAppearanceValue(classes, prefix, value))
-  );
+  return editGroupParts(edits, members, (classes) => {
+    if (prefix === "case") return cn(classes, value);
+    if (prefix === "family") return cn(classes, `font-${value}`);
+    const updated = setAppearanceValue(classes, prefix, value);
+    if (prefix !== "text") return cn(updated);
+    // A text size carries a default line height: keep explicit leading
+    // overrides after it so cn()/tailwind-merge does not drop them.
+    const isLeading = (token: string) =>
+      appearanceFields(token).some((field) => field.prefix === "leading");
+    const tokens = splitClasses(updated);
+    return cn(
+      [
+        ...tokens.filter((token) => !isLeading(token)),
+        ...tokens.filter(isLeading),
+      ].join(" ")
+    );
+  });
 }
 
 export function resetSimpleProperty(

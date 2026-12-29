@@ -16,30 +16,34 @@ export const addCommand = new Command()
   .argument("<name>", "The name of the item to add")
   .option("--overwrite", "Replace the requested component if it already exists")
   .action(async (name: string, options: { overwrite?: boolean }) => {
+    const fail = (message: string) => {
+      process.exitCode = 1;
+      logger.error(message);
+    };
     try {
       if (!name?.trim()) {
-        return logger.error("Name cannot be empty");
+        return fail("Name cannot be empty");
       }
 
       const cwd = process.cwd();
       const config = readConfig(cwd);
-      if (!config) return logger.error("Config files not found");
+      if (!config) return fail("Config files not found");
 
       const registry = await readRegistry();
-      if (!registry) return logger.error("Registry not found");
+      if (!registry) return fail("Registry not found");
 
       const normalizedName = name.toLowerCase().replace(/\.(tsx?|ts?)$/, "");
       const item = registry.items[normalizedName];
-      if (!item) return logger.error(`Item not found in registry: ${name}`);
+      if (!item) return fail(`Item not found in registry: ${name}`);
 
       if (item.type === "component") {
         if (item.allowManualInstall === false) {
-          return logger.error(
+          return fail(
             `Item "${item.name}" cannot be installed directly via the CLI.`
           );
         }
         if (item.allowManualInstall === "deprecated") {
-          return logger.error(
+          return fail(
             `Item "${item.name}" is deprecated and can no longer be installed.`
           );
         }

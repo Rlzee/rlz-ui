@@ -208,7 +208,7 @@ export function animateGroupParts(
   saved: SavedAnimation
 ) {
   let nextPreset = preset;
-  let nextEdits = structuredClone(edits);
+  const nextEdits = structuredClone(edits);
   for (const { component, part } of validGroupMembers(members)) {
     const result = setPartAnimation(
       nextPreset,
