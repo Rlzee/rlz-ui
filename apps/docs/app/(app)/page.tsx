@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@rlz/ui/components/ui/button";
 import { PresetShowcase } from "@/components/home/preset-showcase";
 import entrance from "@/components/home/home-entrance.module.css";
@@ -14,11 +15,11 @@ export default function IndexPage() {
           <h1
             className={`${entrance.reveal} text-4xl md:text-5xl xl:text-6xl font-bold`}
           >
-            <span className="bg-gradient-to-b from-neutral-50 to-neutral-500 text-transparent bg-clip-text">
+            <span className="bg-gradient-to-b from-foreground to-muted-foreground text-transparent bg-clip-text">
               A
             </span>{" "}
             <span className="text-foreground">UI library</span>{" "}
-            <span className="bg-gradient-to-b from-neutral-50 to-neutral-500 text-transparent bg-clip-text">
+            <span className="bg-gradient-to-b from-foreground to-muted-foreground text-transparent bg-clip-text">
               that grows into
             </span>{" "}
             <span className="text-foreground">your design system.</span>
@@ -33,8 +34,12 @@ export default function IndexPage() {
           <div
             className={`${entrance.reveal} ${entrance.actions} flex gap-3 mt-2`}
           >
-            <Button>Get Started</Button>
-            <Button variant="outline">Explore</Button>
+            <Button render={<Link href="/docs/installation" />}>
+              Get Started
+            </Button>
+            <Button variant="outline" render={<Link href="/docs/components" />}>
+              Explore
+            </Button>
           </div>
         </section>
 
