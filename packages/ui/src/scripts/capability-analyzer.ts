@@ -3,7 +3,7 @@ import type {
   ComponentCapabilities,
   ComponentVariant,
   ComponentVariantClasses,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 
 /**
  * Reads what a component source exposes, so the Creator can offer it for

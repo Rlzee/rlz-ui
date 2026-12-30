@@ -21,9 +21,9 @@ import { addFonts } from "@/fonts/add";
 import { iconLibSchema } from "@/icons/schema";
 import { type IconLib, ICON_LIBS } from "@/icons/libs";
 import { getIconLibraryDependency } from "@/icons/dependencies";
-import { GOOGLE_FONTS, getFontByFamily } from "@rlz/fonts";
+import { GOOGLE_FONTS, getFontByFamily } from "@rlzee/fonts";
 
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 import type { Framework } from "@/types/framework";
 
 type InitOptions = {

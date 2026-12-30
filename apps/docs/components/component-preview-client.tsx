@@ -3,12 +3,12 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
-import { demoPaths } from "@rlz/ui/components/examples";
+import { demoPaths } from "@rlzee/ui/components/examples";
 import { CodeTriggerWrapper } from "./code-trigger-wrapper";
 import { CodeBlock } from "./code-block";
 import { Pre } from "./Pre";
 
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 // A loadable component must retain its identity across its parent's renders.
 const demos = new Map<string, ComponentType>();
@@ -16,7 +16,7 @@ function getDemo(entry: string) {
   let component = demos.get(entry);
   if (!component) {
     component = dynamic(
-      () => import(`@rlz/ui/components/examples/ui/${entry}`),
+      () => import(`@rlzee/ui/components/examples/ui/${entry}`),
       {
         ssr: false,
       }

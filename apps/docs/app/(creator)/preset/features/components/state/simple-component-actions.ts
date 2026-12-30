@@ -1,5 +1,5 @@
 import { atom } from "jotai";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 import { componentEditsAtom } from "@creator/core/state/preset-builder";
 import { creatorHistoryActionAtom } from "@creator/features/history/state/creator-history-action";
 import {

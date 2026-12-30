@@ -4,7 +4,7 @@ import type * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { PopupArrow } from "@rlz/ui/components/base/popup-arrow";
+import { PopupArrow } from "@rlzee/ui/components/base/popup-arrow";
 import { cn } from "cn";
 
 const PopoverCreateHandle = PopoverPrimitive.createHandle;

@@ -8,7 +8,7 @@ import {
 import type {
   PresetComponentCustomization,
   PresetVariantValue,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 import { addVariantValues } from "./add-variants";
 import { addVariantAxis } from "./add-axis";
 import { createVariantAxis } from "./create-axis";

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { Input } from "@rlz/ui/components/ui/input";
+import { Input } from "@rlzee/ui/components/ui/input";
 
 /**
  * One editable value. It commits when the field is left, so a half-typed `oklch(0`

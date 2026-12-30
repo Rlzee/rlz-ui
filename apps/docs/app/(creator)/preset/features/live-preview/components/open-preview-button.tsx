@@ -1,8 +1,8 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Tooltip } from "@rlz/ui/components/ui/tooltip";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Tooltip } from "@rlzee/ui/components/ui/tooltip";
 import { useDetachedPreview } from "@creator/features/live-preview/hooks/use-detached-preview";
 
 export function OpenPreviewButton({ visible }: { visible: boolean }) {

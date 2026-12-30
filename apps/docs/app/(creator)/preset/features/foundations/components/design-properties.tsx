@@ -1,8 +1,8 @@
 "use client";
 
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import { Slider } from "@rlz/ui/components/ui/slider";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { Slider } from "@rlzee/ui/components/ui/slider";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import {
   componentEditsAtom,
   presetBuilderAtom,

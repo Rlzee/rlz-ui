@@ -3,7 +3,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { inputVariants, type InputVariant } from "@rlz/ui/components/ui/input";
+import { inputVariants, type InputVariant } from "@rlzee/ui/components/ui/input";
 
 const INTERACTIVE_SELECTOR = [
   "button",

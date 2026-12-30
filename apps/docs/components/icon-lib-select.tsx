@@ -1,5 +1,5 @@
-import { Combobox } from "@rlz/ui/components/ui/combobox";
-import { ICON_LIBS } from "@rlz/registry";
+import { Combobox } from "@rlzee/ui/components/ui/combobox";
+import { ICON_LIBS } from "@rlzee/registry";
 
 const iconLibList = Object.keys(ICON_LIBS);
 

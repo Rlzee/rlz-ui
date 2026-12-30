@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createStore } from "jotai";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
 import { DRAFT_NAME } from "@creator/core/state/preset-builder";

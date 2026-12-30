@@ -1,6 +1,6 @@
-import type { PresetComponentCustomization, RegistryPreset } from "@rlz/registry";
-import { capabilitiesOf, partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { cn } from "@rlz/ui/lib/cn";
+import type { PresetComponentCustomization, RegistryPreset } from "@rlzee/registry";
+import { capabilitiesOf, partsOf } from "@rlzee/ui/registry/resolve-capabilities";
+import { cn } from "@rlzee/ui/lib/cn";
 
 /**
  * Author ordinary Creator part overrides, retaining the component's existing

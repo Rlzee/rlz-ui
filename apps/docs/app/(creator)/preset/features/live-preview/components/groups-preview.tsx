@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Select } from "@rlz/ui/components/ui/select";
+import { Select } from "@rlzee/ui/components/ui/select";
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
-import type { IconConfig } from "@rlz/registry";
+import type { IconConfig } from "@rlzee/registry";
 import { WorkspaceScrollArea } from "@creator/workspace/components/workspace-scroll-area";
 import { ComponentExamplesPreview } from "./component-examples-preview";
 import { EmptyState } from "./preview-shell";

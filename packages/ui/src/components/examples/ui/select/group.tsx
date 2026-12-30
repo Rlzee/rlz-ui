@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "@rlz/ui/components/ui/select";
+import { Select } from "@rlzee/ui/components/ui/select";
 import React from "react";
 
 type Item = {

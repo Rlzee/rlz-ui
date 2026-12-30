@@ -1,4 +1,4 @@
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 import type { SVGProps } from "react";
 
 export function TailwindCSS({ className, ...props }: SVGProps<SVGSVGElement>) {

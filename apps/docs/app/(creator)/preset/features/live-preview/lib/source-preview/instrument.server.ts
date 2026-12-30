@@ -45,7 +45,7 @@ export function instrumentPreviewSource(
       .getImportDeclarations()
       .filter(
         (entry) =>
-          !entry.getModuleSpecifierValue().startsWith("@rlz/ui/") &&
+          !entry.getModuleSpecifierValue().startsWith("@rlzee/ui/") &&
           !entry.getModuleSpecifierValue().startsWith(".")
       )
       .flatMap((entry) => [

@@ -1,9 +1,9 @@
 "use client";
 
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 
-import { Card } from "@rlz/ui/components/ui/card";
-import { cn } from "@rlz/ui/lib/cn";
+import { Card } from "@rlzee/ui/components/ui/card";
+import { cn } from "@rlzee/ui/lib/cn";
 
 import { EmptyState, PreviewSection } from "./preview-shell";
 

@@ -1,8 +1,8 @@
 "use client";
 
 import { ListboxPreview as ListboxPrimitive } from "@base-ui/react/listbox";
-import { Label } from "@rlz/ui/components/ui/label";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { Label } from "@rlzee/ui/components/ui/label";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 import { Check } from "lucide-react";
 import { cn } from "cn";
 

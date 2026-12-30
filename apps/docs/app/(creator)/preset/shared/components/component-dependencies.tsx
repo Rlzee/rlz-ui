@@ -7,7 +7,7 @@ import {
   dependenciesOf,
   dependentsOf,
   type ComponentDependencyUse,
-} from "@rlz/ui/registry/component-dependencies";
+} from "@rlzee/ui/registry/component-dependencies";
 import type { DocsNavItem } from "@/lib/docs";
 import { selectedComponentAtom } from "@/hooks/use-selected-component";
 import { classEditorRequestAtom } from "@creator/features/class-editor/state/class-editor-state";

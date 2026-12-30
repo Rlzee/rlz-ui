@@ -1,4 +1,4 @@
-import type { PresetComponentCustomization } from "@rlz/registry";
+import type { PresetComponentCustomization } from "@rlzee/registry";
 
 export const bloomButtonSizes = {
   xs: "h-8 gap-1.5 px-3 text-xs",

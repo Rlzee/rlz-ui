@@ -1,6 +1,6 @@
-import { Empty } from "@rlz/ui/components/ui/empty";
+import { Empty } from "@rlzee/ui/components/ui/empty";
 import { Package, ArrowUpRight } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 
 export default function Example() {
   return (

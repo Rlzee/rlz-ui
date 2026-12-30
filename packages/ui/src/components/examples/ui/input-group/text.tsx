@@ -1,5 +1,5 @@
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
-import { Input } from "@rlz/ui/components/ui/input";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
+import { Input } from "@rlzee/ui/components/ui/input";
 
 export default function Example() {
   return (

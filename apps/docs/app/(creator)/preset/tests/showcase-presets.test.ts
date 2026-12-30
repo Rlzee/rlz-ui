@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { RegistryPresetSchema } from "@rlz/registry";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { RegistryPresetSchema } from "@rlzee/registry";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import { SHOWCASE_PRESETS, findShowcasePreset, showcaseCreatorHref } from "../../../../lib/showcase-presets";
 import { presetVariables } from "../../../../lib/preset-variables";
 import { showcaseComponentStyles, showcasePartClass } from "../../../../lib/presets/component-styles";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import { readFileSync, readdirSync } from "node:fs";
 import { Project } from "ts-morph";
-import { transformPresetComponent } from "@rlz/preset-transform";
+import { transformPresetComponent } from "@rlzee/preset-transform";
 import { themeCss } from "@creator/core/lib/preset-css";
 import { sourcePreviewComponents } from "@creator/features/live-preview/lib/source-preview/catalog";
 import * as React from "react";

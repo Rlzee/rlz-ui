@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { Autocomplete } from "@rlz/ui/components/ui/autocomplete";
+import { Autocomplete } from "@rlzee/ui/components/ui/autocomplete";
 
 type Item = {
   value: string;

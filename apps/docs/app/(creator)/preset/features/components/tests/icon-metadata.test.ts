@@ -9,7 +9,7 @@ import {
   equivalentCatalogIcon,
   isKnownIconExport,
   type IconLib,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 import {
   sourcePreviewComponents,
 } from "@creator/features/live-preview/lib/source-preview/catalog";
@@ -42,7 +42,7 @@ function normalize(filename: string) {
 test("registry component metadata matches the icon imports and usage in its source", async () => {
   const require = createRequire(path.join(process.cwd(), "package.json"));
   const uiRoot = path.dirname(
-    path.dirname(await realpath(require.resolve("@rlz/ui/globals.css")))
+    path.dirname(await realpath(require.resolve("@rlzee/ui/globals.css")))
   );
   const declaredByPath = new Map(
     Object.entries(sourcePreviewComponents).map(([slug, item]) => [

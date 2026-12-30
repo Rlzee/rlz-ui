@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Alert } from "@rlz/ui/components/ui/alert";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Select } from "@rlz/ui/components/ui/select";
-import { Combobox } from "@rlz/ui/components/ui/combobox";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { registryComponents } from "@rlz/ui/registry/components";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Alert } from "@rlzee/ui/components/ui/alert";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Select } from "@rlzee/ui/components/ui/select";
+import { Combobox } from "@rlzee/ui/components/ui/combobox";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
+import { registryComponents } from "@rlzee/ui/registry/components";
 import { Plus, Trash2, X, RefreshCw, Info, TriangleAlert } from "lucide-react";
 import {
   styleGroupsAtom,

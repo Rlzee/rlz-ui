@@ -1,7 +1,7 @@
 "use client";
 
-import { Field } from "@rlz/ui/components/ui/field";
-import { Input } from "@rlz/ui/components/ui/input";
+import { Field } from "@rlzee/ui/components/ui/field";
+import { Input } from "@rlzee/ui/components/ui/input";
 import { clampNumber } from "@creator/features/animation/lib/animation-model";
 import type { AnimationDraft } from "@creator/features/animation/hooks/use-animation-draft";
 import { EASING_OPTIONS, NumericInput, StudioSelect } from "./studio-fields";

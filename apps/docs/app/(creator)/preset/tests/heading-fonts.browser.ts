@@ -5,9 +5,9 @@ import { test } from "node:test";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
-import { Card } from "@rlz/ui/components/ui/card";
-import { Alert } from "@rlz/ui/components/ui/alert";
-import { Empty } from "@rlz/ui/components/ui/empty";
+import { Card } from "@rlzee/ui/components/ui/card";
+import { Alert } from "@rlzee/ui/components/ui/alert";
+import { Empty } from "@rlzee/ui/components/ui/empty";
 import { GET } from "../preview/styles/route";
 
 test(
@@ -51,7 +51,7 @@ test(
           .evaluateAll((elements) => [
             ...new Set(elements.flatMap((element) => [...element.classList])),
           ]);
-        let input = '@import "@rlz/ui/globals.css";';
+        let input = '@import "@rlzee/ui/globals.css";';
         if (framework === "vite") {
           input = (
             await readFile(

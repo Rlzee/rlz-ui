@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import {
   detachedPreviewHref,
   isPlaygroundState,

@@ -3,9 +3,9 @@
 import * as React from "react";
 
 import type { AppearanceField as AppearanceFieldModel } from "@creator/core/lib/appearance";
-import { Input } from "@rlz/ui/components/ui/input";
-import { NumberField } from "@rlz/ui/components/ui/number-field";
-import { Select } from "@rlz/ui/components/ui/select";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { NumberField } from "@rlzee/ui/components/ui/number-field";
+import { Select } from "@rlzee/ui/components/ui/select";
 import {
   appearanceProperty,
   numericAppearanceValue,

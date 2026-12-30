@@ -1,4 +1,4 @@
-import { Alert } from "@rlz/ui/components/ui/alert";
+import { Alert } from "@rlzee/ui/components/ui/alert";
 
 export default function Example() {
   return (

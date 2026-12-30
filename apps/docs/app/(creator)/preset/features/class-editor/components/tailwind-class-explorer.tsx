@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import { Check, Plus, Search } from "lucide-react";
-import { Input } from "@rlz/ui/components/ui/input";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 import { tailwindCompletions } from "@creator/features/class-editor/lib/tailwind-completions";
 
 const CATEGORIES = [

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
 import { useConfig } from "@/hooks/use-config";
 
 export function CodeTabs({ children }: React.ComponentProps<typeof Tabs>) {

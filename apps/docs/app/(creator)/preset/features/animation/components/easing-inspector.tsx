@@ -1,6 +1,6 @@
 "use client";
 
-import { Field } from "@rlz/ui/components/ui/field";
+import { Field } from "@rlzee/ui/components/ui/field";
 import { propertyFrames } from "@creator/features/animation/lib/animation-model";
 import type { AnimationDraft } from "@creator/features/animation/hooks/use-animation-draft";
 import { ANIMATION_PROPERTY_FIELDS } from "./animation-property-fields";

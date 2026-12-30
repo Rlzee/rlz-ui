@@ -2,8 +2,8 @@
 
 import type { ComponentProps, ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
-import { Collapsible } from "@rlz/ui/components/ui/collapsible";
-import { cn } from "@rlz/ui/lib/cn";
+import { Collapsible } from "@rlzee/ui/components/ui/collapsible";
+import { cn } from "@rlzee/ui/lib/cn";
 
 type CollapsibleSectionProps = ComponentProps<typeof Collapsible> & {
   header: ReactNode;

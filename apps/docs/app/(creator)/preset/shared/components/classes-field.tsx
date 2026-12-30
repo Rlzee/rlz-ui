@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { useSetAtom } from "jotai";
-import { Button } from "@rlz/ui/components/ui/button";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
 import { Pencil } from "lucide-react";
 import { classEditorRequestAtom } from "@creator/features/class-editor/state/class-editor-state";
 import { animationStudioOpenAtom } from "@creator/features/animation/state/animation-panel-state";

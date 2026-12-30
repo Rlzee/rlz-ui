@@ -1,4 +1,4 @@
-import type { PresetAnimation } from "@rlz/registry";
+import type { PresetAnimation } from "@rlzee/registry";
 import {
   ANIMATION_PROPERTIES,
   NEUTRAL,

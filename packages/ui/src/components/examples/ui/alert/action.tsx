@@ -1,5 +1,5 @@
-import { Alert } from "@rlz/ui/components/ui/alert";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Alert } from "@rlzee/ui/components/ui/alert";
+import { Button } from "@rlzee/ui/components/ui/button";
 
 export default function Example() {
   return (

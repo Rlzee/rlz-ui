@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { createStore } from "jotai";
-import { defaultPreset } from "@rlz/ui/styles/presets";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import {
   ANIMATION_PROPERTIES,
   DEFAULT_ANIMATION,

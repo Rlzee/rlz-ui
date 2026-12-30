@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { Project } from "ts-morph";
-import type { PresetComponentCustomization } from "@rlz/registry";
+import type { PresetComponentCustomization } from "@rlzee/registry";
 import { UpdateComponent } from "../src/utils/update-component";
 
 test("Creator Code matches actual CLI installation with registry imports retained", async () => {
@@ -42,7 +42,7 @@ test("Creator Code matches actual CLI installation with registry imports retaine
       customization: edit,
       config: {
         framework: "next", dirs: { root: "src" }, css: "src/app/globals.css", icons: "lucide",
-        aliases: { components: "@rlz/ui/components", hooks: "@rlz/ui/hooks", lib: "@rlz/ui/lib" },
+        aliases: { components: "@rlzee/ui/components", hooks: "@rlzee/ui/hooks", lib: "@rlzee/ui/lib" },
       },
     });
     assert.deepEqual(generated!.warnings, []);

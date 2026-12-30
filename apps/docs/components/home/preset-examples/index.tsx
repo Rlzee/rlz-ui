@@ -1,6 +1,6 @@
 "use client";
 
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 import { ContributionHistory } from "./contribution-history";
 import { NewConversation } from "./new-conversation";
 import { Notifications } from "./notifications";

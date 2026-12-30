@@ -5,7 +5,7 @@ import * as React from "react";
 import type {
   ComponentVariant,
   PresetComponentCustomization,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 
 import {
   currentVariantOptions,
@@ -20,8 +20,8 @@ import {
   type VariantClassSection,
 } from "@creator/core/lib/variant-classes";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Input } from "@rlz/ui/components/ui/input";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Input } from "@rlzee/ui/components/ui/input";
 
 import { Plus } from "lucide-react";
 

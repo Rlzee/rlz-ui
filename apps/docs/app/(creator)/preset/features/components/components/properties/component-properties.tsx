@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
-import { Select } from "@rlz/ui/components/ui/select";
-import type { PresetComponentCustomization } from "@rlz/registry";
+import { Select } from "@rlzee/ui/components/ui/select";
+import type { PresetComponentCustomization } from "@rlzee/registry";
 import { useSelectedComponent } from "@/hooks/use-selected-component";
 import { getCapabilities } from "@/lib/component-capabilities";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import { slugFromId } from "@creator/shared/lib/slug";
 import {
   currentBool,

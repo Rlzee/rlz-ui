@@ -5,8 +5,8 @@ import { after, before, test } from "node:test";
 import { chromium, type Browser, type Frame, type Page } from "playwright";
 import { sourcePreviewComponents } from "@creator/features/live-preview/lib/source-preview/catalog";
 import { playgroundExamples } from "@creator/features/live-preview/lib/playground-examples";
-import { defaultPreset } from "@rlz/ui/styles/presets";
-import type { PresetComponentCustomization } from "@rlz/registry";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
+import type { PresetComponentCustomization } from "@rlzee/registry";
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
 
 declare global {

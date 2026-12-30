@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useAtomValue } from "jotai";
 import { Download, LoaderCircle, RefreshCw } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { selectedComponentAtom } from "@/hooks/use-selected-component";
 import { selectedComponentEditAtom } from "@creator/core/state/editor-selectors";
 import { presetBuilderAtom } from "@creator/core/state/preset-builder";

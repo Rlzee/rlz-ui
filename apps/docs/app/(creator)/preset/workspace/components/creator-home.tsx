@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { BorderFlashFrame } from "@/components/border-flash";
-import { Badge } from "@rlz/ui/components/ui/badge";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Card } from "@rlz/ui/components/ui/card";
-import { Empty } from "@rlz/ui/components/ui/empty";
+import { Badge } from "@rlzee/ui/components/ui/badge";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Card } from "@rlzee/ui/components/ui/card";
+import { Empty } from "@rlzee/ui/components/ui/empty";
 import {
   ArrowLeft,
   ArrowUpRight,

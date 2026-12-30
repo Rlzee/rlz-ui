@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 // Hook to track active heading based on scroll position
 

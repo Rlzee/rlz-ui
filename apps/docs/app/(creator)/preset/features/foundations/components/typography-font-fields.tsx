@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { useAtom } from "jotai";
-import { Field } from "@rlz/ui/components/ui/field";
+import { Field } from "@rlzee/ui/components/ui/field";
 import { FontSelect } from "@/components/font-select";
 import { presetBuilderAtom } from "@creator/core/state/preset-builder";
 import { writeCssValue } from "@creator/core/lib/preset-css";

@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Card } from "@rlz/ui/components/ui/card";
-import { cn } from "@rlz/ui/lib/cn";
+import { Card } from "@rlzee/ui/components/ui/card";
+import { cn } from "@rlzee/ui/lib/cn";
 import { usePart } from "./preset-context";
 
 export function ExampleCard({

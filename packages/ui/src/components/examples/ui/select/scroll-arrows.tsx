@@ -1,4 +1,4 @@
-import { Select } from "@rlz/ui/components/ui/select";
+import { Select } from "@rlzee/ui/components/ui/select";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 const items = Array.from({ length: 30 }, (_, index) => ({

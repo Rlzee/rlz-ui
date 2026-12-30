@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Combobox } from "@rlz/ui/components/ui/combobox";
+import { Combobox } from "@rlzee/ui/components/ui/combobox";
 
 type ProgrammingLanguage = {
   id: string;

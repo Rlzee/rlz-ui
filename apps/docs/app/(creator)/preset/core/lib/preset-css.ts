@@ -1,7 +1,7 @@
-import type { PresetShadowConfig, RegistryPreset } from "@rlz/registry";
-import { presetAnimationsCss, presetUtilitiesCss } from "@rlz/registry";
+import type { PresetShadowConfig, RegistryPreset } from "@rlzee/registry";
+import { presetAnimationsCss, presetUtilitiesCss } from "@rlzee/registry";
 
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 
 import { fontFamily, safe } from "./preset-styles";
 import {

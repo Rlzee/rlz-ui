@@ -3,11 +3,11 @@
 import { useMemo, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { RotateCcw } from "lucide-react";
-import { ICON_CATALOG_NAMES, type ComponentIcon } from "@rlz/registry";
-import { Badge } from "@rlz/ui/components/ui/badge";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Listbox } from "@rlz/ui/components/ui/listbox";
+import { ICON_CATALOG_NAMES, type ComponentIcon } from "@rlzee/registry";
+import { Badge } from "@rlzee/ui/components/ui/badge";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Listbox } from "@rlzee/ui/components/ui/listbox";
 import {
   presetBuilderAtom,
   setIconOverrideAtom,

@@ -5,10 +5,10 @@ import * as React from "react";
 import type { VariantOption } from "@creator/core/lib/component-edits";
 import type { VariantClassSection } from "@creator/core/lib/variant-classes";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Checkbox } from "@rlz/ui/components/ui/checkbox";
-import { cn } from "@rlz/ui/lib/cn";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Checkbox } from "@rlzee/ui/components/ui/checkbox";
+import { cn } from "@rlzee/ui/lib/cn";
 
 import { Code, X } from "lucide-react";
 

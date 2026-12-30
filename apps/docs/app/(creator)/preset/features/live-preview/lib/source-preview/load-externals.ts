@@ -4,13 +4,13 @@ import * as JSXRuntime from "react/jsx-runtime";
 import * as ReactDOM from "react-dom";
 import * as CVA from "class-variance-authority";
 import Link from "next/link";
-import { cn } from "@rlz/ui/lib/cn";
-import { ICON_LIBS, type IconLib } from "@rlz/registry";
+import { cn } from "@rlzee/ui/lib/cn";
+import { ICON_LIBS, type IconLib } from "@rlzee/registry";
 import { loadIconComponent } from "@creator/shared/lib/icon-runtime";
 import type { SourcePreviewBundle } from "./types";
 
 const loaders: Record<string, () => Promise<unknown>> = {
-  recharts: () => import("@rlz/ui/components/ui/chart").then((m) => m.Recharts),
+  recharts: () => import("@rlzee/ui/components/ui/chart").then((m) => m.Recharts),
   "@base-ui/react/accordion": () => import("@base-ui/react/accordion"),
   "@base-ui/react/alert-dialog": () => import("@base-ui/react/alert-dialog"),
   "@base-ui/react/autocomplete": () => import("@base-ui/react/autocomplete"),

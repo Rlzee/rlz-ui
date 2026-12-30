@@ -1,4 +1,4 @@
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 
 export const testPreset: RegistryPreset = {
   type: "preset",

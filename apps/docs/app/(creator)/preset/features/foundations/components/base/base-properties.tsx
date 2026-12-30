@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useAtom } from "jotai";
 
-import type { PresetShadowConfig } from "@rlz/registry";
+import type { PresetShadowConfig } from "@rlzee/registry";
 
 import { CollapsibleProperties } from "@creator/shared/components/collapsible-properties";
 import { ClassesField } from "@creator/shared/components/classes-field";

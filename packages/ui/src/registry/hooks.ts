@@ -1,4 +1,4 @@
-import { defineRegistryItems } from "@rlz/registry";
+import { defineRegistryItems } from "@rlzee/registry";
 
 export const registryHooks = defineRegistryItems("hook", {
   "use-copy-to-clipboard": {

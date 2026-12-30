@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Kbd } from "@rlz/ui/components/ui/kbd";
+import { Kbd } from "@rlzee/ui/components/ui/kbd";
 import {
   ANIMATION_PROPERTIES,
   type AnimationKeyframe,

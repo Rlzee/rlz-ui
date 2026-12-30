@@ -11,9 +11,9 @@ import {
   type IconOverrides,
   type RegistryPreset,
   type ResolvedIcon,
-} from "@rlz/registry";
-import { registryBaseComponents } from "@rlz/ui/registry/base_components";
-import { registryComponents } from "@rlz/ui/registry/components";
+} from "@rlzee/registry";
+import { registryBaseComponents } from "@rlzee/ui/registry/base_components";
+import { registryComponents } from "@rlzee/ui/registry/components";
 
 const registryComponentsWithIcons = {
   ...registryBaseComponents,

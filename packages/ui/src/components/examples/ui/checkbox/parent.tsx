@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { Checkbox } from "@rlz/ui/components/ui/checkbox";
-import { Label } from "@rlz/ui/components/ui/label";
+import { Checkbox } from "@rlzee/ui/components/ui/checkbox";
+import { Label } from "@rlzee/ui/components/ui/label";
 
 const frameworks = [
   { id: "next", name: "Next.js" },

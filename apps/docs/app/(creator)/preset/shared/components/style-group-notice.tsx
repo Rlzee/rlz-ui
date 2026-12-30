@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { useAtomValue } from "jotai";
 import { Link2, TriangleAlert } from "lucide-react";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 import { styleGroupsAtom } from "@creator/features/style-groups/state/style-group-state";
 import { presetBuilderAtom } from "@creator/core/state/preset-builder";
 import type { GroupMember } from "@creator/features/style-groups/lib/style-groups";

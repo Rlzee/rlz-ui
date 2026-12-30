@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Project } from "ts-morph";
-import { applyPresetPartClasses } from "@rlz/preset-transform";
+import { applyPresetPartClasses } from "@rlzee/preset-transform";
 
 function fixture(base: string) {
   return new Project({ useInMemoryFileSystem: true }).createSourceFile("/fixture.tsx", `

@@ -1,5 +1,5 @@
-import { Collapsible } from "@rlz/ui/components/ui/collapsible";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Collapsible } from "@rlzee/ui/components/ui/collapsible";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { ChevronDown } from "lucide-react";
 
 export default function Example() {

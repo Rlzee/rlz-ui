@@ -1,4 +1,4 @@
-import { Autocomplete } from "@rlz/ui/components/ui/autocomplete";
+import { Autocomplete } from "@rlzee/ui/components/ui/autocomplete";
 
 const fruits = [
   "Apple",

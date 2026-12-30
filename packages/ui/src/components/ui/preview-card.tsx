@@ -2,7 +2,7 @@
 
 import type * as React from "react";
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card";
-import { PopupArrow } from "@rlz/ui/components/base/popup-arrow";
+import { PopupArrow } from "@rlzee/ui/components/base/popup-arrow";
 import { cn } from "cn";
 
 const PreviewCardCreateHandle = PreviewCardPrimitive.createHandle;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@rlz/ui/components/ui/switch";
+import { Switch } from "@rlzee/ui/components/ui/switch";
 
 export function BoolRow({
   label,

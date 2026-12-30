@@ -1,4 +1,4 @@
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 
 export default function Example() {

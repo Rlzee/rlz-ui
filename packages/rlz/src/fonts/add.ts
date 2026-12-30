@@ -1,5 +1,5 @@
 import type { Framework } from "@/types/framework";
-import { getFontByFamily } from "@rlz/fonts";
+import { getFontByFamily } from "@rlzee/fonts";
 import { addViteFonts } from "./vite";
 import { addNextFonts } from "./next";
 

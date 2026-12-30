@@ -1,5 +1,5 @@
-import type { PresetComponentCustomization } from "@rlz/registry";
-import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
+import type { PresetComponentCustomization } from "@rlzee/registry";
+import { capabilitiesOf } from "@rlzee/ui/registry/resolve-capabilities";
 import { currentVariantAxes, currentVariantOptions, currentVariantValue, titleCase } from "@creator/core/lib/component-edits";
 import type {
   SourcePreviewSelection,

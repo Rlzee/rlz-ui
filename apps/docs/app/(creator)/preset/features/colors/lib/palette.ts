@@ -1,4 +1,4 @@
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 
 export type PaletteMode = "light" | "dark";
 export const PALETTE_HARMONIES = [

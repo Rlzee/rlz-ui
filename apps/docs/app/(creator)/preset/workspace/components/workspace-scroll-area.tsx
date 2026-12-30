@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 
 /** Shared scrolling for workspace tabs and the isolated live preview document. */
 export function WorkspaceScrollArea({

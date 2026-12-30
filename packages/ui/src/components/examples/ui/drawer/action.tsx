@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Drawer } from "@rlz/ui/components/ui/drawer";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Group } from "@rlz/ui/components/ui/group";
+import { Drawer } from "@rlzee/ui/components/ui/drawer";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Group } from "@rlzee/ui/components/ui/group";
 
 const ACTIONS = [
   "Unfollow",

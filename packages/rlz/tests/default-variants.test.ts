@@ -4,8 +4,8 @@ import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import { Project } from "ts-morph";
-import { RegistryPresetSchema } from "@rlz/registry";
-import { transformPresetComponent } from "@rlz/preset-transform";
+import { RegistryPresetSchema } from "@rlzee/registry";
+import { transformPresetComponent } from "@rlzee/preset-transform";
 import { UpdateComponent } from "../src/utils/update-component";
 
 const requireFromUi = createRequire(new URL("../../ui/package.json", import.meta.url));

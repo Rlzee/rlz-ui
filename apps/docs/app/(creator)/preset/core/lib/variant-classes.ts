@@ -1,9 +1,9 @@
-import type { ComponentVariant, PresetVariantValue } from "@rlz/registry";
+import type { ComponentVariant, PresetVariantValue } from "@rlzee/registry";
 
 import {
   partsOf,
   variantClassesOf,
-} from "@rlz/ui/registry/resolve-capabilities";
+} from "@rlzee/ui/registry/resolve-capabilities";
 
 /**
  * Built-in classes of one variant value, read from the component itself - never

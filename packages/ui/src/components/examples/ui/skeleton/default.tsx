@@ -1,4 +1,4 @@
-import { Skeleton } from "@rlz/ui/components/ui/skeleton";
+import { Skeleton } from "@rlzee/ui/components/ui/skeleton";
 
 export default function Example() {
   return (

@@ -4,12 +4,12 @@ import {
   presetAnimationsCss,
   presetUtilitiesCss,
   presetUtilityClasses,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 import type {
   PresetColorToken,
   PresetColorConfig,
   PresetBaseConfig,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

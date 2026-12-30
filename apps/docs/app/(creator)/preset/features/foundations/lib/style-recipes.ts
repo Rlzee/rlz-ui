@@ -1,5 +1,5 @@
-import { cn } from "@rlz/ui/lib/cn";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { cn } from "@rlzee/ui/lib/cn";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import {
   editGroupParts,
   type ComponentEdits,

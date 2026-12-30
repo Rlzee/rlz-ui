@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Collapsible } from "@rlz/ui/components/ui/collapsible";
+import { Collapsible } from "@rlzee/ui/components/ui/collapsible";
 import { ChevronRight } from "lucide-react";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 export function CodeTriggerWrapper({
   className,

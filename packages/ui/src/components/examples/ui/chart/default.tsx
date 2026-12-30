@@ -1,5 +1,5 @@
-import { Chart, Recharts } from "@rlz/ui/components/ui/chart";
-import type { ChartConfig } from "@rlz/ui/components/ui/chart";
+import { Chart, Recharts } from "@rlzee/ui/components/ui/chart";
+import type { ChartConfig } from "@rlzee/ui/components/ui/chart";
 
 const config: ChartConfig = {
   revenue: {

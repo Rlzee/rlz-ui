@@ -2,8 +2,8 @@
 
 import type * as React from "react";
 import { CopyButton } from "@/components/copy-button";
-import { Card } from "@rlz/ui/components/ui/card";
-import { cn } from "@rlz/ui/lib/cn";
+import { Card } from "@rlzee/ui/components/ui/card";
+import { cn } from "@rlzee/ui/lib/cn";
 
 export function CodeBlock({
   children,

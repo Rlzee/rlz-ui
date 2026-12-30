@@ -1,5 +1,5 @@
-import type { ComponentIcon, IconLibraries } from "@rlz/registry";
-import { updateIcons as transformIcons } from "@rlz/preset-transform";
+import type { ComponentIcon, IconLibraries } from "@rlzee/registry";
+import { updateIcons as transformIcons } from "@rlzee/preset-transform";
 import type { SourceFile } from "ts-morph";
 import { logger } from "@/utils/logger";
 import type { IconLib } from "./libs";

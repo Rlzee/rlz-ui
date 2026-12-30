@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Checkbox } from "@rlz/ui/components/ui/checkbox";
-import { Switch } from "@rlz/ui/components/ui/switch";
-import { cn } from "@rlz/ui/lib/cn";
+import { Checkbox } from "@rlzee/ui/components/ui/checkbox";
+import { Switch } from "@rlzee/ui/components/ui/switch";
+import { cn } from "@rlzee/ui/lib/cn";
 import { ExampleCard } from "./example-card";
 import { usePart } from "./preset-context";
 

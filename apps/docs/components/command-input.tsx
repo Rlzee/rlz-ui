@@ -4,12 +4,12 @@ import * as React from "react";
 
 import { useIsMac } from "@/hooks/use-is-mac";
 
-import { CommandDialogTrigger } from "@rlz/ui/components/ui/command";
+import { CommandDialogTrigger } from "@rlzee/ui/components/ui/command";
 import { commandHandle } from "./command-menu";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Kbd } from "@rlz/ui/components/ui/kbd";
-import { cn } from "@rlz/ui/lib/cn";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Kbd } from "@rlzee/ui/components/ui/kbd";
+import { cn } from "@rlzee/ui/lib/cn";
 
 export function CommandInput({ className }: { className?: string }) {
   const isMac = useIsMac();

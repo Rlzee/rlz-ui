@@ -2,7 +2,7 @@
 
 import "./border-flash.css";
 import type { CSSProperties } from "react";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 type Orientation = "top" | "right" | "bottom" | "left" | "x" | "y" | "all";
 type Animation = "bottom" | "top" | "left" | "right" | "none";

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Eye } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { WorkspacePanelHeader } from "@creator/workspace/components/workspace-panel";
 import { usePlaygroundCss } from "@creator/features/live-preview/hooks/use-playground-css";
 import { usePlaygroundConnection } from "@creator/features/live-preview/hooks/use-playground-connection";

@@ -1,4 +1,4 @@
-import { Toggle } from "@rlz/ui/components/ui/toggle";
+import { Toggle } from "@rlzee/ui/components/ui/toggle";
 import { Bold, Italic, Underline } from "lucide-react";
 
 export default function Example() {

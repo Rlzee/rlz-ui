@@ -1,4 +1,4 @@
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 
 type Palette = {
   background: string;

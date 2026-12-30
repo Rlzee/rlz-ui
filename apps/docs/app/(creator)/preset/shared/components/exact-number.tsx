@@ -1,6 +1,6 @@
 "use client";
 
-import { NumberField } from "@rlz/ui/components/ui/number-field";
+import { NumberField } from "@rlzee/ui/components/ui/number-field";
 
 export function ExactNumber({
   label,

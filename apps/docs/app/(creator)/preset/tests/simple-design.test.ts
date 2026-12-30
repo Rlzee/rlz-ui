@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createStore } from "jotai";
-import { defaultPreset } from "@rlz/ui/styles/presets";
-import { RegistryPresetSchema } from "@rlz/registry";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
+import { RegistryPresetSchema } from "@rlzee/registry";
 import {
   STYLE_RECIPES,
   ELEVATION_STYLES,

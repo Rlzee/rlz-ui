@@ -4,7 +4,7 @@ import { test } from "node:test";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Project } from "ts-morph";
-import { transformPresetComponent } from "@rlz/preset-transform";
+import { transformPresetComponent } from "@rlzee/preset-transform";
 import { findShowcasePreset, showcaseCreatorHref } from "../../../../lib/showcase-presets";
 import { presetVariables } from "../../../../lib/preset-variables";
 import { themeCss, themeUtilitiesCss } from "@creator/core/lib/preset-css";

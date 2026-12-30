@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import { Project } from "ts-morph";
-import { transformPresetComponent } from "@rlz/preset-transform";
+import { transformPresetComponent } from "@rlzee/preset-transform";
 
 const ui = (path: string) => new URL(`../../ui/${path}`, import.meta.url);
 const requireFromUi = createRequire(ui("package.json"));

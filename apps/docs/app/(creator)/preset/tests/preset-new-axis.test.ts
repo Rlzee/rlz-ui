@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Project } from "ts-morph";
-import { transformPresetComponent } from "@rlz/preset-transform";
+import { transformPresetComponent } from "@rlzee/preset-transform";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
@@ -9,7 +9,7 @@ import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
 import { previewSelection } from "@creator/features/live-preview/lib/source-preview/selection";
 import { currentVariantAxes } from "@creator/core/lib/component-edits";
-import { capabilitiesOf, partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { capabilitiesOf, partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import { sourcePreviewComponents } from "@creator/features/live-preview/lib/source-preview/catalog";
 import { readFileSync } from "node:fs";
 import { generateComponentSource } from "@creator/features/export/lib/generated-source.server";

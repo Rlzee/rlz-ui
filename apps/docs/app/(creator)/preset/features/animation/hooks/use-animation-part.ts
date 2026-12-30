@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useAtom } from "jotai";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import { useSelectedComponent } from "@/hooks/use-selected-component";
 import { resolveAnimationPart } from "@creator/features/animation/lib/animation-parts";
 import { slugFromId } from "@creator/shared/lib/slug";

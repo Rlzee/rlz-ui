@@ -1,4 +1,4 @@
-import type { PresetComponentCustomization } from "@rlz/registry";
+import type { PresetComponentCustomization } from "@rlzee/registry";
 
 /**
  * Ordinary preview props are runtime inputs, not source changes. Legacy axis

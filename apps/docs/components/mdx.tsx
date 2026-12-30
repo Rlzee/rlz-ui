@@ -7,13 +7,13 @@ import {
   TabsPanel,
   TabsTab,
   TabsIndicator,
-} from "@rlz/ui/components/ui/tabs";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+} from "@rlzee/ui/components/ui/tabs";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 import { CodeBlock } from "./code-block";
 import { ComponentsList } from "./components-list";
 import { Pre } from "./Pre";
 import { ComponentSource } from "./component-source";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 import { ComponentPreview } from "./component-preview";
 
 function MDXComponents() {

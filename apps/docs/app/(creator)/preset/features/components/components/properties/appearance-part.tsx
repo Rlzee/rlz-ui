@@ -8,9 +8,9 @@ import {
   APPEARANCE_GROUPS,
   appearanceProperty,
 } from "@creator/core/lib/appearance-options";
-import { Separator } from "@rlz/ui/components/ui/separator";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Combobox } from "@rlz/ui/components/ui/combobox";
+import { Separator } from "@rlzee/ui/components/ui/separator";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Combobox } from "@rlzee/ui/components/ui/combobox";
 import { Link2, Plus, TriangleAlert, X } from "lucide-react";
 import { AppearanceField } from "./appearance-field";
 import { AppearanceConflicts } from "./appearance-conflicts";

@@ -1,9 +1,9 @@
 import type {
   PresetComponentCustomization,
   RegistryPreset,
-} from "@rlz/registry";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { cn } from "@rlz/ui/lib/cn";
+} from "@rlzee/registry";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
+import { cn } from "@rlzee/ui/lib/cn";
 import {
   appearanceFields,
   setAppearanceValue,

@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Collapsible } from "@rlz/ui/components/ui/collapsible";
-import { Separator } from "@rlz/ui/components/ui/separator";
-import { cn } from "@rlz/ui/lib/cn";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Collapsible } from "@rlzee/ui/components/ui/collapsible";
+import { Separator } from "@rlzee/ui/components/ui/separator";
+import { cn } from "@rlzee/ui/lib/cn";
 
 export function CodeCollapsibleWrapper({
   className,

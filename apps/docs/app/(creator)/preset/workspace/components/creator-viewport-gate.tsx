@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { Monitor } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import {
   CREATOR_MIN_WIDTH,
   CREATOR_VIEWPORT_QUERY,

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { Badge } from "@rlz/ui/components/ui/badge";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Switch } from "@rlz/ui/components/ui/switch";
-import { cn } from "@rlz/ui/lib/cn";
+import { Badge } from "@rlzee/ui/components/ui/badge";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Switch } from "@rlzee/ui/components/ui/switch";
+import { cn } from "@rlzee/ui/lib/cn";
 import { ExampleCard } from "./example-card";
 import { usePart } from "./preset-context";
 

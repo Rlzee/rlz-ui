@@ -1,7 +1,7 @@
-import { Group } from "@rlz/ui/components/ui/group";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Input } from "@rlz/ui/components/ui/input";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
+import { Group } from "@rlzee/ui/components/ui/group";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
 import { Paperclip, AudioLines } from "lucide-react";
 
 export default function Example() {

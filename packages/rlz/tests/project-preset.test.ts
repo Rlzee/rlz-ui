@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import type { Registry, RegistryPreset } from "@rlz/registry";
+import type { Registry, RegistryPreset } from "@rlzee/registry";
 import { pinProjectPreset, resolveProjectPreset } from "../src/presets/project";
 
 const preset: RegistryPreset = {

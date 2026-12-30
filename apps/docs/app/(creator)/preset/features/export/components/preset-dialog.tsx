@@ -3,10 +3,10 @@
 import * as React from "react";
 import { useSetAtom } from "jotai";
 import { useVisibleAtom } from "@creator/shared/hooks/use-visible-atom";
-import { RegistryPresetSchema, type RegistryPreset } from "@rlz/registry";
+import { RegistryPresetSchema, type RegistryPreset } from "@rlzee/registry";
 
-import { Dialog } from "@rlz/ui/components/ui/dialog";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Dialog } from "@rlzee/ui/components/ui/dialog";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { Braces, Check, Pencil, Upload, X } from "lucide-react";
 
 import {

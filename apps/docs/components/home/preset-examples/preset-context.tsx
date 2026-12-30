@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 import { showcasePartClass } from "@/lib/presets/component-styles";
 
 const PresetContext = createContext<RegistryPreset | null>(null);

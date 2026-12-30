@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Popover } from "@rlz/ui/components/ui/popover";
-import { Textarea } from "@rlz/ui/components/ui/textarea";
-import { cn } from "@rlz/ui/lib/cn";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Popover } from "@rlzee/ui/components/ui/popover";
+import { Textarea } from "@rlzee/ui/components/ui/textarea";
+import { cn } from "@rlzee/ui/lib/cn";
 
 import { TailwindColorsSelector } from "@/components/tailwind-colors-selector";
 

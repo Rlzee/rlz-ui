@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveComponentCapabilities, type RegistryComponentItem } from "@rlz/registry";
+import { resolveComponentCapabilities, type RegistryComponentItem } from "@rlzee/registry";
 
 import { REGISTRY } from "../index";
 import { detectedCapabilities } from "../capabilities.detected";

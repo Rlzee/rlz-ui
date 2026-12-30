@@ -43,7 +43,7 @@ You need an existing project with TypeScript and Tailwind CSS v4+ for this workf
 Run this command from your project root, replacing `my-preset.json` with the name of your exported file:
 
 ```bash
-npx rlz@latest init --preset ./my-preset.json
+npx rlz-ui@latest init --preset ./my-preset.json
 ```
 
 Your theme is applied during initialization. You can now [add components](#add-components); they will use your saved preset automatically.
@@ -68,7 +68,7 @@ Your project needs:
 Run `init` at the root of your project:
 
 ```bash
-npx rlz@latest init
+npx rlz-ui@latest init
 ```
 
 The CLI will detect your framework, TypeScript, and Tailwind setup automatically, then prompt you for any remaining configuration.
@@ -84,7 +84,7 @@ The CLI will detect your framework, TypeScript, and Tailwind setup automatically
 | `--preset`       | Path to a local JSON preset exported from the Creator |
 
 ```bash
-npx rlz@latest init --font-sans "Inter" --icon-lib lucide
+npx rlz-ui@latest init --font-sans "Inter" --icon-lib lucide
 ```
 
 ## Add Components
@@ -92,7 +92,7 @@ npx rlz@latest init --font-sans "Inter" --icon-lib lucide
 After setting up your project with any of the workflows above, install the components you need:
 
 ```bash
-npx rlz@latest add button
+npx rlz-ui@latest add button
 ```
 
 Dependencies are installed automatically. If you initialized with a Creator preset, your saved customizations are applied to the components you add.

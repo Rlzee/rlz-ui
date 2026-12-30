@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@rlz/ui/lib/cn";
-import type { IconLib } from "@rlz/registry";
+import { cn } from "@rlzee/ui/lib/cn";
+import type { IconLib } from "@rlzee/registry";
 import { loadIconComponent } from "@creator/shared/lib/icon-runtime";
 
 type IconComponent = React.ElementType<{

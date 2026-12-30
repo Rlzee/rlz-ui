@@ -3,10 +3,10 @@
 import * as React from "react";
 import { useAtomValue } from "jotai";
 import { useIsMac } from "@/hooks/use-is-mac";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Kbd } from "@rlz/ui/components/ui/kbd";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Kbd } from "@rlzee/ui/components/ui/kbd";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
 import { RotateCcw } from "lucide-react";
 import { presetBuilderAtom } from "@creator/core/state/preset-builder";
 import {

@@ -115,16 +115,16 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.2.8
         version: 5.3.0
-      '@rlz/fonts':
+      '@rlzee/fonts':
         specifier: workspace:^
         version: link:../../packages/fonts
-      '@rlz/preset-transform':
+      '@rlzee/preset-transform':
         specifier: workspace:^
         version: link:../../packages/preset-transform
-      '@rlz/registry':
+      '@rlzee/registry':
         specifier: workspace:^
         version: link:../../packages/registry
-      '@rlz/ui':
+      '@rlzee/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tabler/icons-react':
@@ -370,7 +370,7 @@ importers:
 
   packages/preset-transform:
     dependencies:
-      '@rlz/registry':
+      '@rlzee/registry':
         specifier: workspace:^
         version: link:../registry
       ts-morph:
@@ -408,13 +408,13 @@ importers:
       '@inquirer/prompts':
         specifier: ^8.5.2
         version: 8.5.2(@types/node@20.19.33)
-      '@rlz/fonts':
+      '@rlzee/fonts':
         specifier: workspace:^
         version: link:../fonts
-      '@rlz/preset-transform':
+      '@rlzee/preset-transform':
         specifier: workspace:^
         version: link:../preset-transform
-      '@rlz/registry':
+      '@rlzee/registry':
         specifier: workspace:^
         version: link:../registry
       commander:
@@ -466,7 +466,7 @@ importers:
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.2.2)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      '@rlz/registry':
+      '@rlzee/registry':
         specifier: workspace:^
         version: link:../registry
       class-variance-authority:

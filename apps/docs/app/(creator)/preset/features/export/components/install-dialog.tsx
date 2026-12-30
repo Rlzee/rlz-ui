@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { useVisibleAtom } from "@creator/shared/hooks/use-visible-atom";
-import type { RegistryPreset } from "@rlz/registry";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Dialog } from "@rlz/ui/components/ui/dialog";
+import type { RegistryPreset } from "@rlzee/registry";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Dialog } from "@rlzee/ui/components/ui/dialog";
 import { Download } from "lucide-react";
 
 import { componentEditsAtom } from "@creator/core/state/preset-builder";
@@ -64,7 +64,7 @@ export function InstallDialog({ preset }: { preset: RegistryPreset }) {
             <div className="relative overflow-hidden rounded-lg border">
               <CodeViewer
                 compact
-                code={`npx rlz@latest init --preset ./${fileName}`}
+                code={`npx rlz-ui@latest init --preset ./${fileName}`}
                 lang="bash"
               />
             </div>
@@ -76,7 +76,7 @@ export function InstallDialog({ preset }: { preset: RegistryPreset }) {
               with the component you want to install.
             </p>
             <div className="relative overflow-hidden rounded-lg border">
-              <CodeViewer compact code="npx rlz@latest add button" lang="bash" />
+              <CodeViewer compact code="npx rlz-ui@latest add button" lang="bash" />
             </div>
             <p className="text-muted-foreground text-sm">
               To restyle an already installed component, add it again and confirm

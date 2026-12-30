@@ -1,4 +1,4 @@
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import {
   appearanceFields,
   setAppearanceValue,

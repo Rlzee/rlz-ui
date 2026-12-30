@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { GOOGLE_FONTS } from "@rlz/fonts";
-import { Combobox } from "@rlz/ui/components/ui/combobox";
+import { GOOGLE_FONTS } from "@rlzee/fonts";
+import { Combobox } from "@rlzee/ui/components/ui/combobox";
 
 type FontSelectProps = {
   value?: string;

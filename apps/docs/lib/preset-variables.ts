@@ -1,4 +1,4 @@
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 import { shadowPrimitives } from "@creator/core/lib/preset-shadows";
 
 export function safe(value: string) {

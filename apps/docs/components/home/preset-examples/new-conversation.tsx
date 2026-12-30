@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Send, Sparkles } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Empty } from "@rlz/ui/components/ui/empty";
-import { Textarea } from "@rlz/ui/components/ui/textarea";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
-import { cn } from "@rlz/ui/lib/cn";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Empty } from "@rlzee/ui/components/ui/empty";
+import { Textarea } from "@rlzee/ui/components/ui/textarea";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
+import { cn } from "@rlzee/ui/lib/cn";
 import { ExampleCard } from "./example-card";
 import { usePart } from "./preset-context";
 

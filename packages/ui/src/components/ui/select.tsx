@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
-import { type ButtonProps, buttonVariants } from "@rlz/ui/components/ui/button";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
+import { type ButtonProps, buttonVariants } from "@rlzee/ui/components/ui/button";
 import { cn } from "cn";
 import { ChevronDown, Check } from "lucide-react";
 

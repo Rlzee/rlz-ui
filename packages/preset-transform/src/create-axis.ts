@@ -4,7 +4,7 @@ import {
   VariableDeclarationKind,
   type SourceFile,
 } from "ts-morph";
-import type { PresetVariantValue } from "@rlz/registry";
+import type { PresetVariantValue } from "@rlzee/registry";
 import {
   classJoin,
   discoverStyleTargets,

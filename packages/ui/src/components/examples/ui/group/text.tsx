@@ -1,6 +1,6 @@
-import { Group } from "@rlz/ui/components/ui/group";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Label } from "@rlz/ui/components/ui/label";
+import { Group } from "@rlzee/ui/components/ui/group";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Label } from "@rlzee/ui/components/ui/label";
 
 export default function Example() {
   return (

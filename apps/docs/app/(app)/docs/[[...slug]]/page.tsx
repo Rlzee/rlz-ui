@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/utils";
 
 import { DocsTableOfContents } from "@/components/docs-toc";
 import { SeparatorBorder } from "@/components/separator-border";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { DocsCopyPage } from "@/components/docs-copy-page";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 

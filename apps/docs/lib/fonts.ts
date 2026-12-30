@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 const fontSans = Geist({
   subsets: ["latin"],

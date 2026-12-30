@@ -3,7 +3,7 @@ import {
   type ComponentCapabilitiesOverride,
   type ComponentPart,
   type RegistryComponentItem,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 
 import { componentCapabilitiesOverrides, GLOBAL_EXCLUSIONS } from "./capabilities";
 import {

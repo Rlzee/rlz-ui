@@ -1,5 +1,5 @@
 import { Node, SyntaxKind, type SourceFile } from "ts-morph";
-import type { PresetComponentCustomization } from "@rlz/registry";
+import type { PresetComponentCustomization } from "@rlzee/registry";
 
 type RemovedAxes = Record<string, PresetComponentCustomization | undefined>;
 
@@ -7,7 +7,7 @@ type RemovedAxes = Record<string, PresetComponentCustomization | undefined>;
 export function removeDependencyAxes(source: SourceFile, edits: RemovedAxes): void {
   for (const entry of source.getImportDeclarations()) {
     const specifier = entry.getModuleSpecifierValue();
-    if (!specifier.startsWith(".") && !specifier.startsWith("@rlz/ui/")) continue;
+    if (!specifier.startsWith(".") && !specifier.startsWith("@rlzee/ui/")) continue;
     const id = specifier.split("/").pop()?.replace(/\.[jt]sx?$/, "");
     const axes = Object.entries(edits[id ?? ""]?.variants ?? {})
       .filter(([, values]) => values.length === 0).map(([axis]) => axis);

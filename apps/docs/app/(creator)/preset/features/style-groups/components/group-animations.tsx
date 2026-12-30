@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
-import { Select } from "@rlz/ui/components/ui/select";
+import { Select } from "@rlzee/ui/components/ui/select";
 import { animationLibraryAtom } from "@creator/features/animation/state/animation-state";
 import { applyGroupAnimationAtom } from "@creator/features/style-groups/state/style-group-actions";
 import type { StyleGroup } from "@creator/features/style-groups/lib/style-groups";

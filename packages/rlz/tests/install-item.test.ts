@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test, type TestContext } from "node:test";
-import type { Registry, RegistryPreset } from "@rlz/registry";
+import type { Registry, RegistryPreset } from "@rlzee/registry";
 import type { rlzConfig } from "../src/config/types";
 import { installItem } from "../src/utils/install-item";
 

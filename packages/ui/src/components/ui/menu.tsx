@@ -1,10 +1,10 @@
 "use client";
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { PopupArrow } from "@rlz/ui/components/base/popup-arrow";
-import { Shortcut } from "@rlz/ui/components/base/shortcut";
-import { inputVariants, type InputProps } from "@rlz/ui/components/ui/input";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { PopupArrow } from "@rlzee/ui/components/base/popup-arrow";
+import { Shortcut } from "@rlzee/ui/components/base/shortcut";
+import { inputVariants, type InputProps } from "@rlzee/ui/components/ui/input";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { Check, X } from "lucide-react";

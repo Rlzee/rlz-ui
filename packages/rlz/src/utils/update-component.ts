@@ -8,8 +8,8 @@ import type {
   ComponentIcon,
   IconLibraries,
   PresetComponentCustomization,
-} from "@rlz/registry";
-import { transformPresetComponent } from "@rlz/preset-transform";
+} from "@rlzee/registry";
+import { transformPresetComponent } from "@rlzee/preset-transform";
 import { logger } from "./logger";
 
 type UpdateComponentParams = {

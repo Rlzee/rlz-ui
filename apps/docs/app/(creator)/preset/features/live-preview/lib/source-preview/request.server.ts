@@ -3,7 +3,7 @@ import {
   PresetComponentCustomizationSchema,
   type IconConfig,
   type PresetComponentCustomization,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 import { isSourcePreviewComponent } from "./catalog";
 
 export type SourcePreviewRequest = {

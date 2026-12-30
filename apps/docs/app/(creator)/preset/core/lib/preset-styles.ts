@@ -1,8 +1,8 @@
 import type {
   PresetComponentCustomization,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 
-import { capabilitiesOf, partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { capabilitiesOf, partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 
 import { currentAppliedVariant } from "./component-edits";
 import { variantClassSections } from "./variant-classes";

@@ -15,9 +15,9 @@ export function updateAliases({
   sourceFile.getImportDeclarations().forEach((imp) => {
     const specifier = imp.getModuleSpecifierValue();
 
-    if (!specifier.startsWith("@rlz/ui/")) return;
+    if (!specifier.startsWith("@rlzee/ui/")) return;
 
-    const path = specifier.replace("@rlz/ui/", "");
+    const path = specifier.replace("@rlzee/ui/", "");
 
     if (path.startsWith("components/")) {
       imp.setModuleSpecifier(

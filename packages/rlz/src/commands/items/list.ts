@@ -1,8 +1,8 @@
 import { Command } from "commander";
 import { logger } from "@/utils/logger";
 import { readRegistry } from "@/utils/read-registry";
-import { REGISTRY_ITEM_TYPES, isRegistryItemType } from "@rlz/registry";
-import type { RegistryItemType } from "@rlz/registry";
+import { REGISTRY_ITEM_TYPES, isRegistryItemType } from "@rlzee/registry";
+import type { RegistryItemType } from "@rlzee/registry";
 
 export const listCommand = new Command()
   .name("list")

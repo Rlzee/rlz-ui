@@ -5,8 +5,8 @@ import { Project } from "ts-morph";
 import {
   type IconConfig,
   type PresetComponentCustomization,
-} from "@rlz/registry";
-import { transformPresetComponent, updateIcons } from "@rlz/preset-transform";
+} from "@rlzee/registry";
+import { transformPresetComponent, updateIcons } from "@rlzee/preset-transform";
 // Also exercised by the CLI parity test outside the docs TypeScript config.
 import { isSourcePreviewComponent, sourcePreviewComponents } from "../../live-preview/lib/source-preview/catalog";
 import { createSourceCache } from "../../live-preview/lib/source-cache.server";
@@ -41,7 +41,7 @@ async function buildComponentSource(
   readSource: (filename: string) => Promise<string>
 ): Promise<GeneratedComponentSource> {
   const require = createRequire(path.join(process.cwd(), "package.json"));
-  const root = path.dirname(path.dirname(await realpath(require.resolve("@rlz/ui/globals.css"))));
+  const root = path.dirname(path.dirname(await realpath(require.resolve("@rlzee/ui/globals.css"))));
   const item = sourcePreviewComponents[slug]!;
   const filename = await realpath(path.join(root, item.path));
   const relative = path.relative(root, filename);

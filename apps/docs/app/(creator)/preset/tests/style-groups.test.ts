@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createStore } from "jotai";
-import { RegistryPresetSchema } from "@rlz/registry";
-import { defaultPreset } from "@rlz/ui/styles/presets";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { RegistryPresetSchema } from "@rlzee/registry";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import {
   appearanceFields,
   setAppearanceValue,

@@ -9,12 +9,12 @@ import {
   resetPresetAtom,
 } from "@creator/core/state/preset-builder";
 
-import { Input } from "@rlz/ui/components/ui/input";
+import { Input } from "@rlzee/ui/components/ui/input";
 import { PresetDialog } from "@creator/features/export/components/preset-dialog";
 import { CssPreviewDialog } from "@creator/features/export/components/css-preview-dialog";
 import { InstallDialog } from "@creator/features/export/components/install-dialog";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
 import {
   RefreshCw,
   ArrowLeft,

@@ -1,4 +1,4 @@
-import { OTPField } from "@rlz/ui/components/ui/otp-field";
+import { OTPField } from "@rlzee/ui/components/ui/otp-field";
 
 export default function Example() {
   return (

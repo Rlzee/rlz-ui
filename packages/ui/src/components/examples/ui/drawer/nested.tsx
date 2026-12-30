@@ -1,8 +1,8 @@
-import { Drawer } from "@rlz/ui/components/ui/drawer";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Field } from "@rlz/ui/components/ui/field";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Dialog } from "@rlz/ui/components/ui/dialog";
+import { Drawer } from "@rlzee/ui/components/ui/drawer";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Field } from "@rlzee/ui/components/ui/field";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Dialog } from "@rlzee/ui/components/ui/dialog";
 
 export default function Example() {
   return (

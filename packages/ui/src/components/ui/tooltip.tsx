@@ -2,7 +2,7 @@
 
 import type * as React from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
-import { PopupArrow } from "@rlz/ui/components/base/popup-arrow";
+import { PopupArrow } from "@rlzee/ui/components/base/popup-arrow";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 

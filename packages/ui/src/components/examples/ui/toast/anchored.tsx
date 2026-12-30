@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Toaster, anchoredToastManager } from "@rlz/ui/components/ui/toast";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Toaster, anchoredToastManager } from "@rlzee/ui/components/ui/toast";
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
-import { Checkbox } from "@rlz/ui/components/ui/checkbox";
-import { Label } from "@rlz/ui/components/ui/label";
+import { Checkbox } from "@rlzee/ui/components/ui/checkbox";
+import { Label } from "@rlzee/ui/components/ui/label";
 
 export default function Particle() {
   return (

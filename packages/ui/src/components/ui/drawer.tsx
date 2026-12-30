@@ -6,9 +6,9 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import { Backdrop } from "@rlz/ui/components/base/backdrop";
-import { XClose } from "@rlz/ui/components/base/x-close";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { Backdrop } from "@rlzee/ui/components/base/backdrop";
+import { XClose } from "@rlzee/ui/components/base/x-close";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 
 type DrawerVariant = "default" | "bare" | "bare-bottom" | "bare-top";
 type DrawerLayout = "inset" | "full";

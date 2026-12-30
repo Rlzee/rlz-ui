@@ -1,4 +1,4 @@
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 
 export default function Example() {
   return (

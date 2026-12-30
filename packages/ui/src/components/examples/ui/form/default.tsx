@@ -1,8 +1,8 @@
-import { Form } from "@rlz/ui/components/ui/form";
-import { Fieldset } from "@rlz/ui/components/ui/fieldset";
-import { Field } from "@rlz/ui/components/ui/field";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Form } from "@rlzee/ui/components/ui/form";
+import { Fieldset } from "@rlzee/ui/components/ui/fieldset";
+import { Field } from "@rlzee/ui/components/ui/field";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Button } from "@rlzee/ui/components/ui/button";
 
 export default function Example() {
   return (

@@ -65,8 +65,8 @@ export function analyzeComponentDependencies({
     )
       continue;
     const specifier = statement.moduleSpecifier.text;
-    const resolved = specifier.startsWith("@rlz/ui/")
-      ? specifier.slice("@rlz/ui/".length)
+    const resolved = specifier.startsWith("@rlzee/ui/")
+      ? specifier.slice("@rlzee/ui/".length)
       : specifier.startsWith(".")
       ? path.posix.normalize(
           path.posix.join(

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createStore } from "jotai";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import {
   applySimpleProperty,
   SIMPLE_TARGETS,

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import postcss from "postcss";
-import { presetUtilitiesCss, type PresetBaseConfig } from "@rlz/registry";
+import { presetUtilitiesCss, type PresetBaseConfig } from "@rlzee/registry";
 import { updateCssPreset } from "../src/presets/update-css";
 
 const base: PresetBaseConfig = {

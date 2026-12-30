@@ -6,8 +6,8 @@ import Link from "next/link";
 import { PAGES_NEW } from "@/lib/docs";
 import type { source } from "@/lib/source";
 
-import { Sidebar } from "@rlz/ui/components/ui/sidebar";
-import { Badge } from "@rlz/ui/components/ui/badge";
+import { Sidebar } from "@rlzee/ui/components/ui/sidebar";
+import { Badge } from "@rlzee/ui/components/ui/badge";
 import { ComponentProps } from "react";
 
 type Props = ComponentProps<typeof Sidebar> & {

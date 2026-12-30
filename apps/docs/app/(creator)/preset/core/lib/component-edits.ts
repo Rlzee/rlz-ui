@@ -3,7 +3,7 @@ import type {
   ComponentVariant,
   PresetComponentCustomization,
   PresetVariantValue,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 
 // The panel needs the same shape everywhere: an option carries its name and,
 // once the Creator touched it, its own classes.

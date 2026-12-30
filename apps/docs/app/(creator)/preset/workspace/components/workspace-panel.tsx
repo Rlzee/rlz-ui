@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
 import { WorkspaceScrollArea } from "./workspace-scroll-area";
 
 /**

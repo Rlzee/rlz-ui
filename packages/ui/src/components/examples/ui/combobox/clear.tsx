@@ -1,6 +1,6 @@
 "use client";
 
-import { Combobox } from "@rlz/ui/components/ui/combobox";
+import { Combobox } from "@rlzee/ui/components/ui/combobox";
 
 const langs = [
   { id: "js", value: "JavaScript" },

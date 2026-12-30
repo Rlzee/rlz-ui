@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { DialogTrigger } from "@rlz/ui/components/ui/dialog";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { DialogTrigger } from "@rlzee/ui/components/ui/dialog";
 import { Plus } from "lucide-react";
 
 import { dialogHandle } from "./project-dialog";

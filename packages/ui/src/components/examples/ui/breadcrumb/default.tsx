@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Breadcrumb } from "@rlz/ui/components/ui/breadcrumb";
+import { Breadcrumb } from "@rlzee/ui/components/ui/breadcrumb";
 
 export default function Example() {
   return (

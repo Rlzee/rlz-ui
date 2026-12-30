@@ -1,5 +1,5 @@
 import type { Completion } from "@codemirror/autocomplete";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 
 export type TailwindSuggestion = Completion & {
   category: string;

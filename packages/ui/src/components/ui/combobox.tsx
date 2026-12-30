@@ -4,9 +4,9 @@ import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
-import { Input, type InputProps } from "@rlz/ui/components/ui/input";
-import { PopupArrow } from "@rlz/ui/components/base/popup-arrow";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
+import { Input, type InputProps } from "@rlzee/ui/components/ui/input";
+import { PopupArrow } from "@rlzee/ui/components/base/popup-arrow";
 import { Check, ChevronDown, X } from "lucide-react";
 import { cn } from "cn";
 

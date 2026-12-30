@@ -1,9 +1,9 @@
 "use client";
 
 import { useAtom, useSetAtom } from "jotai";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
-import { Button } from "@rlz/ui/components/ui/button";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 import { creatorModeAtom } from "@creator/workspace/state/creator-mode";
 import { simpleEditorTabAtom } from "@creator/features/tour/state/creator-tour";
 import { EditorHelp } from "@creator/shared/components/visual-choices";

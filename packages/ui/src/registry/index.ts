@@ -1,4 +1,4 @@
-import { defineRegistry } from "@rlz/registry";
+import { defineRegistry } from "@rlzee/registry";
 
 import { registryBaseComponents } from "./base_components";
 import { registryComponents } from "./components";

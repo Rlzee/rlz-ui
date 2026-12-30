@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { ChevronRight, PanelLeft, ChevronLeft } from "lucide-react";
 
-import { useIsMobile } from "@rlz/ui/hooks/use-mobile";
+import { useIsMobile } from "@rlzee/ui/hooks/use-mobile";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 
@@ -14,9 +14,9 @@ import {
   Button,
   type ButtonProps,
   buttonDefaultClass,
-} from "@rlz/ui/components/ui/button";
-import { Drawer } from "@rlz/ui/components/ui/drawer";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+} from "@rlzee/ui/components/ui/button";
+import { Drawer } from "@rlzee/ui/components/ui/drawer";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 import { Tooltip } from "./tooltip";
 import { Collapsible } from "./collapsible";
 

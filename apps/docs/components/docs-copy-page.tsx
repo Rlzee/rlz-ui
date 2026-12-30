@@ -1,9 +1,9 @@
 "use client";
 
-import { Group } from "@rlz/ui/components/ui/group";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Menu } from "@rlz/ui/components/ui/menu";
-import { useCopyToClipboard } from "@rlz/ui/hooks/use-copy-to-clipboard";
+import { Group } from "@rlzee/ui/components/ui/group";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Menu } from "@rlzee/ui/components/ui/menu";
+import { useCopyToClipboard } from "@rlzee/ui/hooks/use-copy-to-clipboard";
 import { ChevronDown, Check, Copy } from "lucide-react";
 
 function getPromptUrl(baseURL: string, url: string) {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import {
   defaultStyleGroups,
   applySavedGroupStyles,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Progress } from "@rlz/ui/components/ui/progress";
+import { Progress } from "@rlzee/ui/components/ui/progress";
 
 export default function Examples() {
   const [value, setValue] = useState(20);

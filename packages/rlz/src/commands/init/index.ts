@@ -6,12 +6,12 @@ import { getPackageInfo } from "@/utils/get-package-info";
 import { getFramework } from "@/utils/get-framework";
 import { getTailwindInfo } from "@/utils/get-tailwind-info";
 import { getTypeScriptInfo } from "@/utils/get-typescript-info";
-import { getFontByFamily } from "@rlz/fonts";
+import { getFontByFamily } from "@rlzee/fonts";
 import { ICON_LIBS, type IconLib } from "@/icons/libs";
 import { readPresetFile } from "@/presets/project";
 import { runInit } from "./run";
 
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 import type { PresetConfig } from "@/config/types";
 
 export const initCommand = new Command()

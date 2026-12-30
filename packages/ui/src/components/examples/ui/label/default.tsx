@@ -1,5 +1,5 @@
-import { Label } from "@rlz/ui/components/ui/label";
-import { Input } from "@rlz/ui/components/ui/input";
+import { Label } from "@rlzee/ui/components/ui/label";
+import { Input } from "@rlzee/ui/components/ui/input";
 
 export default function Example() {
   return (

@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import { Dialog as CommandDialogPrimitive } from "@base-ui/react/dialog";
-import { Backdrop } from "@rlz/ui/components/base/backdrop";
+import { Backdrop } from "@rlzee/ui/components/base/backdrop";
 import {
   Autocomplete,
   useAutocompleteFilter,
-} from "@rlz/ui/components/ui/autocomplete";
-import { Shortcut } from "@rlz/ui/components/base/shortcut";
+} from "@rlzee/ui/components/ui/autocomplete";
+import { Shortcut } from "@rlzee/ui/components/base/shortcut";
 import { cn } from "cn";
 
 export const CommandCreateHandle = CommandDialogPrimitive.createHandle;

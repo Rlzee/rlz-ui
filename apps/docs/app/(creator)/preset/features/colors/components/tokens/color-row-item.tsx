@@ -1,6 +1,6 @@
 "use client";
 
-import type { PresetColorToken as ColorRow } from "@rlz/registry";
+import type { PresetColorToken as ColorRow } from "@rlzee/registry";
 import { memo } from "react";
 
 import { ColorField } from "@creator/shared/components/color-field";

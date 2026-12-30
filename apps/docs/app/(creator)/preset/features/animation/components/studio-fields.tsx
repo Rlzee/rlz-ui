@@ -1,9 +1,9 @@
 "use client";
 
 import { useId } from "react";
-import { Field } from "@rlz/ui/components/ui/field";
-import { NumberField } from "@rlz/ui/components/ui/number-field";
-import { Select } from "@rlz/ui/components/ui/select";
+import { Field } from "@rlzee/ui/components/ui/field";
+import { NumberField } from "@rlzee/ui/components/ui/number-field";
+import { Select } from "@rlzee/ui/components/ui/select";
 
 export const EASING_OPTIONS = [
   { value: "linear", label: "Linear" },

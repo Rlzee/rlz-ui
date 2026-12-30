@@ -1,5 +1,5 @@
-import { Radio } from "@rlz/ui/components/ui/radio-group";
-import { Label } from "@rlz/ui/components/ui/label";
+import { Radio } from "@rlzee/ui/components/ui/radio-group";
+import { Label } from "@rlzee/ui/components/ui/label";
 
 export default function Example() {
   return (

@@ -1,6 +1,6 @@
-import { Input } from "@rlz/ui/components/ui/input";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
+import { Button } from "@rlzee/ui/components/ui/button";
 
 export default function Example() {
   return (

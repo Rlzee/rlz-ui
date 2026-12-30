@@ -1,4 +1,4 @@
-import { Table } from "@rlz/ui/components/ui/table";
+import { Table } from "@rlzee/ui/components/ui/table";
 
 export default function Example() {
   return (

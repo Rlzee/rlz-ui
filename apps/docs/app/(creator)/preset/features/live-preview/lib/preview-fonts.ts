@@ -1,5 +1,5 @@
-import { getFontByFamily } from "@rlz/fonts";
-import type { RegistryPreset } from "@rlz/registry";
+import { getFontByFamily } from "@rlzee/fonts";
+import type { RegistryPreset } from "@rlzee/registry";
 
 /** Request only known Google Fonts, with the weights actually offered by each family. */
 export function previewFontUrls(

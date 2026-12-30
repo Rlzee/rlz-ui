@@ -1,6 +1,6 @@
 import type * as React from "react";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
-import { cn } from "@rlz/ui/lib/cn";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
+import { cn } from "@rlzee/ui/lib/cn";
 
 export function Pre({
   className,

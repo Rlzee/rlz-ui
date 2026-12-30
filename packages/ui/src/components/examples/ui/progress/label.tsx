@@ -1,4 +1,4 @@
-import { Progress } from "@rlz/ui/components/ui/progress";
+import { Progress } from "@rlzee/ui/components/ui/progress";
 
 export default function Example() {
   return (

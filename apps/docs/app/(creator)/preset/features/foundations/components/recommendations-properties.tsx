@@ -6,8 +6,8 @@ import { CollapsibleProperties } from "@creator/shared/components/collapsible-pr
 import { TypographyFontFields } from "./typography-font-fields";
 import { IconLibSelect } from "@/components/icon-lib-select";
 
-import { Label } from "@rlz/ui/components/ui/label";
-import type { IconLib } from "@rlz/registry";
+import { Label } from "@rlzee/ui/components/ui/label";
+import type { IconLib } from "@rlzee/registry";
 
 import {
   iconLibraryWarningsAtom,

@@ -1,5 +1,5 @@
 import { FOUNDATION_TITLE, type DocsNavItem } from "@/lib/docs";
-import type { PresetComponentCustomization } from "@rlz/registry";
+import type { PresetComponentCustomization } from "@rlzee/registry";
 import { slugFromId } from "@creator/shared/lib/slug";
 
 function hasValue(value: unknown): boolean {

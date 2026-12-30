@@ -3,7 +3,7 @@ import {
   componentEditsAtom,
   presetBuilderAtom,
 } from "@creator/core/state/preset-builder";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import {
   applySimpleProperty,
   resetSimpleProperty,

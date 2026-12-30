@@ -3,11 +3,11 @@
 import { ModeSwitcher } from "@/components/mode-switcher";
 import { useVisibleAtom } from "@creator/shared/hooks/use-visible-atom";
 import dynamic from "next/dynamic";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Select } from "@rlz/ui/components/ui/select";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
-import { Menu } from "@rlz/ui/components/ui/menu";
-import { Tooltip } from "@rlz/ui/components/ui/tooltip";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Select } from "@rlzee/ui/components/ui/select";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
+import { Menu } from "@rlzee/ui/components/ui/menu";
+import { Tooltip } from "@rlzee/ui/components/ui/tooltip";
 import {
   Eye,
   FileDiff,

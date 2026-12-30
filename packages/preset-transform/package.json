@@ -1,5 +1,5 @@
 {
-  "name": "@rlz/preset-transform",
+  "name": "@rlzee/preset-transform",
   "version": "1.0.0",
   "description": "Server-side source transformations shared by the RLZ CLI and preset previews.",
   "license": "MIT",
@@ -21,7 +21,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@rlz/registry": "workspace:^",
+    "@rlzee/registry": "workspace:^",
     "ts-morph": "^18.0.0"
   },
   "devDependencies": {

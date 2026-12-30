@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Popover } from "@rlz/ui/components/ui/popover";
-import { Tooltip } from "@rlz/ui/components/ui/tooltip";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Popover } from "@rlzee/ui/components/ui/popover";
+import { Tooltip } from "@rlzee/ui/components/ui/tooltip";
 import { Lock, LockOpen, TriangleAlert } from "lucide-react";
 import type {
   paletteContrastIssues,

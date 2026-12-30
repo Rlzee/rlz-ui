@@ -1,6 +1,6 @@
-import { Fieldset } from "@rlz/ui/components/ui/fieldset";
-import { Field } from "@rlz/ui/components/ui/field";
-import { Input } from "@rlz/ui/components/ui/input";
+import { Fieldset } from "@rlzee/ui/components/ui/fieldset";
+import { Field } from "@rlzee/ui/components/ui/field";
+import { Input } from "@rlzee/ui/components/ui/input";
 
 export default function Example() {
   return (

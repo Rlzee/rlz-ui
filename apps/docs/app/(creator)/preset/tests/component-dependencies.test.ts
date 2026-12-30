@@ -5,7 +5,7 @@ import {
   dependenciesOf,
   dependentsOf,
   type ComponentDependency,
-} from "@rlz/ui/registry/component-dependencies";
+} from "@rlzee/ui/registry/component-dependencies";
 
 const registryPaths = {
   autocomplete: "components/ui/autocomplete.tsx",
@@ -22,7 +22,7 @@ const analyze = (text: string) =>
 
 test("dependency analysis distinguishes rendered components, variant helpers and types on their owning part", () => {
   const graph = analyze(`
-    import { Input as Field, type InputProps } from "@rlz/ui/components/ui/input";
+    import { Input as Field, type InputProps } from "@rlzee/ui/components/ui/input";
     import { buttonVariants as sizes, type ButtonProps } from "./button";
     function AutocompleteRoot() { return null; }
     function AutocompleteInput({ variant }: { variant?: InputProps["variant"] }) {

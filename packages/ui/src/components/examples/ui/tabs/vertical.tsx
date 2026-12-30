@@ -1,4 +1,4 @@
-import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
 
 export default function Example() {
   return (

@@ -1,7 +1,7 @@
-import { Button, type ButtonProps } from "@rlz/ui/components/ui/button";
+import { Button, type ButtonProps } from "@rlzee/ui/components/ui/button";
 import Link from "next/link";
 
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 export function NavLink({
   href,

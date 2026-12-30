@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capabilitiesOf, partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { capabilitiesOf, partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import { generateComponentSource } from "@creator/features/export/lib/generated-source.server";
 import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
 

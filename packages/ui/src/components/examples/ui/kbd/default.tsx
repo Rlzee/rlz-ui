@@ -1,4 +1,4 @@
-import { Kbd } from "@rlz/ui/components/ui/kbd";
+import { Kbd } from "@rlzee/ui/components/ui/kbd";
 
 export default function Example() {
   return (

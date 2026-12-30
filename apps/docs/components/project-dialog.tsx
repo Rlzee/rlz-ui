@@ -2,18 +2,18 @@
 
 import * as React from "react";
 
-import { Dialog, DialogCreateHandle } from "@rlz/ui/components/ui/dialog";
-import { Field } from "@rlz/ui/components/ui/field";
+import { Dialog, DialogCreateHandle } from "@rlzee/ui/components/ui/dialog";
+import { Field } from "@rlzee/ui/components/ui/field";
 import { CommandTabs } from "./command-tabs";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
-import { Toggle } from "@rlz/ui/components/ui/toggle";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
+import { Toggle } from "@rlzee/ui/components/ui/toggle";
 import { FontSelect } from "./font-select";
 import { IconLibSelect } from "./icon-lib-select";
 import FrameworkIcon from "./icons/framework";
 
 export const dialogHandle = DialogCreateHandle();
 
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 
 const RECOMMENDATIONS = defaultPreset.recommendations;
 
@@ -41,7 +41,7 @@ export function ProjectDialog() {
   const command = React.useMemo(() => {
     const action = activeTab === "existing-project" ? "init" : "create";
 
-    const parts = [`rlz@latest ${action}`];
+    const parts = [`rlz-ui@latest ${action}`];
 
     if (activeTab === "new-project") {
       parts.push(`--framework ${template}`);

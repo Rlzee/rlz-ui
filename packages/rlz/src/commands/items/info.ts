@@ -1,7 +1,7 @@
 import { Command } from "commander";
 import { logger } from "@/utils/logger";
 import { readRegistry } from "@/utils/read-registry";
-import type { RegistryItem } from "@rlz/registry";
+import type { RegistryItem } from "@rlzee/registry";
 import kleur from "kleur";
 
 export const infoCommand = new Command()

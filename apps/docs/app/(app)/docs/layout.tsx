@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SidebarProvider } from "@rlz/ui/components/ui/sidebar";
+import { SidebarProvider } from "@rlzee/ui/components/ui/sidebar";
 import { DocsSidebar } from "@/components/docs-sidebar";
 import { source } from "@/lib/source";
 

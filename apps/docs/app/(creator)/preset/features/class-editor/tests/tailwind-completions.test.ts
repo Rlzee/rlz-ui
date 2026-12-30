@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import { completionFragment, tailwindCompletions } from "@creator/features/class-editor/lib/tailwind-completions";
 
 test("UI utilities appear in suggestions and the first explorer results without a custom preset", () => {

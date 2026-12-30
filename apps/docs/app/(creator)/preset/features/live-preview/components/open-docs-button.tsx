@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Tooltip } from "@rlz/ui/components/ui/tooltip";
-import { Drawer } from "@rlz/ui/components/ui/drawer";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Tooltip } from "@rlzee/ui/components/ui/tooltip";
+import { Drawer } from "@rlzee/ui/components/ui/drawer";
 
 import { BookText } from "lucide-react";
 

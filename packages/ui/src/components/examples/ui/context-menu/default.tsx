@@ -1,5 +1,5 @@
-import { ContextMenu } from "@rlz/ui/components/ui/context-menu";
-import { Menu } from "@rlz/ui/components/ui/menu";
+import { ContextMenu } from "@rlzee/ui/components/ui/context-menu";
+import { Menu } from "@rlzee/ui/components/ui/menu";
 import { Send, Reply, ReplyAll, Trash2 } from "lucide-react";
 
 export default function Example() {

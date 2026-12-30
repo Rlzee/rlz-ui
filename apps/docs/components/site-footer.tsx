@@ -3,7 +3,7 @@
 import { usePathname } from "fumadocs-core/framework";
 
 import { BorderFlash } from "@/components/border-flash";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 export function SiteFooter() {
   const path = usePathname();

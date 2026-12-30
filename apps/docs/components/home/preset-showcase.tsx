@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Palette } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
 import {
   BorderFlash,
   BorderFlashBox,

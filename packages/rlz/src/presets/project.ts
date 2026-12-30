@@ -5,7 +5,7 @@ import {
   RegistryPresetSchema,
   type Registry,
   type RegistryPreset,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 import type { PresetConfig } from "@/config/types";
 
 export async function readPresetFile(file: string): Promise<RegistryPreset> {

@@ -1,4 +1,4 @@
-import { Accordion } from "@rlz/ui/components/ui/accordion";
+import { Accordion } from "@rlzee/ui/components/ui/accordion";
 
 const items = [
   {

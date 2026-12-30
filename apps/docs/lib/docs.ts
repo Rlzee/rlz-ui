@@ -1,6 +1,6 @@
-import { defaultPreset } from "@rlz/ui/styles/presets";
-import { registryBaseComponents } from "@rlz/ui/registry/base_components";
-import type { RegistryPreset } from "@rlz/registry";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
+import { registryBaseComponents } from "@rlzee/ui/registry/base_components";
+import type { RegistryPreset } from "@rlzee/registry";
 
 export const PAGES_NEW = ["/docs/components/listbox"];
 

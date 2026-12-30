@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import registry from "../../../packages/ui/registry.json";
-import type { RegistryItem } from "@rlz/registry";
+import type { RegistryItem } from "@rlzee/registry";
 
 const UI_ROOT = path.resolve(process.cwd(), "../../packages/ui/src");
 
@@ -28,7 +28,7 @@ export async function getComponentSource(
 
 //
 
-import { demoPaths } from "@rlz/ui/components/examples";
+import { demoPaths } from "@rlzee/ui/components/examples";
 const UI_DEMO_ROOT = path.resolve(
   process.cwd(),
   "../../packages/ui/src/components/examples/ui"

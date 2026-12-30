@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import { useSetAtom } from "jotai";
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 
-import { Dialog } from "@rlz/ui/components/ui/dialog";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Dialog } from "@rlzee/ui/components/ui/dialog";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { Check, FileCode, Pencil, X } from "lucide-react";
 
 import { CodeViewer } from "@creator/shared/components/code-viewer";

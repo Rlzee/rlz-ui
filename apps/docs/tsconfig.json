@@ -18,8 +18,8 @@
     "paths": {
       "@/*": ["./*"],
       "@creator/*": ["./app/(creator)/preset/*"],
-      "@rlz/ui/*": ["../../packages/ui/src/*"],
-      "@rlz/registry": ["../../packages/registry/src/index.ts"],
+      "@rlzee/ui/*": ["../../packages/ui/src/*"],
+      "@rlzee/registry": ["../../packages/registry/src/index.ts"],
       "collections/*": ["./.source/*"]
     },
     "plugins": [

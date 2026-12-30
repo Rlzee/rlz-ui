@@ -1,8 +1,8 @@
 import type {
   PresetComponentCustomization,
   RegistryPreset,
-} from "@rlz/registry";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+} from "@rlzee/registry";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import {
   compileCreatorAnimation,
   type AnimationPhase,

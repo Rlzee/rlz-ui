@@ -4,7 +4,7 @@ import { test } from "node:test";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
 import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
 import { sourcePreviewExternals } from "./helpers/source-preview-externals";
@@ -90,7 +90,7 @@ test("field styles remain consistent across variants, groups and popup states", 
     );
     const sources = await (await GET()).json();
     const { compile } = await import("tailwindcss");
-    const compiler = await compile(`@import "@rlz/ui/globals.css";\n${themeCss(defaultPreset)}`, {
+    const compiler = await compile(`@import "@rlzee/ui/globals.css";\n${themeCss(defaultPreset)}`, {
       async loadStylesheet(id) {
         assert.ok(Object.hasOwn(sources, id), id);
         return { path: id, content: sources[id], base: "/" };

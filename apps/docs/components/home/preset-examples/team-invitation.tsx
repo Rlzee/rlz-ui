@@ -2,10 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { Plus } from "lucide-react";
-import { Avatar } from "@rlz/ui/components/ui/avatar";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Input } from "@rlz/ui/components/ui/input";
-import { cn } from "@rlz/ui/lib/cn";
+import { Avatar } from "@rlzee/ui/components/ui/avatar";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { cn } from "@rlzee/ui/lib/cn";
 import { ExampleCard } from "./example-card";
 import { usePart } from "./preset-context";
 

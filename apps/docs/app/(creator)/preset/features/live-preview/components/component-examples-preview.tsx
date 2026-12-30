@@ -3,7 +3,7 @@
 import { useContext } from "react";
 import dynamic from "next/dynamic";
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";
-import type { IconConfig } from "@rlz/registry";
+import type { IconConfig } from "@rlzee/registry";
 import { playgroundExamples } from "@creator/features/live-preview/lib/playground-examples";
 import { isSourcePreviewComponent } from "@creator/features/live-preview/lib/source-preview/catalog";
 import { SourcePreviewAppliedContext } from "@creator/features/live-preview/lib/source-preview/applied-context";

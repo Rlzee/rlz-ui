@@ -1,4 +1,4 @@
-import { NumberField } from "@rlz/ui/components/ui/number-field";
+import { NumberField } from "@rlzee/ui/components/ui/number-field";
 
 export default function Example() {
   return (

@@ -15,9 +15,9 @@ import {
   CommandDialog,
   Command,
   CommandCreateHandle,
-} from "@rlz/ui/components/ui/command";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
-import { Kbd } from "@rlz/ui/components/ui/kbd";
+} from "@rlzee/ui/components/ui/command";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
+import { Kbd } from "@rlzee/ui/components/ui/kbd";
 import {
   Target,
   BookOpenText,
@@ -83,16 +83,16 @@ export function CommandMenu({
         let cmd: string;
         switch (packageManager) {
           case "pnpm":
-            cmd = `pnpm dlx rlz@latest add ${registryItem}`;
+            cmd = `pnpm dlx rlz-ui@latest add ${registryItem}`;
             break;
           case "bun":
-            cmd = `bunx --bun rlz@latest add ${registryItem}`;
+            cmd = `bunx --bun rlz-ui@latest add ${registryItem}`;
             break;
           case "yarn":
-            cmd = `yarn dlx rlz@latest add ${registryItem}`;
+            cmd = `yarn dlx rlz-ui@latest add ${registryItem}`;
             break;
           default:
-            cmd = `npx rlz@latest add ${registryItem}`;
+            cmd = `npx rlz-ui@latest add ${registryItem}`;
         }
 
         setCopyPayload(cmd);

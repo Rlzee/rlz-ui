@@ -11,13 +11,13 @@ import {
 import { useSelectedComponent } from "@/hooks/use-selected-component";
 import { classEditorRequestAtom } from "@creator/features/class-editor/state/class-editor-state";
 
-import { Sidebar } from "@rlz/ui/components/ui/sidebar";
+import { Sidebar } from "@rlzee/ui/components/ui/sidebar";
 import { BorderFlash } from "@/components/border-flash";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Command, CommandDialog } from "@rlz/ui/components/ui/command";
-import { Kbd } from "@rlz/ui/components/ui/kbd";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Command, CommandDialog } from "@rlzee/ui/components/ui/command";
+import { Kbd } from "@rlzee/ui/components/ui/kbd";
 import {
   componentEditsAtom,
   presetBuilderAtom,

@@ -1,5 +1,5 @@
 @import "./layers.css";
-@import "@rlz/ui/globals.css";
+@import "@rlzee/ui/globals.css";
 @import "@fontsource-variable/inter";
 
 @custom-variant fixed (&:is(.layout-fixed *));

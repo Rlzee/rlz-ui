@@ -10,8 +10,8 @@ import {
   equivalentCatalogIcon,
   isKnownIconExport,
   missingIconLibraryWarnings,
-} from "@rlz/registry";
-import { updateIcons } from "@rlz/preset-transform";
+} from "@rlzee/registry";
+import { updateIcons } from "@rlzee/preset-transform";
 import { UpdateComponent } from "../src/utils/update-component";
 
 test("component icons metadata validates semantic names with per-library exports", () => {

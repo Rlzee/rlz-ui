@@ -1,4 +1,4 @@
-import { iconCatalogImportKey, type IconLib } from "@rlz/registry";
+import { iconCatalogImportKey, type IconLib } from "@rlzee/registry";
 
 const loadedIcons = new Map<string, Promise<unknown>>();
 

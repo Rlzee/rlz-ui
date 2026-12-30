@@ -8,7 +8,7 @@ description: Reference for all available rlz-ui CLI commands.
 Run the CLI with `npx`; no global installation is required.
 
 ```bash
-npx rlz@latest <command>
+npx rlz-ui@latest <command>
 ```
 
 For project setup and the Creator preset workflow, see [Installation](/docs/installation).
@@ -16,8 +16,8 @@ For project setup and the Creator preset workflow, see [Installation](/docs/inst
 To check the options for a command:
 
 ```bash
-npx rlz@latest --help
-npx rlz@latest init --help
+npx rlz-ui@latest --help
+npx rlz-ui@latest init --help
 ```
 
 ## Commands
@@ -38,7 +38,7 @@ npx rlz@latest init --help
 Initialize rlz-ui in an existing project. Detects your framework, TypeScript, and Tailwind setup automatically.
 
 ```bash
-npx rlz@latest init
+npx rlz-ui@latest init
 ```
 
 | Flag             | Description                                             |
@@ -56,7 +56,7 @@ See [Installation](/docs/installation) for requirements and [Presets](/docs/pres
 Add a component, hook, or lib to your project. Dependencies are resolved and installed automatically.
 
 ```bash
-npx rlz@latest add <name>
+npx rlz-ui@latest add <name>
 ```
 
 Requires an initialized project. Uses the saved project preset, if configured.
@@ -71,7 +71,7 @@ in non-interactive mode. This replaces the file rather than merging your changes
 Existing dependencies are never overwritten by `add`.
 
 ```bash
-npx rlz@latest add button --overwrite
+npx rlz-ui@latest add button --overwrite
 ```
 
 Back up local component edits before replacing a file.
@@ -81,7 +81,7 @@ Back up local component edits before replacing a file.
 List all items available in the registry. Use `--type` to filter by category.
 
 ```bash
-npx rlz@latest list
+npx rlz-ui@latest list
 ```
 
 | Flag           | Description                                   |
@@ -89,7 +89,7 @@ npx rlz@latest list
 | `--type`, `-t` | Filter by type: `component`, `hook`, or `lib` |
 
 ```bash
-npx rlz@latest list --type component
+npx rlz-ui@latest list --type component
 ```
 
 ### info
@@ -97,11 +97,11 @@ npx rlz@latest list --type component
 Show detailed information about a registry item, including its dependencies and registry dependencies.
 
 ```bash
-npx rlz@latest info <name>
+npx rlz-ui@latest info <name>
 ```
 
 For example:
 
 ```bash
-npx rlz@latest info button
+npx rlz-ui@latest info button
 ```

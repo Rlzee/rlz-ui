@@ -1,5 +1,5 @@
-import { Menu } from "@rlz/ui/components/ui/menu";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Menu } from "@rlzee/ui/components/ui/menu";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { Send, Reply, ReplyAll, Trash2 } from "lucide-react";
 
 export default function Example() {

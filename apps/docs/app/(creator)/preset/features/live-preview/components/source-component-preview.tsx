@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import { CircleAlert, LoaderCircle, RotateCcw } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Select } from "@rlz/ui/components/ui/select";
-import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
-import type { IconConfig } from "@rlz/registry";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Select } from "@rlzee/ui/components/ui/select";
+import { capabilitiesOf } from "@rlzee/ui/registry/resolve-capabilities";
+import type { IconConfig } from "@rlzee/registry";
 import { previewSelection } from "@creator/features/live-preview/lib/source-preview/selection";
 import { sourcePreviewCompileEdits } from "@creator/features/live-preview/lib/source-preview/compile-edits";
 import type { PlaygroundState } from "@creator/features/live-preview/lib/playground-state";

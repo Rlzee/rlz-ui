@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Field } from "@rlz/ui/components/ui/field";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Field } from "@rlzee/ui/components/ui/field";
 import {
   clampNumber,
   sortedFrames,

@@ -1,12 +1,12 @@
 "use client";
 
 import { useAtom } from "jotai";
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 
-import { Fieldset } from "@rlz/ui/components/ui/fieldset";
-import { Field } from "@rlz/ui/components/ui/field";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Textarea } from "@rlz/ui/components/ui/textarea";
+import { Fieldset } from "@rlzee/ui/components/ui/fieldset";
+import { Field } from "@rlzee/ui/components/ui/field";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Textarea } from "@rlzee/ui/components/ui/textarea";
 
 import { presetBuilderAtom } from "@creator/core/state/preset-builder";
 import { CollapsibleProperties } from "@creator/shared/components/collapsible-properties";

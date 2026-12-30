@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field";
-import { Separator } from "@rlz/ui/components/ui/separator";
+import { Separator } from "@rlzee/ui/components/ui/separator";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 

@@ -1,4 +1,4 @@
-import { demoPaths } from "@rlz/ui/components/examples";
+import { demoPaths } from "@rlzee/ui/components/examples";
 
 /** Documentation owns the scenarios; the preset engine only applies styling. */
 export function playgroundExamples(slug: string) {

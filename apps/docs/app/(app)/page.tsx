@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { PresetShowcase } from "@/components/home/preset-showcase";
 import entrance from "@/components/home/home-entrance.module.css";
 import { BorderFlash, BorderFlashBox } from "@/components/border-flash";

@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTheme } from "next-themes";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Switch } from "@rlz/ui/components/ui/switch";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Switch } from "@rlzee/ui/components/ui/switch";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 import { presetColorsAtom } from "@creator/core/state/editor-selectors";
 import {
   applyPaletteRoleAtom,

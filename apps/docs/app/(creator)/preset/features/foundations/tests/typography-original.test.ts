@@ -25,8 +25,8 @@ import {
   redoCreatorAtom,
 } from "@creator/features/history/state/creator-history";
 import { typographyPropertyValue } from "../lib/typography-values";
-import { cn } from "@rlz/ui/lib/cn";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import { cn } from "@rlzee/ui/lib/cn";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 
 test("restored font sizes retain native and custom line heights after rendering class merges", () => {
   const title = { component: "card", part: "Title" };

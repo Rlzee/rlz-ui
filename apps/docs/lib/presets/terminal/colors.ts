@@ -1,4 +1,4 @@
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 
 const palette: Record<string, readonly [string, string]> = {
   "--background": ["#f1f7ed", "#090b08"],

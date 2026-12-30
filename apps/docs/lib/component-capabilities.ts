@@ -1,5 +1,5 @@
-import type { ComponentCapabilities } from "@rlz/registry";
-import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
+import type { ComponentCapabilities } from "@rlzee/registry";
+import { capabilitiesOf } from "@rlzee/ui/registry/resolve-capabilities";
 
 /**
  * Component Analyzer lookup: what a component exposes to the Creator, detected

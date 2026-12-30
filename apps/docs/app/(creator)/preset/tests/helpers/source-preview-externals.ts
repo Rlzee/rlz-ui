@@ -8,8 +8,8 @@ import * as CVA from "class-variance-authority";
 import * as Icons from "lucide-react";
 import * as TablerIcons from "@tabler/icons-react";
 import Link from "next/link";
-import { Recharts } from "@rlz/ui/components/ui/chart";
-import { cn } from "@rlz/ui/lib/cn";
+import { Recharts } from "@rlzee/ui/components/ui/chart";
+import { cn } from "@rlzee/ui/lib/cn";
 import type { SourcePreviewBundle } from "@creator/features/live-preview/lib/source-preview/types";
 
 export function sourcePreviewExternals(bundle: SourcePreviewBundle) {

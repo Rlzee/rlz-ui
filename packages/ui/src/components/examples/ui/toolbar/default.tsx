@@ -1,7 +1,7 @@
-import { Toolbar } from "@rlz/ui/components/ui/toolbar";
-import { Toggle } from "@rlz/ui/components/ui/toggle";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Select } from "@rlz/ui/components/ui/select";
+import { Toolbar } from "@rlzee/ui/components/ui/toolbar";
+import { Toggle } from "@rlzee/ui/components/ui/toggle";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Select } from "@rlzee/ui/components/ui/select";
 import {
   AlignCenter,
   AlignLeft,

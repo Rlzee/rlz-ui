@@ -4,11 +4,11 @@ import { createRequire } from "node:module";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import { Project } from "ts-morph";
-import type { Registry, PresetVariantValue } from "@rlz/registry";
+import type { Registry, PresetVariantValue } from "@rlzee/registry";
 import {
   applyPresetPartClasses,
   applyPresetVariantClasses,
-} from "@rlz/preset-transform";
+} from "@rlzee/preset-transform";
 
 const requireFromUi = createRequire(
   new URL("../../ui/package.json", import.meta.url)

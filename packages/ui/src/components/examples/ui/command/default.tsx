@@ -1,8 +1,8 @@
 "use client";
 
-import { Command } from "@rlz/ui/components/ui/command";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
-import { Kbd } from "@rlz/ui/components/ui/kbd";
+import { Command } from "@rlzee/ui/components/ui/command";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
+import { Kbd } from "@rlzee/ui/components/ui/kbd";
 import { Fragment } from "react";
 import {
   Search,

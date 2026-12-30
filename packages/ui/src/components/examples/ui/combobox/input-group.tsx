@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Combobox } from "@rlz/ui/components/ui/combobox";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
+import { Combobox } from "@rlzee/ui/components/ui/combobox";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
 import { Search } from "lucide-react";
 
 const langs = [

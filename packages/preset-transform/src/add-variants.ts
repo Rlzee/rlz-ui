@@ -1,4 +1,4 @@
-import type { PresetVariantValue } from "@rlz/registry";
+import type { PresetVariantValue } from "@rlzee/registry";
 import {
   IndentationText,
   NewLineKind,

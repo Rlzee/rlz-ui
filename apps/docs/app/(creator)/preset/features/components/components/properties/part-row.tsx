@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 import { Code } from "lucide-react";
 

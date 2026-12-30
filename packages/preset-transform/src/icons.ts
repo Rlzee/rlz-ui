@@ -1,5 +1,5 @@
-import type { ComponentIcon, IconLibraries } from "@rlz/registry";
-import { ICON_LIBS, isKnownIconExport, type IconLib } from "@rlz/registry";
+import type { ComponentIcon, IconLibraries } from "@rlzee/registry";
+import { ICON_LIBS, isKnownIconExport, type IconLib } from "@rlzee/registry";
 import {
   Node,
   SyntaxKind,

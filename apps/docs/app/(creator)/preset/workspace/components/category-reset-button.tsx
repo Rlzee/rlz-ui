@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useSetAtom } from "jotai";
-import { AlertDialog } from "@rlz/ui/components/ui/alert-dialog";
-import { Button } from "@rlz/ui/components/ui/button";
+import { AlertDialog } from "@rlzee/ui/components/ui/alert-dialog";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { RotateCcw } from "lucide-react";
 import type { SimpleEditorTab } from "@creator/features/tour/lib/creator-tour";
 import {

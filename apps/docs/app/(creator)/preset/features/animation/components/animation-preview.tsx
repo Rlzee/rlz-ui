@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Slider } from "@rlz/ui/components/ui/slider";
-import { Select } from "@rlz/ui/components/ui/select";
-import { demoPaths } from "@rlz/ui/components/examples";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Slider } from "@rlzee/ui/components/ui/slider";
+import { Select } from "@rlzee/ui/components/ui/select";
+import { demoPaths } from "@rlzee/ui/components/examples";
 import { useAtomValue } from "jotai";
 import { useTheme } from "next-themes";
 import { Play, Pause, RotateCcw } from "lucide-react";
@@ -34,7 +34,7 @@ function ComponentDemo({ entry }: { entry: string }) {
       dynamic(
         async () => {
           try {
-            return await import(`@rlz/ui/components/examples/ui/${entry}`);
+            return await import(`@rlzee/ui/components/examples/ui/${entry}`);
           } catch {
             return { default: MissingDemo };
           }

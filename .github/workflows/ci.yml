@@ -36,7 +36,7 @@ jobs:
         run: pnpm check-types
 
       - name: CLI tests
-        run: pnpm --filter rlz test
+        run: pnpm --filter rlz-ui test
 
       - name: Creator preset tests
         run: pnpm --filter docs test:preset

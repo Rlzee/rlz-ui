@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSetAtom } from "jotai";
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 
 import {
   cssSheet,

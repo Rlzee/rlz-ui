@@ -1,6 +1,6 @@
 "use client";
 
-import { Select, type SelectTriggerProps } from "@rlz/ui/components/ui/select";
+import { Select, type SelectTriggerProps } from "@rlzee/ui/components/ui/select";
 
 /** Friendly labels over technical values, using the design system's select. */
 export function SimpleSelect({

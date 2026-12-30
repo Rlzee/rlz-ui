@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Check, CreditCard } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Slider } from "@rlz/ui/components/ui/slider";
-import { Textarea } from "@rlz/ui/components/ui/textarea";
-import { cn } from "@rlz/ui/lib/cn";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Slider } from "@rlzee/ui/components/ui/slider";
+import { Textarea } from "@rlzee/ui/components/ui/textarea";
+import { cn } from "@rlzee/ui/lib/cn";
 import { ExampleCard } from "./example-card";
 import { usePart } from "./preset-context";
 

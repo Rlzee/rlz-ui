@@ -1,6 +1,6 @@
-import { Button, type ButtonProps } from "@rlz/ui/components/ui/button";
-import { useCopyToClipboard } from "@rlz/ui/hooks/use-copy-to-clipboard";
-import { cn } from "@rlz/ui/lib/cn";
+import { Button, type ButtonProps } from "@rlzee/ui/components/ui/button";
+import { useCopyToClipboard } from "@rlzee/ui/hooks/use-copy-to-clipboard";
+import { cn } from "@rlzee/ui/lib/cn";
 import { Copy, Check } from "lucide-react";
 
 type CopyButtonProps = ButtonProps & {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createStore } from "jotai";
-import { RegistryPresetSchema } from "@rlz/registry";
+import { RegistryPresetSchema } from "@rlzee/registry";
 import {
   iconLibraryWarningsAtom,
   presetBuilderAtom,

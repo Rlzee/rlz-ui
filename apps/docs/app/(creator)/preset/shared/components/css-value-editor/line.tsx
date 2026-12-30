@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 /**
  * One line of the sheet as it reads in the values-only editor: locked to the text

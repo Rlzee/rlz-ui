@@ -6,8 +6,8 @@ import { CreatorHome } from "@creator/workspace/components/creator-home";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useStore } from "jotai";
 import { selectedComponentAtom } from "@/hooks/use-selected-component";
-import { Dialog } from "@rlz/ui/components/ui/dialog";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Dialog } from "@rlzee/ui/components/ui/dialog";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { LoaderCircle } from "lucide-react";
 import { findShowcasePreset } from "@/lib/showcase-presets";
 import {

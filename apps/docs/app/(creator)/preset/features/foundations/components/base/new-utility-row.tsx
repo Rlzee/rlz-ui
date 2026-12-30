@@ -1,8 +1,8 @@
 "use client";
 
-import { Input } from "@rlz/ui/components/ui/input";
-import { Button } from "@rlz/ui/components/ui/button";
-import { cn } from "@rlz/ui/lib/cn";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { cn } from "@rlzee/ui/lib/cn";
 
 import { Plus } from "lucide-react";
 

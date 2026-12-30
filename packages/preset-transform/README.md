@@ -1,4 +1,4 @@
-# @rlz/preset-transform
+# @rlzee/preset-transform
 
 Node-only preset transformations shared by the CLI and the experimental Creator
 source preview. It has no framework, icon, alias, CLI or browser behavior.
@@ -19,7 +19,7 @@ The CLI's regression tests remain in `packages/rlz/tests/`. Build this package
 before running those tests or the Creator:
 
 ```sh
-pnpm --filter @rlz/preset-transform build
+pnpm --filter @rlzee/preset-transform build
 ```
 
 Installed UI components do not import or depend on this package.

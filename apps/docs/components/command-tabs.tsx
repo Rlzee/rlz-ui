@@ -4,10 +4,10 @@ import React from "react";
 
 import { useConfig } from "@/hooks/use-config";
 
-import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
 import { CopyButton } from "@/components/copy-button";
 import { Terminal } from "lucide-react";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 
 type Props = React.ComponentProps<"pre"> & {
   __npm__?: string;

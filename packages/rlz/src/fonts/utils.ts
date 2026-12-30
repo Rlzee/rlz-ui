@@ -1,4 +1,4 @@
-import type { FontInfo } from "@rlz/fonts";
+import type { FontInfo } from "@rlzee/fonts";
 
 export function getNextImportName(family: string) {
   return family.replaceAll(" ", "_");

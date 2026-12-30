@@ -1,8 +1,8 @@
 "use client";
 
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 
-import { Button, type ButtonProps } from "@rlz/ui/components/ui/button";
+import { Button, type ButtonProps } from "@rlzee/ui/components/ui/button";
 import { Download } from "lucide-react";
 
 /**

@@ -3,9 +3,9 @@
 import * as React from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
-import { Input } from "@rlz/ui/components/ui/input";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 
 import { CollapsibleProperties } from "@creator/shared/components/collapsible-properties";
 import {

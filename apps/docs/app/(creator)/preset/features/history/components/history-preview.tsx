@@ -16,7 +16,7 @@ import {
   Upload,
 } from "lucide-react";
 import type { CreatorHistoryDescription } from "@creator/features/history/lib/creator-history";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { WorkspacePanelHeader } from "@creator/workspace/components/workspace-panel";
 import {
   creatorHistoryEntriesAtom,

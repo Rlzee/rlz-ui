@@ -41,7 +41,7 @@ test(`${fixture.id} cards preserve their intended footer spacing`, { timeout: 12
     );
     const sources = await (await GET()).json();
     const { compile } = await import("tailwindcss");
-    const compiler = await compile(`@import "@rlz/ui/globals.css";\n@theme { --font-heading: sans-serif; }\n${themeCss(preset)}`, {
+    const compiler = await compile(`@import "@rlzee/ui/globals.css";\n@theme { --font-heading: sans-serif; }\n${themeCss(preset)}`, {
       async loadStylesheet(name) {
         return { path: name, content: sources[name], base: "/" };
       },

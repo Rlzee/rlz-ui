@@ -1,4 +1,4 @@
-import type { PresetComponentCustomization } from "@rlz/registry";
+import type { PresetComponentCustomization } from "@rlzee/registry";
 import type { SourceFile } from "ts-morph";
 import { flattenEmptyCvas } from "./remove-axis";
 import { removeDependencyAxes } from "./dependency-axes";

@@ -1,6 +1,6 @@
 "use client";
 
-import type { PresetShadowConfig } from "@rlz/registry";
+import type { PresetShadowConfig } from "@rlzee/registry";
 
 import { CollapsibleProperties } from "@creator/shared/components/collapsible-properties";
 import { ColorField } from "@creator/shared/components/color-field";

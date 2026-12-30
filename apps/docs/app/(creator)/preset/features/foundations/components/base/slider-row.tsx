@@ -2,9 +2,9 @@
 
 import * as React from "react";
 
-import { Slider } from "@rlz/ui/components/ui/slider";
-import { Input } from "@rlz/ui/components/ui/input";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
+import { Slider } from "@rlzee/ui/components/ui/slider";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
 
 // The number a typed box holds, if it holds one yet. A decimal comma reads as a
 // number too, because the box is typed by hand: `0,575` is the same radius.

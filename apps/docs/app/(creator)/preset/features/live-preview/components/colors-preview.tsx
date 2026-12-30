@@ -1,7 +1,7 @@
 "use client";
 
-import type { RegistryPreset } from "@rlz/registry";
-import { Card } from "@rlz/ui/components/ui/card";
+import type { RegistryPreset } from "@rlzee/registry";
+import { Card } from "@rlzee/ui/components/ui/card";
 
 import { PreviewSection } from "./preview-shell";
 

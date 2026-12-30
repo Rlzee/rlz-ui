@@ -1,11 +1,11 @@
-import { defaultPreset } from "@rlz/ui/styles/presets";
-import type { PresetShadowConfig } from "@rlz/registry";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
+import type { PresetShadowConfig } from "@rlzee/registry";
 
 /**
  * The shadow box the Creator starts from, and the one a draft stored before shadows
  * existed gets back. Taken from the shipped preset, because that is where the design
  * system declares its values - the preset is the only shadow data the site reads from
- * `@rlz/ui`.
+ * `@rlzee/ui`.
  *
  * A preset that names no box leaves this `undefined`, and the Creator then has no
  * Shadows section to offer: the same rule that keeps a section the draft does not

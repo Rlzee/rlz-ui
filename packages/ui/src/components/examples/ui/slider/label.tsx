@@ -1,5 +1,5 @@
-import { Slider } from "@rlz/ui/components/ui/slider";
-import { Field } from "@rlz/ui/components/ui/field";
+import { Slider } from "@rlzee/ui/components/ui/slider";
+import { Field } from "@rlzee/ui/components/ui/field";
 
 export default function Example() {
   return (

@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Autocomplete } from "@rlz/ui/components/ui/autocomplete";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
+import { Autocomplete } from "@rlzee/ui/components/ui/autocomplete";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
 import { Search } from "lucide-react";
 
 const fruits = [

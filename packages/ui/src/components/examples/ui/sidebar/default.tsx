@@ -1,9 +1,9 @@
 "use client";
 
-import { Sidebar } from "@rlz/ui/components/ui/sidebar";
-import { Badge } from "@rlz/ui/components/ui/badge";
-import { Separator } from "@rlz/ui/components/ui/separator";
-import { Input } from "@rlz/ui/components/ui/input";
+import { Sidebar } from "@rlzee/ui/components/ui/sidebar";
+import { Badge } from "@rlzee/ui/components/ui/badge";
+import { Separator } from "@rlzee/ui/components/ui/separator";
+import { Input } from "@rlzee/ui/components/ui/input";
 import {
   Bell,
   CreditCard,

@@ -1,5 +1,5 @@
-import { Menubar } from "@rlz/ui/components/ui/menubar";
-import { Menu } from "@rlz/ui/components/ui/menu";
+import { Menubar } from "@rlzee/ui/components/ui/menubar";
+import { Menu } from "@rlzee/ui/components/ui/menu";
 
 export default function Example() {
   return (

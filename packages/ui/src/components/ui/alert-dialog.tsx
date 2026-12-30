@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
-import { Backdrop } from "@rlz/ui/components/base/backdrop";
+import { Backdrop } from "@rlzee/ui/components/base/backdrop";
 import { cn } from "cn";
 
 const AlertDialogCreateHandle: typeof AlertDialogPrimitive.createHandle =

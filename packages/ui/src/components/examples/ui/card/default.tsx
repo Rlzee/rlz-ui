@@ -1,9 +1,9 @@
-import { Card } from "@rlz/ui/components/ui/card";
-import { Form } from "@rlz/ui/components/ui/form";
-import { Field } from "@rlz/ui/components/ui/field";
-import { Input } from "@rlz/ui/components/ui/input";
-import { Select } from "@rlz/ui/components/ui/select";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Card } from "@rlzee/ui/components/ui/card";
+import { Form } from "@rlzee/ui/components/ui/form";
+import { Field } from "@rlzee/ui/components/ui/field";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { Select } from "@rlzee/ui/components/ui/select";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { CircleAlert } from "lucide-react";
 
 const frameworkOptions = [

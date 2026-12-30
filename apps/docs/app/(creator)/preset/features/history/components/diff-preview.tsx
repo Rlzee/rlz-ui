@@ -4,7 +4,7 @@ import { Fragment, useMemo, useState } from "react";
 import { useSetAtom } from "jotai";
 import { useVisibleAtom } from "@creator/shared/hooks/use-visible-atom";
 import { Check, ChevronsUpDown, FileDiff } from "lucide-react";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { CollapsibleSection } from "@creator/shared/components/collapsible-section";
 import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
 import {

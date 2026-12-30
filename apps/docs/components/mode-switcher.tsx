@@ -4,8 +4,8 @@ import * as React from "react";
 import Script from "next/script";
 import { useTheme } from "next-themes";
 
-import { cn } from "@rlz/ui/lib/cn";
-import { Button } from "@rlz/ui/components/ui/button";
+import { cn } from "@rlzee/ui/lib/cn";
+import { Button } from "@rlzee/ui/components/ui/button";
 
 export const DARK_MODE_FORWARD_TYPE = "dark-mode-forward";
 

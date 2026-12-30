@@ -1,4 +1,4 @@
-import { defaultPreset } from "@rlz/ui/styles/presets";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
 import { atelierPreset } from "./presets/atelier";
 import { greyPreset } from "./presets/grey";
 import { bloomPreset } from "./presets/bloom";

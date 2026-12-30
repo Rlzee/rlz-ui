@@ -1,7 +1,7 @@
 import "server-only";
 import { source } from "./source";
-import { defaultPreset } from "@rlz/ui/styles/presets";
-import type { RegistryPreset } from "@rlz/registry";
+import { defaultPreset } from "@rlzee/ui/styles/presets";
+import type { RegistryPreset } from "@rlzee/registry";
 import {
   FOUNDATION_TITLE,
   BASE_COMPONENTS_TITLE,

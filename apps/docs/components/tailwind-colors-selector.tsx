@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { Popover } from "@rlz/ui/components/ui/popover";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
-import { Separator } from "@rlz/ui/components/ui/separator";
-import { Command } from "@rlz/ui/components/ui/command";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
-import { cn } from "@rlz/ui/lib/cn";
+import { Popover } from "@rlzee/ui/components/ui/popover";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
+import { Separator } from "@rlzee/ui/components/ui/separator";
+import { Command } from "@rlzee/ui/components/ui/command";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
+import { cn } from "@rlzee/ui/lib/cn";
 
 import { TAILWIND_PALETTE } from "@/utils/tailwind-colors";
 

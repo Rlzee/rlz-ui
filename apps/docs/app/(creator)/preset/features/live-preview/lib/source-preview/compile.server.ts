@@ -6,8 +6,8 @@ import {
   ICON_LIBS,
   type IconConfig,
   type PresetComponentCustomization,
-} from "@rlz/registry";
-import { transformPresetComponent, updateIcons } from "@rlz/preset-transform";
+} from "@rlzee/registry";
+import { transformPresetComponent, updateIcons } from "@rlzee/preset-transform";
 import { sourcePreviewComponents, isSourcePreviewComponent } from "./catalog";
 import { instrumentPreviewSource } from "./instrument.server";
 import { injectScenarioConsumers } from "./consumers.server";
@@ -90,7 +90,7 @@ async function buildSourcePreview(
   readSource: (filename: string) => Promise<string>
 ): Promise<SourcePreviewBundle> {
   const uiRoot = path.dirname(
-    path.dirname(await realpath(require.resolve("@rlz/ui/globals.css")))
+    path.dirname(await realpath(require.resolve("@rlzee/ui/globals.css")))
   );
   const project = new Project({ useInMemoryFileSystem: true });
   const bundle: SourcePreviewBundle = {
@@ -199,7 +199,7 @@ async function buildSourcePreview(
           };
         }
       }
-      if (specifier.startsWith("@rlz/ui/") || specifier.startsWith(".")) {
+      if (specifier.startsWith("@rlzee/ui/") || specifier.startsWith(".")) {
         imports[specifier] = await load(
           await resolveSourceImport(filename, specifier)
         );
@@ -236,7 +236,7 @@ async function buildSourcePreview(
     let filename: string;
     try {
       filename = require.resolve(
-        `@rlz/ui/components/examples/ui/${examplePath}`
+        `@rlzee/ui/components/examples/ui/${examplePath}`
       );
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "MODULE_NOT_FOUND")
@@ -299,7 +299,7 @@ function removedExampleUsages(
     const item = Object.entries(sourcePreviewComponents).find(
       ([, item]) =>
         declaration.getModuleSpecifierValue() ===
-        `@rlz/ui/${item.path.replace(/\.tsx?$/, "")}`
+        `@rlzee/ui/${item.path.replace(/\.tsx?$/, "")}`
     );
     if (!item) continue;
     const [componentId] = item;

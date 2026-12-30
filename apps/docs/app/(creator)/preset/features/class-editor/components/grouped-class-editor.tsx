@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import { Link2, Search, TriangleAlert, X } from "lucide-react";
-import { Input } from "@rlz/ui/components/ui/input";
-import { InputGroup } from "@rlz/ui/components/ui/input-group";
+import { Input } from "@rlzee/ui/components/ui/input";
+import { InputGroup } from "@rlzee/ui/components/ui/input-group";
 import { CollapsibleSection } from "@creator/shared/components/collapsible-section";
 import { groupedClasses, replaceClass } from "@creator/features/class-editor/lib/class-editor-groups";
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 import type { SharedClassAnnotation } from "@creator/features/style-groups/lib/style-group-status";
 
 export function GroupedClassEditor({

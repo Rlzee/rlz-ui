@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
+import { capabilitiesOf } from "@rlzee/ui/registry/resolve-capabilities";
 import { currentVariantOptions } from "@creator/core/lib/component-edits";
 import { builtinVariantClasses } from "@creator/core/lib/variant-classes";
 import { previewSelection, previewSelectionDefinition } from "@creator/features/live-preview/lib/source-preview/selection";

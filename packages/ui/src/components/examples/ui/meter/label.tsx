@@ -1,4 +1,4 @@
-import { Meter } from "@rlz/ui/components/ui/meter";
+import { Meter } from "@rlzee/ui/components/ui/meter";
 
 export default function Example() {
   return (

@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Select } from "@rlz/ui/components/ui/select";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Select } from "@rlzee/ui/components/ui/select";
 import { animationSettingKey } from "@creator/features/animation/state/animation-state";
 import type { AnimationMode } from "@creator/features/animation/lib/animation-model";
 import { hasNativeAnimation } from "@creator/features/animation/lib/animation-parts";

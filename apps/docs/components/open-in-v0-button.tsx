@@ -1,4 +1,4 @@
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import V0 from "./icons/v0";
 
 export function OpenInV0Button({

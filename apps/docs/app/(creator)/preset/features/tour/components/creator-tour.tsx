@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtom, useAtomValue, useStore } from "jotai";
 import { motion, useReducedMotion } from "framer-motion";
-import { Button } from "@rlz/ui/components/ui/button";
-import { Dialog } from "@rlz/ui/components/ui/dialog";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Dialog } from "@rlzee/ui/components/ui/dialog";
 import {
   CREATOR_TOUR_KEYS,
   creatorTourSteps,

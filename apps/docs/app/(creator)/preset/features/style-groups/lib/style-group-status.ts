@@ -1,6 +1,6 @@
-import type { RegistryPreset } from "@rlz/registry";
-import { cn } from "@rlz/ui/lib/cn";
-import { partsOf } from "@rlz/ui/registry/resolve-capabilities";
+import type { RegistryPreset } from "@rlzee/registry";
+import { cn } from "@rlzee/ui/lib/cn";
+import { partsOf } from "@rlzee/ui/registry/resolve-capabilities";
 import {
   splitClasses,
   setAppearanceValue,

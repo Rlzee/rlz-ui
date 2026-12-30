@@ -3,7 +3,7 @@
 import { getIconForLanguageExtension } from "./icons/language";
 import { CodeBlock } from "./code-block";
 import { Pre } from "./Pre";
-import { Card } from "@rlz/ui/components/ui/card";
+import { Card } from "@rlzee/ui/components/ui/card";
 import { CodeCollapsibleWrapper } from "./code-collapsible-wrapper";
 
 export function ComponentSourceView({

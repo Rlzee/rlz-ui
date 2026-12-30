@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
-import { Button } from "@rlz/ui/components/ui/button";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
-import { Tabs } from "@rlz/ui/components/ui/tabs";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
+import { Tabs } from "@rlzee/ui/components/ui/tabs";
 import {
   DEFAULT_ANIMATION,
   type CreatorAnimation,

@@ -1,4 +1,4 @@
-import { Listbox } from "@rlz/ui/components/ui/listbox";
+import { Listbox } from "@rlzee/ui/components/ui/listbox";
 
 const frameworks = [
   { value: "next", label: "Next.js" },

@@ -1,4 +1,4 @@
-import { Separator } from "@rlz/ui/components/ui/separator";
+import { Separator } from "@rlzee/ui/components/ui/separator";
 
 export default function Example() {
   return (

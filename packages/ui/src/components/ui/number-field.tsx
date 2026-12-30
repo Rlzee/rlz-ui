@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
-import { Label } from "@rlz/ui/components/ui/label";
+import { Label } from "@rlzee/ui/components/ui/label";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "cn";
 import { Group, GroupSeparator, type GroupProps } from "./group";

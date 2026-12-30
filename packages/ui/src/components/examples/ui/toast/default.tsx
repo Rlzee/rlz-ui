@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@rlz/ui/components/ui/button";
-import { Toaster, toastManager } from "@rlz/ui/components/ui/toast";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { Toaster, toastManager } from "@rlzee/ui/components/ui/toast";
 
 const types = ["success", "error", "warning", "info", "loading"] as const;
 

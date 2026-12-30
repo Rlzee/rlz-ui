@@ -6,11 +6,11 @@ import { useRouter } from "next/navigation";
 import type { source } from "@/lib/source";
 import { useNavPages } from "@/hooks/use-nav-pages";
 
-import { Popover } from "@rlz/ui/components/ui/popover";
-import { Button } from "@rlz/ui/components/ui/button";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
+import { Popover } from "@rlzee/ui/components/ui/popover";
+import { Button } from "@rlzee/ui/components/ui/button";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
 
-import { cn } from "@rlz/ui/lib/cn";
+import { cn } from "@rlzee/ui/lib/cn";
 
 export function MobileNav({
   tree,

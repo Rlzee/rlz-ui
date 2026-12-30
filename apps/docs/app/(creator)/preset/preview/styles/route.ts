@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export async function GET() {
   const modules = join(process.cwd(), "node_modules");
   const inputs = {
-    "@rlz/ui/globals.css": join(modules, "@rlz/ui/src/styles/globals.css"),
+    "@rlzee/ui/globals.css": join(modules, "@rlzee/ui/src/styles/globals.css"),
     tailwindcss: join(modules, "tailwindcss/index.css"),
     "./theme.css": join(modules, "tailwindcss/theme.css"),
     "./preflight.css": join(modules, "tailwindcss/preflight.css"),
@@ -20,7 +20,7 @@ export async function GET() {
       await readFile(path, "utf8"),
     ])
   );
-  const componentDirectory = join(modules, "@rlz/ui/src/components/ui");
+  const componentDirectory = join(modules, "@rlzee/ui/src/components/ui");
   const components = await Promise.all(
     (await readdir(componentDirectory))
       .filter((name) => name.endsWith(".tsx"))
@@ -29,7 +29,7 @@ export async function GET() {
   // @utility definitions emit only requested candidates, including state prefixes.
   const sources = Object.fromEntries(entries);
   const utilityNames = [
-    ...sources["@rlz/ui/globals.css"]!.matchAll(/@utility\s+([\w-]+)/g),
+    ...sources["@rlzee/ui/globals.css"]!.matchAll(/@utility\s+([\w-]+)/g),
   ].map((match) => match[1]!);
   const candidates = components.join("\n").match(/[^\s"'`,]+/g) ?? [];
   sources.__rlzUtilityCandidates = [

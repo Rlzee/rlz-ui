@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
-import { RegistrySchema } from "@rlz/registry";
+import { RegistrySchema } from "@rlzee/registry";
 import { REGISTRY } from "../registry/index";
 
 const scriptPath =

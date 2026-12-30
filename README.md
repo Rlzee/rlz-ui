@@ -12,15 +12,15 @@ Built for React, Next.js and Vite with TypeScript, Tailwind CSS v4 and Base UI.
 Add rlz-ui to an existing project that uses TypeScript and Tailwind CSS v4+:
 
 ```bash
-npx rlz@latest init
-npx rlz@latest add button
+npx rlz-ui@latest init
+npx rlz-ui@latest add button
 ```
 
 You can also customize your theme and component styles visually in the
 Creator, export the preset as JSON, and apply it during initialization:
 
 ```bash
-npx rlz@latest init --preset ./my-preset.json
+npx rlz-ui@latest init --preset ./my-preset.json
 ```
 
 Browse the documentation (`content/docs` in `apps/docs`) for installation,
@@ -39,7 +39,7 @@ This monorepo uses [Turborepo](https://turborepo.com) and [pnpm](https://pnpm.io
 
 ### Packages
 
-- `packages/rlz` — the `rlz` CLI (`init`, `add`, `list`, `info`).
+- `packages/rlz` — the `rlz-ui` CLI (`init`, `add`, `list`, `info`).
 - `packages/registry` — component registry schemas and definitions.
 - `packages/ui` — source components, hooks, libs and theme styles used by the
   docs, Creator and registry.
@@ -62,7 +62,7 @@ Other useful commands:
 ```bash
 pnpm lint
 pnpm check-types
-pnpm --filter rlz test
+pnpm --filter rlz-ui test
 pnpm --filter docs test:preset
 ```
 
@@ -70,7 +70,7 @@ To regenerate the UI registry after changing capability detection or component
 sources:
 
 ```bash
-pnpm --filter @rlz/ui build:registry
+pnpm --filter @rlzee/ui build:registry
 ```
 
 ## License

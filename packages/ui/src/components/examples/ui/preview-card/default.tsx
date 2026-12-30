@@ -1,4 +1,4 @@
-import { PreviewCard } from "@rlz/ui/components/ui/preview-card";
+import { PreviewCard } from "@rlzee/ui/components/ui/preview-card";
 
 export default function Example() {
   return (

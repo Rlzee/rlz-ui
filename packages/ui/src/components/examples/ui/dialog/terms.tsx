@@ -1,5 +1,5 @@
-import { Dialog } from "@rlz/ui/components/ui/dialog";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Dialog } from "@rlzee/ui/components/ui/dialog";
+import { Button } from "@rlzee/ui/components/ui/button";
 
 export default function Example() {
   return (

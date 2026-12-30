@@ -1,7 +1,7 @@
 "use client";
 
 import { Field as FieldPrimitive } from "@base-ui/react/field";
-import { Label } from "@rlz/ui/components/ui/label";
+import { Label } from "@rlzee/ui/components/ui/label";
 import { cn } from "cn";
 
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {

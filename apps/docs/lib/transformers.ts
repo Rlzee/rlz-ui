@@ -7,7 +7,7 @@ export const transformers: ShikiTransformer[] = [
       const raw = this.source.trim();
       node.properties["__raw__"] = raw;
 
-      if (raw.startsWith("npx rlz@latest")) {
+      if (raw.startsWith("npx rlz-ui@latest")) {
         node.properties["__npm__"] = raw;
         node.properties["__yarn__"] = raw.replace("npx", "yarn dlx");
         node.properties["__pnpm__"] = raw.replace("npx", "pnpm dlx");

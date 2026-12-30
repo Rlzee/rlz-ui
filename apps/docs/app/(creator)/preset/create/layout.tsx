@@ -1,4 +1,4 @@
-import { SidebarProvider, SidebarInset } from "@rlz/ui/components/ui/sidebar";
+import { SidebarProvider, SidebarInset } from "@rlzee/ui/components/ui/sidebar";
 import { BorderFlashFrame } from "@/components/border-flash";
 import { getDocsExplorerSections } from "@/lib/docs.server";
 import { Navbar } from "@creator/workspace/components/navbar";

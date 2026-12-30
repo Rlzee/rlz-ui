@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
-import { Input, type InputProps } from "@rlz/ui/components/ui/input";
-import { ScrollArea } from "@rlz/ui/components/ui/scroll-area";
-import { PopupArrow } from "@rlz/ui/components/base/popup-arrow";
+import { Input, type InputProps } from "@rlzee/ui/components/ui/input";
+import { ScrollArea } from "@rlzee/ui/components/ui/scroll-area";
+import { PopupArrow } from "@rlzee/ui/components/base/popup-arrow";
 import { cn } from "cn";
 import { ChevronDown, X } from "lucide-react";
 

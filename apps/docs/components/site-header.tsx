@@ -1,15 +1,15 @@
 "use client";
 
 import { BorderFlash } from "@/components/border-flash";
-import { Button } from "@rlz/ui/components/ui/button";
+import { Button } from "@rlzee/ui/components/ui/button";
 import { CommandInput } from "./command-input";
-import { DialogTrigger } from "@rlz/ui/components/ui/dialog";
-import { Separator } from "@rlz/ui/components/ui/separator";
+import { DialogTrigger } from "@rlzee/ui/components/ui/dialog";
+import { Separator } from "@rlzee/ui/components/ui/separator";
 import { ModeSwitcher } from "./mode-switcher";
 import GithubIcon from "./icons/Github";
 import { Plus } from "lucide-react";
-import { cn } from "@rlz/ui/lib/cn";
-import { Badge } from "@rlz/ui/components/ui/badge";
+import { cn } from "@rlzee/ui/lib/cn";
+import { Badge } from "@rlzee/ui/components/ui/badge";
 import { MobileNav } from "./mobile-nav";
 import { NavLink } from "./nav-link";
 import Link from "next/link";

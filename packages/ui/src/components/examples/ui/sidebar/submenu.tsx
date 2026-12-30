@@ -1,4 +1,4 @@
-import { Sidebar } from "@rlz/ui/components/ui/sidebar";
+import { Sidebar } from "@rlzee/ui/components/ui/sidebar";
 import { Folder, FileText } from "lucide-react";
 
 export default function Example() {

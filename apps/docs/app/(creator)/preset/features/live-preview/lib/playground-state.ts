@@ -1,7 +1,7 @@
 import type {
   PresetComponentCustomization,
   RegistryPreset,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 import type { StyleGroup } from "@creator/features/style-groups/lib/style-groups";
 
 export type PlaygroundState = {

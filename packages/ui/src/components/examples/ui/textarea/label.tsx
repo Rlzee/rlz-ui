@@ -1,5 +1,5 @@
-import { Textarea } from "@rlz/ui/components/ui/textarea";
-import { Label } from "@rlz/ui/components/ui/label";
+import { Textarea } from "@rlzee/ui/components/ui/textarea";
+import { Label } from "@rlzee/ui/components/ui/label";
 
 export default function Example() {
   return (

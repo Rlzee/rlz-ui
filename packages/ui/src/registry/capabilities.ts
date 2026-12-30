@@ -1,11 +1,11 @@
-import type { ComponentCapabilitiesOverride } from "@rlz/registry";
+import type { ComponentCapabilitiesOverride } from "@rlzee/registry";
 
 /**
  * The hand-written half of the capability system - and it stays hand-written
  * only for what a source cannot say.
  *
  * What a component exposes is DETECTED from its own file (`./capabilities.detected`,
- * refreshed by `pnpm --filter @rlz/ui detect:capabilities`): cva variant axes and
+ * refreshed by `pnpm --filter @rlzee/ui detect:capabilities`): cva variant axes and
  * their values, compound parts, and boolean props. So adding a component needs no
  * entry here at all - it becomes editable on its own, and this file only lists the
  * exceptions.

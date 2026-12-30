@@ -8,7 +8,7 @@ import { UpdateComponent } from "@/utils/update-component";
 import { installDependencies } from "@/utils/install-dependencies";
 
 import type { rlzConfig } from "@/config/types";
-import type { Registry, RegistryItem, RegistryPreset } from "@rlz/registry";
+import type { Registry, RegistryItem, RegistryPreset } from "@rlzee/registry";
 
 type InstallItemOptions = {
   item: RegistryItem;

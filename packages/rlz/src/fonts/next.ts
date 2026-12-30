@@ -1,5 +1,5 @@
 import { readConfig } from "@/config/read";
-import type { FontInfo } from "@rlz/fonts";
+import type { FontInfo } from "@rlzee/fonts";
 import path from "path";
 import fs from "fs-extra";
 import { updateNextRootLayout } from "@/utils/update-next-layout";

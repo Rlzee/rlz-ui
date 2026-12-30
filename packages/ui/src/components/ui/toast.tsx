@@ -4,7 +4,7 @@ import type * as React from "react";
 import { Toast } from "@base-ui/react/toast";
 import type { ToastManagerAddOptions } from "@base-ui/react/toast";
 import { cn } from "cn";
-import { buttonVariants } from "@rlz/ui/components/ui/button";
+import { buttonVariants } from "@rlzee/ui/components/ui/button";
 import {
   CircleAlert,
   CircleCheck,

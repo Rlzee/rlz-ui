@@ -1,4 +1,4 @@
-import { Select } from "@rlz/ui/components/ui/select";
+import { Select } from "@rlzee/ui/components/ui/select";
 
 const fonts = [
   { label: "Sans-serif", value: "sans" },

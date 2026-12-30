@@ -1,6 +1,6 @@
 import { readConfig } from "@/config/read";
 import fs from "fs-extra";
-import type { FontInfo } from "@rlz/fonts";
+import type { FontInfo } from "@rlzee/fonts";
 import { buildGoogleFontImport } from "./utils";
 
 type AddViteFontsOptions = {

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import * as React from "react";
 import { Project, ts } from "ts-morph";
 import { renderToStaticMarkup } from "react-dom/server";
-import { capabilitiesOf } from "@rlz/ui/registry/resolve-capabilities";
+import { capabilitiesOf } from "@rlzee/ui/registry/resolve-capabilities";
 import { compileSourcePreview } from "@creator/features/live-preview/lib/source-preview/compile.server";
 import { SourcePreviewRuntime } from "@creator/features/live-preview/lib/source-preview/runtime";
 import { type SourcePreviewBundle } from "@creator/features/live-preview/lib/source-preview/types";

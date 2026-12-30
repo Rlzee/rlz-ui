@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chromium, type Page } from "playwright";
 import { createStore } from "jotai";
-import type { RegistryPreset } from "@rlz/registry";
+import type { RegistryPreset } from "@rlzee/registry";
 import { creatorDraftContentAtom } from "@creator/features/draft/state/creator-draft";
 import { CREATOR_DRAFT_KEY } from "@creator/features/draft/lib/creator-draft";
 import { contrastRatio } from "@creator/features/colors/lib/palette";

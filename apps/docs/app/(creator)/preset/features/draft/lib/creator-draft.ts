@@ -4,7 +4,7 @@ import {
   PresetComponentCustomizationSchema,
   type RegistryPreset,
   type PresetComponentCustomization,
-} from "@rlz/registry";
+} from "@rlzee/registry";
 import {
   materializeLegacyGroupDraft,
   refreshLegacyGroupSuggestions,
