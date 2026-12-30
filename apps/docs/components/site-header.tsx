@@ -91,7 +91,18 @@ export function SiteHeader({
           <div className="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
             <CommandInput className="mr-1" />
             <Separator orientation="vertical" className="h-5" />
-            <Button variant="ghost" size="icon-sm" render={<Link href="" />}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Open GitHub repository"
+              render={
+                <Link
+                  href="https://github.com/Rlzee/rlz-ui"
+                  target="_blank"
+                  rel="noreferrer"
+                />
+              }
+            >
               <GithubIcon />
             </Button>
             <Separator orientation="vertical" className="h-5" />

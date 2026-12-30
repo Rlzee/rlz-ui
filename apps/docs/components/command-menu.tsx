@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 
 export const commandHandle = CommandCreateHandle();
+export const SEARCH_QUERY_EVENT = "rlz:search-query";
 
 const groupIcons: Record<string, React.ReactNode> = {
   Pages: <NotepadText />,
@@ -47,6 +48,16 @@ export function CommandMenu({
   const [inputValue, setInputValue] = React.useState("");
   const [copyPayload, setCopyPayload] = React.useState("");
   const packageManager = config.packageManager || "pnpm";
+
+  React.useEffect(() => {
+    const handleSearchQuery = (event: Event) => {
+      const query = (event as CustomEvent<string>).detail;
+      if (typeof query === "string") setInputValue(query);
+    };
+    window.addEventListener(SEARCH_QUERY_EVENT, handleSearchQuery);
+    return () =>
+      window.removeEventListener(SEARCH_QUERY_EVENT, handleSearchQuery);
+  }, []);
 
   React.useEffect(() => {
     if (!copyPayload) return;
