@@ -45,4 +45,11 @@ export const rlzConfigSchema = z.object({
   aliases: aliasesSchema,
   icons: iconLibSchema,
   preset: presetConfigSchema.optional(),
+  registryVersion: z
+    .string()
+    .regex(
+      /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/,
+      "Expected a stable SemVer registry version such as 1.2.0"
+    )
+    .optional(),
 });

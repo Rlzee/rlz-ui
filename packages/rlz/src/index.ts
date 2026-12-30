@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { Command } from "commander";
+import { CLI_VERSION } from "./version";
 import { initCommand } from "./commands/init/index";
 
 // Items Commands
@@ -11,7 +12,7 @@ import { listCommand } from "./commands/items/list";
 async function main() {
   const program = new Command();
 
-  program.name("rlz-ui").description("A CLI for rlz-ui").version("1.0.0");
+  program.name("rlz-ui").description("A CLI for rlz-ui").version(CLI_VERSION);
 
   program.addCommand(initCommand);
 

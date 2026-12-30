@@ -118,6 +118,10 @@
           "additionalProperties": false
         }
       ]
+    },
+    "registryVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
     }
   },
   "required": [

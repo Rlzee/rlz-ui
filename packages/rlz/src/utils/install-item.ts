@@ -2,23 +2,35 @@ import fs from "fs-extra";
 import path from "path";
 
 import { Project } from "ts-morph";
-import { UI_URL } from "@/config";
-import { getUiFile } from "@/utils/get-ui-file";
+import { downloadFile } from "@/utils/get-ui-file";
 import { UpdateComponent } from "@/utils/update-component";
 import { installDependencies } from "@/utils/install-dependencies";
 
 import type { rlzConfig } from "@/config/types";
-import type { Registry, RegistryItem, RegistryPreset } from "@rlzee/registry";
+import type { RegistryRelease } from "@/registry/client";
+import type {
+  Registry,
+  RegistryItem,
+  RegistryPreset,
+  RegistryReleaseManifest,
+} from "@rlzee/registry";
 
 type InstallItemOptions = {
   item: RegistryItem;
-  registry: Registry;
+  registry: Registry | RegistryReleaseManifest;
   dirs: Record<string, string>;
   config: rlzConfig;
   cwd: string;
   preset?: RegistryPreset;
+  release?: RegistryRelease;
   confirmOverwrite?: (filePath: string) => Promise<boolean>;
 };
+
+type Download = (
+  url: string,
+  destination: string,
+  expectedSha256?: string
+) => Promise<void>;
 
 const typeToDir = {
   component: "components",
@@ -47,16 +59,43 @@ export async function installItem(
     config,
     cwd,
     preset,
+    release,
     confirmOverwrite,
   }: InstallItemOptions,
-  download = getUiFile
+  download: Download = (url, destination, expectedSha256) =>
+    downloadFile(url, destination, { expectedSha256 })
 ) {
-  const installed = new Set<string>();
+  const visited = new Set<string>();
+  const plan: Array<{
+    item: RegistryItem;
+    itemPath: string;
+    overwrite: boolean;
+    requested: boolean;
+  }> = [];
+
+  const resolveItemSource = (item: RegistryItem) => {
+    if (!release) {
+      // Legacy unit-test callers pass a mock downloader without a release.
+      return { url: item.path, sha256: undefined };
+    }
+
+    const file = release.manifest.files[item.path];
+    if (!file) {
+      throw new Error(
+        `File "${item.path}" is missing from registry release ${release.tag}.`
+      );
+    }
+
+    return {
+      url: `${release.baseUrl}/${file.asset}`,
+      sha256: file.sha256,
+    };
+  };
 
   const prepareItem = async (item: RegistryItem, destination: string) => {
-    const itemUrl = `${UI_URL}/${item.path}`;
+    const source = resolveItemSource(item);
 
-    await download(itemUrl, destination);
+    await download(source.url, destination, source.sha256);
 
     if (item.type === "component") {
       const project = new Project();
@@ -77,29 +116,25 @@ export async function installItem(
     }
   };
 
-  const install = async (itemId: string) => {
-    if (installed.has(itemId)) {
-      return "skipped";
-    }
+  // Plan every file and resolve overwrite confirmation before touching disk.
+  const planItem = async (itemId: string, requested: boolean) => {
+    if (visited.has(itemId)) return;
+    visited.add(itemId);
 
     const registryItem = registry.items[itemId];
-
     if (!registryItem) {
       throw new Error(`Registry item not found: ${itemId}`);
     }
 
-    installed.add(itemId);
-
     const itemPath = getItemPath(registryItem, dirs);
     const exists = await fs.pathExists(itemPath);
-    const requested = itemId === item.id;
     const overwrite =
       exists &&
       requested &&
       registryItem.type === "component" &&
-      (await confirmOverwrite?.(itemPath));
+      Boolean(await confirmOverwrite?.(itemPath));
 
-    if (requested && exists && !overwrite) return "skipped";
+    if (requested && exists && !overwrite) return;
     if (overwrite && !(await fs.lstat(itemPath)).isFile()) {
       throw new Error(
         `Cannot overwrite "${itemPath}": it is not a regular file.`
@@ -111,27 +146,43 @@ export async function installItem(
       registryItem.registryDependencies?.length
     ) {
       for (const dependency of registryItem.registryDependencies) {
-        await install(dependency);
+        await planItem(dependency, false);
       }
     }
 
-    if (exists && !overwrite) return "skipped";
-    if (!overwrite && (await fs.pathExists(itemPath))) return "skipped";
+    if (exists && !overwrite) return;
+    if (!overwrite && (await fs.pathExists(itemPath))) return;
 
-    await fs.ensureDir(path.dirname(itemPath));
-    // Prepare every file in staging on the same filesystem so a failed
-    // download, transformation or dependency install never leaves a partial
-    // file behind (or truncates the user's existing file).
-    const staging = await fs.mkdtemp(path.join(path.dirname(itemPath), ".rlz-"));
-    try {
-      const replacement = path.join(staging, path.basename(itemPath));
-      await prepareItem(registryItem, replacement);
-      await fs.rename(replacement, itemPath);
-    } finally {
-      await fs.remove(staging);
-    }
-    return overwrite ? "overwritten" : "added";
+    plan.push({ item: registryItem, itemPath, overwrite, requested });
   };
 
-  return install(item.id);
+  await planItem(item.id, true);
+
+  const staged: Array<{ staging: string; replacement: string; itemPath: string }> =
+    [];
+
+  try {
+    // Prepare every file in staging first. A failed download, checksum,
+    // transformation or dependency install leaves every destination untouched.
+    for (const entry of plan) {
+      await fs.ensureDir(path.dirname(entry.itemPath));
+      const staging = await fs.mkdtemp(
+        path.join(path.dirname(entry.itemPath), ".rlz-")
+      );
+      const replacement = path.join(staging, path.basename(entry.itemPath));
+      staged.push({ staging, replacement, itemPath: entry.itemPath });
+      await prepareItem(entry.item, replacement);
+    }
+
+    // Commit only after all files were prepared successfully.
+    for (const entry of staged) {
+      await fs.rename(entry.replacement, entry.itemPath);
+    }
+  } finally {
+    await Promise.all(staged.map((entry) => fs.remove(entry.staging)));
+  }
+
+  const root = plan.find((entry) => entry.requested);
+  if (!root) return "skipped";
+  return root.overwrite ? "overwritten" : "added";
 }

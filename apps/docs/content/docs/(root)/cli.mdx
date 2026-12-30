@@ -41,13 +41,14 @@ Initialize rlz-ui in an existing project. Detects your framework, TypeScript, an
 npx rlz-ui@latest init
 ```
 
-| Flag             | Description                                             |
-| ---------------- | ------------------------------------------------------- |
-| `--font-sans`    | Sans font family                                        |
-| `--font-heading` | Heading font family                                     |
-| `--font-mono`    | Monospace font family                                   |
-| `--icon-lib`     | Icon library to use                                     |
-| `--preset`       | Path to a local JSON preset exported from the Creator |
+| Flag                 | Description                                                          |
+| -------------------- | -------------------------------------------------------------------- |
+| `--font-sans`        | Sans font family                                                     |
+| `--font-heading`     | Heading font family                                                  |
+| `--font-mono`        | Monospace font family                                                |
+| `--icon-lib`         | Icon library to use                                                  |
+| `--preset`           | Path to a local JSON preset exported from the Creator                |
+| `--registry-version` | Use a specific registry release (for example `1.0.0`) instead of latest |
 
 See [Installation](/docs/installation) for requirements and [Presets](/docs/presets) for the Creator workflow and supported customizations.
 
@@ -61,9 +62,10 @@ npx rlz-ui@latest add <name>
 
 Requires an initialized project. Uses the saved project preset, if configured.
 
-| Flag | Description |
-| ---- | ----------- |
-| `--overwrite` | Replace the requested component without confirmation |
+| Flag                 | Description                                                          |
+| -------------------- | -------------------------------------------------------------------- |
+| `--overwrite`        | Replace the requested component without confirmation                 |
+| `--registry-version` | Use a specific registry release (for example `1.0.0`) instead of latest |
 
 If the requested component already exists, the CLI asks before replacing it.
 The default is **No**. Use `--overwrite` to replace it without a prompt, including
@@ -84,9 +86,10 @@ List all items available in the registry. Use `--type` to filter by category.
 npx rlz-ui@latest list
 ```
 
-| Flag           | Description                                   |
-| -------------- | --------------------------------------------- |
-| `--type`, `-t` | Filter by type: `component`, `hook`, or `lib` |
+| Flag                 | Description                                                          |
+| -------------------- | -------------------------------------------------------------------- |
+| `--type`, `-t`       | Filter by type: `component`, `hook`, or `lib`                        |
+| `--registry-version` | Use a specific registry release instead of the latest stable release |
 
 ```bash
 npx rlz-ui@latest list --type component
@@ -104,4 +107,29 @@ For example:
 
 ```bash
 npx rlz-ui@latest info button
+npx rlz-ui@latest info button --registry-version 1.0.0
 ```
+
+## Registry versions and updates
+
+The CLI installs from versioned GitHub Releases, never from the `main` branch.
+Before a command starts, it resolves one registry release and uses that same tag
+for the manifest, components, dependencies and CSS:
+
+1. Read the mutable `latest.json` pointer (`version`, `tag`, `commit`) to find the
+   latest stable release.
+2. Download the release manifest (`registry.json`) from that immutable Git tag.
+3. Validate the manifest and its file metadata, then verify the CLI supports its
+   `schemaVersion` and meets `minCliVersion`.
+4. Download every file from the same release and verify its SHA-256 checksum.
+
+If the CLI is too old for a release's `schemaVersion` or `minCliVersion`, the
+command stops with an explicit update message. It never attempts an incompatible
+installation.
+
+To choose a release yourself instead of following latest, use
+`--registry-version <version>`, set `RLZ_REGISTRY_VERSION=<version>`, or add
+`"registryVersion": "1.0.0"` to `rlz.config.json` for `add`. Changing the
+registry version does not rewrite installed files. `add` only writes new files;
+re-add a component with `--overwrite` (or update your CLI with `npx rlz-ui@latest`)
+when you deliberately want newer component sources.

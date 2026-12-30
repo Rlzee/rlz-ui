@@ -1,7 +1,7 @@
 import path from "node:path";
 import fs from "fs-extra";
 import postcss from "postcss";
-import { getUiFile } from "@/utils/get-ui-file";
+import { downloadFile } from "@/utils/get-ui-file";
 
 const BASE_START = "/* rlz-ui:base:start */";
 const BASE_END = "/* rlz-ui:base:end */";
@@ -19,10 +19,15 @@ type InitCssOptions = {
   cwd: string;
   cssPath: string;
   cssUrl: string;
+  cssSha256?: string;
   mode?: InitCssMode;
 };
 
-type Download = (url: string, destination: string) => Promise<void>;
+type Download = (
+  url: string,
+  destination: string,
+  expectedSha256?: string
+) => Promise<void>;
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -157,8 +162,9 @@ async function writeBackup(filePath: string, contents: string): Promise<string> 
 }
 
 export async function installInitCss(
-  { cwd, cssPath, cssUrl, mode = "merge" }: InitCssOptions,
-  download: Download = getUiFile
+  { cwd, cssPath, cssUrl, cssSha256, mode = "merge" }: InitCssOptions,
+  download: Download = (url, destination, expectedSha256) =>
+    downloadFile(url, destination, { expectedSha256 })
 ): Promise<InitCssResult> {
   const targetPath = path.resolve(cwd, cssPath);
   await fs.ensureDir(path.dirname(targetPath));
@@ -186,7 +192,7 @@ export async function installInitCss(
 
   try {
     const stagedPath = path.join(staging, path.basename(targetPath));
-    await download(cssUrl, stagedPath);
+    await download(cssUrl, stagedPath, cssSha256);
     const downloadedCss = await fs.readFile(stagedPath, "utf8");
     const { css, merged } =
       mode === "replace"

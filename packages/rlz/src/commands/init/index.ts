@@ -9,6 +9,7 @@ import { getTypeScriptInfo } from "@/utils/get-typescript-info";
 import { getFontByFamily } from "@rlzee/fonts";
 import { ICON_LIBS, type IconLib } from "@/icons/libs";
 import { readPresetFile } from "@/presets/project";
+import { readRegistry } from "@/utils/read-registry";
 import { runInit } from "./run";
 
 import type { RegistryPreset } from "@rlzee/registry";
@@ -28,6 +29,10 @@ export const initCommand = new Command()
     "--preset <preset>",
     "Path to a local JSON preset exported from the Creator"
   )
+  .option(
+    "--registry-version <version>",
+    "Use a specific registry release instead of the latest stable release"
+  )
   .action(
     async (options: {
       fontSans?: string;
@@ -35,6 +40,7 @@ export const initCommand = new Command()
       fontMono?: string;
       iconLib?: IconLib;
       preset?: string;
+      registryVersion?: string;
     }) => {
       try {
         const cwd = process.cwd();
@@ -146,9 +152,18 @@ export const initCommand = new Command()
         }
 
         // --------------------------------
+        // Registry release
+        // --------------------------------
+
+        const release = await readRegistry({
+          version: options.registryVersion,
+        });
+
+        // --------------------------------
         // Logs
         // --------------------------------
 
+        logger.info(`Registry release: ${release.tag} (${release.commit.slice(0, 7)})`);
         logger.info(`Framework detected: ${frameworkInfo.framework}`);
         logger.info(`TypeScript v${ts.rawVersion}`);
         logger.info(`Tailwind CSS v${tailwind.rawVersion} detected.`);
@@ -186,6 +201,7 @@ export const initCommand = new Command()
           iconLib: options.iconLib,
           preset,
           presetConfig,
+          release,
         });
       } catch (error) {
         logger.error("Initialization failed.");

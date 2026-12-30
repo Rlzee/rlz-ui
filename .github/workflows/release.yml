@@ -1,0 +1,124 @@
+name: Release registry
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registry-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, test and publish versioned registry
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Validate release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Release tags must be stable SemVer tags like v1.2.0 (received $TAG)."
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify generated registry matches UI sources
+        run: |
+          pnpm --filter @rlzee/ui build:registry
+          git diff --exit-code -- packages/ui/registry.json packages/ui/src/registry/capabilities.detected.ts
+
+      - name: Build
+        run: pnpm build
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm check-types
+
+      - name: CLI tests
+        run: pnpm --filter rlz-ui test
+
+      - name: Creator preset tests
+        run: pnpm --filter docs test:preset
+
+      - name: Generate and verify reproducible release bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          COMMIT="$(git rev-parse HEAD)"
+          MIN_CLI_VERSION="$(node -p "require('./packages/rlz/package.json').version")"
+
+          pnpm exec tsx scripts/build-release.ts \
+            --version "$VERSION" \
+            --tag "$TAG" \
+            --commit "$COMMIT" \
+            --min-cli-version "$MIN_CLI_VERSION" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --output release-a
+          pnpm exec tsx scripts/build-release.ts \
+            --version "$VERSION" \
+            --tag "$TAG" \
+            --commit "$COMMIT" \
+            --min-cli-version "$MIN_CLI_VERSION" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --output release-b
+
+          diff -r release-a release-b
+          (cd release-a && sha256sum -c checksums.sha256)
+          echo "RELEASE_DIR=release-a" >> "$GITHUB_ENV"
+
+      - name: Publish draft, verify upload, then make latest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Release $TAG already exists. Published releases are immutable; create a new version instead."
+            exit 1
+          fi
+
+          # Upload every asset into a hidden draft first. The mutable latest.json
+          # pointer is only updated once all assets uploaded and validation passed.
+          gh release create "$TAG" "$RELEASE_DIR"/* \
+            --draft \
+            --verify-tag \
+            --title "$TAG" \
+            --notes "Versioned rlz-ui registry release $TAG."
+
+          EXPECTED="$(cd "$RELEASE_DIR" && ls -1 | sort)"
+          ACTUAL="$(gh release view "$TAG" --json assets --jq '.assets[].name' | sort)"
+          if [[ "$EXPECTED" != "$ACTUAL" ]]; then
+            echo "::error::Draft release $TAG does not contain the full release bundle; latest.json was not updated."
+            exit 1
+          fi
+
+          gh release edit "$TAG" --draft=false --latest

@@ -1,6 +1,15 @@
-import { readRegistry as registry } from "@rlzee/registry";
-import { UI_REGISTRY_URL } from "@/config";
+import {
+  resolveRegistryRelease,
+  type ResolveRegistryReleaseOptions,
+} from "@/registry/client";
 
-export function readRegistry() {
-  return registry(UI_REGISTRY_URL);
+export function readRegistry(
+  options: ResolveRegistryReleaseOptions = {}
+) {
+  const version =
+    options.version?.trim() ||
+    process.env.RLZ_REGISTRY_VERSION?.trim() ||
+    undefined;
+
+  return resolveRegistryRelease({ ...options, version });
 }
