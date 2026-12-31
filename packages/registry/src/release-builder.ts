@@ -76,6 +76,26 @@ function canonicalLifecycleOverlay(
   });
 }
 
+export function parseLifecycleOverlay(
+  raw: string,
+  source = LIFECYCLE_CONFIG_FILE
+): RegistryLifecycleOverlay {
+  let parsedJson: unknown;
+  try {
+    parsedJson = JSON.parse(raw);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Invalid JSON in ${source}: ${message}`);
+  }
+
+  const parsed = RegistryLifecycleOverlaySchema.safeParse(parsedJson);
+  if (!parsed.success) {
+    throw new Error(`Invalid ${source}: ${formatZodIssues(parsed.error)}`);
+  }
+
+  return canonicalLifecycleOverlay(parsed.data);
+}
+
 /**
  * Loads the source-controlled lifecycle configuration from the repository
  * root. Missing configuration means every version defaults to active.
@@ -97,22 +117,7 @@ export async function loadLifecycleOverlay(
     throw error;
   }
 
-  let parsedJson: unknown;
-  try {
-    parsedJson = JSON.parse(raw);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Invalid JSON in ${LIFECYCLE_CONFIG_FILE}: ${message}`);
-  }
-
-  const parsed = RegistryLifecycleOverlaySchema.safeParse(parsedJson);
-  if (!parsed.success) {
-    throw new Error(
-      `Invalid ${LIFECYCLE_CONFIG_FILE}: ${formatZodIssues(parsed.error)}`
-    );
-  }
-
-  return canonicalLifecycleOverlay(parsed.data);
+  return parseLifecycleOverlay(raw);
 }
 
 export function serializeLifecycleOverlay(

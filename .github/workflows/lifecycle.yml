@@ -11,8 +11,11 @@ on:
 permissions:
   contents: write
 
+# Serialize with release publication. The sync script reads the current main
+# commit and re-verifies main and the latest release after upload, retrying if
+# either moved, so an older configuration cannot overwrite a newer one.
 concurrency:
-  group: registry-lifecycle-metadata
+  group: registry-distribution
   cancel-in-progress: false
 
 jobs:
@@ -38,22 +41,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build lifecycle overlay
-        run: |
-          set -euo pipefail
-          pnpm exec tsx scripts/build-lifecycle.ts \
-            --repo-root "$GITHUB_WORKSPACE" \
-            --output lifecycle.json
-
-      - name: Update lifecycle.json on the latest release
+      - name: Synchronize lifecycle.json on the latest release from main
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG="$(gh release view --json tagName --jq .tagName)"
-          if [[ -z "$TAG" ]]; then
-            echo "::error::No published GitHub Release exists for lifecycle metadata."
-            exit 1
-          fi
-          gh release upload "$TAG" lifecycle.json --clobber
+          pnpm exec tsx scripts/sync-lifecycle.ts sync \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --repo "$GITHUB_REPOSITORY" \
+            --output lifecycle.json \
+            --max-attempts 8

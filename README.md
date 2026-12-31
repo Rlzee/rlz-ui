@@ -167,13 +167,24 @@ is managed from source in `registry-lifecycle.json`:
 ```
 
 When a new release is built, the current version's metadata is embedded in its
-immutable manifest and the full map is written to `lifecycle.json`. To change the
-status of an already published version without cutting a new release, edit
-`registry-lifecycle.json`, commit it, and run or let the
+immutable manifest and the full map is written to `lifecycle.json`. Before a new
+release is published, the release workflow replaces the bundle's mutable
+`lifecycle.json` with an overlay generated from the current `main` branch. After
+the release becomes latest, the workflow synchronizes `lifecycle.json` again from
+`main` and verifies that neither `main` nor the latest release moved during the
+upload.
+
+To change the status of an already published version without cutting a new
+release, edit `registry-lifecycle.json`, commit it, and run or let the
 `Update registry lifecycle metadata` workflow publish the updated `lifecycle.json`
-asset on the latest GitHub Release (or run `pnpm lifecycle:build` locally to validate
-the output). The overlay takes precedence over the manifest's inline snapshot; old
-release assets are never modified.
+asset on the latest GitHub Release (or run `pnpm lifecycle:build` locally to
+validate the output). The lifecycle and release workflows share a serialized
+distribution concurrency group, and the synchronization script reads the current
+`main` commit, rechecks it before and after the upload, and retries until the
+uploaded overlay matches the latest release and latest `main`. This prevents an
+older configuration from overwriting a newer `blocked` or `deprecated` status.
+The overlay takes precedence over the manifest's inline snapshot; old release
+manifests and component assets are never modified.
 
 Lifecycle lookups fail closed: an explicit HTTP 404 from the overlay URL means no
 overlay has been published yet (inline manifest metadata, or active for legacy
@@ -228,8 +239,8 @@ pnpm release:build -- \
 Published releases are immutable: never edit or delete release manifests or file
 assets of an existing tag, and never point a stable download at `main`. To ship a
 fix, publish a new SemVer tag. The only mutable release assets are `latest.json`
-and `lifecycle.json` on the latest release, which the lifecycle workflow may update
-without altering immutable release content.
+and `lifecycle.json` on the latest release, which the release and lifecycle
+workflows may update without altering immutable release content.
 
 ### Publishing the CLI
 

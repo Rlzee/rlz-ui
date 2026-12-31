@@ -8,8 +8,11 @@ on:
 permissions:
   contents: write
 
+# Serialize release publication and lifecycle synchronization. The sync script
+# also re-reads main and re-verifies it after upload so an older configuration
+# can never win a race with a newer one.
 concurrency:
-  group: registry-release-${{ github.ref }}
+  group: registry-distribution
   cancel-in-progress: false
 
 jobs:
@@ -93,6 +96,14 @@ jobs:
           (cd release-a && sha256sum -c checksums.sha256)
           echo "RELEASE_DIR=release-a" >> "$GITHUB_ENV"
 
+      - name: Prepare current lifecycle overlay from main
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm exec tsx scripts/sync-lifecycle.ts prepare \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --output "$RELEASE_DIR/lifecycle.json"
+
       - name: Publish draft, verify upload, then make latest
         shell: bash
         env:
@@ -123,3 +134,15 @@ jobs:
           fi
 
           gh release edit "$TAG" --draft=false --latest
+
+      - name: Synchronize lifecycle overlay on latest release from main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pnpm exec tsx scripts/sync-lifecycle.ts sync \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --repo "$GITHUB_REPOSITORY" \
+            --output "$RELEASE_DIR/lifecycle.json" \
+            --max-attempts 8
