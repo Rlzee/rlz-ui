@@ -103,6 +103,26 @@ test("external redirect destinations are rejected", async () => {
   assert.equal(calls, 1);
 });
 
+test("arbitrary githubusercontent.com subdomains are rejected", async () => {
+  const source = "https://github.com/Rlzee/rlz-ui/releases/download/v1.0.0/a.tsx";
+  let calls = 0;
+
+  const fetchImpl: FetchLike = async () => {
+    calls++;
+    return redirect(
+      "https://attacker.githubusercontent.com/release-asset/a.tsx"
+    );
+  };
+
+  await assert.rejects(
+    fetchBytes(source, { fetchImpl }),
+    (error: unknown) =>
+      error instanceof UrlPolicyError &&
+      /unauthorized destination/.test(error.message)
+  );
+  assert.equal(calls, 1);
+});
+
 test("invalid redirect URLs are rejected without following them", async () => {
   const source = "https://github.com/Rlzee/rlz-ui/releases/download/v1.0.0/a.tsx";
   let calls = 0;

@@ -34,7 +34,8 @@ type RequestOptions = {
 /**
  * GitHub release downloads normally redirect from github.com to
  * objects.githubusercontent.com or release-assets.githubusercontent.com.
- * Only the initial host and these trusted GitHub hosts are accepted.
+ * Only the initial host and these explicitly listed GitHub hosts are accepted;
+ * arbitrary subdomains (including of githubusercontent.com) are not trusted.
  */
 export const DEFAULT_ALLOWED_REDIRECT_HOSTS = [
   "github.com",
@@ -73,15 +74,6 @@ function assertHttpUrl(value: string | URL): URL {
   return parsed;
 }
 
-function isAllowedRedirectHost(hostname: string, allowedHosts: Set<string>) {
-  if (allowedHosts.has(hostname)) return true;
-  // GitHub-controlled content hosts use subdomains of githubusercontent.com.
-  return (
-    hostname.endsWith(".githubusercontent.com") &&
-    hostname.length > ".githubusercontent.com".length
-  );
-}
-
 function validateRedirectTarget(
   from: URL,
   to: URL,
@@ -96,7 +88,7 @@ function validateRedirectTarget(
   const sameHost = to.host === from.host;
   if (sameHost) return;
 
-  if (!isAllowedRedirectHost(to.hostname, allowedHosts)) {
+  if (!allowedHosts.has(to.hostname)) {
     throw new UrlPolicyError(
       `Refusing redirect from ${from.href} to unauthorized destination ${to.href}`
     );
