@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
 import { builtinModules } from "node:module";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -8,7 +17,13 @@ import ts from "typescript";
 
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const cliPackagePath = path.join(repoRoot, "packages", "rlz", "package.json");
-const bundlePath = path.join(repoRoot, "packages", "rlz", "dist", "index.js");
+const cliDirectory = path.join(repoRoot, "packages", "rlz");
+const bundlePath = path.join(cliDirectory, "dist", "index.js");
+const internalPackageNames = [
+  "@rlzee/fonts",
+  "@rlzee/preset-transform",
+  "@rlzee/registry",
+];
 
 type PackageJson = {
   name: string;
@@ -94,6 +109,24 @@ function getPackageName(specifier: string): string {
   return specifier.split("/")[0]!;
 }
 
+function runPnpm(args: string[], cwd: string): string {
+  const result = spawnSync("pnpm", args, {
+    cwd,
+    encoding: "utf8",
+    maxBuffer: 10 * 1024 * 1024,
+    shell: process.platform === "win32",
+  });
+
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    throw new Error(
+      `pnpm ${args.join(" ")} failed with status ${result.status}\n${result.stdout}\n${result.stderr}`
+    );
+  }
+
+  return result.stdout;
+}
+
 test("only rlz-ui is publishable and internal packages are private", () => {
   const workspacePackages = listWorkspacePackages();
   const publishable = workspacePackages.filter(
@@ -109,11 +142,30 @@ test("only rlz-ui is publishable and internal packages are private", () => {
   assert.equal(cli.private, undefined);
   assert.equal(cli.publishConfig?.access, "public");
 
-  for (const name of [
-    "@rlzee/fonts",
-    "@rlzee/preset-transform",
-    "@rlzee/registry",
-  ]) {
+  const rootManifest = readJson<PackageJson>(
+    path.join(repoRoot, "package.json")
+  );
+  assert.equal(
+    rootManifest.scripts?.["publish:cli"],
+    "pnpm --filter ./packages/rlz publish"
+  );
+
+  for (const { manifest } of workspacePackages) {
+    for (const [name, command] of Object.entries(manifest.scripts ?? {})) {
+      assert.doesNotMatch(
+        name,
+        /^(?:pre|post)?publish(?:only)?$/i,
+        `${manifest.name} must not define a ${name} script`
+      );
+      assert.doesNotMatch(
+        command,
+        /\b(?:npm|pnpm|yarn)\s+publish\b/i,
+        `${manifest.name} script ${name} must not publish packages`
+      );
+    }
+  }
+
+  for (const name of internalPackageNames) {
     const workspacePackage = workspacePackages.find(
       ({ manifest }) => manifest.name === name
     );
@@ -146,6 +198,111 @@ test("CLI runtime dependencies exclude internal workspace packages", () => {
     "@rlzee/registry",
   ]) {
     assert.equal(devDependencies[name], "workspace:^");
+  }
+});
+
+test("packed npm artifact embeds internals and exposes only required runtime dependencies", () => {
+  const packRoot = mkdtempSync(path.join(tmpdir(), "rlz-ui-package-"));
+  const packDirectory = path.join(packRoot, "pack");
+  const extractDirectory = path.join(packRoot, "extract");
+
+  try {
+    runPnpm(["run", "build"], cliDirectory);
+    mkdirSync(packDirectory);
+    mkdirSync(extractDirectory);
+    runPnpm(["pack", "--pack-destination", packDirectory], cliDirectory);
+
+    const tarballs = readdirSync(packDirectory).filter((name) =>
+      name.endsWith(".tgz")
+    );
+    assert.equal(tarballs.length, 1, "expected exactly one packed tarball");
+
+    const tarResult = spawnSync(
+      "tar",
+      [
+        "-xzf",
+        path.join(packDirectory, tarballs[0]!),
+        "-C",
+        extractDirectory,
+      ],
+      { encoding: "utf8" }
+    );
+    if (tarResult.error) throw tarResult.error;
+    assert.equal(tarResult.status, 0, tarResult.stderr);
+
+    const packageRoot = path.join(extractDirectory, "package");
+    const packedManifest = readJson<PackageJson>(
+      path.join(packageRoot, "package.json")
+    );
+
+    assert.equal(packedManifest.name, "rlz-ui");
+    assert.equal(packedManifest.private, undefined);
+    assert.equal(packedManifest.publishConfig?.access, "public");
+
+    const dependencies = packedManifest.dependencies ?? {};
+    for (const [name, version] of Object.entries(dependencies)) {
+      assert.ok(
+        !name.startsWith("@rlzee/"),
+        `packed runtime dependency must not use the internal scope: ${name}`
+      );
+      assert.ok(
+        !internalPackageNames.includes(name),
+        `packed runtime dependency must not include ${name}`
+      );
+      assert.ok(
+        !version.startsWith("workspace:"),
+        `packed runtime dependency ${name} must not use the workspace protocol`
+      );
+    }
+
+    const packedBundle = readFileSync(
+      path.join(packageRoot, "dist", "index.js"),
+      "utf8"
+    );
+    const packedDeclarations = readFileSync(
+      path.join(packageRoot, "dist", "index.d.ts"),
+      "utf8"
+    );
+
+    assert.ok(
+      !packedDeclarations.startsWith("#!"),
+      "declaration file must not contain a shebang"
+    );
+    assert.ok(
+      !packedDeclarations.includes("@rlzee/"),
+      "declaration file must not reference workspace packages"
+    );
+
+    const privatePackages = new Set(
+      listWorkspacePackages()
+        .filter(({ manifest }) => manifest.private === true)
+        .map(({ manifest }) => manifest.name)
+    );
+    const builtins = new Set([
+      ...builtinModules,
+      ...builtinModules.map((name) => `node:${name}`),
+    ]);
+    const importedPackages = new Set<string>();
+
+    for (const specifier of getRuntimeModuleSpecifiers(packedBundle)) {
+      if (specifier.startsWith(".")) continue;
+      if (specifier.startsWith("node:") || builtins.has(specifier)) continue;
+
+      const packageName = getPackageName(specifier);
+      assert.ok(
+        !privatePackages.has(packageName),
+        `packed bundle imports private workspace package ${specifier}`
+      );
+      importedPackages.add(packageName);
+    }
+
+    assert.deepEqual(
+      [...importedPackages].sort(),
+      Object.keys(dependencies).sort(),
+      "packed runtime dependencies must exactly match the bundle imports"
+    );
+  } finally {
+    rmSync(packRoot, { recursive: true, force: true });
   }
 });
 

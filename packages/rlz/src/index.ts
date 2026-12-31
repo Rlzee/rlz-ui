@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 import { Command } from "commander";
 import { CLI_VERSION } from "./version";
 import { initCommand } from "./commands/init/index";
