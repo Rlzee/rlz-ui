@@ -1,15 +1,24 @@
 import {
   REGISTRY_MANIFEST_SCHEMA_VERSION,
   RegistryLatestSchema,
+  RegistryLifecycleOverlaySchema,
   RegistryReleaseManifestSchema,
   assertSafeReleasePath,
+  resolveEffectiveRegistryLifecycle,
   type RegistryLatest,
+  type RegistryLifecycle,
+  type RegistryLifecycleOverlay,
   type RegistryReleaseManifest,
 } from "@rlzee/registry";
-import { REGISTRY_LATEST_URL, REGISTRY_RELEASE_BASE_URL } from "@/config";
+import {
+  REGISTRY_LATEST_URL,
+  REGISTRY_LIFECYCLE_URL,
+  REGISTRY_RELEASE_BASE_URL,
+} from "@/config";
 import { CLI_VERSION } from "@/version";
 import { compareSemver, normalizeRegistryVersion } from "./semver";
-import { fetchJson, type FetchLike } from "./http";
+import { HttpError, fetchJson, type FetchLike } from "./http";
+import { enforceRegistryLifecycle } from "./lifecycle";
 
 export type RegistryRelease = {
   manifest: RegistryReleaseManifest;
@@ -17,6 +26,7 @@ export type RegistryRelease = {
   tag: string;
   commit: string;
   baseUrl: string;
+  lifecycle: RegistryLifecycle;
 };
 
 export type RegistryVersionResolutionOptions = {
@@ -46,6 +56,7 @@ export type ResolveRegistryReleaseOptions = {
   /** Pin a specific release (with or without a leading "v"). Omit for latest. */
   version?: string;
   latestUrl?: string;
+  lifecycleUrl?: string;
   releaseBaseUrl?: string;
   cliVersion?: string;
   fetchImpl?: FetchLike;
@@ -210,6 +221,73 @@ function parseLatestPointer(raw: unknown, latestUrl: string): RegistryLatest {
   return parsed.data;
 }
 
+function resolveLifecycleUrl(
+  options: ResolveRegistryReleaseOptions
+): string {
+  if (options.lifecycleUrl) return options.lifecycleUrl;
+
+  if (options.latestUrl) {
+    try {
+      return new URL("lifecycle.json", options.latestUrl).href;
+    } catch {
+      // Fall through to the release base URL or the default endpoint.
+    }
+  }
+
+  if (options.releaseBaseUrl) {
+    const normalized = options.releaseBaseUrl.replace(/\/+$/, "");
+    const releaseDownloadSuffix = "/releases/download";
+    if (normalized.endsWith(releaseDownloadSuffix)) {
+      return `${normalized.slice(
+        0,
+        -releaseDownloadSuffix.length
+      )}/releases/latest/download/lifecycle.json`;
+    }
+    try {
+      return new URL("/lifecycle.json", normalized).href;
+    } catch {
+      // Fall through to the default endpoint.
+    }
+  }
+
+  return REGISTRY_LIFECYCLE_URL;
+}
+
+/**
+ * Fetches the mutable lifecycle overlay published alongside latest.json.
+ * An explicit 404 means no overlay has been published yet; all other
+ * failures are surfaced so a blocked version can never silently become active.
+ */
+async function fetchLifecycleOverlay(
+  url: string,
+  requestOptions: Pick<
+    ResolveRegistryReleaseOptions,
+    "fetchImpl" | "timeoutMs"
+  >
+): Promise<RegistryLifecycleOverlay | undefined> {
+  let raw: unknown;
+  try {
+    raw = await fetchJson(url, requestOptions);
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 404) {
+      return undefined;
+    }
+    throw error;
+  }
+
+  const parsed = RegistryLifecycleOverlaySchema.safeParse(raw);
+  if (!parsed.success) {
+    const issues = parsed.error.issues
+      .map((issue) => `${issue.path.join(".") || "(root)"}: ${issue.message}`)
+      .join("; ");
+    throw new Error(
+      `Invalid registry lifecycle metadata at ${url}: ${issues}`
+    );
+  }
+
+  return parsed.data;
+}
+
 export async function resolveRegistryRelease(
   options: ResolveRegistryReleaseOptions = {}
 ): Promise<RegistryRelease> {
@@ -249,12 +327,24 @@ export async function resolveRegistryRelease(
     supportedSchemaVersion,
   });
 
+  const lifecycleUrl = resolveLifecycleUrl(options);
+  const lifecycleOverlay = await fetchLifecycleOverlay(
+    lifecycleUrl,
+    requestOptions
+  );
+  const lifecycle = resolveEffectiveRegistryLifecycle(
+    manifest.lifecycle,
+    lifecycleOverlay?.versions[version]
+  );
+  enforceRegistryLifecycle(version, lifecycle);
+
   return {
     manifest,
     version,
     tag,
     commit: manifest.release.commit,
     baseUrl: `${releaseBaseUrl}/${tag}`,
+    lifecycle,
   };
 }
 

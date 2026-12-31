@@ -107,7 +107,8 @@ jobs:
           fi
 
           # Upload every asset into a hidden draft first. The mutable latest.json
-          # pointer is only updated once all assets uploaded and validation passed.
+          # and lifecycle.json pointers are only updated once all assets uploaded
+          # and validation passed.
           gh release create "$TAG" "$RELEASE_DIR"/* \
             --draft \
             --verify-tag \

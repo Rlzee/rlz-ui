@@ -1,16 +1,16 @@
 import { z } from "zod";
 import { RegistryItemSchema } from "./items/schema";
+import { RegistryLifecycleSchema } from "./lifecycle";
 import { RegistryPresetSchema } from "./presets/schema";
+import { RegistrySemverSchema } from "./semver";
+
+export {
+  REGISTRY_SEMVER_PATTERN,
+  RegistrySemverSchema,
+} from "./semver";
 
 /** Schema version of a published, versioned registry release manifest. */
 export const REGISTRY_MANIFEST_SCHEMA_VERSION = 2 as const;
-
-export const REGISTRY_SEMVER_PATTERN =
-  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
-
-export const RegistrySemverSchema = z
-  .string()
-  .regex(REGISTRY_SEMVER_PATTERN, "Expected a SemVer version like 1.2.0");
 
 export const ReleaseFileSchema = z.object({
   // Flat asset filename published alongside the release manifest.
@@ -28,6 +28,11 @@ export const RegistryReleaseManifestSchema = z
     schemaVersion: z.literal(REGISTRY_MANIFEST_SCHEMA_VERSION),
     version: RegistrySemverSchema,
     minCliVersion: RegistrySemverSchema,
+    /**
+     * Optional for backward compatibility with legacy schema v2 manifests.
+     * Newly generated manifests always include lifecycle metadata.
+     */
+    lifecycle: RegistryLifecycleSchema.optional(),
     release: z.object({
       tag: z.string().regex(/^v\d+\.\d+\.\d+$/),
       commit: z

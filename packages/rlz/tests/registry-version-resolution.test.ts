@@ -169,7 +169,15 @@ test("readRegistry honors config pin, latest fallback, env and explicit override
   });
   assert.equal(pinned.version, "1.0.0");
   assert.ok(server.requests.every((p) => !p.includes("latest.json")));
-  assert.ok(server.requests.every((p) => p.startsWith("/download/v1.0.0/")));
+  assert.ok(
+    server.requests
+      .filter((p) => !p.endsWith("/lifecycle.json"))
+      .every((p) => p.startsWith("/download/v1.0.0/"))
+  );
+  assert.equal(
+    server.requests.filter((p) => p.endsWith("/lifecycle.json")).length,
+    1
+  );
 
   const unconfiguredProject = await makeProject(t);
   const latest = await readRegistry({
@@ -205,7 +213,7 @@ test("list uses rlz.config.json registryVersion, latest fallback and explicit ov
   assert.deepEqual(manifestRequests(mock.requests), [
     repoPath("/releases/download/v1.0.0/registry.json"),
   ]);
-  assert.ok(mock.requests.every((r) => !r.includes("/releases/latest/")));
+  assert.ok(mock.requests.every((r) => !r.endsWith("/latest.json")));
 
   mock.requests.length = 0;
   listCommand.setOptionValue("registryVersion", undefined);
@@ -313,7 +321,7 @@ test("add installs every resource from the configured release", async (t) => {
       r.startsWith(repoPath("/releases/download/v1.0.0/"))
     )
   );
-  assert.ok(mock.requests.every((r) => !r.includes("/releases/latest/")));
+  assert.ok(mock.requests.every((r) => !r.endsWith("/latest.json")));
 
   const overrideProject = await makeProject(t, installConfig("1.0.0"));
   await createProjectPackages(overrideProject);
@@ -415,7 +423,7 @@ test("init resolves the configured release and lets an explicit override win", a
     assert.deepEqual(manifestRequests(mock.requests), [
       repoPath("/releases/download/v2.0.0/registry.json"),
     ]);
-    assert.ok(mock.requests.every((r) => !r.includes("/releases/latest/")));
+    assert.ok(mock.requests.every((r) => !r.endsWith("/latest.json")));
 
     const latestProject = await makeProject(t, installConfig());
     await createProjectPackages(latestProject);

@@ -121,7 +121,9 @@ for the manifest, components, dependencies and CSS:
 2. Download the release manifest (`registry.json`) from that immutable Git tag.
 3. Validate the manifest and its file metadata, then verify the CLI supports its
    `schemaVersion` and meets `minCliVersion`.
-4. Download every file from the same release and verify its SHA-256 checksum.
+4. Fetch the mutable `lifecycle.json` overlay and enforce the resolved lifecycle
+   status.
+5. Download every file from the same release and verify its SHA-256 checksum.
 
 If the CLI is too old for a release's `schemaVersion` or `minCliVersion`, the
 command stops with an explicit update message. It never attempts an incompatible
@@ -135,6 +137,30 @@ every manifest and file download. Changing the registry version does not rewrite
 installed files. `add` only writes new files; re-add a component with
 `--overwrite` (or update your CLI with `npx rlz-ui@latest`) when you deliberately
 want newer component sources.
+
+### Registry lifecycle
+
+Each registry version has a lifecycle status: `active`, `deprecated`, or `blocked`.
+
+- **Active** versions work normally with no warning.
+- **Deprecated** versions remain usable. The CLI prints one warning showing the
+  registry version, deprecation message, recommended version, and sunset date when
+  provided. A sunset date is informational; if support must end, maintainers mark
+  the version `blocked`.
+- **Blocked** versions are refused with the blocking reason and recommended version
+  when provided. `--registry-version`, `RLZ_REGISTRY_VERSION`, and
+  `rlz.config.json` cannot bypass a blocked status.
+
+Pinning a deprecated version still works with a warning; pinning a blocked version
+is rejected. The CLI does not rewrite `rlz.config.json` or silently upgrade a
+version. To migrate from a deprecated version, move to the recommended version (or
+remove the pin to follow latest), update the CLI with `npx rlz-ui@latest` if
+needed, then re-add components with `--overwrite` when you want newer sources.
+
+If lifecycle lookup fails with a network error, timeout, non-404 HTTP error, or
+invalid metadata, the CLI stops rather than treating the release as active. An
+explicit 404 means no lifecycle overlay has been published yet, so the manifest's
+inline lifecycle metadata is used (legacy manifests without metadata are active).
 
 Downloads reject HTTPS-to-HTTP redirects and redirects outside the initial host
 or trusted GitHub release hosts. File installs are staged before replacing

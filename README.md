@@ -89,12 +89,17 @@ Each release tag (`vX.Y.Z`) publishes:
 - `checksums.sha256`: checksums for the manifest and every file asset.
 - `latest.json`: `{ "version": "X.Y.Z", "tag": "vX.Y.Z", "commit": "<sha>" }`,
   attached to the latest stable GitHub Release. The CLI reads it from
-  `releases/latest/download/latest.json`, which is the only mutable pointer.
+  `releases/latest/download/latest.json`.
+- `lifecycle.json`: lifecycle metadata overlay mapping registry versions to
+  `active`, `deprecated` or `blocked` status, generated from the root
+  `registry-lifecycle.json` configuration. It is the second mutable pointer
+  alongside `latest.json`; it is never used to edit old release assets.
 
 The CLI resolves the version once per command: it reads `latest.json` (unless a
 version is pinned), fetches `registry.json` from the immutable tag, validates the
-manifest, checks `schemaVersion` and `minCliVersion`, then downloads every file
-from that same tag's release assets and verifies each SHA-256. It never downloads
+manifest, checks `schemaVersion` and `minCliVersion`, fetches the lifecycle
+overlay, enforces the effective lifecycle policy, then downloads every file from
+that same tag's release assets and verifies each SHA-256. It never downloads
 stable resources from `main`, and has no silent fallback.
 
 Users can pin a release instead of following latest:
@@ -110,6 +115,71 @@ same precedence: `--registry-version`, then `RLZ_REGISTRY_VERSION`, then the
 project's `registryVersion`, then `latest.json`. `add` does not modify already
 installed files; re-add with `--overwrite` when a deliberate component update is
 wanted.
+
+### Registry version lifecycle
+
+Every newly generated manifest includes `lifecycle.status`: `active` (default),
+`deprecated` or `blocked`. `deprecated` metadata can include `deprecatedAt`,
+`sunsetAt`, `recommendedVersion` and `message`; `blocked` metadata can include
+`blockedAt`, `recommendedVersion` and `message`. All timestamps must be valid
+ISO 8601 timestamps with a timezone and `recommendedVersion` must be valid SemVer;
+malformed metadata is rejected rather than treated as active. Legacy manifests
+without `lifecycle` remain readable and are treated as active unless the lifecycle
+overlay assigns them another status.
+
+The CLI enforces lifecycle status centrally while resolving a registry release, so
+`init`, `add`, `list` and `info` behave consistently:
+
+- `active`: normal behavior, no warning.
+- `deprecated`: the command continues after printing one warning with the registry
+  version, message, recommended version and sunset date when provided.
+  `sunsetAt` is informational and does not auto-block a release; maintainers switch
+  a version to `blocked` when support must end.
+- `blocked`: the command is refused with the version, blocking reason and
+  recommended version when provided. `--registry-version`, `RLZ_REGISTRY_VERSION`
+  and `registryVersion` cannot bypass a blocked status.
+
+Version pinning precedence is unchanged: `--registry-version`, then
+`RLZ_REGISTRY_VERSION`, then `rlz.config.json` `registryVersion`, then latest.
+Deprecated pinned versions remain usable with a warning; blocked pinned versions are
+rejected. The CLI never silently upgrades a pin or rewrites `rlz.config.json`.
+To migrate from a deprecated version, move to the recommended version (or remove
+the pin to follow latest), update the CLI with `npx rlz-ui@latest` if needed, and
+re-add components with `--overwrite` when you deliberately want new sources.
+
+#### Changing lifecycle status of existing releases
+
+Published GitHub release manifests and file assets stay immutable. Lifecycle status
+is managed from source in `registry-lifecycle.json`:
+
+```json
+{
+  "schemaVersion": 1,
+  "versions": {
+    "1.0.0": {
+      "status": "blocked",
+      "blockedAt": "2027-03-01T00:00:00.000Z",
+      "message": "This version contains a critical security issue.",
+      "recommendedVersion": "1.3.0"
+    }
+  }
+}
+```
+
+When a new release is built, the current version's metadata is embedded in its
+immutable manifest and the full map is written to `lifecycle.json`. To change the
+status of an already published version without cutting a new release, edit
+`registry-lifecycle.json`, commit it, and run or let the
+`Update registry lifecycle metadata` workflow publish the updated `lifecycle.json`
+asset on the latest GitHub Release (or run `pnpm lifecycle:build` locally to validate
+the output). The overlay takes precedence over the manifest's inline snapshot; old
+release assets are never modified.
+
+Lifecycle lookups fail closed: an explicit HTTP 404 from the overlay URL means no
+overlay has been published yet (inline manifest metadata, or active for legacy
+manifests, applies), while network errors, timeouts, non-404 HTTP errors, invalid
+JSON or invalid schema abort the command. A blocked version therefore cannot
+silently become active because the lookup failed.
 
 Downloads reject HTTPS-to-HTTP redirects and any redirect outside the initial
 host or trusted GitHub release hosts. File installs are staged before replacing
@@ -155,9 +225,11 @@ pnpm release:build -- \
   --output release
 ```
 
-Published releases are immutable: never edit or delete assets of an existing
-tag, and never point a stable download at `main`. To ship a fix, publish a new
-SemVer tag.
+Published releases are immutable: never edit or delete release manifests or file
+assets of an existing tag, and never point a stable download at `main`. To ship a
+fix, publish a new SemVer tag. The only mutable release assets are `latest.json`
+and `lifecycle.json` on the latest release, which the lifecycle workflow may update
+without altering immutable release content.
 
 ### Publishing the CLI
 

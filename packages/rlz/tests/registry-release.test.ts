@@ -489,8 +489,14 @@ test("every resource of an installation comes from the single resolved release",
   await downloadFile(css.url, cssDestination, { expectedSha256: css.sha256 });
   assert.equal(await readFile(cssDestination, "utf8"), GLOBALS_CSS);
 
+  const lifecycleRequests = server.requests.filter((pathname) =>
+    pathname.endsWith("/lifecycle.json")
+  );
+  assert.equal(lifecycleRequests.length, 1);
   const assetRequests = server.requests.filter(
-    (pathname) => pathname !== "/download/v1.0.0/registry.json"
+    (pathname) =>
+      pathname !== "/download/v1.0.0/registry.json" &&
+      !pathname.endsWith("/lifecycle.json")
   );
   assert.ok(assetRequests.length >= 3);
   assert.ok(
