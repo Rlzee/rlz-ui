@@ -99,4 +99,18 @@ Dependencies are installed automatically. If you initialized with a Creator pres
 
 To restyle a component you already installed, add it again and confirm replacement. Back up any local changes first: this replaces the component file rather than merging your edits.
 
+## Registry Versions
+
+By default, the CLI installs from the latest stable registry release. You can pin
+another release for all commands with `--registry-version`, the
+`RLZ_REGISTRY_VERSION` environment variable, or `registryVersion` in
+`rlz.config.json`. The CLI option takes precedence over the environment variable,
+which takes precedence over the project configuration.
+
+Pinned releases are not upgraded automatically, and changing the registry version
+does not rewrite files that are already installed. Use `--overwrite` only when you
+deliberately want to refresh component sources. See the [CLI reference](/docs/cli#registry-versions-and-updates)
+and [Configuration](/docs/configuration#registry-version) for details and
+lifecycle behavior.
+
 Browse the [components](/docs/components) to find what you need, or see the [CLI reference](/docs/cli) for more commands and options.

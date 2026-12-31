@@ -151,18 +151,19 @@ Choose the library during initialization, or use the `--icon-lib` option. Editin
 }
 ```
 
-When omitted, the CLI resolves the latest stable release from `latest.json`. When
-set, each command uses that release for its entire operation until you change or
-remove the value. This is independent of the CLI version and does not rewrite
-files that are already installed; use `npx rlz-ui@latest add <name> --overwrite`
-to deliberately refresh a component. The `--registry-version` CLI option takes
-precedence over `RLZ_REGISTRY_VERSION`, which takes precedence over this field.
+When omitted, the CLI uses the latest stable registry release. When set, each
+command uses that release for its entire operation until you change or remove the
+value. This is independent of the CLI version and does not rewrite files that are
+already installed; use `npx rlz-ui@latest add <name> --overwrite` to deliberately
+refresh a component. The `--registry-version` CLI option takes precedence over
+`RLZ_REGISTRY_VERSION`, which takes precedence over this field.
 
 A pinned `deprecated` release stays usable with a warning and is never silently
 upgraded or rewritten. A pinned `blocked` release is always refused, including
 when the version is supplied through this field, `RLZ_REGISTRY_VERSION`, or
-`--registry-version`. Update the pin to the recommended active version when
-migrating.
+`--registry-version`. If the pinned release is unavailable or blocked, the
+command fails instead of falling back to another release. Update the pin to the
+recommended active version when migrating.
 
 ## Preset
 
