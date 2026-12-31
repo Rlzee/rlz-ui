@@ -159,6 +159,18 @@ Published releases are immutable: never edit or delete assets of an existing
 tag, and never point a stable download at `main`. To ship a fix, publish a new
 SemVer tag.
 
+### Publishing the CLI
+
+Only `rlz-ui` is published to npm. The internal workspace packages
+(`@rlzee/registry`, `@rlzee/fonts`, and `@rlzee/preset-transform`) are private
+and are embedded into the CLI bundle at build time. Build from the monorepo
+root, then publish only the CLI:
+
+```bash
+pnpm --filter rlz-ui... run build
+pnpm publish:cli
+```
+
 ## License
 
 MIT
