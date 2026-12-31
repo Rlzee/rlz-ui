@@ -122,11 +122,19 @@ function readMainLifecycleConfig(
   }
 }
 
+function isNoPublishedReleaseError(error: unknown): boolean {
+  const message =
+    error instanceof Error ? error.message.trim() : String(error).trim();
+  return (
+    message === "release not found" || message.endsWith(": release not found")
+  );
+}
+
 function resolveLatestReleaseTag(
   repoRoot: string,
   repo: string | undefined,
   run: CommandRunner
-): string {
+): string | undefined {
   let tag: string;
   try {
     tag = run(
@@ -143,6 +151,9 @@ function resolveLatestReleaseTag(
       repoRoot
     ).trim();
   } catch (error) {
+    if (isNoPublishedReleaseError(error)) {
+      return undefined;
+    }
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(
       `Unable to resolve the actual latest published GitHub Release: ${message}`
@@ -151,7 +162,7 @@ function resolveLatestReleaseTag(
 
   if (!tag) {
     throw new Error(
-      "No published GitHub Release exists for lifecycle metadata."
+      "Unable to resolve the actual latest published GitHub Release: gh returned an empty tag name."
     );
   }
 
@@ -219,10 +230,20 @@ export function prepareLifecycleOverlay({
   const resolvedOutput = path.resolve(repoRoot, output);
   writeOverlay(resolvedOutput, serializeLifecycleOverlay(overlay));
   log(
-    `Prepared lifecycle.json from main@${mainSha.slice(0, 7)} at ${resolvedOutput}`
+    `Prepared lifecycle.json from main@${mainSha.slice(
+      0,
+      7
+    )} at ${resolvedOutput}`
   );
   return { mainSha, output: resolvedOutput };
 }
+
+export type SyncLifecycleResult = {
+  skipped: boolean;
+  mainSha: string | null;
+  tag: string | null;
+  output: string | null;
+};
 
 export function syncLifecycleOverlay({
   repoRoot = process.cwd(),
@@ -238,7 +259,7 @@ export function syncLifecycleOverlay({
   maxAttempts?: number;
   run?: CommandRunner;
   log?: (message: string) => void;
-}): { mainSha: string; tag: string; output: string } {
+}): SyncLifecycleResult {
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1) {
     throw new Error("maxAttempts must be a positive integer");
   }
@@ -246,6 +267,24 @@ export function syncLifecycleOverlay({
   const resolvedOutput = path.resolve(repoRoot, output);
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const latestTag = resolveLatestReleaseTag(repoRoot, repo, run);
+    if (!latestTag) {
+      if (attempt > 1) {
+        throw new Error(
+          "No published GitHub Release exists for lifecycle metadata."
+        );
+      }
+      log(
+        "No published registry release found. Lifecycle synchronization skipped."
+      );
+      return {
+        skipped: true,
+        mainSha: null,
+        tag: null,
+        output: null,
+      };
+    }
+
     const mainSha = fetchMainSha(repoRoot, run);
     const overlay = readValidatedOverlay(repoRoot, mainSha, run);
     writeOverlay(resolvedOutput, serializeLifecycleOverlay(overlay));
@@ -264,8 +303,6 @@ export function syncLifecycleOverlay({
       continue;
     }
 
-    const latestTag = resolveLatestReleaseTag(repoRoot, repo, run);
-
     const mainAtUpload = fetchMainSha(repoRoot, run);
     if (mainAtUpload !== mainSha) {
       log(
@@ -283,16 +320,14 @@ export function syncLifecycleOverlay({
     uploadLifecycleAsset(repoRoot, repo, latestTag, resolvedOutput, run);
 
     const mainAfterUpload = fetchMainSha(repoRoot, run);
-    const latestTagAfterUpload = resolveLatestReleaseTag(
-      repoRoot,
-      repo,
-      run
-    );
+    const latestTagAfterUpload = resolveLatestReleaseTag(repoRoot, repo, run);
+    if (!latestTagAfterUpload) {
+      throw new Error(
+        "No published GitHub Release exists after uploading lifecycle.json."
+      );
+    }
 
-    if (
-      mainAfterUpload === mainSha &&
-      latestTagAfterUpload === latestTag
-    ) {
+    if (mainAfterUpload === mainSha && latestTagAfterUpload === latestTag) {
       log(
         `Synchronized lifecycle.json to release ${latestTag} from main@${mainSha.slice(
           0,
@@ -300,6 +335,7 @@ export function syncLifecycleOverlay({
         )}.`
       );
       return {
+        skipped: false,
         mainSha,
         tag: latestTag,
         output: resolvedOutput,

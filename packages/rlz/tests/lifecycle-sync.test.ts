@@ -140,7 +140,10 @@ test("prepare reads registry-lifecycle.json from main, not the checked-out works
   });
 
   assert.equal(result.mainSha, SHA_2);
-  assert.equal(await readFile(output, "utf8"), expectedSerialized(BLOCKED_CONFIG));
+  assert.equal(
+    await readFile(output, "utf8"),
+    expectedSerialized(BLOCKED_CONFIG)
+  );
   assert.equal(state.uploads.length, 0);
   assert.equal(state.viewCalls, 0);
   assert.match(logs.join("\n"), /Prepared lifecycle\.json from main@2222222/);
@@ -166,7 +169,10 @@ test("sync reads main, targets the actual latest release and uploads with --clob
 
   assert.equal(result.mainSha, SHA_2);
   assert.equal(result.tag, "v1.2.0");
-  assert.equal(await readFile(output, "utf8"), expectedSerialized(BLOCKED_CONFIG));
+  assert.equal(
+    await readFile(output, "utf8"),
+    expectedSerialized(BLOCKED_CONFIG)
+  );
   assert.equal(state.uploads.length, 1);
   const [upload] = state.uploads;
   assert.equal(upload!.tag, "v1.2.0");
@@ -210,7 +216,10 @@ test("a newer main configuration cannot be overwritten by an older upload race",
   assert.equal(state.uploads.length, 2);
   assert.equal(state.uploads[0]!.contents, expectedSerialized(ACTIVE_CONFIG));
   assert.equal(state.uploads[1]!.contents, expectedSerialized(BLOCKED_CONFIG));
-  assert.equal(await readFile(output, "utf8"), expectedSerialized(BLOCKED_CONFIG));
+  assert.equal(
+    await readFile(output, "utf8"),
+    expectedSerialized(BLOCKED_CONFIG)
+  );
   assert.match(logs.join("\n"), /Lifecycle source or latest release changed/);
   assert.match(
     logs.join("\n"),
@@ -245,7 +254,10 @@ test("sync retries when a new release becomes latest during upload", async (t) =
     state.uploads.map((upload) => upload.tag),
     ["v1.2.0", "v1.3.0"]
   );
-  assert.equal(await readFile(output, "utf8"), expectedSerialized(BLOCKED_CONFIG));
+  assert.equal(
+    await readFile(output, "utf8"),
+    expectedSerialized(BLOCKED_CONFIG)
+  );
   assert.match(
     logs.join("\n"),
     /Synchronized lifecycle\.json to release v1\.3\.0 from main@2222222\./
@@ -284,10 +296,70 @@ test("sync fails clearly if main or the latest release keeps changing", async (t
   assert.equal(state.uploads.length, 2);
 });
 
-test("sync fails clearly when no latest release exists or GitHub commands fail", async (t) => {
+test("sync skips cleanly when no published GitHub Release exists", async (t) => {
+  const { repoRoot, output } = await makeOutput(t);
+  const state: RunnerState = {
+    mainSha: SHA_2,
+    configs: {},
+    latestTag: "",
+    uploads: [],
+    viewCalls: 0,
+    failView: "release not found",
+  };
+  const logs: string[] = [];
+
+  const result = syncLifecycleOverlay({
+    repoRoot,
+    repo: "Rlzee/rlz-ui",
+    output,
+    run: makeRunner(state),
+    log: (message) => logs.push(message),
+  });
+
+  assert.equal(result.skipped, true);
+  assert.equal(result.mainSha, null);
+  assert.equal(result.tag, null);
+  assert.equal(result.output, null);
+  assert.equal(state.uploads.length, 0);
+  assert.equal(state.viewCalls, 1);
+  assert.match(
+    logs.join("\n"),
+    /No published registry release found\. Lifecycle synchronization skipped\./
+  );
+  await assert.rejects(readFile(output, "utf8"), /ENOENT/);
+});
+
+test("sync fails clearly on GitHub errors and invalid release responses", async (t) => {
   const { repoRoot, output } = await makeOutput(t);
 
-  const noRelease: RunnerState = {
+  for (const message of [
+    "gh view failed",
+    "HTTP 401: Bad credentials (https://api.github.com/graphql)",
+    "HTTP 403: Resource not accessible by integration (https://api.github.com/graphql)",
+    'Post "https://api.github.com/graphql": dial tcp: lookup api.github.com: no such host',
+  ]) {
+    const viewFailure: RunnerState = {
+      mainSha: SHA_2,
+      configs: { [SHA_2]: BLOCKED_CONFIG },
+      latestTag: "v1.2.0",
+      uploads: [],
+      viewCalls: 0,
+      failView: message,
+    };
+    assert.throws(
+      () =>
+        syncLifecycleOverlay({
+          repoRoot,
+          output,
+          run: makeRunner(viewFailure),
+          log: () => {},
+        }),
+      /Unable to resolve the actual latest published GitHub Release: /
+    );
+    assert.equal(viewFailure.uploads.length, 0);
+  }
+
+  const emptyTagResponse: RunnerState = {
     mainSha: SHA_2,
     configs: { [SHA_2]: BLOCKED_CONFIG },
     latestTag: "",
@@ -299,27 +371,13 @@ test("sync fails clearly when no latest release exists or GitHub commands fail",
       syncLifecycleOverlay({
         repoRoot,
         output,
-        run: makeRunner(noRelease),
+        run: makeRunner(emptyTagResponse),
         log: () => {},
       }),
-    /No published GitHub Release exists for lifecycle metadata\./
+    /Unable to resolve the actual latest published GitHub Release: gh returned an empty tag name\./
   );
-
-  const viewFailure: RunnerState = {
-    ...noRelease,
-    latestTag: "v1.2.0",
-    failView: "gh view failed",
-  };
-  assert.throws(
-    () =>
-      syncLifecycleOverlay({
-        repoRoot,
-        output,
-        run: makeRunner(viewFailure),
-        log: () => {},
-      }),
-    /Unable to resolve the actual latest published GitHub Release: .*gh view failed/
-  );
+  assert.equal(emptyTagResponse.uploads.length, 0);
+  await assert.rejects(readFile(output, "utf8"), /ENOENT/);
 
   const uploadFailure: RunnerState = {
     mainSha: SHA_2,
