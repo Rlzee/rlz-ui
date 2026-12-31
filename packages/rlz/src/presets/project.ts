@@ -5,6 +5,7 @@ import {
   RegistryPresetSchema,
   type Registry,
   type RegistryPreset,
+  type RegistryReleaseManifest,
 } from "@rlzee/registry";
 import type { PresetConfig } from "@/config/types";
 
@@ -24,7 +25,7 @@ export async function readPresetFile(file: string): Promise<RegistryPreset> {
 export async function resolveProjectPreset(
   cwd: string,
   config: PresetConfig | undefined,
-  _registry: Registry
+  _registry: Registry | RegistryReleaseManifest
 ): Promise<RegistryPreset | undefined> {
   if (!config) return undefined;
   if (config.snapshot)

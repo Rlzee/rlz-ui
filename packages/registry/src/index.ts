@@ -4,6 +4,9 @@ export * from "./types";
 export * from "./define";
 export * from "./read";
 export * from "./schema";
+export * from "./lifecycle";
+export * from "./release";
+export * from "./paths";
 
 // icons
 

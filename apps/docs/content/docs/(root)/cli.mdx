@@ -41,13 +41,14 @@ Initialize rlz-ui in an existing project. Detects your framework, TypeScript, an
 npx rlz-ui@latest init
 ```
 
-| Flag             | Description                                             |
-| ---------------- | ------------------------------------------------------- |
-| `--font-sans`    | Sans font family                                        |
-| `--font-heading` | Heading font family                                     |
-| `--font-mono`    | Monospace font family                                   |
-| `--icon-lib`     | Icon library to use                                     |
-| `--preset`       | Path to a local JSON preset exported from the Creator |
+| Flag                 | Description                                                          |
+| -------------------- | -------------------------------------------------------------------- |
+| `--font-sans`        | Sans font family                                                     |
+| `--font-heading`     | Heading font family                                                  |
+| `--font-mono`        | Monospace font family                                                |
+| `--icon-lib`         | Icon library to use                                                  |
+| `--preset`           | Path to a local JSON preset exported from the Creator                |
+| `--registry-version` | Use a specific registry release (for example `1.0.0`) instead of latest |
 
 See [Installation](/docs/installation) for requirements and [Presets](/docs/presets) for the Creator workflow and supported customizations.
 
@@ -61,9 +62,10 @@ npx rlz-ui@latest add <name>
 
 Requires an initialized project. Uses the saved project preset, if configured.
 
-| Flag | Description |
-| ---- | ----------- |
-| `--overwrite` | Replace the requested component without confirmation |
+| Flag                 | Description                                                          |
+| -------------------- | -------------------------------------------------------------------- |
+| `--overwrite`        | Replace the requested component without confirmation                 |
+| `--registry-version` | Use a specific registry release (for example `1.0.0`) instead of latest |
 
 If the requested component already exists, the CLI asks before replacing it.
 The default is **No**. Use `--overwrite` to replace it without a prompt, including
@@ -84,9 +86,10 @@ List all items available in the registry. Use `--type` to filter by category.
 npx rlz-ui@latest list
 ```
 
-| Flag           | Description                                   |
-| -------------- | --------------------------------------------- |
-| `--type`, `-t` | Filter by type: `component`, `hook`, or `lib` |
+| Flag                 | Description                                                          |
+| -------------------- | -------------------------------------------------------------------- |
+| `--type`, `-t`       | Filter by type: `component`, `hook`, or `lib`                        |
+| `--registry-version` | Use a specific registry release instead of the latest stable release |
 
 ```bash
 npx rlz-ui@latest list --type component
@@ -104,4 +107,59 @@ For example:
 
 ```bash
 npx rlz-ui@latest info button
+npx rlz-ui@latest info button --registry-version 1.0.0
 ```
+
+## Registry versions and updates
+
+The CLI installs from published, versioned registry releases, never from the
+`main` branch. Before a command starts, it resolves one registry release and uses
+that same release for every downloaded file.
+
+The selected release and its file integrity are validated before installation. If
+the CLI is too old for a release, the command stops with an explicit update
+message instead of attempting an incompatible installation.
+
+By default, the CLI uses the latest stable registry release. To choose a release
+yourself, use `--registry-version <version>`, set
+`RLZ_REGISTRY_VERSION=<version>`, or add `"registryVersion": "1.0.0"` to
+`rlz.config.json`. The CLI option takes precedence over `RLZ_REGISTRY_VERSION`,
+which takes precedence over `registryVersion`. This precedence applies to `init`,
+`add`, `list` and `info`, and each command uses the resolved release for its
+entire operation. Changing the registry version does not rewrite installed files.
+`add` only writes new files; re-add a component with `--overwrite` (or update your
+CLI with `npx rlz-ui@latest`) when you deliberately want newer component sources.
+
+### Registry lifecycle
+
+Each registry version has a lifecycle status: `active`, `deprecated`, or `blocked`.
+
+- **Active** versions work normally with no warning.
+- **Deprecated** versions remain usable. The CLI prints one warning showing the
+  registry version, deprecation message, recommended version, and sunset date when
+  provided. A sunset date is informational; if support must end, maintainers mark
+  the version `blocked`.
+- **Blocked** versions are refused with the blocking reason and recommended version
+  when provided. `--registry-version`, `RLZ_REGISTRY_VERSION`, and
+  `rlz.config.json` cannot bypass a blocked status.
+
+Pinning a deprecated version still works with a warning; pinning a blocked version
+is rejected. The CLI does not rewrite `rlz.config.json` or silently upgrade a
+version. To migrate from a deprecated version, move to the recommended version (or
+remove the pin to follow latest), update the CLI with `npx rlz-ui@latest` if
+needed, then re-add components with `--overwrite` when you want newer sources.
+
+If lifecycle status cannot be retrieved or validated, the CLI stops rather than
+assuming the release is active. When no lifecycle metadata has been published yet,
+the CLI uses the lifecycle metadata shipped with the selected registry release.
+
+Downloads reject HTTPS-to-HTTP redirects and redirects outside the initial host
+or trusted GitHub release hosts. File installs are staged before replacing
+destinations; existing files are backed up and restored, and new files removed,
+if a replacement fails. Dependency installation runs only after all files are
+prepared and only adds packages. Sequential renames are not a single atomic
+filesystem transaction. If dependency installation fails, dependency manifest
+and lock files are restored when possible and no component files are written,
+though package-manager side effects such as `node_modules` are not rolled back.
+If dependency installation succeeds but a later file replacement fails, added
+packages remain installed; only component files are rolled back.

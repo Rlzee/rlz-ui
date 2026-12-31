@@ -23,8 +23,26 @@ Creator, export the preset as JSON, and apply it during initialization:
 npx rlz-ui@latest init --preset ./my-preset.json
 ```
 
-Browse the documentation (`content/docs` in `apps/docs`) for installation,
-presets and the full CLI reference.
+The documentation in `apps/docs` covers installation, presets and the full CLI
+reference.
+
+## Versioned registry
+
+The CLI installs components from versioned registry releases. By default, it
+uses the latest stable release. You can pin a specific release for every
+command with `--registry-version`, the `RLZ_REGISTRY_VERSION` environment
+variable, or `registryVersion` in `rlz.config.json`:
+
+```bash
+npx rlz-ui@latest add button --registry-version 1.0.0
+RLZ_REGISTRY_VERSION=1.0.0 npx rlz-ui@latest add button
+```
+
+The CLI option takes precedence over the environment variable, which takes
+precedence over the project configuration. Changing the registry version does
+not rewrite files that are already installed; re-add a component with
+`--overwrite` when you deliberately want to refresh its sources. See the CLI
+reference and configuration docs in `apps/docs` for details.
 
 ## What's inside
 

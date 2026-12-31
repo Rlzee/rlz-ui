@@ -8,7 +8,11 @@ export const infoCommand = new Command()
   .name("info")
   .description("Show detailed information about a registry item")
   .argument("<name>", "The name of the registry item")
-  .action(async (name: string) => {
+  .option(
+    "--registry-version <version>",
+    "Use a specific registry release instead of the latest stable release"
+  )
+  .action(async (name: string, options: { registryVersion?: string } = {}) => {
     const fail = (message: string) => {
       process.exitCode = 1;
       logger.error(message);
@@ -18,7 +22,11 @@ export const infoCommand = new Command()
         return fail("Name cannot be empty");
       }
 
-      const registry = await readRegistry();
+      const release = await readRegistry({
+        cwd: process.cwd(),
+        version: options.registryVersion,
+      });
+      const registry = release.manifest;
 
       if (!registry) {
         return fail("Registry not found");

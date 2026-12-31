@@ -8,11 +8,12 @@ import { updateCssPreset } from "@/presets/update-css";
 import { pinProjectPreset } from "@/presets/project";
 import { safeParseWithError } from "@/utils/validation";
 import { createConfig } from "@/config/create";
+import { readConfigRegistryVersion } from "@/config/read";
 import type { rlzConfig, PresetConfig } from "@/config/types";
 import { installInitCss } from "@/utils/init-css";
-import { UI_URL } from "@/config";
 import { defaultAliasesRlzConfig } from "@/config/constants";
 import { defaultDependencies } from "@/config";
+import { getReleaseFile, type RegistryRelease } from "@/registry/client";
 import { installDependencies } from "@/utils/install-dependencies";
 import { ensureTsconfigPaths } from "@/utils/ensure-config-path";
 import { updateViteConfig } from "@/utils/update-vite-config";
@@ -35,6 +36,7 @@ type InitOptions = {
   iconLib?: IconLib;
   preset?: RegistryPreset;
   presetConfig?: PresetConfig;
+  release: RegistryRelease;
 };
 
 function validateFont(
@@ -61,6 +63,7 @@ export async function runInit({
   iconLib,
   preset,
   presetConfig,
+  release,
 }: InitOptions): Promise<void> {
   const hasSrc = await fs.pathExists(path.join(cwd, "src"));
   const rootDir = hasSrc ? "src" : ".";
@@ -318,6 +321,7 @@ export async function runInit({
     preset && presetConfig
       ? await pinProjectPreset(cwd, presetConfig, preset)
       : presetConfig;
+  const existingRegistryVersion = readConfigRegistryVersion(cwd);
   const rlzConfig: rlzConfig = {
     framework,
     dirs: {
@@ -328,6 +332,9 @@ export async function runInit({
     icons: selectedIconLib,
     ...(pinnedPreset && {
       preset: pinnedPreset,
+    }),
+    ...(existingRegistryVersion && {
+      registryVersion: existingRegistryVersion,
     }),
   };
 
@@ -351,15 +358,17 @@ export async function runInit({
   // CSS
   // --------------------------------
 
-  const cssUrl =
+  const cssPathKey =
     framework === "vite"
-      ? `${UI_URL}/styles/globals.vite.css`
-      : `${UI_URL}/styles/globals.css`;
+      ? release.manifest.styles.vite
+      : release.manifest.styles.globals;
+  const cssFile = getReleaseFile(release, cssPathKey);
 
   const cssResult = await installInitCss({
     cwd,
     cssPath: validatedCssPath,
-    cssUrl,
+    cssUrl: cssFile.url,
+    cssSha256: cssFile.sha256,
     mode: cssMode,
   });
 

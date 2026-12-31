@@ -15,9 +15,17 @@ export const listCommand = new Command()
       ", "
     )}`
   )
-  .action(async (opts: { type?: string }) => {
+  .option(
+    "--registry-version <version>",
+    "Use a specific registry release instead of the latest stable release"
+  )
+  .action(async (opts: { type?: string; registryVersion?: string }) => {
     try {
-      const registry = await readRegistry();
+      const release = await readRegistry({
+        cwd: process.cwd(),
+        version: opts.registryVersion,
+      });
+      const registry = release.manifest;
 
       if (!registry) {
         process.exitCode = 1;

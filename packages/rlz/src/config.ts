@@ -1,11 +1,11 @@
-export const UI_ROOT_URL =
-  "https://raw.githubusercontent.com/Rlzee/rlz-ui/main/packages/ui";
+export const REGISTRY_LATEST_URL =
+  "https://github.com/Rlzee/rlz-ui/releases/latest/download/latest.json";
 
-export const UI_URL =
-  "https://raw.githubusercontent.com/Rlzee/rlz-ui/main/packages/ui/src";
+export const REGISTRY_LIFECYCLE_URL =
+  "https://github.com/Rlzee/rlz-ui/releases/latest/download/lifecycle.json";
 
-export const UI_REGISTRY_URL =
-  "https://raw.githubusercontent.com/Rlzee/rlz-ui/main/packages/ui/registry.json";
+export const REGISTRY_RELEASE_BASE_URL =
+  "https://github.com/Rlzee/rlz-ui/releases/download";
 
 export const defaultDependencies: string[] = [
   "@base-ui/react",
