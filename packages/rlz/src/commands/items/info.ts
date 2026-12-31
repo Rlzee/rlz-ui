@@ -22,7 +22,10 @@ export const infoCommand = new Command()
         return fail("Name cannot be empty");
       }
 
-      const release = await readRegistry({ version: options.registryVersion });
+      const release = await readRegistry({
+        cwd: process.cwd(),
+        version: options.registryVersion,
+      });
       const registry = release.manifest;
 
       if (!registry) {

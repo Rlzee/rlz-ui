@@ -142,7 +142,8 @@ Choose the library during initialization, or use the `--icon-lib` option. Editin
 
 ## Registry Version
 
-`registryVersion` is optional and pins `add` to a specific stable registry release:
+`registryVersion` is optional and pins the registry release used by `init`, `add`,
+`list` and `info`:
 
 ```json
 {
@@ -151,11 +152,11 @@ Choose the library during initialization, or use the `--icon-lib` option. Editin
 ```
 
 When omitted, the CLI resolves the latest stable release from `latest.json`. When
-set, every `add` uses that release until you change or remove the value. This is
-independent of the CLI version and does not rewrite files that are already
-installed; use `npx rlz-ui@latest add <name> --overwrite` to deliberately refresh a
-component. The `--registry-version` CLI option and `RLZ_REGISTRY_VERSION`
-environment variable take precedence over this field.
+set, each command uses that release for its entire operation until you change or
+remove the value. This is independent of the CLI version and does not rewrite
+files that are already installed; use `npx rlz-ui@latest add <name> --overwrite`
+to deliberately refresh a component. The `--registry-version` CLI option takes
+precedence over `RLZ_REGISTRY_VERSION`, which takes precedence over this field.
 
 ## Preset
 

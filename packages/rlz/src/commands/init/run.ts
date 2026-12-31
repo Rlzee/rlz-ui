@@ -8,6 +8,7 @@ import { updateCssPreset } from "@/presets/update-css";
 import { pinProjectPreset } from "@/presets/project";
 import { safeParseWithError } from "@/utils/validation";
 import { createConfig } from "@/config/create";
+import { readConfigRegistryVersion } from "@/config/read";
 import type { rlzConfig, PresetConfig } from "@/config/types";
 import { installInitCss } from "@/utils/init-css";
 import { defaultAliasesRlzConfig } from "@/config/constants";
@@ -320,6 +321,7 @@ export async function runInit({
     preset && presetConfig
       ? await pinProjectPreset(cwd, presetConfig, preset)
       : presetConfig;
+  const existingRegistryVersion = readConfigRegistryVersion(cwd);
   const rlzConfig: rlzConfig = {
     framework,
     dirs: {
@@ -330,6 +332,9 @@ export async function runInit({
     icons: selectedIconLib,
     ...(pinnedPreset && {
       preset: pinnedPreset,
+    }),
+    ...(existingRegistryVersion && {
+      registryVersion: existingRegistryVersion,
     }),
   };
 

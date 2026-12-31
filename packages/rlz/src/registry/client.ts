@@ -2,6 +2,7 @@ import {
   REGISTRY_MANIFEST_SCHEMA_VERSION,
   RegistryLatestSchema,
   RegistryReleaseManifestSchema,
+  assertSafeReleasePath,
   type RegistryLatest,
   type RegistryReleaseManifest,
 } from "@rlzee/registry";
@@ -17,6 +18,29 @@ export type RegistryRelease = {
   commit: string;
   baseUrl: string;
 };
+
+export type RegistryVersionResolutionOptions = {
+  explicitVersion?: string;
+  configVersion?: string;
+  envVersion?: string;
+};
+
+/**
+ * Single precedence rule for every command:
+ * explicit CLI override > RLZ_REGISTRY_VERSION > project config > latest.
+ */
+export function selectRegistryVersion({
+  explicitVersion,
+  configVersion,
+  envVersion,
+}: RegistryVersionResolutionOptions): string | undefined {
+  return (
+    explicitVersion?.trim() ||
+    envVersion?.trim() ||
+    configVersion?.trim() ||
+    undefined
+  );
+}
 
 export type ResolveRegistryReleaseOptions = {
   /** Pin a specific release (with or without a leading "v"). Omit for latest. */
@@ -68,19 +92,6 @@ export function assertCliCompatibility(
   }
 }
 
-function assertSafeReleasePath(relativePath: string, label: string) {
-  if (
-    !relativePath ||
-    relativePath.startsWith("/") ||
-    relativePath.includes("\\") ||
-    relativePath
-      .split("/")
-      .some((part) => part === ".." || part === "." || part === "")
-  ) {
-    throw new Error(`Invalid ${label} path in registry manifest: "${relativePath}"`);
-  }
-}
-
 export function validateManifestReferences(
   manifest: RegistryReleaseManifest
 ): void {
@@ -99,11 +110,18 @@ export function validateManifestReferences(
 
   for (const item of Object.values(manifest.items)) {
     assertSafeReleasePath(item.path, `item "${item.id}"`);
+    if (item.type === "component" && item.destPath !== undefined) {
+      assertSafeReleasePath(item.destPath, `item "${item.id}" destination`);
+    }
     if (!manifest.files[item.path]) {
       throw new Error(
         `Registry release ${manifest.release.tag} is missing the file entry for item "${item.id}" (${item.path}).`
       );
     }
+  }
+
+  for (const preset of Object.values(manifest.presets)) {
+    assertSafeReleasePath(preset.path, `preset "${preset.id}"`);
   }
 
   for (const [name, stylePath] of Object.entries(manifest.styles)) {

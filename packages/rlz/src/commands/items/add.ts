@@ -6,7 +6,6 @@ import { readConfig } from "@/config/read";
 import { readRegistry } from "@/utils/read-registry";
 import { resolveDirs } from "@/config/utils";
 import { installItem } from "@/utils/install-item";
-import { installDependencies } from "@/utils/install-dependencies";
 import { getIconLibraryDependency } from "@/icons/dependencies";
 import { resolveProjectPreset } from "@/presets/project";
 
@@ -37,11 +36,10 @@ export const addCommand = new Command()
         const config = readConfig(cwd);
         if (!config) return fail("Config files not found");
 
-        const envVersion = process.env.RLZ_REGISTRY_VERSION?.trim();
         const release = await readRegistry({
-          version:
-            options.registryVersion ??
-            (envVersion ? undefined : config.registryVersion),
+          cwd,
+          configVersion: config.registryVersion,
+          version: options.registryVersion,
         });
         const registry = release.manifest;
         logger.info(
@@ -71,12 +69,6 @@ export const addCommand = new Command()
         });
         const preset = await resolveProjectPreset(cwd, config.preset, registry);
 
-        await installDependencies(
-          [getIconLibraryDependency(config.icons)],
-          cwd,
-          true
-        );
-
         const outcome = await installItem({
           item,
           registry,
@@ -85,6 +77,8 @@ export const addCommand = new Command()
           config,
           cwd,
           preset,
+          // Installed only after every file has been prepared successfully.
+          extraDependencies: [getIconLibraryDependency(config.icons)],
           async confirmOverwrite(filePath) {
             if (options.overwrite) return true;
             if (!process.stdin.isTTY || !process.stdout.isTTY) {

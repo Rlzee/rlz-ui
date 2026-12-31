@@ -129,7 +129,20 @@ installation.
 
 To choose a release yourself instead of following latest, use
 `--registry-version <version>`, set `RLZ_REGISTRY_VERSION=<version>`, or add
-`"registryVersion": "1.0.0"` to `rlz.config.json` for `add`. Changing the
-registry version does not rewrite installed files. `add` only writes new files;
-re-add a component with `--overwrite` (or update your CLI with `npx rlz-ui@latest`)
-when you deliberately want newer component sources.
+`"registryVersion": "1.0.0"` to `rlz.config.json`. This precedence applies to
+`init`, `add`, `list` and `info`, and each command uses the resolved release for
+every manifest and file download. Changing the registry version does not rewrite
+installed files. `add` only writes new files; re-add a component with
+`--overwrite` (or update your CLI with `npx rlz-ui@latest`) when you deliberately
+want newer component sources.
+
+Downloads reject HTTPS-to-HTTP redirects and redirects outside the initial host
+or trusted GitHub release hosts. File installs are staged before replacing
+destinations; existing files are backed up and restored, and new files removed,
+if a replacement fails. Dependency installation runs only after all files are
+prepared and only adds packages. Sequential renames are not a single atomic
+filesystem transaction. If dependency installation fails, dependency manifest
+and lock files are restored when possible and no component files are written,
+though package-manager side effects such as `node_modules` are not rolled back.
+If dependency installation succeeds but a later file replacement fails, added
+packages remain installed; only component files are rolled back.

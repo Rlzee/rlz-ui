@@ -21,7 +21,10 @@ export const listCommand = new Command()
   )
   .action(async (opts: { type?: string; registryVersion?: string }) => {
     try {
-      const release = await readRegistry({ version: opts.registryVersion });
+      const release = await readRegistry({
+        cwd: process.cwd(),
+        version: opts.registryVersion,
+      });
       const registry = release.manifest;
 
       if (!registry) {

@@ -104,9 +104,23 @@ npx rlz-ui@latest add button --registry-version 1.0.0
 RLZ_REGISTRY_VERSION=1.0.0 npx rlz-ui@latest add button
 ```
 
-Persist a pin in `rlz.config.json` with `"registryVersion": "1.0.0"`. `add` does
-not modify already installed files; re-add with `--overwrite` when a deliberate
-component update is wanted.
+Persist a pin in `rlz.config.json` with `"registryVersion": "1.0.0"`. Every
+command that resolves the registry (`init`, `add`, `list` and `info`) honors the
+same precedence: `--registry-version`, then `RLZ_REGISTRY_VERSION`, then the
+project's `registryVersion`, then `latest.json`. `add` does not modify already
+installed files; re-add with `--overwrite` when a deliberate component update is
+wanted.
+
+Downloads reject HTTPS-to-HTTP redirects and any redirect outside the initial
+host or trusted GitHub release hosts. File installs are staged before replacing
+destinations; existing files are backed up and restored (and new files removed)
+if a replacement fails. Dependency installation runs only after all files are
+prepared and only adds packages. Sequential file renames are not a single atomic
+filesystem transaction. If dependency installation fails, dependency manifest
+and lock files are restored when possible and no component files are written,
+though package-manager side effects such as `node_modules` are not rolled back.
+If dependency installation succeeds but a later file replacement fails, added
+packages remain installed; only component files are rolled back.
 
 ### Publishing a release
 

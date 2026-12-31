@@ -156,6 +156,7 @@ export const initCommand = new Command()
         // --------------------------------
 
         const release = await readRegistry({
+          cwd,
           version: options.registryVersion,
         });
 

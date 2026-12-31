@@ -9,6 +9,7 @@ import {
   type RegistryReleaseManifest,
 } from "./release";
 import { RegistrySchema } from "./schema";
+import { getReleasePathError } from "./paths";
 
 export const RELEASE_STYLE_PATHS = {
   globals: "styles/globals.css",
@@ -50,13 +51,9 @@ export function releaseAssetName(relativePath: string): string {
 }
 
 function assertSafeRelativePath(relativePath: string) {
-  if (
-    !relativePath ||
-    relativePath.startsWith("/") ||
-    relativePath.includes("\\") ||
-    relativePath.split("/").some((part) => part === ".." || part === ".")
-  ) {
-    throw new Error(`Unsafe release file path: "${relativePath}"`);
+  const reason = getReleasePathError(relativePath);
+  if (reason) {
+    throw new Error(`Unsafe release file path "${relativePath}": ${reason}`);
   }
 }
 
@@ -83,7 +80,13 @@ export async function generateReleaseBundle({
   const relativePaths = new Set<string>();
   for (const item of Object.values(devRegistry.items)) {
     assertSafeRelativePath(item.path);
+    if (item.type === "component" && item.destPath !== undefined) {
+      assertSafeRelativePath(item.destPath);
+    }
     relativePaths.add(item.path);
+  }
+  for (const preset of Object.values(devRegistry.presets)) {
+    assertSafeRelativePath(preset.path);
   }
   for (const stylePath of Object.values(RELEASE_STYLE_PATHS)) {
     assertSafeRelativePath(stylePath);

@@ -5,6 +5,7 @@ export * from "./define";
 export * from "./read";
 export * from "./schema";
 export * from "./release";
+export * from "./paths";
 
 // icons
 

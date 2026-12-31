@@ -1,18 +1,23 @@
 import fs from "fs-extra";
 import path from "path";
+import { rmdir } from "node:fs/promises";
 
 import { Project } from "ts-morph";
 import { downloadFile } from "@/utils/get-ui-file";
 import { UpdateComponent } from "@/utils/update-component";
-import { installDependencies } from "@/utils/install-dependencies";
+import {
+  installDependencies,
+  validateDependencyNames,
+} from "@/utils/install-dependencies";
 
 import type { rlzConfig } from "@/config/types";
 import type { RegistryRelease } from "@/registry/client";
-import type {
-  Registry,
-  RegistryItem,
-  RegistryPreset,
-  RegistryReleaseManifest,
+import {
+  assertSafeReleasePath,
+  type Registry,
+  type RegistryItem,
+  type RegistryPreset,
+  type RegistryReleaseManifest,
 } from "@rlzee/registry";
 
 type InstallItemOptions = {
@@ -23,6 +28,8 @@ type InstallItemOptions = {
   cwd: string;
   preset?: RegistryPreset;
   release?: RegistryRelease;
+  /** Additional dependencies to install after file preparation (for example an icon library). */
+  extraDependencies?: string[];
   confirmOverwrite?: (filePath: string) => Promise<boolean>;
 };
 
@@ -31,6 +38,42 @@ type Download = (
   destination: string,
   expectedSha256?: string
 ) => Promise<void>;
+
+/**
+ * Internal seams used by tests to simulate project/fs failures. Production
+ * callers should omit this argument.
+ */
+export type InstallItemOperations = {
+  rename?: (oldPath: string, newPath: string) => Promise<void>;
+  remove?: (targetPath: string) => Promise<void>;
+  installDependencies?: (
+    deps: string[],
+    cwd: string,
+    silent?: boolean
+  ) => Promise<void>;
+};
+
+type StagedEntry = {
+  staging: string;
+  replacement: string;
+  itemPath: string;
+};
+
+type CommitRecord = StagedEntry & {
+  backupPath: string;
+  hadOriginal: boolean;
+  installed: boolean;
+};
+
+const DEPENDENCY_MANIFEST_FILES = [
+  "package.json",
+  "pnpm-lock.yaml",
+  "package-lock.json",
+  "yarn.lock",
+  "bun.lock",
+  "bun.lockb",
+  "deno.lock",
+];
 
 const typeToDir = {
   component: "components",
@@ -44,11 +87,185 @@ function getItemPath(item: RegistryItem, dirs: Record<string, string>) {
     throw new Error(`Target directory not found for type: ${item.type}`);
   }
 
-  const subDir = item.type === "component" ? item.destPath ?? "ui" : "";
-  if (subDir.includes("..")) {
-    throw new Error(`Invalid destPath in registry for ${item.name}`);
+  if (item.type === "component") {
+    const subDir = item.destPath ?? "ui";
+    assertSafeReleasePath(subDir, `destination for item "${item.name}"`);
+    return path.join(baseDir, subDir, path.basename(item.path));
   }
-  return path.join(baseDir, subDir, path.basename(item.path));
+
+  return path.join(baseDir, path.basename(item.path));
+}
+
+async function ensureDirTracked(dir: string, createdDirs: string[]) {
+  const missing: string[] = [];
+  let current = dir;
+  while (!(await fs.pathExists(current))) {
+    missing.push(current);
+    const parent = path.dirname(current);
+    if (parent === current) break;
+    current = parent;
+  }
+
+  await fs.ensureDir(dir);
+
+  for (const created of missing.reverse()) {
+    createdDirs.push(created);
+  }
+}
+
+async function snapshotDependencyManifests(
+  cwd: string
+): Promise<Map<string, Buffer | null>> {
+  const snapshot = new Map<string, Buffer | null>();
+  for (const name of DEPENDENCY_MANIFEST_FILES) {
+    const filePath = path.join(cwd, name);
+    snapshot.set(
+      filePath,
+      (await fs.pathExists(filePath)) ? await fs.readFile(filePath) : null
+    );
+  }
+  return snapshot;
+}
+
+async function restoreDependencyManifests(
+  snapshot: Map<string, Buffer | null>
+): Promise<string[]> {
+  const errors: string[] = [];
+  for (const [filePath, contents] of snapshot) {
+    try {
+      if (contents === null) {
+        await fs.remove(filePath);
+      } else {
+        await fs.writeFile(filePath, contents);
+      }
+    } catch (error) {
+      errors.push(
+        `${filePath}: ${error instanceof Error ? error.message : String(error)}`
+      );
+    }
+  }
+  return errors;
+}
+
+async function installDependenciesWithManifestRollback(
+  deps: string[],
+  cwd: string,
+  installer: NonNullable<InstallItemOperations["installDependencies"]>
+): Promise<void> {
+  if (deps.length === 0) return;
+
+  const snapshot = await snapshotDependencyManifests(cwd);
+  try {
+    await installer(deps, cwd, true);
+  } catch (error) {
+    const restoreErrors = await restoreDependencyManifests(snapshot);
+    const message = error instanceof Error ? error.message : String(error);
+    if (restoreErrors.length > 0) {
+      throw new Error(
+        `Dependency installation failed (${message}) and some dependency manifest files could not be restored: ${restoreErrors.join("; ")}. No component files were installed.`,
+        { cause: error }
+      );
+    }
+    throw new Error(
+      `Dependency installation failed (${message}). Project dependency manifests were restored; no component files were installed.`,
+      { cause: error }
+    );
+  }
+}
+
+/**
+ * Replaces staged files one by one. Individual renames are atomic on the same
+ * filesystem, but a series of renames is not a single atomic transaction.
+ * Existing files are moved into their staging directory first so a failed
+ * rename can restore every previous file and remove files created during this
+ * commit. If a rollback itself fails, the staging directory holding the backup
+ * is preserved and its path is reported to the caller.
+ */
+async function commitStagedEntries(
+  staged: StagedEntry[],
+  rename: (oldPath: string, newPath: string) => Promise<void>,
+  remove: (targetPath: string) => Promise<void>,
+  preserveStaging: Set<string>
+): Promise<void> {
+  const records: CommitRecord[] = [];
+
+  try {
+    for (const entry of staged) {
+      const record: CommitRecord = {
+        ...entry,
+        backupPath: path.join(
+          entry.staging,
+          `.backup-${path.basename(entry.itemPath)}`
+        ),
+        hadOriginal: false,
+        installed: false,
+      };
+      records.push(record);
+
+      if (await fs.pathExists(entry.itemPath)) {
+        await rename(entry.itemPath, record.backupPath);
+        record.hadOriginal = true;
+      }
+
+      await rename(entry.replacement, entry.itemPath);
+      record.installed = true;
+    }
+  } catch (error) {
+    const rollbackErrors: string[] = [];
+
+    for (const record of [...records].reverse()) {
+      if (record.installed) {
+        try {
+          await remove(record.itemPath);
+          record.installed = false;
+        } catch (rollbackError) {
+          rollbackErrors.push(
+            `remove ${record.itemPath}: ${
+              rollbackError instanceof Error
+                ? rollbackError.message
+                : String(rollbackError)
+            }`
+          );
+        }
+      }
+
+      if (record.hadOriginal) {
+        try {
+          await rename(record.backupPath, record.itemPath);
+          record.hadOriginal = false;
+        } catch (rollbackError) {
+          preserveStaging.add(record.staging);
+          rollbackErrors.push(
+            `restore ${record.itemPath}: ${
+              rollbackError instanceof Error
+                ? rollbackError.message
+                : String(rollbackError)
+            }`
+          );
+        }
+      }
+    }
+
+    const originalMessage =
+      error instanceof Error ? error.message : String(error);
+
+    if (rollbackErrors.length > 0) {
+      const preserved = [...preserveStaging];
+      const preservedNote =
+        preserved.length > 0
+          ? `. Backup files were preserved in: ${preserved.join(", ")}`
+          : "";
+      throw new Error(
+        `Component installation failed (${originalMessage}) and rollback was incomplete: ${rollbackErrors.join("; ")}${preservedNote}`,
+        { cause: error }
+      );
+    }
+
+    throw new Error(
+      `Component installation failed and all file changes were rolled back: ${originalMessage}`,
+      { cause: error }
+    );
+  }
 }
 
 export async function installItem(
@@ -60,11 +277,18 @@ export async function installItem(
     cwd,
     preset,
     release,
+    extraDependencies = [],
     confirmOverwrite,
   }: InstallItemOptions,
   download: Download = (url, destination, expectedSha256) =>
-    downloadFile(url, destination, { expectedSha256 })
+    downloadFile(url, destination, { expectedSha256 }),
+  operations: InstallItemOperations = {}
 ) {
+  const rename = operations.rename ?? fs.rename;
+  const remove = operations.remove ?? fs.remove;
+  const dependencyInstaller =
+    operations.installDependencies ?? installDependencies;
+
   const visited = new Set<string>();
   const plan: Array<{
     item: RegistryItem;
@@ -110,10 +334,6 @@ export async function installItem(
         componentEdits: preset?.components,
       });
     }
-
-    if (item.dependencies?.length) {
-      await installDependencies(item.dependencies, cwd, true);
-    }
   };
 
   // Plan every file and resolve overwrite confirmation before touching disk.
@@ -158,14 +378,24 @@ export async function installItem(
 
   await planItem(item.id, true);
 
-  const staged: Array<{ staging: string; replacement: string; itemPath: string }> =
-    [];
+  const dependencies = [
+    ...new Set([
+      ...plan.flatMap((entry) => entry.item.dependencies ?? []),
+      ...extraDependencies,
+    ]),
+  ];
+  // Validate package names before any download or project modification.
+  validateDependencyNames(dependencies);
+
+  const staged: StagedEntry[] = [];
+  const preserveStaging = new Set<string>();
+  const createdDirs: string[] = [];
 
   try {
-    // Prepare every file in staging first. A failed download, checksum,
-    // transformation or dependency install leaves every destination untouched.
+    // Prepare every file in staging first. A failed download, checksum or
+    // transformation leaves every destination untouched.
     for (const entry of plan) {
-      await fs.ensureDir(path.dirname(entry.itemPath));
+      await ensureDirTracked(path.dirname(entry.itemPath), createdDirs);
       const staging = await fs.mkdtemp(
         path.join(path.dirname(entry.itemPath), ".rlz-")
       );
@@ -174,12 +404,30 @@ export async function installItem(
       await prepareItem(entry.item, replacement);
     }
 
-    // Commit only after all files were prepared successfully.
-    for (const entry of staged) {
-      await fs.rename(entry.replacement, entry.itemPath);
-    }
+    // Dependency installation is additive and happens only after all files
+    // were downloaded and transformed successfully, but before any source file
+    // is committed. If npm fails, package manifests are restored and no
+    // component files are written; node_modules itself is managed by the
+    // package manager and is not rolled back. If a later file commit fails,
+    // component files are rolled back but successfully installed packages
+    // remain, because dependency installation is not reversed.
+    await installDependenciesWithManifestRollback(
+      dependencies,
+      cwd,
+      dependencyInstaller
+    );
+
+    // Commit all files with backup + rollback support.
+    await commitStagedEntries(staged, rename, remove, preserveStaging);
   } finally {
-    await Promise.all(staged.map((entry) => fs.remove(entry.staging)));
+    await Promise.all(
+      staged
+        .filter((entry) => !preserveStaging.has(entry.staging))
+        .map((entry) => fs.remove(entry.staging).catch(() => undefined))
+    );
+    for (const dir of [...createdDirs].reverse()) {
+      await rmdir(dir).catch(() => undefined);
+    }
   }
 
   const root = plan.find((entry) => entry.requested);
