@@ -70,16 +70,70 @@ const typeToDir = {
   lib: "lib",
 } as const;
 
+const SAFE_DEST_SEGMENT = /^[A-Za-z0-9._-]+$/;
+const WINDOWS_DRIVE = /^[A-Za-z]:/;
+const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i;
+
+function getDestPathError(relativePath: unknown): string | null {
+  if (typeof relativePath !== "string" || relativePath.length === 0) {
+    return "path must be a non-empty string";
+  }
+
+  if (relativePath.length > 1024) {
+    return "path is too long";
+  }
+
+  if (relativePath.includes("\\")) {
+    return "Windows path separators are not allowed";
+  }
+
+  if (relativePath.includes("\0")) {
+    return "NUL characters are not allowed";
+  }
+
+  if (relativePath.startsWith("/")) {
+    return "absolute paths are not allowed";
+  }
+
+  if (WINDOWS_DRIVE.test(relativePath)) {
+    return "Windows drive paths are not allowed";
+  }
+
+  if (relativePath.includes("%")) {
+    return "percent-encoded or ambiguous characters are not allowed";
+  }
+
+  for (const segment of relativePath.split("/")) {
+    if (segment === "") {
+      return "empty path segments are not allowed";
+    }
+
+    if (segment === "." || segment === "..") {
+      return "relative traversal segments are not allowed";
+    }
+
+    if (segment.endsWith(".")) {
+      return "segments ending with a dot are not allowed";
+    }
+
+    if (!SAFE_DEST_SEGMENT.test(segment)) {
+      return `segment "${segment}" contains invalid characters`;
+    }
+
+    if (WINDOWS_RESERVED.test(segment)) {
+      return `segment "${segment}" is a reserved Windows device name`;
+    }
+  }
+
+  return null;
+}
+
 function assertSafeDestPath(relativePath: string, label: string) {
-  if (
-    !relativePath ||
-    relativePath.startsWith("/") ||
-    relativePath.includes("\\") ||
-    relativePath
-      .split("/")
-      .some((part) => part === ".." || part === "." || part === "")
-  ) {
-    throw new Error(`Invalid ${label} path in registry: "${relativePath}"`);
+  const reason = getDestPathError(relativePath);
+  if (reason) {
+    throw new Error(
+      `Invalid ${label} path in registry: "${relativePath}" (${reason})`
+    );
   }
 }
 

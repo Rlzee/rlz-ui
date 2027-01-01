@@ -257,3 +257,46 @@ test("failed downloads leave the original file intact and clean up staging", asy
   assert.equal(await readFile(button, "utf8"), "// Local Button");
   assert.deepEqual(await readdir(path.dirname(button)), ["button.tsx"]);
 });
+
+test("rejects unsafe component destination paths before downloading", async (t) => {
+  const { options } = await fixture(t);
+  const buttonItem = registry.items.button;
+  assert.ok(buttonItem?.type === "component");
+  const unsafePaths = [
+    "",
+    "../outside",
+    "ui/../outside",
+    "ui/./button",
+    "ui//button",
+    "/absolute/ui",
+    "C:/windows/ui",
+    "ui\\button",
+    "ui/%2e%2e/button",
+    "ui/bad:name",
+    "ui/CON",
+    "ui/button.",
+  ];
+
+  for (const destPath of unsafePaths) {
+    const unsafeRegistry: Registry = {
+      ...registry,
+      items: {
+        ...registry.items,
+        button: { ...buttonItem, destPath },
+      },
+    };
+    await assert.rejects(
+      installItem(
+        {
+          ...options,
+          registry: unsafeRegistry,
+          item: unsafeRegistry.items.button!,
+        },
+        async () => {
+          assert.fail(`Unsafe path "${destPath}" must be rejected before download`);
+        }
+      ),
+      /Invalid destination for item "Button" path in registry/
+    );
+  }
+});

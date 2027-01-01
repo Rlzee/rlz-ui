@@ -23,8 +23,8 @@ Creator, export the preset as JSON, and apply it during initialization:
 npx rlz-ui@latest init --preset ./my-preset.json
 ```
 
-Browse the documentation (`content/docs` in `apps/docs`) for installation,
-presets and the full CLI reference.
+The documentation in `apps/docs` covers installation, presets and the full CLI
+reference.
 
 ## What's inside
 
