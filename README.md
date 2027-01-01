@@ -7,84 +7,116 @@ project without building a design system from scratch.
 
 Built for React, Next.js and Vite with TypeScript, Tailwind CSS v4 and Base UI.
 
+## Why rlz-ui
+
+- **Production-ready components.** Start with a complete set of accessible UI
+  building blocks instead of wiring primitives and styles from scratch.
+- **You own the source.** Components are added to your project as editable
+  files, so you can adjust their structure, styles and API directly.
+- **Visual customization.** Shape colors, typography, animations and component
+  styles in the Creator and preview the result as you go.
+- **Reusable presets.** Save your design as a preset and reuse it across your
+  project, so new components match the rest of your UI automatically.
+
 ## Quick start
 
-Add rlz-ui to an existing project that uses TypeScript and Tailwind CSS v4+:
+Works with existing React, Next.js and Vite projects using TypeScript and
+Tailwind CSS v4+.
+
+Initialize rlz-ui in your project:
 
 ```bash
 npx rlz-ui@latest init
+```
+
+Then add your first component:
+
+```bash
 npx rlz-ui@latest add button
 ```
 
-You can also customize your theme and component styles visually in the
-Creator, export the preset as JSON, and apply it during initialization:
+The CLI detects your framework, TypeScript and Tailwind setup, installs the
+required dependencies and adds the component as source in your project. Run
+commands from your project root.
+
+### Use a Creator preset
+
+Customize your theme and component styles in the Creator, preview them on real
+components, then export the result as a JSON preset and apply it during
+initialization:
 
 ```bash
 npx rlz-ui@latest init --preset ./my-preset.json
 ```
 
-The documentation in `apps/docs` covers installation, presets and the full CLI
-reference.
-
-## What's inside
-
-This monorepo uses [Turborepo](https://turborepo.com) and [pnpm](https://pnpm.io).
-
-### Apps
-
-- `apps/docs` — Next.js documentation site, component docs, Creator and
-  interactive preset showcase.
-- `apps/next-test` — Next.js test project for generated components.
-- `apps/vite-test` — Vite test project for generated components.
-
-### Packages
-
-- `packages/rlz` — the `rlz-ui` CLI (`init`, `add`, `list`, `info`).
-- `packages/registry` — component registry schemas and definitions.
-- `packages/ui` — source components, hooks, libs and theme styles used by the
-  docs, Creator and registry.
-- `packages/preset-transform` — Node-only preset transformations shared by the
-  CLI and the Creator source preview.
-- `packages/fonts` — Google Fonts metadata used during setup.
-
-## Local development
-
-Requires Node.js 22+ and pnpm.
+Your preset is saved with your project and applied automatically when you add
+components later:
 
 ```bash
-pnpm install
-pnpm build
-pnpm dev
+npx rlz-ui@latest add dialog
 ```
 
-Other useful commands:
+## Components
 
-```bash
-pnpm lint
-pnpm check-types
-pnpm --filter rlz-ui test
-pnpm --filter docs test:preset
+rlz-ui includes 50 components and 2 hooks, built on Base UI primitives and
+styled with Tailwind CSS v4.
+
+**Form and input:** Autocomplete, Button, Checkbox, Combobox, Field, Fieldset,
+Form, Input, Input Group, Label, Number Field, OTP Field, Radio Group, Select,
+Slider, Switch, Textarea, Toggle.
+
+**Layout and navigation:** Accordion, Breadcrumb, Collapsible, Command, Context
+Menu, Drawer, Group, Listbox, Menu, Menubar, Popover, Preview Card, Scroll Area,
+Separator, Sidebar, Table, Tabs, Toolbar, Tooltip.
+
+**Feedback and display:** Alert, Alert Dialog, Avatar, Badge, Card, Chart,
+Dialog, Empty, Kbd, Meter, Progress, Skeleton, Toast.
+
+**Hooks:** `use-copy-to-clipboard`, `use-mobile`.
+
+## Using components
+
+Components are copied into your project, for example at
+`src/components/ui/button.tsx`. Import them from your local files and use them
+like any other React component:
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function Actions() {
+  return (
+    <>
+      <Button>Get started</Button>
+      <Button variant="outline" size="sm">
+        Learn more
+      </Button>
+    </>
+  );
+}
 ```
 
-To regenerate the UI registry after changing capability detection or component
-sources:
+Installed source files are yours to edit. Re-adding a component asks before
+replacing it, or use `npx rlz-ui@latest add <name> --overwrite` to replace it
+without confirmation.
 
-```bash
-pnpm --filter @rlzee/ui build:registry
-```
+## CLI
 
-## Publishing the CLI
+| Command                         | Description                                   |
+| ------------------------------- | --------------------------------------------- |
+| `npx rlz-ui@latest init`        | Set up rlz-ui in an existing project          |
+| `npx rlz-ui@latest add <name>`  | Add a component, hook or lib to your project  |
+| `npx rlz-ui@latest list`        | List available items; filter with `--type`    |
+| `npx rlz-ui@latest info <name>` | Show an item's details and dependencies       |
 
-Only `rlz-ui` is published to npm. The internal workspace packages
-(`@rlzee/registry`, `@rlzee/fonts`, and `@rlzee/preset-transform`) are private
-and are embedded into the CLI bundle at build time. Build from the monorepo
-root, then publish only the CLI:
+Use `--help` on any command to see its options.
 
-```bash
-pnpm --filter rlz-ui... run build
-pnpm publish:cli
-```
+## Documentation
+
+The full documentation lives in the
+[rlz-ui documentation](https://github.com/Rlzee/rlz-ui/tree/main/apps/docs/content/docs)
+and covers installation, configuration, components, presets and the complete
+CLI reference.
 
 ## License
 
-MIT
+[MIT](./LICENSE.md)
