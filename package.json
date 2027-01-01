@@ -17,6 +17,7 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
+    "publish:cli": "pnpm --filter ./packages/rlz publish",
     "update:base-ui": "pnpm -r up @base-ui/react --latest"
   },
   "packageManager": "pnpm@9.0.0",

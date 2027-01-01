@@ -73,6 +73,18 @@ sources:
 pnpm --filter @rlzee/ui build:registry
 ```
 
+## Publishing the CLI
+
+Only `rlz-ui` is published to npm. The internal workspace packages
+(`@rlzee/registry`, `@rlzee/fonts`, and `@rlzee/preset-transform`) are private
+and are embedded into the CLI bundle at build time. Build from the monorepo
+root, then publish only the CLI:
+
+```bash
+pnpm --filter rlz-ui... run build
+pnpm publish:cli
+```
+
 ## License
 
 MIT

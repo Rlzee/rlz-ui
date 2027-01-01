@@ -3,9 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "description": "",
-  "publishConfig": {
-    "access": "public"
-  },
+  "private": true,
   "license": "MIT",
   "author": {
     "name": "Rlzee",
