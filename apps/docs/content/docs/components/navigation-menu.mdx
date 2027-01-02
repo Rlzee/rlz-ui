@@ -1,0 +1,182 @@
+---
+title: Navigation Menu
+description: Site navigation with accessible dropdown panels, hover intent, and keyboard support.
+links:
+  doc: https://base-ui.com/react/components/navigation-menu
+  api: https://base-ui.com/react/components/navigation-menu/#api-reference
+---
+
+<ComponentPreview name="navigation-menu" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+  <TabsIndicator />
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx rlz-ui@latest add navigation-menu
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step className="mb-4">Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>
+  The [Backdrop](/docs/base-components#backdrop) and [Popup
+  Arrow](/docs/base-components#popup-arrow) base components are installed
+  automatically with the CLI. Copy and paste the following code into your
+  project.
+</Step>
+
+<ComponentSource name="navigation-menu" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { NavigationMenu } from "@/components/ui/navigation-menu";
+```
+
+```tsx
+<NavigationMenu>
+  <NavigationMenu.List>
+    <NavigationMenu.Item>
+      <NavigationMenu.Trigger>
+        Components
+        <NavigationMenu.Icon />
+      </NavigationMenu.Trigger>
+      <NavigationMenu.Content>
+        <ul className="grid gap-1">
+          <li>
+            <NavigationMenu.Link href="/docs/components/button" closeOnClick>
+              Button
+            </NavigationMenu.Link>
+          </li>
+          <li>
+            <NavigationMenu.Link href="/docs/components/dialog" closeOnClick>
+              Dialog
+            </NavigationMenu.Link>
+          </li>
+        </ul>
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+
+    <NavigationMenu.Item>
+      <NavigationMenu.Link href="/pricing">Pricing</NavigationMenu.Link>
+    </NavigationMenu.Item>
+  </NavigationMenu.List>
+
+  <NavigationMenu.Portal>
+    <NavigationMenu.Positioner>
+      <NavigationMenu.Popup>
+        <NavigationMenu.Viewport />
+        <NavigationMenu.Arrow />
+      </NavigationMenu.Popup>
+    </NavigationMenu.Positioner>
+  </NavigationMenu.Portal>
+</NavigationMenu>
+```
+
+Items with a `NavigationMenu.Content` open a shared popup rendered through
+`NavigationMenu.Portal`. Place `NavigationMenu.Viewport` inside
+`NavigationMenu.Popup` so the active item content is rendered in the animated
+panel; content for other items stays out of the DOM until they open. Direct
+links, like the Pricing item above, do not need a `Content` or `Trigger`.
+
+## API Reference
+
+Each component extends its [Base UI](https://base-ui.com/react/components/navigation-menu/#api-reference) counterpart.
+Only additions and modifications are listed here.
+
+### Navigation Menu
+
+Controls `orientation`. The default horizontal layout arranges items in a row;
+set `orientation="vertical"` to stack the list and make triggers full width.
+
+| Prop         | Type                         | Default        |
+| ------------ | ---------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+### Navigation Menu Trigger
+
+Styled trigger button for an item with dropdown content. Hover, focus, and
+pressed states use the shared accent tokens, and disabled triggers apply the
+shared `state-disabled` utility.
+
+### Navigation Menu Icon
+
+Indicates that a trigger opens a panel and rotates when the popup is open.
+Renders `ChevronDown` from `lucide-react` by default. Pass a custom component
+with the `icon` prop, or pass children to replace it entirely.
+
+| Prop   | Type                                             | Default       |
+| ------ | ------------------------------------------------ | ------------- |
+| `icon` | `React.ComponentType<React.SVGProps<SVGSVGElement>>` | `ChevronDown` |
+
+`NavigationMenuIconProps` is exported for typing custom wrappers.
+
+### Navigation Menu Content
+
+Container for the content of a single item. It is moved into the shared
+`Viewport` while its item is open and animates according to the activation
+direction. Set `keepMounted` to keep the content in the DOM while closed.
+
+### Navigation Menu Link
+
+Styled anchor for direct navigation or for links inside panel content. Set
+`active` to mark the current page and `closeOnClick` to close the menu after
+navigation.
+
+### Navigation Menu Backdrop
+
+Optional overlay rendered behind the popup. Accepts the shared
+[Backdrop](/docs/base-components#backdrop) `blur` prop in addition to its Base
+UI props. Defaults to a blurred backdrop.
+
+| Prop   | Type      | Default |
+| ------ | --------- | ------- |
+| `blur` | `boolean` | `true`  |
+
+### Navigation Menu Positioner
+
+Positions the popup against the active trigger. Defaults to `sideOffset={10}`,
+collision padding of 5px vertically and 20px horizontally, and disables side
+collision avoidance so the panel stays anchored below or above its trigger.
+
+### Navigation Menu Popup
+
+Styled panel surface with the popover background, border, radius, and shadow.
+It owns the open and ending transitions; compose it inside `Positioner` with
+`Viewport` and, optionally, `Backdrop` and `Arrow`.
+
+### Navigation Menu Viewport
+
+Clipped area that renders the active item's content and animates between
+content sizes. It fills the popup and inherits its border radius.
+
+### Navigation Menu Arrow
+
+Extends Base Component [Popup Arrow](/docs/base-components#popup-arrow) and
+points at the active trigger.

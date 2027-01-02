@@ -585,6 +585,25 @@ export const detectedCapabilities: Record<string, ComponentCapabilities> = {
       "Indicator"
     ]
   },
+  "navigation-menu": {
+    "parts": [
+      "List",
+      "Item",
+      "Trigger",
+      "Icon",
+      "Content",
+      "Link",
+      "Portal",
+      "Backdrop",
+      "Positioner",
+      "Popup",
+      "Viewport",
+      "Arrow"
+    ],
+    "editableProperties": [
+      "blur"
+    ]
+  },
   "number-field": {
     "parts": [
       "ScrubArea",
@@ -1983,6 +2002,60 @@ export const detectedParts: Record<string, Record<string, ComponentPart>> = {
       "classes": "block bg-primary transition-[width] duration-500 motion-reduce:transition-none"
     }
   },
+  "navigation-menu": {
+    "Root": {
+      "slot": "navigation-menu",
+      "classes": "group/navigation-menu relative flex w-max max-w-full items-center data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch"
+    },
+    "List": {
+      "slot": "navigation-menu-list",
+      "classes": "relative z-0 m-0 flex list-none items-center gap-1 p-0 group-data-[orientation=vertical]/navigation-menu:flex-col group-data-[orientation=vertical]/navigation-menu:items-stretch group-data-[orientation=vertical]/navigation-menu:gap-0.5"
+    },
+    "Item": {
+      "slot": "navigation-menu-item",
+      "classes": "relative"
+    },
+    "Trigger": {
+      "slot": "navigation-menu-trigger",
+      "classes": "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center gap-1.5 rounded-md bg-transparent px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground outline-none transition-colors select-none hover:bg-accent hover:text-accent-foreground focus-visible:state-focus-ring data-popup-open:bg-accent/70 data-popup-open:text-accent-foreground data-pressed:bg-accent data-pressed:text-accent-foreground data-disabled:state-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/navigation-menu:h-auto group-data-[orientation=vertical]/navigation-menu:w-full group-data-[orientation=vertical]/navigation-menu:justify-between"
+    },
+    "Icon": {
+      "slot": "navigation-menu-icon",
+      "classes": "relative flex items-center justify-center transition-transform duration-200 data-popup-open:rotate-180 motion-reduce:transition-none"
+    },
+    "Content": {
+      "slot": "navigation-menu-content",
+      "classes": "h-full w-[calc(100vw-2.5rem)] p-2 sm:w-max sm:min-w-96 transition-[opacity,transform,translate] duration-(--duration) ease-(--easing) motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2 data-starting-style:data-[activation-direction=up]:-translate-y-1/2 data-starting-style:data-[activation-direction=down]:translate-y-1/2 data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2 data-ending-style:data-[activation-direction=up]:translate-y-1/2 data-ending-style:data-[activation-direction=down]:-translate-y-1/2"
+    },
+    "Link": {
+      "slot": "navigation-menu-link",
+      "classes": "inline-flex h-9 w-max items-center justify-center gap-2 rounded-md bg-transparent px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground no-underline outline-none transition-colors select-none hover:bg-accent hover:text-accent-foreground focus-visible:state-focus-ring data-active:bg-accent/50 data-active:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+    },
+    "Portal": {
+      "slot": "navigation-menu-portal",
+      "classes": ""
+    },
+    "Backdrop": {
+      "slot": "navigation-menu-backdrop",
+      "classes": ""
+    },
+    "Positioner": {
+      "slot": "navigation-menu-positioner",
+      "classes": "z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) outline-none [--duration:0.2s] [--easing:cubic-bezier(0.22,1,0.36,1)] transition-[top,left,right,bottom] duration-(--duration) ease-(--easing) data-instant:transition-none motion-reduce:transition-none before:absolute before:content-[''] data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:h-2.5 data-[side=top]:before:inset-x-0 data-[side=top]:before:-bottom-2.5 data-[side=top]:before:h-2.5 data-[side=left]:before:inset-y-0 data-[side=left]:before:-right-2.5 data-[side=left]:before:w-2.5 data-[side=right]:before:inset-y-0 data-[side=right]:before:-left-2.5 data-[side=right]:before:w-2.5"
+    },
+    "Popup": {
+      "slot": "navigation-menu-popup",
+      "classes": "relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) overflow-visible rounded-md border bg-popover text-popover-foreground shadow-md outline-none [--radius-md:clamp(0px,calc(var(--radius)_-_2px),16px)] [--radius-sm:clamp(0px,calc(var(--radius)_-_4px),12px)] transition-[opacity,transform,width,height,scale] duration-(--duration) ease-(--easing) motion-reduce:transition-none data-starting-style:scale-90 data-starting-style:opacity-0 data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-[ease]"
+    },
+    "Viewport": {
+      "slot": "navigation-menu-viewport",
+      "classes": "relative size-full overflow-hidden rounded-[inherit]"
+    },
+    "Arrow": {
+      "slot": "navigation-menu-arrow",
+      "classes": ""
+    }
+  },
   "number-field": {
     "Root": {
       "slot": "number-field",
@@ -3110,6 +3183,36 @@ export const detectedDependencies: Record<string, ComponentDependency[]> = {
           "symbol": "Shortcut",
           "part": "Shortcut",
           "slot": "menu-shortcut"
+        }
+      ]
+    }
+  ],
+  "navigation-menu": [
+    {
+      "component": "backdrop",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "Backdrop",
+          "part": "Backdrop",
+          "slot": "navigation-menu-backdrop",
+          "props": [
+            "blur"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "popup-arrow",
+      "uses": [
+        {
+          "kind": "render",
+          "symbol": "PopupArrow",
+          "part": "Arrow",
+          "slot": "navigation-menu-arrow",
+          "props": [
+            "border"
+          ]
         }
       ]
     }

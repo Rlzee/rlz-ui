@@ -31,6 +31,7 @@ const loaders: Record<string, () => Promise<unknown>> = {
   "@base-ui/react/menubar": () => import("@base-ui/react/menubar"),
   "@base-ui/react/merge-props": () => import("@base-ui/react/merge-props"),
   "@base-ui/react/meter": () => import("@base-ui/react/meter"),
+  "@base-ui/react/navigation-menu": () => import("@base-ui/react/navigation-menu"),
   "@base-ui/react/number-field": () => import("@base-ui/react/number-field"),
   "@base-ui/react/otp-field": () => import("@base-ui/react/otp-field"),
   "@base-ui/react/popover": () => import("@base-ui/react/popover"),

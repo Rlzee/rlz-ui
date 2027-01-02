@@ -277,6 +277,21 @@ export const registryComponents = defineRegistryItems("component", {
     dependencies: ["cn"],
     registryDependencies: [],
   },
+  "navigation-menu": {
+    name: "navigation-menu",
+    description:
+      "A site navigation menu with dropdown panels, hover and keyboard support",
+    path: "components/ui/navigation-menu.tsx",
+    version: "1.0.0",
+    dependencies: ["cn"],
+    registryDependencies: ["backdrop", "popup-arrow"],
+    icons: [
+      {
+        name: "chevron-down",
+        libraries: { lucide: "ChevronDown", tabler: "IconChevronDown" },
+      },
+    ],
+  },
   "number-field": {
     name: "number-field",
     description: "A numeric input field component",

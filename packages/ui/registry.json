@@ -1104,6 +1104,47 @@
         ]
       }
     },
+    "navigation-menu": {
+      "id": "navigation-menu",
+      "name": "navigation-menu",
+      "version": "1.0.0",
+      "path": "components/ui/navigation-menu.tsx",
+      "description": "A site navigation menu with dropdown panels, hover and keyboard support",
+      "dependencies": [
+        "cn"
+      ],
+      "type": "component",
+      "registryDependencies": [
+        "backdrop",
+        "popup-arrow"
+      ],
+      "capabilities": {
+        "parts": [
+          "List",
+          "Item",
+          "Trigger",
+          "Icon",
+          "Content",
+          "Link",
+          "Backdrop",
+          "Popup",
+          "Viewport",
+          "Arrow"
+        ],
+        "editableProperties": [
+          "blur"
+        ]
+      },
+      "icons": [
+        {
+          "name": "chevron-down",
+          "libraries": {
+            "lucide": "ChevronDown",
+            "tabler": "IconChevronDown"
+          }
+        }
+      ]
+    },
     "number-field": {
       "id": "number-field",
       "name": "number-field",

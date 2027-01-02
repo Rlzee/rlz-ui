@@ -129,6 +129,8 @@ export const demoPaths: Record<string, string> = {
   // Meter
   meter: "meter/default",
   "meter-label": "meter/label",
+  // Navigation Menu
+  "navigation-menu": "navigation-menu/default",
   // Number Field
   "number-field": "number-field/default",
   "number-field-disabled": "number-field/disabled",

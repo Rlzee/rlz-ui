@@ -2,7 +2,10 @@ import { defaultPreset } from "@rlzee/ui/styles/presets";
 import { registryBaseComponents } from "@rlzee/ui/registry/base_components";
 import type { RegistryPreset } from "@rlzee/registry";
 
-export const PAGES_NEW = ["/docs/components/listbox"];
+export const PAGES_NEW = [
+  "/docs/components/listbox",
+  "/docs/components/navigation-menu",
+];
 
 export const FOUNDATION_TITLE = "Foundation";
 export const BASE_COMPONENTS_TITLE = "Base Components";
