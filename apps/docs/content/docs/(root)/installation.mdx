@@ -48,7 +48,7 @@ npx rlz-ui@latest init --preset ./my-preset.json
 
 Your theme is applied during initialization. You can now [add components](#add-components); they will use your saved preset automatically.
 
-Keep `rlz.config.json` and the snapshot in `.rlz/presets/` with your project so future component installs use the same preset. Preset installation currently uses local JSON exports, not registry presets.
+Keep `rlz.config.json` and your local preset JSON file with your project so future component installs use the same preset. Component installs read the local file directly, so edits to it are used next time. Preset installation currently uses local JSON exports, not registry presets.
 
 ## CLI Setup
 

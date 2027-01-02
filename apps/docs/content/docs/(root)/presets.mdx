@@ -30,20 +30,22 @@ A preset is applied to your project's files, not loaded as a runtime theme packa
 
 Base settings, shared utilities, and animations are applied even when the preset's color list is empty.
 
-## Saved Presets and Snapshots
+## Local Presets
 
-Initialization saves a snapshot of the imported preset under `.rlz/presets/` and records its location in `rlz.config.json`.
+With a local preset, `rlz.config.json` records the path to the exported JSON file. Initialization does not create a copy under `.rlz/presets/`.
 
-Future component installs read that snapshot first. Editing the original exported JSON file does not automatically update the snapshot, your CSS, or installed components.
+Future component installs read that JSON file directly. If you edit the source file, the next component install uses its updated contents. Already installed components and your CSS are not automatically updated.
 
-Keep `rlz.config.json` and the referenced snapshot with your project, including in version control, so teammates and future installs use the same preset.
+Keep `rlz.config.json` and the referenced JSON file with your project, including in version control, so teammates and future installs use the same preset.
+
+Existing configurations may still contain an explicit `snapshot` field. When present, that snapshot is used before the configured source path.
 
 ## Updating Your Design
 
 Changes made in the Creator do not automatically sync to an existing project.
 
 1. Export the updated preset.
-2. Run `init --preset` again with the updated JSON file to apply the theme and save a new snapshot.
+2. Run `init --preset` again with the updated JSON file to apply the theme to your CSS and configuration.
 3. Re-add any installed components whose generated styles need to change.
 
 ```bash

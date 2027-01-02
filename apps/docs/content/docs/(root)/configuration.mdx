@@ -152,11 +152,11 @@ For a local preset, it records:
 | `name` | Preset display name |
 | `source` | `path` for a local JSON export |
 | `path` | Original JSON file location, relative to the project directory |
-| `snapshot` | Saved copy under `.rlz/presets/`, when pinned by initialization |
+| `snapshot` | Optional saved copy under `.rlz/presets/` for existing configurations that explicitly reference one |
 
-Later component installs read the snapshot first. Without a snapshot, a local preset is read from `path`. Registry preset installation is not currently available.
+Later component installs read an explicit `snapshot` first when present. Without a snapshot, a local preset is read directly from `path`, so edits to that file are used by future component installs. Registry preset installation is not currently available.
 
-Keep the referenced snapshot in version control alongside `rlz.config.json`. To change presets, use `init --preset` rather than editing snapshot metadata by hand. See [Updating Your Design](/docs/presets#updating-your-design) for the workflow and replacement precautions.
+Keep `rlz.config.json` and the referenced preset JSON file in version control. To change presets, use `init --preset` rather than editing preset metadata by hand. See [Updating Your Design](/docs/presets#updating-your-design) for the workflow and replacement precautions.
 
 ## Changing an Existing Configuration
 

@@ -84,7 +84,7 @@ export function InstallDialog({ preset }: { preset: RegistryPreset }) {
             </p>
           </section>
           <p className="text-muted-foreground text-xs">
-            Keep rlz.config.json and the snapshot in .rlz/presets/ with your
+            Keep rlz.config.json and your exported preset JSON file with your
             project so future installs use the same preset.
           </p>
         </Dialog.Body>

@@ -20,7 +20,7 @@ export async function readPresetFile(file: string): Promise<RegistryPreset> {
   }
 }
 
-/** Resolve local files and pinned snapshots; registry installation is not available yet. */
+/** Resolve local source files and explicit snapshots; registry installation is not available yet. */
 export async function resolveProjectPreset(
   cwd: string,
   config: PresetConfig | undefined,
