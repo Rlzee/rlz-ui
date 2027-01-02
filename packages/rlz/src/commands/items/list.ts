@@ -62,7 +62,7 @@ export const listCommand = new Command()
           grouped[type] = [];
         }
 
-        grouped[type]!.push(item.name);
+        grouped[type]!.push(item.id);
       }
 
       for (const type of Object.keys(grouped) as RegistryItemType[]) {
